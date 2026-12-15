@@ -1,0 +1,187 @@
+import 'package:sqflite/sqflite.dart';
+
+import '../../../core/money/money.dart';
+import '../../../core/utils/date_utils.dart';
+import '../domain/category.dart';
+import '../domain/finance_summary.dart';
+import '../domain/money_transaction.dart';
+import '../domain/transaction_type.dart';
+
+/// All SQL for categories and transactions. Sums are computed by SQLite on
+/// INTEGER sen columns, so totals are exact.
+class TransactionRepository {
+  TransactionRepository(this._db);
+
+  final Database _db;
+
+  static const _select = '''
+    SELECT t.id, t.type, t.amount_sen, t.note, t.occurred_at,
+           c.id AS c_id, c.type AS c_type, c.system_key AS c_system_key,
+           c.name AS c_name, c.icon AS c_icon, c.color AS c_color
+    FROM transactions t
+    JOIN categories c ON c.id = t.category_id''';
+
+  // ---------------------------------------------------------------- categories
+
+  Future<List<Category>> categories(TransactionType type) async {
+    final rows = await _db.query(
+      'categories',
+      where: 'type = ? AND is_archived = 0',
+      whereArgs: [type.dbValue],
+      orderBy: 'sort_order, id',
+    );
+    return rows.map(Category.fromRow).toList();
+  }
+
+  // -------------------------------------------------------------------- writes
+
+  Future<int> insert(TransactionDraft draft) async {
+    _validate(draft);
+    await _checkCategory(draft);
+    final now = DateTime.now().millisecondsSinceEpoch;
+    return _db.insert('transactions', {..._draftColumns(draft), 'created_at': now, 'updated_at': now});
+  }
+
+  Future<void> update(int id, TransactionDraft draft) async {
+    _validate(draft);
+    await _checkCategory(draft);
+    final count = await _db.update(
+      'transactions',
+      {..._draftColumns(draft), 'updated_at': DateTime.now().millisecondsSinceEpoch},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+    if (count == 0) throw StateError('Transaction $id not found');
+  }
+
+  Future<void> delete(int id) => _db.delete('transactions', where: 'id = ?', whereArgs: [id]);
+
+  // --------------------------------------------------------------------- reads
+
+  Future<MoneyTransaction?> byId(int id) async {
+    final rows = await _db.rawQuery('$_select WHERE t.id = ?', [id]);
+    return rows.isEmpty ? null : _fromRow(rows.first);
+  }
+
+  Future<List<MoneyTransaction>> inMonth(MonthKey month) async {
+    final rows = await _db.rawQuery(
+      '$_select WHERE t.occurred_at >= ? AND t.occurred_at < ? '
+      'ORDER BY t.occurred_at DESC, t.id DESC',
+      [_ms(AppDates.startOfMonth(month)), _ms(AppDates.endOfMonth(month))],
+    );
+    return rows.map(_fromRow).toList();
+  }
+
+  Future<List<MoneyTransaction>> recent({int limit = 5}) async {
+    final rows = await _db.rawQuery('$_select ORDER BY t.occurred_at DESC, t.id DESC LIMIT ?', [limit]);
+    return rows.map(_fromRow).toList();
+  }
+
+  /// Income minus expenses across all time.
+  Future<int> balance() async {
+    final rows = await _db.rawQuery('''
+      SELECT COALESCE(SUM(CASE WHEN type = 'income' THEN amount_sen
+                               ELSE -amount_sen END), 0) AS balance
+      FROM transactions''');
+    return rows.first['balance'] as int;
+  }
+
+  Future<PeriodTotals> totalsBetween(DateTime start, DateTime endExclusive) async {
+    final rows = await _db.rawQuery(
+      '''
+      SELECT
+        COALESCE(SUM(CASE WHEN type = 'income'  THEN amount_sen END), 0) AS income,
+        COALESCE(SUM(CASE WHEN type = 'expense' THEN amount_sen END), 0) AS expense
+      FROM transactions WHERE occurred_at >= ? AND occurred_at < ?''',
+      [_ms(start), _ms(endExclusive)],
+    );
+    return PeriodTotals(incomeSen: rows.first['income'] as int, expenseSen: rows.first['expense'] as int);
+  }
+
+  Future<PeriodTotals> monthTotals(MonthKey month) =>
+      totalsBetween(AppDates.startOfMonth(month), AppDates.endOfMonth(month));
+
+  /// Expense totals for each of the [days] days ending today (oldest first).
+  /// Days without spending are included with 0.
+  Future<List<DailyTotal>> dailyExpenses({required DateTime today, int days = 7}) async {
+    final start = AppDates.startOfDay(today).subtract(Duration(days: days - 1));
+    final end = AppDates.startOfDay(today).add(const Duration(days: 1));
+    final rows = await _db.query(
+      'transactions',
+      columns: ['amount_sen', 'occurred_at'],
+      where: "type = 'expense' AND occurred_at >= ? AND occurred_at < ?",
+      whereArgs: [_ms(start), _ms(end)],
+    );
+    // Bucket by local calendar day in Dart (SQLite has no device timezone).
+    final totals = List<int>.filled(days, 0);
+    for (final row in rows) {
+      final date = DateTime.fromMillisecondsSinceEpoch(row['occurred_at'] as int);
+      final index = AppDates.startOfDay(date).difference(start).inDays;
+      if (index >= 0 && index < days) totals[index] += row['amount_sen'] as int;
+    }
+    return [
+      for (var i = 0; i < days; i++)
+        DailyTotal(day: DateTime(start.year, start.month, start.day + i), expenseSen: totals[i]),
+    ];
+  }
+
+  /// Totals per category for a month, largest first.
+  Future<List<CategoryTotal>> categoryTotals(MonthKey month, TransactionType type) async {
+    final rows = await _db.rawQuery(
+      '''
+      SELECT c.*, SUM(t.amount_sen) AS total
+      FROM transactions t JOIN categories c ON c.id = t.category_id
+      WHERE t.type = ? AND t.occurred_at >= ? AND t.occurred_at < ?
+      GROUP BY c.id ORDER BY total DESC''',
+      [type.dbValue, _ms(AppDates.startOfMonth(month)), _ms(AppDates.endOfMonth(month))],
+    );
+    return rows
+        .map((r) => CategoryTotal(category: Category.fromRow(r), totalSen: r['total'] as int))
+        .toList();
+  }
+
+  // ------------------------------------------------------------------ helpers
+
+  static int _ms(DateTime d) => d.millisecondsSinceEpoch;
+
+  static Map<String, Object?> _draftColumns(TransactionDraft d) {
+    final note = d.note?.trim();
+    return {
+      'type': d.type.dbValue,
+      'amount_sen': d.amountSen,
+      'category_id': d.categoryId,
+      'note': (note == null || note.isEmpty) ? null : note,
+      'occurred_at': _ms(d.occurredAt),
+    };
+  }
+
+  static void _validate(TransactionDraft d) {
+    if (d.amountSen <= 0 || d.amountSen > Money.maxSen) {
+      throw ArgumentError.value(d.amountSen, 'amountSen', 'must be between 1 and ${Money.maxSen}');
+    }
+  }
+
+  Future<void> _checkCategory(TransactionDraft d) async {
+    final rows = await _db.query('categories', columns: ['type'], where: 'id = ?', whereArgs: [d.categoryId]);
+    if (rows.isEmpty) throw ArgumentError('Unknown category ${d.categoryId}');
+    if (rows.first['type'] != d.type.dbValue) {
+      throw ArgumentError('Category ${d.categoryId} is not a ${d.type.dbValue} category');
+    }
+  }
+
+  static MoneyTransaction _fromRow(Map<String, Object?> r) => MoneyTransaction(
+    id: r['id'] as int,
+    type: TransactionType.fromDb(r['type'] as String),
+    amountSen: r['amount_sen'] as int,
+    note: r['note'] as String?,
+    occurredAt: DateTime.fromMillisecondsSinceEpoch(r['occurred_at'] as int),
+    category: Category.fromRow({
+      'id': r['c_id'],
+      'type': r['c_type'],
+      'system_key': r['c_system_key'],
+      'name': r['c_name'],
+      'icon': r['c_icon'],
+      'color': r['c_color'],
+    }),
+  );
+}

@@ -1,0 +1,64 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/dashboard/presentation/dashboard_screen.dart';
+import '../features/onboarding/presentation/onboarding_screen.dart';
+import '../features/profile/presentation/profile_form_screen.dart';
+import '../features/settings/presentation/settings_screen.dart';
+import '../features/shell/presentation/home_shell.dart';
+import '../features/splash/presentation/splash_screen.dart';
+import '../features/transactions/domain/transaction_type.dart';
+import '../features/transactions/presentation/transaction_form_screen.dart';
+import '../features/transactions/presentation/transactions_screen.dart';
+import 'routes.dart';
+
+final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final router = GoRouter(
+    navigatorKey: _rootKey,
+    initialLocation: Routes.splash,
+    routes: [
+      GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
+      GoRoute(path: Routes.onboarding, builder: (_, _) => const OnboardingScreen()),
+      GoRoute(path: Routes.profileSetup, builder: (_, _) => const ProfileFormScreen(isFirstRun: true)),
+      GoRoute(
+        path: Routes.profileEdit,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const ProfileFormScreen(isFirstRun: false),
+      ),
+      GoRoute(
+        path: Routes.newTransaction,
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => TransactionFormScreen(
+          initialType: state.uri.queryParameters['type'] == 'income'
+              ? TransactionType.income
+              : TransactionType.expense,
+        ),
+      ),
+      GoRoute(
+        path: '/transaction/:id',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) =>
+            TransactionFormScreen(transactionId: int.tryParse(state.pathParameters['id'] ?? '')),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => HomeShell(navigationShell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.home, builder: (_, _) => const DashboardScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.transactions, builder: (_, _) => const TransactionsScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen())],
+          ),
+        ],
+      ),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});

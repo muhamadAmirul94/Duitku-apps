@@ -1,0 +1,115 @@
+# CLAUDE.md
+
+Guidance for AI assistants (and humans) working on **DuitKu**, a premium, offline-first
+personal finance app for Android (iOS later) by **Owns Creative Studio**.
+
+## Working agreement
+
+- Work **one roadmap phase at a time** (see `ROADMAP.md`). Do not start the next phase until the
+  owner approves the current one. Track work in `TASKS.md` and record changes in `CHANGELOG.md`.
+- **No fake functionality.** Every button must do something real or not be shown. No placeholder
+  data, no mock balances, no "coming soon" features dressed up as working ones.
+- **Never expose financial data or credentials.** Do not add logging of amounts, notes or names;
+  do not add analytics, crash reporters or network calls without an approved phase that covers
+  them. Never commit keystores, `key.properties`, `.env` files or API keys.
+- Keep the app working offline. The release build currently has **no INTERNET permission**; adding
+  one (AdMob, Phase 10) is a deliberate, documented decision.
+
+## Commands
+
+```bash
+flutter pub get                 # also regenerates lib/l10n/generated
+flutter gen-l10n                # regenerate translations after editing ARB files
+flutter analyze                 # must report "No issues found!"
+flutter test                    # unit + widget tests (SQLite via sqflite_common_ffi)
+dart format -l 110 lib test     # formatting (line length 110)
+flutter run                     # on a connected device or emulator
+flutter build apk --release     # release APK
+flutter build appbundle         # Play Store bundle (needs android/key.properties)
+python3 tool/generate_icons.py  # regenerate launcher icons (needs Pillow)
+```
+
+## Architecture
+
+Feature-first, layered inside each feature:
+
+```
+lib/
+  main.dart                 opens SQLite, overrides databaseProvider, runs the app
+  app/                      DuitKuApp (MaterialApp.router), GoRouter config, route paths
+  core/
+    database/               AppDatabase (open), Migrations (versioned schema), providers
+    money/money.dart        parse/format integer sen (never doubles)
+    theme/                  AppColors (navy + emerald), AppTheme (light/dark), FinancePalette
+    utils/date_utils.dart   MonthKey, month/day ranges (local time)
+    widgets/                shared widgets (BrandMark, EmptyState, ErrorState, feedback)
+  features/<feature>/
+    domain/                 immutable models, no Flutter/DB dependencies where possible
+    data/                   repositories: all SQL lives here
+    application/            Riverpod providers / notifiers
+    presentation/           screens and widgets
+  l10n/                     app_en.arb (template), app_ms.arb, generated/ (do not edit)
+```
+
+Features: `splash`, `onboarding`, `profile`, `shell` (bottom navigation), `dashboard`,
+`transactions`, `settings`.
+
+### State management (Riverpod 3)
+
+- `databaseProvider` is overridden in `main()` and in tests. Repositories are plain `Provider`s.
+- Settings and profile are `AsyncNotifier`s (`settingsControllerProvider`,
+  `profileControllerProvider`).
+- Financial reads are `FutureProvider.autoDispose` and **watch `dataRevisionProvider`**. Every
+  write goes through an actions/service class that calls `dataRevisionProvider.notifier.bump()`,
+  so all screens refresh. Follow this pattern for new data types.
+- Time-dependent providers read `clockProvider` so tests can pin "now".
+
+### Navigation
+
+`go_router` with a `StatefulShellRoute.indexedStack` for the three tabs (Home, Transactions,
+Settings). Full-screen routes (transaction form, profile edit) use the root navigator. The splash
+screen decides between onboarding, profile setup and home.
+
+## Conventions
+
+- **Money is integer sen.** `amount_sen INTEGER` in SQLite, `int` in Dart. Parse with
+  `Money.parseToSen`, display with `Money.format`. Never store or sum money as `double`. Charts may
+  convert to `double` for geometry only, never for labels or totals.
+- **Amounts are positive;** direction comes from `type` (`income` / `expense`).
+- **Dates** are stored as `INTEGER` milliseconds since epoch, created from local `DateTime`s. Group
+  by calendar day in Dart, not SQLite (SQLite does not know the device timezone).
+- **Material import:** Flutter 3.50 moved Material out of the SDK. Import
+  `package:material_ui/material_ui.dart`, **not** `package:flutter/material.dart`. Localization
+  delegates come from `GlobalMaterialLocalizations.delegates` in `material_ui`.
+- **All user-facing text** goes in `lib/l10n/app_en.arb` and `lib/l10n/app_ms.arb` (both, always).
+  Malay is the default for non-English devices.
+- Built-in categories are identified by `system_key` and translated in
+  `category_visuals.dart`. Icons are stored by key, never as code points.
+- Colours come from `Theme.of(context).colorScheme` or `context.finance` (`FinancePalette`), not
+  hard-coded per widget, except brand surfaces (splash, balance card).
+- Snackbars: use `ScaffoldMessenger.of(context).showMessage(...)` so messages replace each other.
+
+## Database migrations
+
+`lib/core/database/migrations.dart` holds an ordered list of steps; the DB version is the list
+length. **Never edit a shipped migration.** Add `_v2`, `_v3`, ... and append it. Each migration runs
+inside a transaction. Add a test in `test/core/database_test.dart` for every new migration,
+including upgrade from the previous version.
+
+## Testing
+
+- `test/helpers/test_app.dart`: `openTestDatabase()` (in-memory SQLite with the real migrations)
+  and `pumpApp()` (full app at a 360x780 dp phone size).
+- Every feature needs repository tests (SQL correctness, edge cases, month/day boundaries) and a
+  widget test for its main user flow. Assert on the database, not just the UI.
+- Widgets in a lazy `ListView` may be off-screen: scroll with `dragUntilVisible` or use
+  `skipOffstage: false` for visibility-independent assertions.
+
+## Android
+
+- Package ID `com.ownscreative.duitku` (temporary until the first Play upload; it cannot change
+  afterwards). Label `DuitKu`. `minSdk` follows Flutter's default (24), `targetSdk` 36.
+- `allowBackup="false"` plus `data_extraction_rules.xml` keep financial data out of Android cloud
+  backup and device transfer.
+- Release signing reads `android/key.properties` (gitignored). Without it, release builds are
+  debug-signed and cannot be uploaded to Play.

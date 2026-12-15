@@ -1,0 +1,145 @@
+# DuitKu
+
+**Premium personal finance for Malaysia.** Track every ringgit, privately and offline.
+Built with Flutter by **Owns Creative Studio**.
+
+<p>
+  <img src="docs/screenshots/10_dashboard_light.png" width="200" alt="Dashboard, light theme">
+  <img src="docs/screenshots/10_dashboard_dark.png" width="200" alt="Dashboard, dark theme">
+  <img src="docs/screenshots/12_transactions_light.png" width="200" alt="Transactions">
+  <img src="docs/screenshots/20_dashboard_bm.png" width="200" alt="Dashboard in Bahasa Melayu">
+</p>
+
+| | |
+|---|---|
+| Platform | Android (iOS planned) |
+| Package ID | `com.ownscreative.duitku` (temporary) |
+| Currency | MYR (RM), stored as integer sen |
+| Languages | Bahasa Melayu, English |
+| Data | Offline-first SQLite on the device. No account, no server. |
+| Status | Phase 1 (Foundation), version 0.1.0. See [ROADMAP.md](ROADMAP.md) |
+
+## Features (Phase 1)
+
+- Branded splash, three-page onboarding with a BM/EN switch
+- Local profile (name and avatar colour); no registration
+- Dashboard: total balance, this month's income and expense, interactive 7-day spending chart,
+  interactive category donut chart, recent transactions
+- Record, edit and delete income and expenses with category, date and note
+- Monthly transaction history with totals
+- Settings: light/dark/system theme, language, privacy statement, delete all data
+- Privacy: the release build has no internet permission, and Android backup is disabled for app data
+
+## Tech stack
+
+Flutter 3.50 · Dart 3.14 · Riverpod 3 · go_router · sqflite · fl_chart · intl / gen-l10n ·
+`material_ui` (Flutter's Material library, now a separate package)
+
+See [CLAUDE.md](CLAUDE.md) for architecture and coding conventions.
+
+## Set up on Windows 11
+
+Tested toolchain: Flutter **3.50.3** (stable), Android SDK **36**, JDK 21 (bundled with Android
+Studio).
+
+1. **Git:** open PowerShell and run
+   `winget install --id Git.Git -e`
+2. **Android Studio:** `winget install --id Google.AndroidStudio -e`, open it once and finish the
+   setup wizard. Then go to *More Actions → SDK Manager*:
+   - *SDK Platforms*: **Android 16 (API 36)**
+   - *SDK Tools*: **Android SDK Build-Tools**, **Android SDK Command-line Tools (latest)**,
+     **Android SDK Platform-Tools**, **Android Emulator**
+   - Install the **Flutter** plugin (*Settings → Plugins*), which also installs Dart.
+3. **Flutter SDK:** download the latest stable Windows zip from
+   <https://docs.flutter.dev/install/archive>, extract it to `C:\dev\flutter` (no spaces, not in
+   `Program Files`), and add `C:\dev\flutter\bin` to your user `Path`
+   (*Settings → System → About → Advanced system settings → Environment Variables*).
+   Open a **new** terminal afterwards.
+4. **Check everything:**
+   ```powershell
+   flutter --version
+   flutter doctor --android-licenses   # answer y to each licence
+   flutter doctor -v
+   ```
+   You need ✓ on *Flutter* and *Android toolchain*. A ✗ on *Visual Studio* only matters for
+   Windows desktop apps and can be ignored.
+5. **Device:**
+   - *Emulator:* enable **Virtualization** in BIOS and the Windows feature **Windows Hypervisor
+     Platform**, then in Android Studio *Device Manager* create a Pixel device with an API 36
+     image.
+   - *Phone:* enable *Developer options → USB debugging*, connect by USB and accept the prompt.
+     `flutter devices` should list it.
+
+### Common issues
+| Problem | Fix |
+|---|---|
+| `cmdline-tools component is missing` | Install *Android SDK Command-line Tools (latest)* in SDK Manager |
+| `Android license status unknown` | `flutter doctor --android-licenses` |
+| `Unable to locate Android SDK` | `flutter config --android-sdk "%LOCALAPPDATA%\Android\Sdk"` |
+| Emulator very slow or will not start | Enable virtualization in BIOS and *Windows Hypervisor Platform* |
+| Gradle build fails behind a proxy or antivirus | Exclude the project folder and `%USERPROFILE%\.gradle` from real-time scanning |
+
+## Run
+
+```powershell
+git clone https://github.com/muhamadAmirul94/Duitku-apps.git
+cd Duitku-apps
+flutter pub get
+flutter run
+```
+
+## Test and analyse
+
+```powershell
+flutter analyze
+flutter test
+```
+
+## Build
+
+```powershell
+flutter build apk --release        # installable APK: build\app\outputs\flutter-apk\app-release.apk
+flutter build appbundle --release  # Play Store bundle (needs release signing, below)
+```
+
+### Release signing
+
+Release builds use your upload key when `android/key.properties` exists, and fall back to the
+debug key otherwise (fine for testing, **not** accepted by Google Play).
+
+1. Create an upload keystore (keep it and its passwords safe and backed up; never commit it):
+   ```powershell
+   keytool -genkey -v -keystore $env:USERPROFILE\duitku-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+   ```
+2. Create `android/key.properties` (already gitignored):
+   ```properties
+   storePassword=<your store password>
+   keyPassword=<your key password>
+   keyAlias=upload
+   storeFile=C:\\Users\\<you>\\duitku-upload.jks
+   ```
+
+## Project structure
+
+```
+lib/
+  app/        app widget, router, routes
+  core/       database, money, theme, utils, shared widgets
+  features/   splash, onboarding, profile, shell, dashboard, transactions, settings
+  l10n/       app_en.arb, app_ms.arb (+ generated code)
+test/         unit, repository and widget tests
+tool/         generate_icons.py (launcher and store icons)
+docs/         screenshots
+```
+
+## Documentation
+
+- [ROADMAP.md](ROADMAP.md): the 10-phase plan
+- [TASKS.md](TASKS.md): current tasks and the Phase 1 sign-off checklist
+- [CHANGELOG.md](CHANGELOG.md): release history
+- [CLAUDE.md](CLAUDE.md): architecture and conventions
+
+## Licence
+
+Proprietary. © 2026 Owns Creative Studio. All rights reserved.
+Plus Jakarta Sans is licensed under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).
