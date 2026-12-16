@@ -1,3 +1,4 @@
+import 'package:mybudgetly/core/widgets/brand_mark.dart';
 import 'package:mybudgetly/features/transactions/data/transaction_repository.dart';
 import 'package:mybudgetly/features/transactions/domain/money_transaction.dart';
 import 'package:mybudgetly/features/transactions/domain/transaction_type.dart';
@@ -27,7 +28,7 @@ void main() {
 
   testWidgets('first run: splash -> onboarding -> profile setup -> home', (tester) async {
     await pumpApp(tester, db);
-    expect(find.text('MyBudgetly'), findsOneWidget);
+    expect(find.byType(BrandMark), findsOneWidget);
     expect(find.text('by Owns Creative Studio'), findsOneWidget);
 
     await passSplash(tester);

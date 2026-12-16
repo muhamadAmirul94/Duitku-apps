@@ -96,22 +96,13 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
             child: Column(
               children: [
                 const Spacer(flex: 3),
-                ScaleTransition(scale: _logoScale, child: const BrandMark(size: 96)),
-                const SizedBox(height: 28),
+                // The logo carries the MyBudgetly wordmark, so no separate title.
+                ScaleTransition(scale: _logoScale, child: const BrandMark(size: 168)),
+                const SizedBox(height: 24),
                 FadeTransition(
                   opacity: _textFade,
                   child: Column(
                     children: [
-                      const Text(
-                        'MyBudgetly',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 36,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -1,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 32),
                         child: Text(
