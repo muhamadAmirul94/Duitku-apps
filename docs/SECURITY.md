@@ -1,0 +1,156 @@
+# DuitKu security review and threat model
+
+Version 0.9.0 (Phase 9). Update this document whenever security behaviour changes.
+
+DuitKu is an offline personal finance app. It has no account, no server and no INTERNET
+permission, so the attack surface is the phone itself, the files the user exports, and the people
+around the user. This review describes what is protected, how, and what is **not** protected.
+
+## Assets
+
+| Asset | Where it lives |
+|---|---|
+| Financial data (transactions, wallets, budgets, bills, debts, goals, profile name, settings) | SQLite database in the app's private storage, encrypted with SQLCipher |
+| Database key (random 256 bits) | `flutter_secure_storage`, encrypted with a key held in the Android Keystore |
+| App lock PIN | Only a salted PBKDF2-HMAC-SHA256 hash (120,000 iterations), in the same secure storage |
+| Receipt photos | JPEG/PNG files in the app's private `receipts` folder (not encrypted by DuitKu) |
+| Backup files | `.duitku` files wherever the user saves or sends them, encrypted with the backup password |
+| Exports (CSV, PDF) | Wherever the user sends them, **not encrypted** (they are meant to be read) |
+
+## Attackers and threats
+
+1. **Someone picks up the unlocked phone** (family member, colleague, thief) and opens DuitKu.
+2. **Shoulder surfing**: someone sees balances on screen, in a screenshot, a screen recording or
+   the recent-apps preview.
+3. **Lost or stolen phone**: the attacker tries to read the app's files (USB debugging, a backup
+   tool, forensic extraction, a rooted phone).
+4. **PIN guessing** on the lock screen.
+5. **A backup file falls into the wrong hands** (shared Drive folder, email, lost USB stick).
+6. **A malicious or damaged backup file** is restored, trying to inject data or break the app.
+7. **Data leaving the device** through the network, logs, notifications or Android cloud backup.
+
+## Mitigations
+
+### 1. App lock
+- 6-digit PIN; trivially guessable PINs (all the same digit, ascending or descending runs) are
+  refused. The PIN is compared through its PBKDF2 hash in constant time.
+- Fingerprint (strong biometrics only, `biometricOnly: true`); turning it on requires a successful
+  scan. The phone's own screen-lock PIN is not accepted as a fallback; DuitKu's PIN is.
+- The app locks on every cold start and after the chosen time in the background (immediately,
+  30 s, 1 min, 5 min). Opening the camera, a picker, the share sheet, a save dialog or the
+  fingerprint prompt does not count as leaving (`AwayGuard`), so the user is never locked out
+  mid-task; it is the only exception.
+- While locked, the app's screens are offstage, excluded from accessibility and their animations
+  are stopped; only the lock screen is shown.
+- **Forgot PIN** has no back door: the only way in is to erase all data and restore a backup.
+
+### 2. Screen privacy
+- **Hide balances** masks the total balance, this month's income and expense and every wallet
+  balance with `RM •••••`.
+- **Block screenshots** sets `FLAG_SECURE`: no screenshots, no screen recording, blank preview in
+  recent apps, and the screen is hidden on non-secure displays and casting.
+- With the app lock on, DuitKu also calls `setRecentsScreenshotEnabled(false)` (Android 13+), so
+  the recent-apps preview is blank even without blocking screenshots.
+- Notifications never contain amounts (Phase 4 rule).
+
+### 3. Data at rest
+- The database is encrypted with SQLCipher 4 (AES-256, per-page HMAC, PBKDF2 key derivation is
+  skipped because the key is already random: a raw key is used). Without the key the file is
+  indistinguishable from random data and SQLCipher reports "file is not a database".
+- The key is generated with a cryptographically secure random generator and stored with
+  `flutter_secure_storage`, whose encryption key lives in the Android Keystore (hardware-backed
+  on most phones). The key cannot be read by other apps or extracted from a phone backup.
+- Existing plaintext databases are converted on the first start of 0.9.0 by writing an encrypted
+  copy (`sqlcipher_export`), swapping the files and deleting the plaintext file and its journals.
+  An interrupted conversion is finished or rolled back on the next start; data is never lost.
+- `allowBackup="false"` and `data_extraction_rules.xml` keep app data out of Google cloud backup
+  and device-to-device transfer.
+- If the key is lost while the encrypted database exists, DuitKu shows an explanation and lets the
+  user retry or erase; it never wipes data on its own (`resetOnError: false`).
+
+### 4. PIN guessing
+- After 5 wrong PINs DuitKu makes the user wait 30 s, then 1, 2, 5 and 15 minutes for each further
+  failure. The count and the wait are stored in secure storage, so restarting the app does not
+  reset them. 10^6 PINs at this rate would take years.
+
+### 5. Backup files
+- AES-256-GCM, with the key derived from the backup password by PBKDF2-HMAC-SHA256 with 310,000
+  iterations (the OWASP 2023 recommendation) and a random 16-byte salt; a random 12-byte nonce per
+  file. The header (format, version, iterations, salt, nonce) is authenticated as associated data,
+  so any change to any byte of the file is detected and the restore refused.
+- The password must have at least 8 characters and is typed twice. It is never stored.
+- The file contents (data and optional receipt photos) are only readable with the password.
+
+### 6. Restoring
+- The file is decrypted and authenticated before anything is parsed. A wrong password, a damaged
+  or edited file, an unrelated file and a file from a newer DuitKu are refused without changing
+  anything. Iteration counts outside 1,000–10,000,000 are refused (no denial-of-service through a
+  huge count).
+- Data is first loaded into a temporary in-memory database at the backup's schema version. Only
+  known tables and columns are accepted (names are checked, never pasted into SQL), foreign keys
+  are checked, and the data is migrated to the current version. Only then is everything on the
+  phone replaced, in one transaction.
+- Receipt file names from a backup must match `^[A-Za-z0-9_.-]{5,80}$` and cannot contain `..`, so
+  a backup cannot write outside the receipts folder.
+- The user sees when the backup was made and how many transactions it holds before confirming.
+
+### 7. Nothing leaves the device
+- The release APK has no INTERNET permission (ML Kit's is removed in the manifest), verified with
+  `aapt2 dump permissions` on every release. Permissions in 0.9.0: POST_NOTIFICATIONS,
+  RECEIVE_BOOT_COMPLETED, USE_BIOMETRIC, USE_FINGERPRINT, VIBRATE and Android's internal
+  DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION.
+- No analytics, no crash reporting, and no logging of amounts, notes, names or OCR text.
+- Backups and exports go only where the user sends them through Android's save dialog or share
+  sheet. Google Drive is reached that way; DuitKu never signs in to Google.
+
+## What is not protected (known limitations)
+
+- **The encryption key is tied to the phone, not to the PIN.** It protects data on a phone whose
+  files are copied (lost phone, forensics without a full exploit). It does not protect against
+  malware or a root user running on the unlocked phone, which can ask the Keystore for the key
+  just as DuitKu does. Deriving the key from the PIN would make a forgotten PIN destroy all data
+  and a 6-digit PIN is easy to brute-force offline, so this was not done.
+- **The app lock is a screen lock inside the app.** While DuitKu runs, the database is open in its
+  memory. The lock stops people using the app; it is not a separate encryption layer.
+- **Receipt photos are not encrypted by DuitKu.** They are in the app's private storage (other
+  apps cannot read them, they are not in the gallery or Android backup) and the phone's own
+  file-based encryption protects them while the phone is locked, but on a rooted or forensically
+  opened phone they are readable. Encrypting them is a candidate for a later phase.
+- **Recent-apps preview on Android 12 and older** still shows the screen unless "Block
+  screenshots" is on (`setRecentsScreenshotEnabled` only exists from Android 13).
+- **Backup password strength is up to the user.** A short or common password can be guessed
+  offline from a stolen backup file, even at 310,000 PBKDF2 iterations. The app asks for at least
+  8 characters and warns that a forgotten password cannot be recovered; a long passphrase is
+  best.
+- **CSV and PDF exports are plain files** by design. Whoever gets one can read it.
+- **Hide balances** masks the balance card and wallet balances only; transaction amounts in the
+  history and reports remain visible (they are needed to use the app).
+- **Deleted plaintext** from the 0.8 → 0.9 conversion is deleted normally; flash storage cannot be
+  securely overwritten by an app, so remnants may exist until the phone reuses those blocks.
+- A phone without a screen lock gets weaker Keystore protection; DuitKu cannot enforce one.
+- The fingerprint check is done by Android; DuitKu trusts the result (`local_auth`), as all
+  biometric apps do.
+
+## Checks done for 0.9.0
+
+- Unit tests: PIN rules, PBKDF2 (RFC 7914 test vector), constant-time compare, lockout schedule,
+  lock persistence, lock controller timing and the away guard.
+- Encrypted database: fresh key, reuse, plaintext conversion, interrupted-conversion recovery,
+  lost key, keystore failure (opens unencrypted rather than losing data).
+- Backup: round trip, no plaintext in the file, new salt and nonce every time, wrong password,
+  tampering with the header or body, unrelated files, newer formats, SQL injection through table or
+  column names, unknown tables, broken foreign keys, restore of an older schema.
+- The SQLCipher conversion SQL was run against the sqlcipher command-line tool: data, indices,
+  sequences and `user_version` survive; the header is random; a wrong key is rejected.
+- Merged Android permissions checked with aapt2.
+
+Not yet checked on a real phone (owner checklist in `TASKS.md`): fingerprint prompt, the
+Keystore-backed key, conversion of a real 0.8.0 database, FLAG_SECURE and the recents preview.
+
+## Future work
+
+- Encrypt receipt photos with a key from the secure store.
+- Optional extra passphrase for the database (derived key) for users who accept the risk of
+  losing everything if they forget it.
+- Phase 10: a direct Google Drive backup would need INTERNET and Google sign-in; review this
+  document before adding it. AdMob will add INTERNET; the database and backups stay local.

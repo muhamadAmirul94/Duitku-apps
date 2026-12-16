@@ -101,12 +101,18 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   so the app still cannot reach the network. Suggestions are only applied when the user taps
   "Use selected".*
 
-## Phase 9 — Security & backup
+## Phase 9 — Security & backup ✅
 - App lock with PIN and biometrics; auto-lock timeout.
 - Hide balances toggle; block screenshots and recent-apps previews (FLAG_SECURE) option.
 - Encrypted database at rest (SQLCipher or equivalent) with migration of existing data.
 - Encrypted backup and restore to a user-chosen file; optional user-initiated Google Drive backup.
 - Security review and threat model.
+- *Delivered in 0.9.0. SQLCipher with a random key in Android Keystore-protected storage; existing
+  data is converted on first start. Backups are AES-256-GCM files protected by a password. Google
+  Drive backup uses Android's "save as" dialog or the share sheet, so the app still has no
+  INTERNET permission; a direct Drive integration (which needs internet and Google sign-in) is
+  deferred to Phase 10. New permissions: USE_BIOMETRIC / USE_FINGERPRINT. The APK grows by about
+  6 MB. Threat model: [docs/SECURITY.md](docs/SECURITY.md).*
 
 ## Phase 10 — Monetisation & Play Store release
 - **AdMob:** banner/native ads only in non-intrusive places, never on data entry screens. Adds the
@@ -116,7 +122,8 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   price of RM 29.90 for the first 2-3 months. Free forever: everything delivered in Phases 1-4,
   app lock and basic backup/restore. Premium candidates: no ads, receipt scanning (Phase 8),
   CSV/PDF export and advanced reports (Phase 7), the debt payoff planner (Phase 5), ASB / Tabung
-  Haji / EPF tracking (Phase 6), Google Drive backup, extra themes. Nothing is locked before Phase
+  Haji / EPF tracking (Phase 6), direct Google Drive backup (needs internet and Google sign-in;
+  Phase 9 reaches Drive through the system save dialog), extra themes. Nothing is locked before Phase
   10. Purchase restore; server-side verification decision documented.
 - **Play Store release:** upload key and Play App Signing, final package ID, App Bundle, store
   listing in BM and EN, screenshots, feature graphic, privacy policy URL, Data safety form,

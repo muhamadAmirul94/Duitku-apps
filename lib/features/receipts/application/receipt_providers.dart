@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../core/database/database_provider.dart';
 import '../../../core/money/money.dart';
+import '../../../core/security/away_guard.dart';
 import '../../dashboard/application/dashboard_providers.dart';
 import '../data/receipt_files.dart';
 import '../data/receipt_repository.dart';
@@ -112,7 +113,8 @@ class ReceiptActions {
   /// Takes or picks a photo and keeps a private copy. Returns the new file
   /// name (not yet attached to anything), or null if cancelled.
   Future<String?> capture(ReceiptSource source) async {
-    final path = await _ref.read(receiptPickerProvider).pick(source);
+    // The camera and photo picker leave the app; do not lock on return.
+    final path = await _ref.read(awayGuardProvider).run(() => _ref.read(receiptPickerProvider).pick(source));
     if (path == null) return null;
     return _files.import(path, move: true);
   }

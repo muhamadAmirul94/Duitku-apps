@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/security/away_guard.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../dashboard/application/dashboard_providers.dart';
@@ -55,10 +56,12 @@ Future<void> showExportSheet(
       file = ExportFile(bytes: bytes, fileName: '$base.pdf', mimeType: 'application/pdf');
     }
     final delivery = ref.read(exportDeliveryProvider);
+    // The share sheet and save dialog leave the app; do not lock on return.
+    final guard = ref.read(awayGuardProvider);
     if (save) {
-      if (await delivery.save(file)) messenger.showMessage(l10n.exportSaved);
+      if (await guard.run(() => delivery.save(file))) messenger.showMessage(l10n.exportSaved);
     } else {
-      await delivery.share(file);
+      await guard.run(() => delivery.share(file));
     }
   } catch (_) {
     messenger.showMessage(l10n.exportFailed);

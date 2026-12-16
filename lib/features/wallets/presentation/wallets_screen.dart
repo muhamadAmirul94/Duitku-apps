@@ -10,6 +10,7 @@ import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../application/wallet_providers.dart';
 import '../domain/wallet.dart';
+import '../../settings/application/settings_controller.dart';
 import 'wallet_visuals.dart';
 
 /// Lists wallets with their balances. Active wallets can be reordered;
@@ -42,6 +43,7 @@ class _WalletsScreenState extends ConsumerState<WalletsScreen> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final balances = ref.watch(walletBalancesProvider);
+    final hidden = ref.watch(hideBalancesProvider);
 
     final fresh = balances.value?.where((b) => !b.wallet.isArchived).toList();
     if (_order != null && fresh != null && _sameIds(_order!, fresh)) _order = null;
@@ -86,11 +88,11 @@ class _WalletsScreenState extends ConsumerState<WalletsScreen> {
                       children: [
                         Expanded(child: Text(l10n.totalBalance, style: theme.textTheme.titleSmall)),
                         Text(
-                          Money.format(total),
+                          hidden ? Money.hidden : Money.format(total),
                           key: const Key('walletsTotal'),
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w800,
-                            color: total < 0 ? context.finance.expense : null,
+                            color: !hidden && total < 0 ? context.finance.expense : null,
                             fontFeatures: const [FontFeature.tabularFigures()],
                           ),
                         ),
@@ -125,18 +127,19 @@ class _WalletsScreenState extends ConsumerState<WalletsScreen> {
       [for (var i = 0; i < a.length; i++) a[i].wallet.id == b[i].wallet.id].every((x) => x);
 }
 
-class _BalanceText extends StatelessWidget {
+class _BalanceText extends ConsumerWidget {
   const _BalanceText(this.sen);
 
   final int sen;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final hidden = ref.watch(hideBalancesProvider);
     return Text(
-      Money.format(sen),
+      hidden ? Money.hidden : Money.format(sen),
       style: Theme.of(context).textTheme.titleSmall?.copyWith(
         fontWeight: FontWeight.w700,
-        color: sen < 0 ? context.finance.expense : null,
+        color: !hidden && sen < 0 ? context.finance.expense : null,
         fontFeatures: const [FontFeature.tabularFigures()],
       ),
     );
@@ -222,7 +225,7 @@ class _ArchivedSection extends ConsumerWidget {
                   onTap: () => context.push(Routes.editWallet(b.wallet.id)),
                   leading: Opacity(opacity: 0.5, child: WalletAvatar(wallet: b.wallet, size: 40)),
                   title: Text(b.wallet.label(l10n), maxLines: 1, overflow: TextOverflow.ellipsis),
-                  subtitle: Text(Money.format(b.balanceSen)),
+                  subtitle: Text(ref.watch(hideBalancesProvider) ? Money.hidden : Money.format(b.balanceSen)),
                   trailing: TextButton(
                     onPressed: () async {
                       final messenger = ScaffoldMessenger.of(context);

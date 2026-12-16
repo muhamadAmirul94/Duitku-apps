@@ -1,14 +1,21 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:duitku/app/app.dart';
 import 'package:duitku/core/database/app_database.dart';
 import 'package:duitku/core/database/database_provider.dart';
+import 'package:duitku/core/database/migrations.dart';
+import 'package:duitku/core/security/secure_store.dart';
+import 'package:duitku/features/backup/application/backup_service.dart';
 import 'package:duitku/features/bills/application/reminder_scheduler.dart';
 import 'package:duitku/features/bills/application/reminder_sync.dart';
 import 'package:duitku/features/dashboard/application/dashboard_providers.dart';
 import 'package:duitku/features/receipts/application/receipt_providers.dart';
 import 'package:duitku/features/receipts/domain/receipt_parser.dart';
 import 'package:duitku/features/reports/application/export_delivery.dart';
+import 'package:duitku/features/security/application/app_lock.dart';
+import 'package:duitku/features/security/application/biometrics.dart';
+import 'package:duitku/features/security/application/window_security.dart';
 import 'package:duitku/features/settings/application/settings_controller.dart';
 import 'package:duitku/features/settings/presentation/settings_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -57,6 +64,63 @@ class FakeExportDelivery implements ExportDelivery {
     return saveResult;
   }
 }
+
+/// The secure store as a map.
+class MemorySecureStore implements SecureStore {
+  final values = <String, String>{};
+
+  @override
+  Future<String?> read(String key) async => values[key];
+
+  @override
+  Future<void> write(String key, String value) async => values[key] = value;
+
+  @override
+  Future<void> delete(String key) async => values.remove(key);
+}
+
+/// A fingerprint sensor that answers [succeed].
+class FakeBiometricAuth implements BiometricAuth {
+  FakeBiometricAuth({this.available = false, this.succeed = true});
+
+  bool available;
+  bool succeed;
+  int prompts = 0;
+
+  @override
+  Future<bool> isAvailable() async => available;
+
+  @override
+  Future<bool> authenticate({required String reason, required String title, required String cancel}) async {
+    prompts++;
+    return succeed;
+  }
+}
+
+/// Records the window flags instead of calling Android.
+class FakeWindowSecurity implements WindowSecurity {
+  bool secure = false;
+  bool recentsHidden = false;
+
+  @override
+  Future<void> setSecure(bool on) async => secure = on;
+
+  @override
+  Future<void> setRecentsHidden(bool hidden) async => recentsHidden = hidden;
+}
+
+/// Hands back [bytes] as the chosen backup file, or null (cancelled).
+class FakeBackupFilePicker implements BackupFilePicker {
+  FakeBackupFilePicker([this.bytes]);
+
+  Uint8List? bytes;
+
+  @override
+  Future<Uint8List?> pick() async => bytes;
+}
+
+/// Few PBKDF2 rounds, so tests stay fast. Real hashes use far more.
+const kTestKdfIterations = 1000;
 
 /// A 1x1 PNG, a valid image for receipt tests.
 const kTinyPng = <int>[
@@ -113,6 +177,46 @@ Future<Database> openTestDatabase() async {
   return AppDatabase.openAt(inMemoryDatabasePath, factory: databaseFactoryFfiNoIsolate);
 }
 
+/// A second in-memory database, separate from [openTestDatabase]'s (which
+/// is shared by every open of the same path).
+Future<Database> openSeparateDatabase() async {
+  sqfliteFfiInit();
+  return databaseFactoryFfiNoIsolate.openDatabase(
+    inMemoryDatabasePath,
+    options: OpenDatabaseOptions(
+      version: Migrations.latestVersion,
+      singleInstance: false,
+      onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
+      onCreate: (db, v) => Migrations.run(db, from: 0, to: v),
+    ),
+  );
+}
+
+/// Sends the app to the background and brings it back, as switching apps
+/// does.
+Future<void> leaveAndReturn(WidgetTester tester) async {
+  for (final s in const [
+    AppLifecycleState.inactive,
+    AppLifecycleState.hidden,
+    AppLifecycleState.paused,
+    AppLifecycleState.hidden,
+    AppLifecycleState.inactive,
+    AppLifecycleState.resumed,
+  ]) {
+    tester.binding.handleAppLifecycleStateChanged(s);
+  }
+  await tester.pumpAndSettle();
+}
+
+/// Types [pin] on the PIN pad.
+Future<void> enterPin(WidgetTester tester, String pin) async {
+  for (final d in pin.split('')) {
+    await tester.tap(find.byKey(Key('pinKey_$d')));
+    await tester.pump();
+  }
+  await tester.pumpAndSettle();
+}
+
 /// Pumps the full app against [db] with a fixed English device locale.
 Future<void> pumpApp(
   WidgetTester tester,
@@ -124,6 +228,10 @@ Future<void> pumpApp(
   Directory? receiptDir,
   ReceiptPicker? picker,
   ReceiptScanner? scanner,
+  SecureStore? secureStore,
+  BiometricAuth? biometrics,
+  WindowSecurity? window,
+  BackupFilePicker? backupPicker,
 }) async {
   await initializeDateFormatting();
   // A typical Android phone: 1080 x 2340 px at 3x = 360 x 780 dp.
@@ -141,6 +249,13 @@ Future<void> pumpApp(
         receiptDirectoryProvider.overrideWithValue(receiptDir ?? tempReceiptDir()),
         receiptPickerProvider.overrideWithValue(picker ?? FakeReceiptPicker()),
         receiptScannerProvider.overrideWithValue(scanner ?? FakeReceiptScanner()),
+        secureStoreProvider.overrideWithValue(secureStore ?? MemorySecureStore()),
+        biometricAuthProvider.overrideWithValue(biometrics ?? FakeBiometricAuth()),
+        windowSecurityProvider.overrideWithValue(window ?? FakeWindowSecurity()),
+        backupFilePickerProvider.overrideWithValue(backupPicker ?? FakeBackupFilePicker()),
+        backupScratchFactoryProvider.overrideWithValue(databaseFactoryFfiNoIsolate),
+        pinIterationsProvider.overrideWithValue(kTestKdfIterations),
+        backupIterationsProvider.overrideWithValue(kTestKdfIterations),
         packageInfoProvider.overrideWith(
           (ref) => PackageInfo(
             appName: 'DuitKu',

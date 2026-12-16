@@ -1367,5 +1367,120 @@
       }
     }
   },
-  "receiptStorageNote": "Receipt photos are kept in DuitKu's private storage on this phone. They are not in your gallery, not backed up to the cloud and never uploaded. Text is read on the phone."
+  "receiptStorageNote": "Receipt photos are kept in DuitKu's private storage on this phone. They are not in your gallery, not backed up to the cloud and never uploaded. Text is read on the phone.",
+  "securityTitle": "Security",
+  "securityLockOn": "App lock is on",
+  "securityLockOff": "App lock is off",
+  "appLock": "App lock",
+  "appLockSubtitle": "Ask for your PIN when DuitKu opens",
+  "appLockTurnedOn": "App lock turned on",
+  "appLockTurnedOff": "App lock turned off",
+  "changePin": "Change PIN",
+  "pinChanged": "PIN changed",
+  "unlockWithFingerprint": "Unlock with fingerprint",
+  "unlockWithFingerprintSubtitle": "Your PIN still works too",
+  "lockAfter": "Lock after leaving the app",
+  "autoLockImmediately": "Immediately",
+  "autoLock30s": "After 30 seconds",
+  "autoLock1m": "After 1 minute",
+  "autoLock5m": "After 5 minutes",
+  "sectionPrivacyScreen": "On screen",
+  "hideBalances": "Hide balances",
+  "hideBalancesSubtitle": "Balances on Home and Wallets show as dots until you tap the eye",
+  "showBalances": "Show balances",
+  "blockScreenshots": "Block screenshots",
+  "blockScreenshotsSubtitle": "No screenshots, screen recording or previews in recent apps",
+  "sectionEncryption": "Encryption",
+  "encryptionOn": "Your data is encrypted on this phone",
+  "encryptionOnBody": "AES-256 (SQLCipher). The key is kept in Android's secure key storage and never leaves this phone.",
+  "encryptionOff": "Encryption is not available on this phone",
+  "encryptionOffBody": "This phone's secure key storage could not be used, so your data is stored unencrypted. Turn on the app lock and keep backups.",
+  "fingerprintReason": "Unlock DuitKu",
+  "fingerprintConfirmReason": "Confirm your fingerprint to use it for DuitKu",
+  "fingerprintUsePin": "Use PIN",
+  "fingerprintNotConfirmed": "Fingerprint not confirmed",
+  "pinCreateTitle": "Create a 6-digit PIN",
+  "pinConfirmTitle": "Enter the PIN again",
+  "pinCurrentTitle": "Enter your current PIN",
+  "pinNewTitle": "Enter a new 6-digit PIN",
+  "pinMismatch": "The PINs did not match. Try again.",
+  "pinTooSimple": "Too easy to guess. Choose another PIN.",
+  "pinWrong": "Wrong PIN",
+  "pinWait": "Too many tries. Try again in {time}.",
+  "@pinWait": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pinHint": "You will need this PIN to open DuitKu. It cannot be recovered if you forget it.",
+  "pinDelete": "Delete",
+  "lockTitle": "Enter your PIN",
+  "lockForgot": "Forgot PIN?",
+  "lockUseFingerprint": "Use fingerprint",
+  "forgotPinTitle": "Forgot your PIN?",
+  "forgotPinBody": "Your PIN cannot be recovered. The only way back in is to erase all DuitKu data on this phone. If you have a backup, you can restore it afterwards.",
+  "forgotPinErase": "Erase all data",
+  "backupTitle": "Backup & restore",
+  "backupIntro": "A backup is one file with all your DuitKu data, locked with a password you choose. Keep it somewhere safe, such as your computer or Google Drive.",
+  "backupLast": "Last backup: {date}",
+  "@backupLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupNever": "No backup yet",
+  "backupNow": "Back up now",
+  "backupRestore": "Restore from a backup",
+  "backupDriveNote": "DuitKu never uploads anything itself. To keep a backup in Google Drive, choose Drive in the save screen or share the file to Drive.",
+  "backupPasswordTitle": "Protect your backup",
+  "backupPassword": "Password",
+  "backupPasswordAgain": "Enter the password again",
+  "backupPasswordShort": "Use at least 8 characters",
+  "backupPasswordMismatch": "The passwords do not match",
+  "backupPasswordWarning": "If you forget this password, the backup cannot be opened. Nobody, including DuitKu, can recover it.",
+  "backupShowPassword": "Show password",
+  "backupIncludeReceipts": "Include receipt photos",
+  "backupSave": "Save backup",
+  "backupShare": "Share backup",
+  "backupCreating": "Encrypting your backup…",
+  "backupSaved": "Backup saved",
+  "backupFailed": "Could not make the backup. Please try again.",
+  "restoreNotBackup": "This is not a DuitKu backup file",
+  "restorePasswordTitle": "Enter the backup password",
+  "restoreOpen": "Open",
+  "restoreWrongPassword": "Wrong password, or the file is damaged",
+  "restoreTooNew": "This backup was made by a newer DuitKu. Update the app first.",
+  "restoreReading": "Opening the backup…",
+  "restoreConfirmTitle": "Restore this backup?",
+  "restoreMadeOn": "Made on {date}",
+  "@restoreMadeOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreTransactions": "{count, plural, =0{No transactions} =1{1 transaction} other{{count} transactions}}",
+  "@restoreTransactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreWarning": "Everything in DuitKu on this phone will be replaced by this backup. Your app lock stays as it is.",
+  "restoreConfirm": "Replace and restore",
+  "restoring": "Restoring…",
+  "restoreDone": "Backup restored",
+  "restoreFailed": "Could not restore this backup. Nothing was changed.",
+  "dbErrorTitle": "DuitKu can't open your data",
+  "dbErrorKeyBody": "The key that protects your data on this phone is no longer available, so your data cannot be read. This can happen after some security changes on the phone.",
+  "dbErrorOtherBody": "Something went wrong while opening your data. Try again; if it keeps happening, restart the phone.",
+  "dbErrorHint": "If you have a backup, you can erase and start again, then restore it in Settings → Backup & restore.",
+  "dbErrorRetry": "Try again",
+  "dbErrorErase": "Erase and start again"
 }

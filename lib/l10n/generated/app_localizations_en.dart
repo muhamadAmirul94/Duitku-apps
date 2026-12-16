@@ -2407,4 +2407,296 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get receiptStorageNote =>
       'Receipt photos are kept in DuitKu\'s private storage on this phone. They are not in your gallery, not backed up to the cloud and never uploaded. Text is read on the phone.';
+
+  @override
+  String get securityTitle => 'Security';
+
+  @override
+  String get securityLockOn => 'App lock is on';
+
+  @override
+  String get securityLockOff => 'App lock is off';
+
+  @override
+  String get appLock => 'App lock';
+
+  @override
+  String get appLockSubtitle => 'Ask for your PIN when DuitKu opens';
+
+  @override
+  String get appLockTurnedOn => 'App lock turned on';
+
+  @override
+  String get appLockTurnedOff => 'App lock turned off';
+
+  @override
+  String get changePin => 'Change PIN';
+
+  @override
+  String get pinChanged => 'PIN changed';
+
+  @override
+  String get unlockWithFingerprint => 'Unlock with fingerprint';
+
+  @override
+  String get unlockWithFingerprintSubtitle => 'Your PIN still works too';
+
+  @override
+  String get lockAfter => 'Lock after leaving the app';
+
+  @override
+  String get autoLockImmediately => 'Immediately';
+
+  @override
+  String get autoLock30s => 'After 30 seconds';
+
+  @override
+  String get autoLock1m => 'After 1 minute';
+
+  @override
+  String get autoLock5m => 'After 5 minutes';
+
+  @override
+  String get sectionPrivacyScreen => 'On screen';
+
+  @override
+  String get hideBalances => 'Hide balances';
+
+  @override
+  String get hideBalancesSubtitle =>
+      'Balances on Home and Wallets show as dots until you tap the eye';
+
+  @override
+  String get showBalances => 'Show balances';
+
+  @override
+  String get blockScreenshots => 'Block screenshots';
+
+  @override
+  String get blockScreenshotsSubtitle =>
+      'No screenshots, screen recording or previews in recent apps';
+
+  @override
+  String get sectionEncryption => 'Encryption';
+
+  @override
+  String get encryptionOn => 'Your data is encrypted on this phone';
+
+  @override
+  String get encryptionOnBody =>
+      'AES-256 (SQLCipher). The key is kept in Android\'s secure key storage and never leaves this phone.';
+
+  @override
+  String get encryptionOff => 'Encryption is not available on this phone';
+
+  @override
+  String get encryptionOffBody =>
+      'This phone\'s secure key storage could not be used, so your data is stored unencrypted. Turn on the app lock and keep backups.';
+
+  @override
+  String get fingerprintReason => 'Unlock DuitKu';
+
+  @override
+  String get fingerprintConfirmReason =>
+      'Confirm your fingerprint to use it for DuitKu';
+
+  @override
+  String get fingerprintUsePin => 'Use PIN';
+
+  @override
+  String get fingerprintNotConfirmed => 'Fingerprint not confirmed';
+
+  @override
+  String get pinCreateTitle => 'Create a 6-digit PIN';
+
+  @override
+  String get pinConfirmTitle => 'Enter the PIN again';
+
+  @override
+  String get pinCurrentTitle => 'Enter your current PIN';
+
+  @override
+  String get pinNewTitle => 'Enter a new 6-digit PIN';
+
+  @override
+  String get pinMismatch => 'The PINs did not match. Try again.';
+
+  @override
+  String get pinTooSimple => 'Too easy to guess. Choose another PIN.';
+
+  @override
+  String get pinWrong => 'Wrong PIN';
+
+  @override
+  String pinWait(String time) {
+    return 'Too many tries. Try again in $time.';
+  }
+
+  @override
+  String get pinHint =>
+      'You will need this PIN to open DuitKu. It cannot be recovered if you forget it.';
+
+  @override
+  String get pinDelete => 'Delete';
+
+  @override
+  String get lockTitle => 'Enter your PIN';
+
+  @override
+  String get lockForgot => 'Forgot PIN?';
+
+  @override
+  String get lockUseFingerprint => 'Use fingerprint';
+
+  @override
+  String get forgotPinTitle => 'Forgot your PIN?';
+
+  @override
+  String get forgotPinBody =>
+      'Your PIN cannot be recovered. The only way back in is to erase all DuitKu data on this phone. If you have a backup, you can restore it afterwards.';
+
+  @override
+  String get forgotPinErase => 'Erase all data';
+
+  @override
+  String get backupTitle => 'Backup & restore';
+
+  @override
+  String get backupIntro =>
+      'A backup is one file with all your DuitKu data, locked with a password you choose. Keep it somewhere safe, such as your computer or Google Drive.';
+
+  @override
+  String backupLast(String date) {
+    return 'Last backup: $date';
+  }
+
+  @override
+  String get backupNever => 'No backup yet';
+
+  @override
+  String get backupNow => 'Back up now';
+
+  @override
+  String get backupRestore => 'Restore from a backup';
+
+  @override
+  String get backupDriveNote =>
+      'DuitKu never uploads anything itself. To keep a backup in Google Drive, choose Drive in the save screen or share the file to Drive.';
+
+  @override
+  String get backupPasswordTitle => 'Protect your backup';
+
+  @override
+  String get backupPassword => 'Password';
+
+  @override
+  String get backupPasswordAgain => 'Enter the password again';
+
+  @override
+  String get backupPasswordShort => 'Use at least 8 characters';
+
+  @override
+  String get backupPasswordMismatch => 'The passwords do not match';
+
+  @override
+  String get backupPasswordWarning =>
+      'If you forget this password, the backup cannot be opened. Nobody, including DuitKu, can recover it.';
+
+  @override
+  String get backupShowPassword => 'Show password';
+
+  @override
+  String get backupIncludeReceipts => 'Include receipt photos';
+
+  @override
+  String get backupSave => 'Save backup';
+
+  @override
+  String get backupShare => 'Share backup';
+
+  @override
+  String get backupCreating => 'Encrypting your backup…';
+
+  @override
+  String get backupSaved => 'Backup saved';
+
+  @override
+  String get backupFailed => 'Could not make the backup. Please try again.';
+
+  @override
+  String get restoreNotBackup => 'This is not a DuitKu backup file';
+
+  @override
+  String get restorePasswordTitle => 'Enter the backup password';
+
+  @override
+  String get restoreOpen => 'Open';
+
+  @override
+  String get restoreWrongPassword => 'Wrong password, or the file is damaged';
+
+  @override
+  String get restoreTooNew =>
+      'This backup was made by a newer DuitKu. Update the app first.';
+
+  @override
+  String get restoreReading => 'Opening the backup…';
+
+  @override
+  String get restoreConfirmTitle => 'Restore this backup?';
+
+  @override
+  String restoreMadeOn(String date) {
+    return 'Made on $date';
+  }
+
+  @override
+  String restoreTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+      zero: 'No transactions',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreWarning =>
+      'Everything in DuitKu on this phone will be replaced by this backup. Your app lock stays as it is.';
+
+  @override
+  String get restoreConfirm => 'Replace and restore';
+
+  @override
+  String get restoring => 'Restoring…';
+
+  @override
+  String get restoreDone => 'Backup restored';
+
+  @override
+  String get restoreFailed =>
+      'Could not restore this backup. Nothing was changed.';
+
+  @override
+  String get dbErrorTitle => 'DuitKu can\'t open your data';
+
+  @override
+  String get dbErrorKeyBody =>
+      'The key that protects your data on this phone is no longer available, so your data cannot be read. This can happen after some security changes on the phone.';
+
+  @override
+  String get dbErrorOtherBody =>
+      'Something went wrong while opening your data. Try again; if it keeps happening, restart the phone.';
+
+  @override
+  String get dbErrorHint =>
+      'If you have a backup, you can erase and start again, then restore it in Settings → Backup & restore.';
+
+  @override
+  String get dbErrorRetry => 'Try again';
+
+  @override
+  String get dbErrorErase => 'Erase and start again';
 }

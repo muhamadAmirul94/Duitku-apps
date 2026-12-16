@@ -17,6 +17,9 @@ abstract final class Money {
   static String get currencyCode => currency.code;
   static String get symbol => currency.symbol;
 
+  /// Shown instead of an amount when balances are hidden.
+  static String get hidden => _withSymbol('•••••');
+
   /// Smallest amount that can be entered: 1 sen, or 100 for currencies
   /// without decimals.
   static int get unitSen => currency.hasDecimals ? 1 : 100;

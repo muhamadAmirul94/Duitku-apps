@@ -34,6 +34,9 @@ import '../features/transactions/presentation/transactions_screen.dart';
 import '../features/wallets/presentation/transfer_form_screen.dart';
 import '../features/wallets/presentation/wallet_form_screen.dart';
 import '../features/wallets/presentation/wallets_screen.dart';
+import '../features/backup/presentation/backup_screen.dart';
+import '../features/security/presentation/pin_setup_screen.dart';
+import '../features/security/presentation/security_screen.dart';
 import 'routes.dart';
 
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -184,6 +187,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => _savingsScreen(state, (id) => SavingsAccountFormScreen(accountId: id)),
       ),
       GoRoute(path: Routes.search, parentNavigatorKey: _rootKey, builder: (_, _) => const SearchScreen()),
+      GoRoute(path: Routes.security, parentNavigatorKey: _rootKey, builder: (_, _) => const SecurityScreen()),
+      GoRoute(
+        path: '/security/pin',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => PinSetupScreen(flow: PinFlow.fromName(state.uri.queryParameters['flow'])),
+      ),
+      GoRoute(path: Routes.backup, parentNavigatorKey: _rootKey, builder: (_, _) => const BackupScreen()),
       GoRoute(
         path: Routes.receiptStorage,
         parentNavigatorKey: _rootKey,

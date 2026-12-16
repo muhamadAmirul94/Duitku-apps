@@ -8,6 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/brand_mark.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../profile/application/profile_controller.dart';
+import '../../security/application/app_lock.dart';
 import '../../settings/application/settings_controller.dart';
 
 /// Branded start screen. It loads the saved settings and profile from the
@@ -52,9 +53,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
         ref.read(settingsControllerProvider.future),
         ref.read(profileControllerProvider.future),
         Future<void>.delayed(SplashScreen.minimumDisplay),
+        ref.read(appLockProvider.notifier).ready,
       ).wait;
       if (!mounted) return;
-      final (settings, profile, _) = results;
+      final (settings, profile, _, _) = results;
       if (!settings.onboardingComplete) {
         context.go(Routes.onboarding);
       } else if (profile == null) {

@@ -15,6 +15,8 @@ class SettingsRepository {
   static const _kOnboardingComplete = 'onboarding_complete';
   static const _kBillReminders = 'bill_reminders';
   static const _kCurrency = 'currency';
+  static const _kHideBalances = 'hide_balances';
+  static const _kBlockScreenshots = 'block_screenshots';
 
   Future<AppSettings> load({required Locale deviceLocale}) async {
     final rows = await _db.query('settings');
@@ -30,6 +32,8 @@ class SettingsRepository {
       onboardingComplete: map[_kOnboardingComplete] == 'true',
       billReminders: map[_kBillReminders] != 'false',
       currencyCode: Currency.fromCode(map[_kCurrency]).code,
+      hideBalances: map[_kHideBalances] == 'true',
+      blockScreenshots: map[_kBlockScreenshots] == 'true',
     );
   }
 
@@ -42,6 +46,8 @@ class SettingsRepository {
     put(_kOnboardingComplete, settings.onboardingComplete.toString());
     put(_kBillReminders, settings.billReminders.toString());
     put(_kCurrency, settings.currencyCode);
+    put(_kHideBalances, settings.hideBalances.toString());
+    put(_kBlockScreenshots, settings.blockScreenshots.toString());
     await batch.commit(noResult: true);
   }
 }

@@ -4132,6 +4132,528 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Receipt photos are kept in DuitKu\'s private storage on this phone. They are not in your gallery, not backed up to the cloud and never uploaded. Text is read on the phone.'**
   String get receiptStorageNote;
+
+  /// No description provided for @securityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get securityTitle;
+
+  /// No description provided for @securityLockOn.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock is on'**
+  String get securityLockOn;
+
+  /// No description provided for @securityLockOff.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock is off'**
+  String get securityLockOff;
+
+  /// No description provided for @appLock.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get appLock;
+
+  /// No description provided for @appLockSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for your PIN when DuitKu opens'**
+  String get appLockSubtitle;
+
+  /// No description provided for @appLockTurnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock turned on'**
+  String get appLockTurnedOn;
+
+  /// No description provided for @appLockTurnedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock turned off'**
+  String get appLockTurnedOff;
+
+  /// No description provided for @changePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get changePin;
+
+  /// No description provided for @pinChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN changed'**
+  String get pinChanged;
+
+  /// No description provided for @unlockWithFingerprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with fingerprint'**
+  String get unlockWithFingerprint;
+
+  /// No description provided for @unlockWithFingerprintSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your PIN still works too'**
+  String get unlockWithFingerprintSubtitle;
+
+  /// No description provided for @lockAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock after leaving the app'**
+  String get lockAfter;
+
+  /// No description provided for @autoLockImmediately.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediately'**
+  String get autoLockImmediately;
+
+  /// No description provided for @autoLock30s.
+  ///
+  /// In en, this message translates to:
+  /// **'After 30 seconds'**
+  String get autoLock30s;
+
+  /// No description provided for @autoLock1m.
+  ///
+  /// In en, this message translates to:
+  /// **'After 1 minute'**
+  String get autoLock1m;
+
+  /// No description provided for @autoLock5m.
+  ///
+  /// In en, this message translates to:
+  /// **'After 5 minutes'**
+  String get autoLock5m;
+
+  /// No description provided for @sectionPrivacyScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'On screen'**
+  String get sectionPrivacyScreen;
+
+  /// No description provided for @hideBalances.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide balances'**
+  String get hideBalances;
+
+  /// No description provided for @hideBalancesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances on Home and Wallets show as dots until you tap the eye'**
+  String get hideBalancesSubtitle;
+
+  /// No description provided for @showBalances.
+  ///
+  /// In en, this message translates to:
+  /// **'Show balances'**
+  String get showBalances;
+
+  /// No description provided for @blockScreenshots.
+  ///
+  /// In en, this message translates to:
+  /// **'Block screenshots'**
+  String get blockScreenshots;
+
+  /// No description provided for @blockScreenshotsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No screenshots, screen recording or previews in recent apps'**
+  String get blockScreenshotsSubtitle;
+
+  /// No description provided for @sectionEncryption.
+  ///
+  /// In en, this message translates to:
+  /// **'Encryption'**
+  String get sectionEncryption;
+
+  /// No description provided for @encryptionOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is encrypted on this phone'**
+  String get encryptionOn;
+
+  /// No description provided for @encryptionOnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'AES-256 (SQLCipher). The key is kept in Android\'s secure key storage and never leaves this phone.'**
+  String get encryptionOnBody;
+
+  /// No description provided for @encryptionOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Encryption is not available on this phone'**
+  String get encryptionOff;
+
+  /// No description provided for @encryptionOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone\'s secure key storage could not be used, so your data is stored unencrypted. Turn on the app lock and keep backups.'**
+  String get encryptionOffBody;
+
+  /// No description provided for @fingerprintReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock DuitKu'**
+  String get fingerprintReason;
+
+  /// No description provided for @fingerprintConfirmReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your fingerprint to use it for DuitKu'**
+  String get fingerprintConfirmReason;
+
+  /// No description provided for @fingerprintUsePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Use PIN'**
+  String get fingerprintUsePin;
+
+  /// No description provided for @fingerprintNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fingerprint not confirmed'**
+  String get fingerprintNotConfirmed;
+
+  /// No description provided for @pinCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a 6-digit PIN'**
+  String get pinCreateTitle;
+
+  /// No description provided for @pinConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the PIN again'**
+  String get pinConfirmTitle;
+
+  /// No description provided for @pinCurrentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your current PIN'**
+  String get pinCurrentTitle;
+
+  /// No description provided for @pinNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a new 6-digit PIN'**
+  String get pinNewTitle;
+
+  /// No description provided for @pinMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The PINs did not match. Try again.'**
+  String get pinMismatch;
+
+  /// No description provided for @pinTooSimple.
+  ///
+  /// In en, this message translates to:
+  /// **'Too easy to guess. Choose another PIN.'**
+  String get pinTooSimple;
+
+  /// No description provided for @pinWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN'**
+  String get pinWrong;
+
+  /// No description provided for @pinWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Try again in {time}.'**
+  String pinWait(String time);
+
+  /// No description provided for @pinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need this PIN to open DuitKu. It cannot be recovered if you forget it.'**
+  String get pinHint;
+
+  /// No description provided for @pinDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get pinDelete;
+
+  /// No description provided for @lockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your PIN'**
+  String get lockTitle;
+
+  /// No description provided for @lockForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot PIN?'**
+  String get lockForgot;
+
+  /// No description provided for @lockUseFingerprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use fingerprint'**
+  String get lockUseFingerprint;
+
+  /// No description provided for @forgotPinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your PIN?'**
+  String get forgotPinTitle;
+
+  /// No description provided for @forgotPinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your PIN cannot be recovered. The only way back in is to erase all DuitKu data on this phone. If you have a backup, you can restore it afterwards.'**
+  String get forgotPinBody;
+
+  /// No description provided for @forgotPinErase.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase all data'**
+  String get forgotPinErase;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & restore'**
+  String get backupTitle;
+
+  /// No description provided for @backupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A backup is one file with all your DuitKu data, locked with a password you choose. Keep it somewhere safe, such as your computer or Google Drive.'**
+  String get backupIntro;
+
+  /// No description provided for @backupLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {date}'**
+  String backupLast(String date);
+
+  /// No description provided for @backupNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup yet'**
+  String get backupNever;
+
+  /// No description provided for @backupNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get backupNow;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a backup'**
+  String get backupRestore;
+
+  /// No description provided for @backupDriveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'DuitKu never uploads anything itself. To keep a backup in Google Drive, choose Drive in the save screen or share the file to Drive.'**
+  String get backupDriveNote;
+
+  /// No description provided for @backupPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect your backup'**
+  String get backupPasswordTitle;
+
+  /// No description provided for @backupPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get backupPassword;
+
+  /// No description provided for @backupPasswordAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the password again'**
+  String get backupPasswordAgain;
+
+  /// No description provided for @backupPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters'**
+  String get backupPasswordShort;
+
+  /// No description provided for @backupPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match'**
+  String get backupPasswordMismatch;
+
+  /// No description provided for @backupPasswordWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'If you forget this password, the backup cannot be opened. Nobody, including DuitKu, can recover it.'**
+  String get backupPasswordWarning;
+
+  /// No description provided for @backupShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get backupShowPassword;
+
+  /// No description provided for @backupIncludeReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Include receipt photos'**
+  String get backupIncludeReceipts;
+
+  /// No description provided for @backupSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save backup'**
+  String get backupSave;
+
+  /// No description provided for @backupShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share backup'**
+  String get backupShare;
+
+  /// No description provided for @backupCreating.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypting your backup…'**
+  String get backupCreating;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get backupSaved;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not make the backup. Please try again.'**
+  String get backupFailed;
+
+  /// No description provided for @restoreNotBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a DuitKu backup file'**
+  String get restoreNotBackup;
+
+  /// No description provided for @restorePasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the backup password'**
+  String get restorePasswordTitle;
+
+  /// No description provided for @restoreOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get restoreOpen;
+
+  /// No description provided for @restoreWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password, or the file is damaged'**
+  String get restoreWrongPassword;
+
+  /// No description provided for @restoreTooNew.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made by a newer DuitKu. Update the app first.'**
+  String get restoreTooNew;
+
+  /// No description provided for @restoreReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the backup…'**
+  String get restoreReading;
+
+  /// No description provided for @restoreConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this backup?'**
+  String get restoreConfirmTitle;
+
+  /// No description provided for @restoreMadeOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Made on {date}'**
+  String restoreMadeOn(String date);
+
+  /// No description provided for @restoreTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No transactions} =1{1 transaction} other{{count} transactions}}'**
+  String restoreTransactions(int count);
+
+  /// No description provided for @restoreWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in DuitKu on this phone will be replaced by this backup. Your app lock stays as it is.'**
+  String get restoreWarning;
+
+  /// No description provided for @restoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace and restore'**
+  String get restoreConfirm;
+
+  /// No description provided for @restoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring…'**
+  String get restoring;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get restoreDone;
+
+  /// No description provided for @restoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not restore this backup. Nothing was changed.'**
+  String get restoreFailed;
+
+  /// No description provided for @dbErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'DuitKu can\'t open your data'**
+  String get dbErrorTitle;
+
+  /// No description provided for @dbErrorKeyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The key that protects your data on this phone is no longer available, so your data cannot be read. This can happen after some security changes on the phone.'**
+  String get dbErrorKeyBody;
+
+  /// No description provided for @dbErrorOtherBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while opening your data. Try again; if it keeps happening, restart the phone.'**
+  String get dbErrorOtherBody;
+
+  /// No description provided for @dbErrorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If you have a backup, you can erase and start again, then restore it in Settings → Backup & restore.'**
+  String get dbErrorHint;
+
+  /// No description provided for @dbErrorRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get dbErrorRetry;
+
+  /// No description provided for @dbErrorErase.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase and start again'**
+  String get dbErrorErase;
 }
 
 class _AppLocalizationsDelegate

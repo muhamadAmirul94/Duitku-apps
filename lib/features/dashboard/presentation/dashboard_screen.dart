@@ -17,6 +17,7 @@ import '../../transactions/domain/transaction_type.dart';
 import '../../transactions/presentation/widgets/transaction_tile.dart';
 import '../application/dashboard_providers.dart';
 import '../../wallets/presentation/widgets/wallets_strip.dart';
+import '../../settings/application/settings_controller.dart';
 import 'widgets/balance_card.dart';
 import 'widgets/category_breakdown_card.dart';
 import 'widgets/weekly_spending_card.dart';
@@ -58,7 +59,14 @@ class _DashboardBody extends ConsumerWidget {
         const SizedBox(height: 20),
         _Entrance(
           index: 0,
-          child: BalanceCard(balanceSen: data.balanceSen, monthTotals: data.monthTotals),
+          child: BalanceCard(
+            balanceSen: data.balanceSen,
+            monthTotals: data.monthTotals,
+            hidden: ref.watch(hideBalancesProvider),
+            onToggleHidden: () => ref
+                .read(settingsControllerProvider.notifier)
+                .setHideBalances(!ref.read(hideBalancesProvider)),
+          ),
         ),
         const SizedBox(height: 16),
         _Entrance(

@@ -2354,4 +2354,296 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get receiptStorageNote =>
       'Foto resit disimpan dalam storan peribadi DuitKu di telefon ini. Foto tidak berada dalam galeri anda, tidak disandarkan ke awan dan tidak dimuat naik. Teks dibaca dalam telefon.';
+
+  @override
+  String get securityTitle => 'Keselamatan';
+
+  @override
+  String get securityLockOn => 'Kunci aplikasi dihidupkan';
+
+  @override
+  String get securityLockOff => 'Kunci aplikasi dimatikan';
+
+  @override
+  String get appLock => 'Kunci aplikasi';
+
+  @override
+  String get appLockSubtitle => 'Minta PIN anda apabila DuitKu dibuka';
+
+  @override
+  String get appLockTurnedOn => 'Kunci aplikasi dihidupkan';
+
+  @override
+  String get appLockTurnedOff => 'Kunci aplikasi dimatikan';
+
+  @override
+  String get changePin => 'Tukar PIN';
+
+  @override
+  String get pinChanged => 'PIN ditukar';
+
+  @override
+  String get unlockWithFingerprint => 'Buka dengan cap jari';
+
+  @override
+  String get unlockWithFingerprintSubtitle => 'PIN anda masih boleh digunakan';
+
+  @override
+  String get lockAfter => 'Kunci selepas keluar aplikasi';
+
+  @override
+  String get autoLockImmediately => 'Serta-merta';
+
+  @override
+  String get autoLock30s => 'Selepas 30 saat';
+
+  @override
+  String get autoLock1m => 'Selepas 1 minit';
+
+  @override
+  String get autoLock5m => 'Selepas 5 minit';
+
+  @override
+  String get sectionPrivacyScreen => 'Pada skrin';
+
+  @override
+  String get hideBalances => 'Sembunyikan baki';
+
+  @override
+  String get hideBalancesSubtitle =>
+      'Baki di Utama dan Dompet ditunjukkan sebagai titik sehingga anda ketik ikon mata';
+
+  @override
+  String get showBalances => 'Tunjukkan baki';
+
+  @override
+  String get blockScreenshots => 'Sekat tangkapan skrin';
+
+  @override
+  String get blockScreenshotsSubtitle =>
+      'Tiada tangkapan skrin, rakaman skrin atau pratonton dalam senarai aplikasi terkini';
+
+  @override
+  String get sectionEncryption => 'Penyulitan';
+
+  @override
+  String get encryptionOn => 'Data anda disulitkan pada telefon ini';
+
+  @override
+  String get encryptionOnBody =>
+      'AES-256 (SQLCipher). Kunci disimpan dalam storan kunci selamat Android dan tidak pernah keluar dari telefon ini.';
+
+  @override
+  String get encryptionOff => 'Penyulitan tidak tersedia pada telefon ini';
+
+  @override
+  String get encryptionOffBody =>
+      'Storan kunci selamat telefon ini tidak dapat digunakan, jadi data anda disimpan tanpa penyulitan. Hidupkan kunci aplikasi dan simpan sandaran.';
+
+  @override
+  String get fingerprintReason => 'Buka DuitKu';
+
+  @override
+  String get fingerprintConfirmReason =>
+      'Sahkan cap jari anda untuk digunakan bagi DuitKu';
+
+  @override
+  String get fingerprintUsePin => 'Guna PIN';
+
+  @override
+  String get fingerprintNotConfirmed => 'Cap jari tidak disahkan';
+
+  @override
+  String get pinCreateTitle => 'Cipta PIN 6 digit';
+
+  @override
+  String get pinConfirmTitle => 'Masukkan PIN sekali lagi';
+
+  @override
+  String get pinCurrentTitle => 'Masukkan PIN semasa anda';
+
+  @override
+  String get pinNewTitle => 'Masukkan PIN 6 digit baharu';
+
+  @override
+  String get pinMismatch => 'PIN tidak sepadan. Cuba lagi.';
+
+  @override
+  String get pinTooSimple => 'Terlalu mudah diteka. Pilih PIN lain.';
+
+  @override
+  String get pinWrong => 'PIN salah';
+
+  @override
+  String pinWait(String time) {
+    return 'Terlalu banyak cubaan. Cuba lagi dalam $time.';
+  }
+
+  @override
+  String get pinHint =>
+      'Anda perlukan PIN ini untuk membuka DuitKu. PIN tidak boleh dipulihkan jika anda terlupa.';
+
+  @override
+  String get pinDelete => 'Padam';
+
+  @override
+  String get lockTitle => 'Masukkan PIN anda';
+
+  @override
+  String get lockForgot => 'Lupa PIN?';
+
+  @override
+  String get lockUseFingerprint => 'Guna cap jari';
+
+  @override
+  String get forgotPinTitle => 'Lupa PIN anda?';
+
+  @override
+  String get forgotPinBody =>
+      'PIN anda tidak boleh dipulihkan. Satu-satunya cara untuk masuk semula ialah memadam semua data DuitKu pada telefon ini. Jika anda ada sandaran, anda boleh memulihkannya selepas itu.';
+
+  @override
+  String get forgotPinErase => 'Padam semua data';
+
+  @override
+  String get backupTitle => 'Sandaran & pemulihan';
+
+  @override
+  String get backupIntro =>
+      'Sandaran ialah satu fail yang mengandungi semua data DuitKu anda, dikunci dengan kata laluan pilihan anda. Simpan di tempat selamat, seperti komputer atau Google Drive anda.';
+
+  @override
+  String backupLast(String date) {
+    return 'Sandaran terakhir: $date';
+  }
+
+  @override
+  String get backupNever => 'Belum ada sandaran';
+
+  @override
+  String get backupNow => 'Sandarkan sekarang';
+
+  @override
+  String get backupRestore => 'Pulihkan daripada sandaran';
+
+  @override
+  String get backupDriveNote =>
+      'DuitKu tidak memuat naik apa-apa sendiri. Untuk menyimpan sandaran dalam Google Drive, pilih Drive pada skrin simpan atau kongsi fail ke Drive.';
+
+  @override
+  String get backupPasswordTitle => 'Lindungi sandaran anda';
+
+  @override
+  String get backupPassword => 'Kata laluan';
+
+  @override
+  String get backupPasswordAgain => 'Masukkan kata laluan sekali lagi';
+
+  @override
+  String get backupPasswordShort => 'Gunakan sekurang-kurangnya 8 aksara';
+
+  @override
+  String get backupPasswordMismatch => 'Kata laluan tidak sepadan';
+
+  @override
+  String get backupPasswordWarning =>
+      'Jika anda terlupa kata laluan ini, sandaran tidak boleh dibuka. Tiada sesiapa, termasuk DuitKu, boleh memulihkannya.';
+
+  @override
+  String get backupShowPassword => 'Tunjukkan kata laluan';
+
+  @override
+  String get backupIncludeReceipts => 'Sertakan foto resit';
+
+  @override
+  String get backupSave => 'Simpan sandaran';
+
+  @override
+  String get backupShare => 'Kongsi sandaran';
+
+  @override
+  String get backupCreating => 'Menyulitkan sandaran anda…';
+
+  @override
+  String get backupSaved => 'Sandaran disimpan';
+
+  @override
+  String get backupFailed => 'Sandaran tidak dapat dibuat. Sila cuba lagi.';
+
+  @override
+  String get restoreNotBackup => 'Ini bukan fail sandaran DuitKu';
+
+  @override
+  String get restorePasswordTitle => 'Masukkan kata laluan sandaran';
+
+  @override
+  String get restoreOpen => 'Buka';
+
+  @override
+  String get restoreWrongPassword => 'Kata laluan salah, atau fail rosak';
+
+  @override
+  String get restoreTooNew =>
+      'Sandaran ini dibuat oleh DuitKu yang lebih baharu. Kemas kini aplikasi dahulu.';
+
+  @override
+  String get restoreReading => 'Membuka sandaran…';
+
+  @override
+  String get restoreConfirmTitle => 'Pulihkan sandaran ini?';
+
+  @override
+  String restoreMadeOn(String date) {
+    return 'Dibuat pada $date';
+  }
+
+  @override
+  String restoreTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transaksi',
+      one: '1 transaksi',
+      zero: 'Tiada transaksi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreWarning =>
+      'Semua data DuitKu pada telefon ini akan digantikan dengan sandaran ini. Kunci aplikasi anda kekal.';
+
+  @override
+  String get restoreConfirm => 'Ganti dan pulihkan';
+
+  @override
+  String get restoring => 'Memulihkan…';
+
+  @override
+  String get restoreDone => 'Sandaran dipulihkan';
+
+  @override
+  String get restoreFailed =>
+      'Sandaran ini tidak dapat dipulihkan. Tiada apa-apa yang diubah.';
+
+  @override
+  String get dbErrorTitle => 'DuitKu tidak dapat membuka data anda';
+
+  @override
+  String get dbErrorKeyBody =>
+      'Kunci yang melindungi data anda pada telefon ini tidak lagi tersedia, jadi data anda tidak dapat dibaca. Ini boleh berlaku selepas beberapa perubahan keselamatan pada telefon.';
+
+  @override
+  String get dbErrorOtherBody =>
+      'Sesuatu tidak kena semasa membuka data anda. Cuba lagi; jika masih berlaku, mulakan semula telefon.';
+
+  @override
+  String get dbErrorHint =>
+      'Jika anda ada sandaran, anda boleh memadam dan mulakan semula, kemudian pulihkan di Tetapan → Sandaran & pemulihan.';
+
+  @override
+  String get dbErrorRetry => 'Cuba lagi';
+
+  @override
+  String get dbErrorErase => 'Padam dan mulakan semula';
 }

@@ -9,6 +9,7 @@ import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../application/wallet_providers.dart';
 import '../wallet_visuals.dart';
+import '../../../settings/application/settings_controller.dart';
 
 /// Dashboard section: each active wallet with its balance.
 class WalletsStrip extends ConsumerWidget {
@@ -17,6 +18,7 @@ class WalletsStrip extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final balances = ref.watch(walletBalancesProvider).value;
+    final hidden = ref.watch(hideBalancesProvider);
     if (balances == null) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
@@ -86,10 +88,10 @@ class WalletsStrip extends ConsumerWidget {
                             fit: BoxFit.scaleDown,
                             alignment: Alignment.centerLeft,
                             child: Text(
-                              Money.format(b.balanceSen),
+                              hidden ? Money.hidden : Money.format(b.balanceSen),
                               style: theme.textTheme.titleSmall?.copyWith(
                                 fontWeight: FontWeight.w800,
-                                color: b.balanceSen < 0 ? context.finance.expense : null,
+                                color: !hidden && b.balanceSen < 0 ? context.finance.expense : null,
                                 fontFeatures: const [FontFeature.tabularFigures()],
                               ),
                             ),

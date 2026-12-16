@@ -326,7 +326,7 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
   then open it in Excel or Google Sheets
 - [ ] Look over Reports in Bahasa Melayu and dark mode
 
-## Phase 8 — Receipt scanning (current, 0.8.0)
+## Phase 8 — Receipt scanning (approved, 0.8.0)
 
 ### Photos
 - [x] Attach up to 5 receipt photos to a transaction from the camera or the gallery (system
@@ -380,4 +380,75 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Turn on airplane mode and scan again: it still works
 - [ ] Look over the receipt screens in Bahasa Melayu and dark mode
 
-## Phase 9 — Security & backup (awaiting Phase 8 approval)
+## Phase 9 — Security & backup (current, 0.9.0)
+
+### App lock
+- [x] Settings → Security → App lock: a 6-digit PIN (simple PINs such as 000000 or 123456 are
+  refused), entered twice. Stored only as a PBKDF2-HMAC-SHA256 hash (120,000 iterations, random
+  salt) in Android Keystore-protected storage
+- [x] Unlock with the fingerprint (or other strong biometric) when it is turned on; turning it on
+  needs a successful scan. The PIN always works
+- [x] Auto-lock: immediately, after 30 seconds, 1 minute or 5 minutes in the background. Opening
+  the camera, the share sheet, a save dialog or the fingerprint prompt does not lock the app
+- [x] Wrong PINs: after 5 attempts a wait of 30 s, then 1, 2, 5 and 15 minutes. The count
+  survives restarting the app
+- [x] Forgot PIN: the only way back in is to erase all data (and restore a backup), explained
+  before anything is deleted
+- [x] Change PIN, turn the lock off (asks for the PIN)
+
+### Privacy on screen
+- [x] Hide balances: an eye button on the balance card, and a switch in Security. Hides the total,
+  this month's income and expense and wallet balances
+- [x] Block screenshots and screen recording (FLAG_SECURE). With the app lock on, the app is also
+  hidden in recent apps on Android 13 and newer
+
+### Encrypted database
+- [x] The database is encrypted with SQLCipher (AES-256) using a random 256-bit key kept in
+  Android Keystore-protected storage. Existing data is converted on the first start of 0.9.0;
+  an interrupted conversion is recovered on the next start
+- [x] If the key is lost (rare; e.g. some device security resets), a screen explains it and offers
+  "Try again" or "Erase and start again"; nothing is wiped silently
+- [x] Settings → Security shows whether the database is encrypted
+
+### Backup and restore
+- [x] Settings → Backup & restore: back up everything (optionally with receipt photos) to one
+  `.duitku` file protected by a password of at least 8 characters
+- [x] AES-256-GCM with a key from the password (PBKDF2-HMAC-SHA256, 310,000 iterations, random
+  salt); the file header is authenticated, so any change to the file is detected
+- [x] Save the file with the system "save as" dialog, or share it (Google Drive, email, another
+  phone). Google Drive is reached through these Android screens; DuitKu itself never connects to
+  the internet. A direct Drive integration is a Phase 10 decision
+- [x] Restore: pick the file, enter the password, see when it was made and what it holds, then
+  confirm. Everything on the phone is replaced in one step; a wrong password, a damaged file or a
+  file from a newer version changes nothing. Older backups are upgraded
+- [x] Restored data is checked first (known tables and columns only, links between records)
+- [x] "Last backup" date in Settings
+
+### Security review
+- [x] Threat model and review in [docs/SECURITY.md](docs/SECURITY.md), including what is not
+  protected
+
+### Quality
+- [x] 281 automated tests passing (41 new: PIN rules and hashing, lockout, lock controller,
+  encrypted database opening and conversion, backup format and tampering, restore validation and
+  upgrade, lock / backup widget flows), analyzer clean
+- [x] SQLCipher conversion SQL checked against the sqlcipher command-line tool
+- [x] Visual review (light, dark, BM)
+- [x] Release APK builds; arm64 APK grows from about 36 MB to 42 MB (SQLCipher and crypto
+  libraries). New permissions: USE_BIOMETRIC and USE_FINGERPRINT. Still no INTERNET
+
+### Owner device checklist (Phase 9 sign-off)
+- [ ] Install over the Phase 8 build: all data is still there (it is now encrypted); Settings →
+  Security says "Encrypted"
+- [ ] Turn on the app lock with a PIN; turn on fingerprint; leave the app and come back after the
+  auto-lock time: it asks for the fingerprint or PIN
+- [ ] Enter a wrong PIN 5 times and check the wait
+- [ ] Take a receipt photo and share an export while the lock is on "Immediately": the app does
+  not lock behind you
+- [ ] Hide balances with the eye button; turn on Block screenshots and try a screenshot
+- [ ] Make a backup, save it to Google Drive (via the save dialog or Share); add a transaction;
+  restore the backup and check the transaction is gone and everything else is back
+- [ ] Try restoring with a wrong password
+- [ ] Look over the security and backup screens in Bahasa Melayu and dark mode
+
+## Phase 10 — Monetisation & Play Store release (awaiting Phase 9 approval)

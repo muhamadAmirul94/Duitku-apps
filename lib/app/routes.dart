@@ -23,6 +23,11 @@ abstract final class Routes {
   static const reports = '/reports';
   static const search = '/search';
   static const receiptStorage = '/receipts';
+  static const security = '/security';
+  static const backup = '/backup';
+
+  /// The PIN screen; `flow` is a `PinFlow` name.
+  static String pin(Enum flow) => '/security/pin?flow=${flow.name}';
 
   static String categoryReport(int id) => '/category-report/$id';
 

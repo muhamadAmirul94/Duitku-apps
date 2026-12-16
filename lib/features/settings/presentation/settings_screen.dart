@@ -7,17 +7,20 @@ import '../../../app/routes.dart';
 import '../../../core/money/currency.dart';
 import '../../../core/money/money.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/feedback.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../backup/application/backup_service.dart';
+import '../../backup/presentation/backup_screen.dart';
 import '../../bills/application/reminder_sync.dart';
 import '../../profile/application/profile_controller.dart';
 import '../../profile/presentation/profile_avatar.dart';
 import '../../receipts/application/receipt_providers.dart';
 import '../../receipts/domain/receipt.dart';
+import '../../security/application/app_lock.dart';
 import '../application/data_reset_service.dart';
 import '../application/settings_controller.dart';
 import '../domain/app_settings.dart';
 import 'currency_picker.dart';
-import '../../../core/widgets/feedback.dart';
 
 final packageInfoProvider = FutureProvider<PackageInfo>((ref) => PackageInfo.fromPlatform());
 
@@ -33,6 +36,8 @@ class SettingsScreen extends ConsumerWidget {
     final controller = ref.read(settingsControllerProvider.notifier);
     final version = ref.watch(packageInfoProvider).value;
     final receiptUsage = ref.watch(receiptUsageProvider).value;
+    final lockOn = ref.watch(appLockProvider.select((s) => s.enabled));
+    final lastBackup = ref.watch(lastBackupProvider).value;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navSettings)),
@@ -181,6 +186,26 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 const Divider(),
+                ListTile(
+                  key: const Key('securityTile'),
+                  leading: const Icon(Icons.shield_outlined),
+                  title: Text(l10n.securityTitle),
+                  subtitle: Text(lockOn ? l10n.securityLockOn : l10n.securityLockOff),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push(Routes.security),
+                ),
+                ListTile(
+                  key: const Key('backupTile'),
+                  leading: const Icon(Icons.backup_outlined),
+                  title: Text(l10n.backupTitle),
+                  subtitle: Text(
+                    lastBackup == null
+                        ? l10n.backupNever
+                        : l10n.backupLast(formatBackupTime(context, lastBackup)),
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push(Routes.backup),
+                ),
                 ListTile(
                   key: const Key('receiptStorageTile'),
                   leading: const Icon(Icons.receipt_long_outlined),

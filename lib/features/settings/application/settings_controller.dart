@@ -20,6 +20,11 @@ final settingsControllerProvider = AsyncNotifierProvider<SettingsController, App
   SettingsController.new,
 );
 
+/// "Hide balances" is on: balances show as [Money.hidden].
+final hideBalancesProvider = Provider<bool>(
+  (ref) => ref.watch(settingsControllerProvider.select((s) => s.value?.hideBalances ?? false)),
+);
+
 class SettingsController extends AsyncNotifier<AppSettings> {
   SettingsRepository get _repo => ref.read(settingsRepositoryProvider);
 
@@ -50,6 +55,10 @@ class SettingsController extends AsyncNotifier<AppSettings> {
   Future<void> setThemeMode(ThemeMode mode) => _update((s) => s.copyWith(themeMode: mode));
 
   Future<void> setLanguage(AppLanguage language) => _update((s) => s.copyWith(language: language));
+
+  Future<void> setHideBalances(bool hide) => _update((s) => s.copyWith(hideBalances: hide));
+
+  Future<void> setBlockScreenshots(bool block) => _update((s) => s.copyWith(blockScreenshots: block));
 
   Future<void> setBillReminders(bool enabled) => _update((s) => s.copyWith(billReminders: enabled));
 

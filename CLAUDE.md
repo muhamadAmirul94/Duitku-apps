@@ -16,7 +16,8 @@ personal finance app for Android (iOS later) by **Owns Creative Studio**.
   one (AdMob, Phase 10) is a deliberate, documented decision. Phase 4 added only local
   notifications (POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED); nothing leaves the device. Phase 8's
   ML Kit merges INTERNET and ACCESS_NETWORK_STATE; `AndroidManifest.xml` removes them with
-  `tools:node="remove"`. Check every new plugin's merged permissions with `aapt2 dump permissions`.
+  `tools:node="remove"`. Phase 9 added USE_BIOMETRIC / USE_FINGERPRINT (local_auth). Check every
+  new plugin's merged permissions with `aapt2 dump permissions`.
 
 ## Commands
 
@@ -58,7 +59,8 @@ Features: `splash`, `onboarding`, `profile`, `shell` (bottom navigation), `dashb
 `transactions`, `categories`, `budgets`, `wallets` (wallets and transfers), `bills` (bills,
 recurring income, reminders), `debts` (debts, loans, payoff planner), `savings` (goals, ASB / Tabung
 Haji / EPF tracking), `reports` (reports, category drill-down, search, CSV/PDF export), `receipts`
-(receipt photos, on-device OCR, storage), `settings`. The `Category` model lives in
+(receipt photos, on-device OCR, storage), `security` (app lock, PIN, biometrics, window flags),
+`backup` (encrypted backup file and restore), `settings`. The `Category` model lives in
 `transactions/domain`; category management (repository, providers, screens) lives in `categories`.
 
 ### State management (Riverpod 3)
@@ -157,6 +159,32 @@ screen decides between onboarding, profile setup and home.
   Dart `ReceiptParser`; suggestions are applied only after the user confirms them. Tests override
   the picker and scanner (`pumpApp`: `FakeReceiptPicker`, `FakeReceiptScanner`, `receiptDir`).
   Never log OCR text.
+- **Database encryption:** `main()` opens the database with `AppDatabase.openEncrypted()`
+  (sqflite_sqlcipher). `EncryptedDatabase` keeps a random 256-bit key under `db_key_v1` in
+  `SecureStore` (flutter_secure_storage with `resetOnError: false`, so a key is never silently
+  wiped) and converts a plaintext database once with `sqlcipher_export`. A missing key for an
+  encrypted file throws `DatabaseKeyUnavailable` and shows `DatabaseErrorApp`; never delete data
+  without the user confirming. `databaseEncryptedProvider` is overridden in `main()` only (tests
+  use plain SQLite, so the Encryption card is hidden).
+- **App lock:** `appLockProvider` (`AppLockController`) holds the lock state; `AppLockGate` in
+  `MaterialApp.builder` covers the app only while `locked`, and the splash awaits
+  `appLockProvider.notifier.ready`. The PIN is stored only as a `PinHash` (PBKDF2-HMAC-SHA256) via
+  `LockStore` in `SecureStore`, never in SQLite or settings. Anything that opens another app or a
+  system screen (camera, picker, share sheet, save dialog, biometric prompt) must run inside
+  `ref.read(awayGuardProvider).run(...)`, or the app locks behind the user. Biometrics use
+  `local_auth`, which needs `MainActivity` to be a `FlutterFragmentActivity` and AppCompat themes.
+  Screenshot blocking and the recents preview go through `WindowSecurity` (method channel
+  `com.ownscreative.duitku/window`). Hidden balances show `Money.hidden`. Tests: `pumpApp` uses
+  `MemorySecureStore`, `FakeBiometricAuth`, `FakeWindowSecurity` and `kTestKdfIterations`.
+- **Backup:** `BackupCodec` (`backup/domain`) is the file format: `DUITKUBK`, version, PBKDF2
+  iterations, salt, nonce, AES-256-GCM ciphertext and tag; the header is the associated data. The
+  plaintext is gzip JSON of every table plus optional receipt files. `BackupRepository.replaceAll`
+  validates a backup in a scratch database (known tables and columns, foreign keys, migrated to the
+  current version) before replacing everything in one transaction. New tables are included
+  automatically; a BLOB column must not be added without updating the codec. Files reach the user
+  only through the system save dialog or share sheet (`BackupActions`; tests use
+  `FakeBackupFilePicker`). No internet: Google Drive is reached through those Android screens.
+  The threat model is in `docs/SECURITY.md`; update it when security behaviour changes.
 - **Transfers** live in their own table and are never income, expenses or budget spending. Any new
   report or total must keep them out unless it is a per-wallet balance.
 
@@ -188,6 +216,8 @@ including upgrade from the previous version.
   from resource shrinking by `res/raw/keep.xml`.
 - Package ID `com.ownscreative.duitku` (temporary until the first Play upload; it cannot change
   afterwards). Label `DuitKu`. `minSdk` follows Flutter's default (24), `targetSdk` 36.
+- `MainActivity` is a `FlutterFragmentActivity` (local_auth) and every `styles.xml` uses
+  `Theme.AppCompat.DayNight.NoActionBar`; `androidx.appcompat` is a direct dependency.
 - `allowBackup="false"` plus `data_extraction_rules.xml` keep financial data out of Android cloud
   backup and device transfer.
 - Release signing reads `android/key.properties` (gitignored). Without it, release builds are

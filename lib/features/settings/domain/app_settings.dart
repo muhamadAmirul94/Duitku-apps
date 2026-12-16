@@ -27,6 +27,8 @@ class AppSettings {
     required this.onboardingComplete,
     this.billReminders = true,
     this.currencyCode = 'MYR',
+    this.hideBalances = false,
+    this.blockScreenshots = false,
   });
 
   final ThemeMode themeMode;
@@ -40,18 +42,28 @@ class AppSettings {
   /// ISO 4217 code of the app currency (`Currency.fromCode`).
   final String currencyCode;
 
+  /// Shows balances on Home and in Wallets as dots until tapped.
+  final bool hideBalances;
+
+  /// FLAG_SECURE: no screenshots, screen recording or recent-apps preview.
+  final bool blockScreenshots;
+
   AppSettings copyWith({
     ThemeMode? themeMode,
     AppLanguage? language,
     bool? onboardingComplete,
     bool? billReminders,
     String? currencyCode,
+    bool? hideBalances,
+    bool? blockScreenshots,
   }) => AppSettings(
     themeMode: themeMode ?? this.themeMode,
     language: language ?? this.language,
     onboardingComplete: onboardingComplete ?? this.onboardingComplete,
     billReminders: billReminders ?? this.billReminders,
     currencyCode: currencyCode ?? this.currencyCode,
+    hideBalances: hideBalances ?? this.hideBalances,
+    blockScreenshots: blockScreenshots ?? this.blockScreenshots,
   );
 
   @override
@@ -61,8 +73,18 @@ class AppSettings {
       other.language == language &&
       other.onboardingComplete == onboardingComplete &&
       other.billReminders == billReminders &&
-      other.currencyCode == currencyCode;
+      other.currencyCode == currencyCode &&
+      other.hideBalances == hideBalances &&
+      other.blockScreenshots == blockScreenshots;
 
   @override
-  int get hashCode => Object.hash(themeMode, language, onboardingComplete, billReminders, currencyCode);
+  int get hashCode => Object.hash(
+    themeMode,
+    language,
+    onboardingComplete,
+    billReminders,
+    currencyCode,
+    hideBalances,
+    blockScreenshots,
+  );
 }

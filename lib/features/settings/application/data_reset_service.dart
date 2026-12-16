@@ -5,13 +5,14 @@ import '../../../core/database/default_categories.dart';
 import '../../../core/database/default_wallets.dart';
 import '../../profile/application/profile_controller.dart';
 import '../../receipts/application/receipt_providers.dart';
+import '../../security/application/app_lock.dart';
 import 'settings_controller.dart';
 
 final dataResetServiceProvider = Provider<DataResetService>((ref) => DataResetService(ref));
 
 /// Permanently erases the user's data from this device: transactions,
 /// transfers, bills, debts, savings goals and accounts, budgets, custom categories and wallets, profile and
-/// settings. Scheduled bill reminders are cancelled by the next reminder sync.
+/// settings, receipt photos and the app lock. Scheduled bill reminders are cancelled by the next reminder sync.
 /// Built-in categories and the Cash wallet are kept but restored to their
 /// defaults.
 class DataResetService {
@@ -58,6 +59,8 @@ class DataResetService {
       await txn.delete('settings');
     });
     _ref.read(receiptFilesProvider).clear();
+    // A fresh start: the app lock goes too (it is not in the database).
+    await _ref.read(appLockProvider.notifier).disable();
     // Rebuild the file so deleted rows do not linger in free pages.
     await db.execute('VACUUM');
     _ref.invalidate(settingsControllerProvider);

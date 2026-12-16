@@ -51,6 +51,12 @@ Built with Flutter by **Owns Creative Studio**.
   <img src="docs/screenshots/p8_storage_light.png" width="200" alt="Receipt photo storage">
   <img src="docs/screenshots/p8_scan_bm.png" width="200" alt="Receipt scanning in Bahasa Melayu">
 </p>
+<p>
+  <img src="docs/screenshots/p9_lock_light.png" width="200" alt="App lock">
+  <img src="docs/screenshots/p9_security_dark.png" width="200" alt="Security settings, dark theme">
+  <img src="docs/screenshots/p9_backup_light.png" width="200" alt="Making a backup">
+  <img src="docs/screenshots/p9_security_bm.png" width="200" alt="Security in Bahasa Melayu">
+</p>
 
 | | |
 |---|---|
@@ -58,10 +64,17 @@ Built with Flutter by **Owns Creative Studio**.
 | Package ID | `com.ownscreative.duitku` (temporary) |
 | Currency | MYR (RM) by default; 24 currencies to choose from. Stored as integer hundredths |
 | Languages | Bahasa Melayu, English |
-| Data | Offline-first SQLite on the device. No account, no server. |
-| Status | Phase 8 (Receipt scanning), version 0.8.0. See [ROADMAP.md](ROADMAP.md) |
+| Data | Offline-first, encrypted SQLite (SQLCipher) on the device. No account, no server. |
+| Status | Phase 9 (Security & backup), version 0.9.0. See [ROADMAP.md](ROADMAP.md) |
 
 ## Features
+
+**Phase 9: Security & backup**
+- App lock with a PIN and fingerprint, locking automatically when you leave the app
+- Hide balances with one tap; block screenshots and hide DuitKu in recent apps
+- Your data is encrypted on the phone
+- Password-protected backup file you can keep anywhere (Google Drive too) and restore on a new
+  phone. See [docs/SECURITY.md](docs/SECURITY.md)
 
 **Phase 8: Receipt scanning**
 - Photograph a receipt or pick one from the gallery and attach it to a transaction (up to 5)
@@ -232,7 +245,7 @@ lib/
   l10n/       app_en.arb, app_ms.arb (+ generated code)
 test/         unit, repository and widget tests
 tool/         generate_icons.py (launcher and store icons)
-docs/         screenshots
+docs/         screenshots, SECURITY.md (threat model)
 ```
 
 ## Documentation
@@ -241,6 +254,7 @@ docs/         screenshots
 - [TASKS.md](TASKS.md): current tasks and the sign-off checklist for the current phase
 - [CHANGELOG.md](CHANGELOG.md): release history
 - [CLAUDE.md](CLAUDE.md): architecture and conventions
+- [docs/SECURITY.md](docs/SECURITY.md): threat model and security review
 
 ## Licence
 

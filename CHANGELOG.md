@@ -6,6 +6,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-16 — Phase 9: Security & backup
+
+### Added
+- **App lock**: a 6-digit PIN, fingerprint unlock, and auto-lock immediately or after 30 seconds,
+  1 or 5 minutes. Wrong PINs lead to growing waits. Forgot PIN: erase and restore a backup.
+- **Hide balances**: an eye button on the balance card hides your totals and wallet balances.
+- **Block screenshots**: stops screenshots and screen recording; with the app lock on, DuitKu is
+  also hidden in recent apps (Android 13+).
+- **Backup & restore**: one password-protected `.duitku` file with all your data and, if you
+  like, receipt photos. Save it anywhere, including Google Drive, or share it; restore it on this
+  or another phone.
+- `docs/SECURITY.md`: threat model and security review.
+
+### Security
+- The database is now encrypted (SQLCipher, AES-256) with a key kept in the Android Keystore.
+  Existing data is converted automatically the first time 0.9.0 starts.
+- The PIN is stored only as a salted PBKDF2 hash. Backups use AES-256-GCM with a key derived from
+  your password (PBKDF2, 310,000 iterations); changed or damaged files are rejected.
+- The app still has no internet permission. New permissions: USE_BIOMETRIC and USE_FINGERPRINT.
+
+### Changed
+- The release APK is about 6 MB larger (SQLCipher and crypto libraries).
+
 ## [0.8.0] - 2026-12-16 — Phase 8: Receipt scanning
 
 ### Added

@@ -3,6 +3,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_theme.dart';
 import '../features/bills/application/reminder_sync.dart';
+import '../features/security/application/app_lock.dart';
+import '../features/security/application/window_security.dart';
+import '../features/security/presentation/lock_screen.dart';
 import '../features/settings/application/settings_controller.dart';
 import '../features/settings/domain/app_settings.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -23,7 +26,12 @@ class _DuitKuAppState extends ConsumerState<DuitKuApp> {
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onResume: () => ref.invalidate(reminderSyncProvider));
+    _lifecycle = AppLifecycleListener(
+      onResume: () => ref.invalidate(reminderSyncProvider),
+      // The app lock counts the time spent away from DuitKu.
+      onHide: () => ref.read(appLockProvider.notifier).appHidden(),
+      onShow: () => ref.read(appLockProvider.notifier).appShown(),
+    );
   }
 
   @override
@@ -36,6 +44,8 @@ class _DuitKuAppState extends ConsumerState<DuitKuApp> {
   Widget build(BuildContext context) {
     // Keeps reminders scheduled; the result is not shown.
     ref.listen(reminderSyncProvider, (_, _) {});
+    // Keeps FLAG_SECURE and the recent-apps preview in step with the settings.
+    ref.listen(windowSecuritySyncProvider, (_, _) {});
     final settings = ref.watch(settingsControllerProvider).value;
     final deviceLocale = ref.watch(deviceLocaleProvider);
     final language = settings?.language ?? AppLanguage.fromDeviceLocale(deviceLocale);
@@ -50,6 +60,7 @@ class _DuitKuAppState extends ConsumerState<DuitKuApp> {
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) => AppLockGate(child: child ?? const SizedBox.shrink()),
     );
   }
 }
