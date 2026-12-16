@@ -245,5 +245,9 @@ including upgrade from the previous version.
   `Theme.AppCompat.DayNight.NoActionBar`; `androidx.appcompat` is a direct dependency.
 - `allowBackup="false"` plus `data_extraction_rules.xml` keep financial data out of Android cloud
   backup and device transfer.
+- Release builds are shrunk by R8 (full mode). Old libraries' keep rules may not keep
+  constructors (WorkManager 2.7 / Room 2.2.5 from AdMob crashed every release build at start-up);
+  `proguard-rules.pro` adds them. Tests do not cover R8: after adding or upgrading a plugin, start a
+  release APK on a phone or emulator before handing it over.
 - Release signing reads `android/key.properties` (gitignored). Without it, release builds are
   debug-signed and cannot be uploaded to Play.

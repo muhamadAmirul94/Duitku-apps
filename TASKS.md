@@ -535,6 +535,9 @@ Owner's list from the Phase 10 approval. No new features; nothing is published a
 - [x] Release App Bundle builds (`app-release.aab`, 95 MB for all CPU types). It is debug-signed
   here on purpose: the upload key must be made and kept on the owner's computer
 - [x] 315 automated tests passing (14 new), analyzer clean
+- [x] Fixed: every release build crashed at start-up (owner's phone video). Reproduced on an
+  Android 14 emulator: R8 removed WorkManager's database constructor (AdMob pulls in WorkManager
+  2.7.0 with Room 2.2.5). Keep rules added; the release APK now opens on the emulator
 
 ### Owner steps still open
 - [ ] Name check, Play developer account, AdMob account (PLAY_STORE.md steps 1–3)

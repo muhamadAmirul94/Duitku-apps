@@ -25,6 +25,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   and a Play feature graphic.
 
 ### Fixed
+- Release builds closed straight after the logo on every phone: code shrinking removed a
+  constructor that WorkManager (used by the Google Mobile Ads SDK) needs at start-up. Keep rules
+  added in `proguard-rules.pro`.
 - Interest rates kept their decimals only in currencies with cents: with rupiah, dong, yen or won a
   3.5% rate showed as 4%, could not be typed, and editing the debt saved 4%.
 
