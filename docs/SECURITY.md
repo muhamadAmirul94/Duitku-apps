@@ -34,11 +34,14 @@ around the user. This review describes what is protected, how, and what is **not
 ### 1. App lock
 - 6-digit PIN; trivially guessable PINs (all the same digit, ascending or descending runs) are
   refused. The PIN is compared through its PBKDF2 hash in constant time.
-- Fingerprint (strong biometrics only, `biometricOnly: true`); turning it on requires a successful
-  scan. The phone's own screen-lock PIN is not accepted as a fallback; DuitKu's PIN is.
+- Fingerprint or face unlock through Android's BiometricPrompt (`biometricOnly: true`), which
+  accepts Class 3 (strong) and Class 2 (weak) biometrics. Face unlock appears only where the phone
+  makes it available to apps; many phones' face unlock is Class 1 (convenience) and is offered only
+  for the phone's own lock screen. Turning it on requires a successful scan. The phone's own
+  screen-lock PIN is not accepted as a fallback; DuitKu's PIN is.
 - The app locks on every cold start and after the chosen time in the background (immediately,
   30 s, 1 min, 5 min). Opening the camera, a picker, the share sheet, a save dialog or the
-  fingerprint prompt does not count as leaving (`AwayGuard`), so the user is never locked out
+  fingerprint or face prompt does not count as leaving (`AwayGuard`), so the user is never locked out
   mid-task; it is the only exception.
 - While locked, the app's screens are offstage, excluded from accessibility and their animations
   are stopped; only the lock screen is shown.
@@ -128,8 +131,10 @@ around the user. This review describes what is protected, how, and what is **not
 - **Deleted plaintext** from the 0.8 → 0.9 conversion is deleted normally; flash storage cannot be
   securely overwritten by an app, so remnants may exist until the phone reuses those blocks.
 - A phone without a screen lock gets weaker Keystore protection; DuitKu cannot enforce one.
-- The fingerprint check is done by Android; DuitKu trusts the result (`local_auth`), as all
-  biometric apps do.
+- The fingerprint or face check is done by Android; DuitKu trusts the result (`local_auth`), as
+  all biometric apps do. Class 2 face unlock can be easier to fool (for example by a look-alike or,
+  on some phones, a good photo) than a fingerprint; users who worry about this can keep the PIN
+  only.
 
 ## Checks done for 0.9.0
 

@@ -386,10 +386,11 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [x] Settings → Security → App lock: a 6-digit PIN (simple PINs such as 000000 or 123456 are
   refused), entered twice. Stored only as a PBKDF2-HMAC-SHA256 hash (120,000 iterations, random
   salt) in Android Keystore-protected storage
-- [x] Unlock with the fingerprint (or other strong biometric) when it is turned on; turning it on
-  needs a successful scan. The PIN always works
+- [x] Unlock with the fingerprint or face (where the phone offers face unlock to apps) when it is
+  turned on; turning it on needs a successful scan. The PIN always works
 - [x] Auto-lock: immediately, after 30 seconds, 1 minute or 5 minutes in the background. Opening
-  the camera, the share sheet, a save dialog or the fingerprint prompt does not lock the app
+  the camera, the share sheet, a save dialog or the fingerprint / face prompt does not lock
+  the app
 - [x] Wrong PINs: after 5 attempts a wait of 30 s, then 1, 2, 5 and 15 minutes. The count
   survives restarting the app
 - [x] Forgot PIN: the only way back in is to erase all data (and restore a backup), explained
@@ -440,8 +441,8 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 ### Owner device checklist (Phase 9 sign-off)
 - [ ] Install over the Phase 8 build: all data is still there (it is now encrypted); Settings →
   Security says "Encrypted"
-- [ ] Turn on the app lock with a PIN; turn on fingerprint; leave the app and come back after the
-  auto-lock time: it asks for the fingerprint or PIN
+- [ ] Turn on the app lock with a PIN; turn on fingerprint or face; leave the app and come back after the
+  auto-lock time: it asks for the fingerprint / face or PIN
 - [ ] Enter a wrong PIN 5 times and check the wait
 - [ ] Take a receipt photo and share an export while the lock is on "Immediately": the app does
   not lock behind you

@@ -2436,7 +2436,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinChanged => 'PIN changed';
 
   @override
-  String get unlockWithFingerprint => 'Unlock with fingerprint';
+  String get unlockWithFingerprint => 'Unlock with fingerprint or face';
 
   @override
   String get unlockWithFingerprintSubtitle => 'Your PIN still works too';
@@ -2498,13 +2498,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fingerprintConfirmReason =>
-      'Confirm your fingerprint to use it for DuitKu';
+      'Confirm your fingerprint or face to use it for DuitKu';
 
   @override
   String get fingerprintUsePin => 'Use PIN';
 
   @override
-  String get fingerprintNotConfirmed => 'Fingerprint not confirmed';
+  String get fingerprintNotConfirmed => 'Fingerprint or face not confirmed';
 
   @override
   String get pinCreateTitle => 'Create a 6-digit PIN';
@@ -2546,7 +2546,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockForgot => 'Forgot PIN?';
 
   @override
-  String get lockUseFingerprint => 'Use fingerprint';
+  String get lockUseFingerprint => 'Use fingerprint or face';
 
   @override
   String get forgotPinTitle => 'Forgot your PIN?';

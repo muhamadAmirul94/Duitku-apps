@@ -4190,7 +4190,7 @@ abstract class AppLocalizations {
   /// No description provided for @unlockWithFingerprint.
   ///
   /// In en, this message translates to:
-  /// **'Unlock with fingerprint'**
+  /// **'Unlock with fingerprint or face'**
   String get unlockWithFingerprint;
 
   /// No description provided for @unlockWithFingerprintSubtitle.
@@ -4304,7 +4304,7 @@ abstract class AppLocalizations {
   /// No description provided for @fingerprintConfirmReason.
   ///
   /// In en, this message translates to:
-  /// **'Confirm your fingerprint to use it for DuitKu'**
+  /// **'Confirm your fingerprint or face to use it for DuitKu'**
   String get fingerprintConfirmReason;
 
   /// No description provided for @fingerprintUsePin.
@@ -4316,7 +4316,7 @@ abstract class AppLocalizations {
   /// No description provided for @fingerprintNotConfirmed.
   ///
   /// In en, this message translates to:
-  /// **'Fingerprint not confirmed'**
+  /// **'Fingerprint or face not confirmed'**
   String get fingerprintNotConfirmed;
 
   /// No description provided for @pinCreateTitle.
@@ -4394,7 +4394,7 @@ abstract class AppLocalizations {
   /// No description provided for @lockUseFingerprint.
   ///
   /// In en, this message translates to:
-  /// **'Use fingerprint'**
+  /// **'Use fingerprint or face'**
   String get lockUseFingerprint;
 
   /// No description provided for @forgotPinTitle.

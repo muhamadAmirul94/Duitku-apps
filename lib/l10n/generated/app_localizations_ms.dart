@@ -2383,7 +2383,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get pinChanged => 'PIN ditukar';
 
   @override
-  String get unlockWithFingerprint => 'Buka dengan cap jari';
+  String get unlockWithFingerprint => 'Buka dengan cap jari atau wajah';
 
   @override
   String get unlockWithFingerprintSubtitle => 'PIN anda masih boleh digunakan';
@@ -2445,13 +2445,13 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get fingerprintConfirmReason =>
-      'Sahkan cap jari anda untuk digunakan bagi DuitKu';
+      'Sahkan cap jari atau wajah anda untuk digunakan bagi DuitKu';
 
   @override
   String get fingerprintUsePin => 'Guna PIN';
 
   @override
-  String get fingerprintNotConfirmed => 'Cap jari tidak disahkan';
+  String get fingerprintNotConfirmed => 'Cap jari atau wajah tidak disahkan';
 
   @override
   String get pinCreateTitle => 'Cipta PIN 6 digit';
@@ -2493,7 +2493,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get lockForgot => 'Lupa PIN?';
 
   @override
-  String get lockUseFingerprint => 'Guna cap jari';
+  String get lockUseFingerprint => 'Guna cap jari atau wajah';
 
   @override
   String get forgotPinTitle => 'Lupa PIN anda?';

@@ -70,7 +70,7 @@ Built with Flutter by **Owns Creative Studio**.
 ## Features
 
 **Phase 9: Security & backup**
-- App lock with a PIN and fingerprint, locking automatically when you leave the app
+- App lock with a PIN, fingerprint or face, locking automatically when you leave the app
 - Hide balances with one tap; block screenshots and hide DuitKu in recent apps
 - Your data is encrypted on the phone
 - Password-protected backup file you can keep anywhere (Google Drive too) and restore on a new

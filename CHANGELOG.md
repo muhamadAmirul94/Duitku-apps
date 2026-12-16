@@ -9,7 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [0.9.0] - 2026-12-16 — Phase 9: Security & backup
 
 ### Added
-- **App lock**: a 6-digit PIN, fingerprint unlock, and auto-lock immediately or after 30 seconds,
+- **App lock**: a 6-digit PIN, fingerprint or face unlock, and auto-lock immediately or after 30 seconds,
   1 or 5 minutes. Wrong PINs lead to growing waits. Forgot PIN: erase and restore a backup.
 - **Hide balances**: an eye button on the balance card hides your totals and wallet balances.
 - **Block screenshots**: stops screenshots and screen recording; with the app lock on, DuitKu is
