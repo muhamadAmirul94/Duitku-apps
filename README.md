@@ -21,6 +21,12 @@ Built with Flutter by **Owns Creative Studio**.
   <img src="docs/screenshots/p3_transfer_light.png" width="200" alt="Transfer between wallets">
   <img src="docs/screenshots/p3_wallets_bm.png" width="200" alt="Wallets in Bahasa Melayu">
 </p>
+<p>
+  <img src="docs/screenshots/p4_bills_light.png" width="200" alt="Bills and recurring payments">
+  <img src="docs/screenshots/p4_bills_dark.png" width="200" alt="Bills, dark theme">
+  <img src="docs/screenshots/p4_pay_light.png" width="200" alt="Recording a bill payment">
+  <img src="docs/screenshots/p4_bills_bm.png" width="200" alt="Bills in Bahasa Melayu">
+</p>
 
 | | |
 |---|---|
@@ -29,9 +35,18 @@ Built with Flutter by **Owns Creative Studio**.
 | Currency | MYR (RM), stored as integer sen |
 | Languages | Bahasa Melayu, English |
 | Data | Offline-first SQLite on the device. No account, no server. |
-| Status | Phase 3 (Wallets & accounts), version 0.3.0. See [ROADMAP.md](ROADMAP.md) |
+| Status | Phase 4 (Bills & recurring payments), version 0.4.0. See [ROADMAP.md](ROADMAP.md) |
 
 ## Features
+
+**Phase 4: Bills & recurring payments**
+- Bills and subscriptions (TNB, Air, Unifi, Astro, rent, insurance, streaming…) and recurring
+  income such as salary: weekly, monthly or yearly, every 1–12 periods
+- See what is overdue, due soon and due later; total still to pay this month; dashboard card
+- Mark as paid (or received) with the actual amount, wallet and date; this records the transaction
+  and moves the bill to its next due date. Skip an occurrence, pause, or see payment history
+- Reminders as local notifications on this device (on the day, or 1, 3 or 7 days before), with a
+  switch in Settings. No server, no internet
 
 **Phase 3: Wallets & accounts**
 - Wallets for cash, bank accounts, e-wallets (Touch 'n Go eWallet, GrabPay, Boost, ShopeePay…)
@@ -56,7 +71,8 @@ Built with Flutter by **Owns Creative Studio**.
 - Record, edit and delete income and expenses with category, date and note
 - Monthly transaction history with totals
 - Settings: light/dark/system theme, language, privacy statement, delete all data
-- Privacy: the release build has no internet permission, and Android backup is disabled for app data
+- Privacy: the release build has no internet permission, and Android backup is disabled for app data.
+  Bill reminders use local notifications only (notification and boot permissions)
 
 ## Tech stack
 

@@ -514,7 +514,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String categoryInUse(int count) {
-    return 'Digunakan oleh $count transaksi. Sila arkibkan sahaja.';
+    return 'Digunakan oleh $count transaksi atau bil. Sila arkibkan sahaja.';
   }
 
   @override
@@ -670,4 +670,307 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get openingBalanceInvalid => 'Masukkan jumlah yang sah, cth. 1500.00';
+
+  @override
+  String get billsTitle => 'Bil & berulang';
+
+  @override
+  String get billsSubtitle => 'Bil, langganan dan pendapatan tetap';
+
+  @override
+  String get newBill => 'Bil baharu';
+
+  @override
+  String get newRecurringIncome => 'Pendapatan berulang baharu';
+
+  @override
+  String get editBill => 'Sunting bil';
+
+  @override
+  String get editRecurringIncome => 'Sunting pendapatan berulang';
+
+  @override
+  String get billKindBill => 'Bil';
+
+  @override
+  String get billKindIncome => 'Pendapatan';
+
+  @override
+  String get billNameLabel => 'Nama';
+
+  @override
+  String get billNameHint => 'cth. TNB, Unifi, Netflix, Sewa';
+
+  @override
+  String get billNameRequired => 'Sila masukkan nama';
+
+  @override
+  String get billAmountLabel => 'Jumlah biasa';
+
+  @override
+  String get billAmountHelp => 'Anda boleh mengubahnya setiap kali membayar.';
+
+  @override
+  String get repeatsLabel => 'Berulang';
+
+  @override
+  String get frequencyWeekly => 'Mingguan';
+
+  @override
+  String get frequencyMonthly => 'Bulanan';
+
+  @override
+  String get frequencyYearly => 'Tahunan';
+
+  @override
+  String everyWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minggu',
+      one: 'minggu',
+    );
+    return 'Setiap $_temp0';
+  }
+
+  @override
+  String everyMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bulan',
+      one: 'bulan',
+    );
+    return 'Setiap $_temp0';
+  }
+
+  @override
+  String everyYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tahun',
+      one: 'tahun',
+    );
+    return 'Setiap $_temp0';
+  }
+
+  @override
+  String get intervalLess => 'Kurang kerap';
+
+  @override
+  String get intervalMore => 'Lebih kerap';
+
+  @override
+  String get firstDateLabel => 'Tarikh pertama';
+
+  @override
+  String get nextDateLabel => 'Tarikh seterusnya';
+
+  @override
+  String get reminderLabel => 'Peringatan';
+
+  @override
+  String get reminderNone => 'Tiada';
+
+  @override
+  String get reminderOnDay => 'Pada hari itu';
+
+  @override
+  String reminderDaysBefore(int days) {
+    return '$days hari sebelum';
+  }
+
+  @override
+  String get billActiveLabel => 'Aktif';
+
+  @override
+  String get billActiveHelp => 'Item yang dijeda tidak menerima peringatan.';
+
+  @override
+  String get billSaved => 'Disimpan';
+
+  @override
+  String get billDeleted => 'Dipadam';
+
+  @override
+  String get deleteBillTitle => 'Padam item ini?';
+
+  @override
+  String get deleteBillBody =>
+      'Bayaran yang telah direkodkan kekal dalam transaksi anda.';
+
+  @override
+  String get pauseBill => 'Jeda';
+
+  @override
+  String get resumeBill => 'Sambung';
+
+  @override
+  String get billPausedMessage => 'Dijeda';
+
+  @override
+  String get billResumedMessage => 'Disambung';
+
+  @override
+  String get payAction => 'Bayar';
+
+  @override
+  String get receiveAction => 'Terima';
+
+  @override
+  String get markPaid => 'Tanda sudah bayar';
+
+  @override
+  String get markReceived => 'Tanda sudah terima';
+
+  @override
+  String paymentRecorded(String date) {
+    return 'Bayaran direkodkan. Seterusnya $date.';
+  }
+
+  @override
+  String incomeRecorded(String date) {
+    return 'Pendapatan direkodkan. Seterusnya $date.';
+  }
+
+  @override
+  String get skipOccurrence => 'Langkau kali ini';
+
+  @override
+  String skippedTo(String date) {
+    return 'Dilangkau. Seterusnya $date.';
+  }
+
+  @override
+  String get dueToday => 'Perlu dibayar hari ini';
+
+  @override
+  String get dueTomorrow => 'Perlu dibayar esok';
+
+  @override
+  String dueInDays(int days) {
+    return 'Perlu dibayar dalam $days hari';
+  }
+
+  @override
+  String dueOn(String date) {
+    return 'Perlu dibayar $date';
+  }
+
+  @override
+  String overdueDays(int days) {
+    return 'Lewat $days hari';
+  }
+
+  @override
+  String get expectedToday => 'Dijangka hari ini';
+
+  @override
+  String get expectedTomorrow => 'Dijangka esok';
+
+  @override
+  String expectedInDays(int days) {
+    return 'Dijangka dalam $days hari';
+  }
+
+  @override
+  String expectedOn(String date) {
+    return 'Dijangka $date';
+  }
+
+  @override
+  String lateDays(int days) {
+    return 'Lewat $days hari';
+  }
+
+  @override
+  String get billsAttention => 'Lewat & hampir tiba';
+
+  @override
+  String get billsLater => 'Akan datang';
+
+  @override
+  String get billsPaused => 'Dijeda';
+
+  @override
+  String get dueThisMonth => 'Bil yang perlu dibayar bulan ini';
+
+  @override
+  String get noBillsTitle => 'Tiada bil lagi';
+
+  @override
+  String get noBillsBody =>
+      'Tambah bil, langganan dan pendapatan tetap untuk melihat apa yang perlu dibayar dan menerima peringatan.';
+
+  @override
+  String get addBill => 'Tambah bil';
+
+  @override
+  String get upcomingBills => 'Bil akan datang';
+
+  @override
+  String get billsCtaTitle => 'Jejak bil anda';
+
+  @override
+  String get billsCtaBody =>
+      'Dapatkan peringatan sebelum TNB, Unifi atau sewa perlu dibayar.';
+
+  @override
+  String get nothingDueSoon =>
+      'Tiada apa-apa perlu dibayar dalam 7 hari akan datang.';
+
+  @override
+  String get paymentHistory => 'Sejarah bayaran';
+
+  @override
+  String get noPaymentsYet => 'Belum ada bayaran direkodkan.';
+
+  @override
+  String get billRemindersSetting => 'Peringatan bil';
+
+  @override
+  String get billRemindersSubtitle =>
+      'Pemberitahuan pada peranti ini sebelum bil perlu dibayar';
+
+  @override
+  String get notificationsDenied =>
+      'Pemberitahuan DuitKu dimatikan. Hidupkannya dalam tetapan Android untuk menerima peringatan.';
+
+  @override
+  String get billRemindersChannel => 'Peringatan bil';
+
+  @override
+  String get billRemindersChannelDescription =>
+      'Peringatan sebelum bil dan pendapatan berulang tiba';
+
+  @override
+  String billReminderBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'dalam $days hari',
+      one: 'esok',
+      zero: 'hari ini',
+    );
+    return 'Perlu dibayar $_temp0. Buka DuitKu untuk tandakan sudah bayar.';
+  }
+
+  @override
+  String incomeReminderBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'dalam $days hari',
+      one: 'esok',
+      zero: 'hari ini',
+    );
+    return 'Dijangka $_temp0.';
+  }
+
+  @override
+  String get billPayTitle => 'Rekod bayaran';
+
+  @override
+  String get billReceiveTitle => 'Rekod pendapatan';
 }

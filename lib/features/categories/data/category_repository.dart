@@ -3,14 +3,15 @@ import 'package:sqflite/sqflite.dart';
 import '../../transactions/domain/category.dart';
 import '../../transactions/domain/transaction_type.dart';
 
-/// Thrown when a category cannot be deleted because transactions use it.
+/// Thrown when a category cannot be deleted because transactions or bills
+/// use it.
 class CategoryInUseException implements Exception {
-  const CategoryInUseException(this.transactionCount);
+  const CategoryInUseException(this.usageCount);
 
-  final int transactionCount;
+  final int usageCount;
 
   @override
-  String toString() => 'CategoryInUseException($transactionCount transactions)';
+  String toString() => 'CategoryInUseException($usageCount records)';
 }
 
 /// Values for creating or editing a category.
@@ -109,13 +110,23 @@ class CategoryRepository {
     return rows.first['n'] as int;
   }
 
-  /// Deletes a custom category that has no transactions. Built-in
+  /// Transactions and bills that use the category.
+  Future<int> usageCount(int id) async {
+    final rows = await _db.rawQuery(
+      'SELECT (SELECT COUNT(*) FROM transactions WHERE category_id = ?) '
+      '+ (SELECT COUNT(*) FROM bills WHERE category_id = ?) AS n',
+      [id, id],
+    );
+    return rows.first['n'] as int;
+  }
+
+  /// Deletes a custom category that no transaction or bill uses. Built-in
   /// categories can only be archived. Its budget, if any, is removed too.
   Future<void> delete(int id) async {
     final category = await byId(id);
     if (category == null) return;
     if (category.isSystem) throw StateError('Built-in categories cannot be deleted');
-    final count = await transactionCount(id);
+    final count = await usageCount(id);
     if (count > 0) throw CategoryInUseException(count);
     await _db.delete('categories', where: 'id = ?', whereArgs: [id]);
   }

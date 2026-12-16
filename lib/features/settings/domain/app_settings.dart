@@ -21,26 +21,41 @@ enum AppLanguage {
 
 @immutable
 class AppSettings {
-  const AppSettings({required this.themeMode, required this.language, required this.onboardingComplete});
+  const AppSettings({
+    required this.themeMode,
+    required this.language,
+    required this.onboardingComplete,
+    this.billReminders = true,
+  });
 
   final ThemeMode themeMode;
   final AppLanguage language;
   final bool onboardingComplete;
 
-  AppSettings copyWith({ThemeMode? themeMode, AppLanguage? language, bool? onboardingComplete}) =>
-      AppSettings(
-        themeMode: themeMode ?? this.themeMode,
-        language: language ?? this.language,
-        onboardingComplete: onboardingComplete ?? this.onboardingComplete,
-      );
+  /// Local notifications before bills are due. On by default; Android still
+  /// asks the user for notification permission.
+  final bool billReminders;
+
+  AppSettings copyWith({
+    ThemeMode? themeMode,
+    AppLanguage? language,
+    bool? onboardingComplete,
+    bool? billReminders,
+  }) => AppSettings(
+    themeMode: themeMode ?? this.themeMode,
+    language: language ?? this.language,
+    onboardingComplete: onboardingComplete ?? this.onboardingComplete,
+    billReminders: billReminders ?? this.billReminders,
+  );
 
   @override
   bool operator ==(Object other) =>
       other is AppSettings &&
       other.themeMode == themeMode &&
       other.language == language &&
-      other.onboardingComplete == onboardingComplete;
+      other.onboardingComplete == onboardingComplete &&
+      other.billReminders == billReminders;
 
   @override
-  int get hashCode => Object.hash(themeMode, language, onboardingComplete);
+  int get hashCode => Object.hash(themeMode, language, onboardingComplete, billReminders);
 }

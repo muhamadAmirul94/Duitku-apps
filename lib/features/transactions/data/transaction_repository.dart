@@ -11,9 +11,11 @@ import '../domain/transaction_type.dart';
 /// All SQL for categories and transactions. Sums are computed by SQLite on
 /// INTEGER sen columns, so totals are exact.
 class TransactionRepository {
+  /// Accepts a database or an open transaction, so other repositories can
+  /// record a transaction as part of a larger atomic write.
   TransactionRepository(this._db);
 
-  final Database _db;
+  final DatabaseExecutor _db;
 
   static const _select = '''
     SELECT t.id, t.type, t.amount_sen, t.note, t.occurred_at,
@@ -41,12 +43,19 @@ class TransactionRepository {
 
   // -------------------------------------------------------------------- writes
 
-  Future<int> insert(TransactionDraft draft) async {
+  /// Records a transaction. [billId] links a payment of a bill; it is set
+  /// only here, so editing the transaction later keeps the link.
+  Future<int> insert(TransactionDraft draft, {int? billId}) async {
     _validate(draft);
     await _checkCategory(draft);
     await _checkWallet(draft);
     final now = DateTime.now().millisecondsSinceEpoch;
-    return _db.insert('transactions', {..._draftColumns(draft), 'created_at': now, 'updated_at': now});
+    return _db.insert('transactions', {
+      ..._draftColumns(draft),
+      'bill_id': ?billId,
+      'created_at': now,
+      'updated_at': now,
+    });
   }
 
   Future<void> update(int id, TransactionDraft draft) async {
@@ -79,6 +88,15 @@ class TransactionRepository {
       '${walletId == null ? '' : 'AND t.wallet_id = ? '}'
       'ORDER BY t.occurred_at DESC, t.id DESC',
       [_ms(AppDates.startOfMonth(month)), _ms(AppDates.endOfMonth(month)), ?walletId],
+    );
+    return rows.map(_fromRow).toList();
+  }
+
+  /// Payments recorded for a bill, newest first.
+  Future<List<MoneyTransaction>> forBill(int billId, {int limit = 12}) async {
+    final rows = await _db.rawQuery(
+      '$_select WHERE t.bill_id = ? ORDER BY t.occurred_at DESC, t.id DESC LIMIT ?',
+      [billId, limit],
     );
     return rows.map(_fromRow).toList();
   }

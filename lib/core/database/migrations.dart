@@ -9,7 +9,7 @@ import 'package:sqflite/sqflite.dart';
 abstract final class Migrations {
   static int get latestVersion => _steps.length;
 
-  static final List<Future<void> Function(Transaction txn)> _steps = [_v1, _v2, _v3];
+  static final List<Future<void> Function(Transaction txn)> _steps = [_v1, _v2, _v3, _v4];
 
   /// Applies every migration after [from] up to and including [to].
   static Future<void> run(Database db, {required int from, required int to}) {
@@ -185,5 +185,36 @@ abstract final class Migrations {
     await txn.execute('CREATE INDEX idx_transfers_occurred_at ON transfers (occurred_at)');
     await txn.execute('CREATE INDEX idx_transfers_from ON transfers (from_wallet_id)');
     await txn.execute('CREATE INDEX idx_transfers_to ON transfers (to_wallet_id)');
+  }
+
+  /// v4 (Phase 4): bills and recurring income.
+  ///
+  /// A bill repeats every `interval_count` weeks, months or years from
+  /// `start_date` (a `yyyymmdd` calendar date, so no time zone is involved).
+  /// `next_index` counts the occurrences already paid or skipped; the next
+  /// due date is computed in Dart. Payments are ordinary transactions linked
+  /// by `transactions.bill_id`, which is cleared if the bill is deleted.
+  static Future<void> _v4(Transaction txn) async {
+    await txn.execute('''
+      CREATE TABLE bills (
+        id             INTEGER PRIMARY KEY AUTOINCREMENT,
+        type           TEXT    NOT NULL CHECK (type IN ('income', 'expense')),
+        name           TEXT    NOT NULL CHECK (length(trim(name)) > 0),
+        amount_sen     INTEGER NOT NULL CHECK (amount_sen > 0),
+        category_id    INTEGER NOT NULL REFERENCES categories (id),
+        wallet_id      INTEGER NOT NULL REFERENCES wallets (id),
+        frequency      TEXT    NOT NULL CHECK (frequency IN ('weekly', 'monthly', 'yearly')),
+        interval_count INTEGER NOT NULL DEFAULT 1 CHECK (interval_count BETWEEN 1 AND 12),
+        start_date     INTEGER NOT NULL CHECK (start_date BETWEEN 19000101 AND 99991231),
+        next_index     INTEGER NOT NULL DEFAULT 0 CHECK (next_index >= 0),
+        remind_days    INTEGER CHECK (remind_days IS NULL OR remind_days BETWEEN 0 AND 30),
+        is_active      INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+        created_at     INTEGER NOT NULL,
+        updated_at     INTEGER NOT NULL
+      )''');
+    await txn.execute(
+      'ALTER TABLE transactions ADD COLUMN bill_id INTEGER REFERENCES bills (id) ON DELETE SET NULL',
+    );
+    await txn.execute('CREATE INDEX idx_transactions_bill ON transactions (bill_id)');
   }
 }

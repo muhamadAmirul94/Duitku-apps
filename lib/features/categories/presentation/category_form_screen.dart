@@ -92,7 +92,7 @@ class _CategoryFormState extends ConsumerState<_CategoryForm> {
       if (pop) context.pop();
       messenger.showMessage(successMessage);
     } on CategoryInUseException catch (e) {
-      messenger.showMessage(AppLocalizations.of(context).categoryInUse(e.transactionCount));
+      messenger.showMessage(AppLocalizations.of(context).categoryInUse(e.usageCount));
     } catch (_) {
       messenger.showMessage(AppLocalizations.of(context).saveFailed);
     } finally {

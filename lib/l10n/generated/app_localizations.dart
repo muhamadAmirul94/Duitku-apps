@@ -1046,7 +1046,7 @@ abstract class AppLocalizations {
   /// No description provided for @categoryInUse.
   ///
   /// In en, this message translates to:
-  /// **'Used by {count, plural, =1{1 transaction} other{{count} transactions}}. Archive it instead.'**
+  /// **'Used by {count, plural, =1{1 transaction or bill} other{{count} transactions or bills}}. Archive it instead.'**
   String categoryInUse(int count);
 
   /// No description provided for @percentUsed.
@@ -1336,6 +1336,474 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a valid amount, e.g. 1500.00'**
   String get openingBalanceInvalid;
+
+  /// No description provided for @billsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills & recurring'**
+  String get billsTitle;
+
+  /// No description provided for @billsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills, subscriptions and regular income'**
+  String get billsSubtitle;
+
+  /// No description provided for @newBill.
+  ///
+  /// In en, this message translates to:
+  /// **'New bill'**
+  String get newBill;
+
+  /// No description provided for @newRecurringIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'New recurring income'**
+  String get newRecurringIncome;
+
+  /// No description provided for @editBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit bill'**
+  String get editBill;
+
+  /// No description provided for @editRecurringIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit recurring income'**
+  String get editRecurringIncome;
+
+  /// No description provided for @billKindBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get billKindBill;
+
+  /// No description provided for @billKindIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get billKindIncome;
+
+  /// No description provided for @billNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get billNameLabel;
+
+  /// No description provided for @billNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. TNB, Unifi, Netflix, Rent'**
+  String get billNameHint;
+
+  /// No description provided for @billNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a name'**
+  String get billNameRequired;
+
+  /// No description provided for @billAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual amount'**
+  String get billAmountLabel;
+
+  /// No description provided for @billAmountHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change it each time you pay.'**
+  String get billAmountHelp;
+
+  /// No description provided for @repeatsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get repeatsLabel;
+
+  /// No description provided for @frequencyWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get frequencyWeekly;
+
+  /// No description provided for @frequencyMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get frequencyMonthly;
+
+  /// No description provided for @frequencyYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get frequencyYearly;
+
+  /// No description provided for @everyWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {count, plural, =1{week} other{{count} weeks}}'**
+  String everyWeeks(int count);
+
+  /// No description provided for @everyMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {count, plural, =1{month} other{{count} months}}'**
+  String everyMonths(int count);
+
+  /// No description provided for @everyYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {count, plural, =1{year} other{{count} years}}'**
+  String everyYears(int count);
+
+  /// No description provided for @intervalLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less often'**
+  String get intervalLess;
+
+  /// No description provided for @intervalMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More often'**
+  String get intervalMore;
+
+  /// No description provided for @firstDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'First due date'**
+  String get firstDateLabel;
+
+  /// No description provided for @nextDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next due date'**
+  String get nextDateLabel;
+
+  /// No description provided for @reminderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get reminderLabel;
+
+  /// No description provided for @reminderNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get reminderNone;
+
+  /// No description provided for @reminderOnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the day'**
+  String get reminderOnDay;
+
+  /// No description provided for @reminderDaysBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day before} other{{days} days before}}'**
+  String reminderDaysBefore(int days);
+
+  /// No description provided for @billActiveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get billActiveLabel;
+
+  /// No description provided for @billActiveHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused items get no reminders.'**
+  String get billActiveHelp;
+
+  /// No description provided for @billSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get billSaved;
+
+  /// No description provided for @billDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get billDeleted;
+
+  /// No description provided for @deleteBillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this item?'**
+  String get deleteBillTitle;
+
+  /// No description provided for @deleteBillBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments already recorded stay in your transactions.'**
+  String get deleteBillBody;
+
+  /// No description provided for @pauseBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pauseBill;
+
+  /// No description provided for @resumeBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resumeBill;
+
+  /// No description provided for @billPausedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get billPausedMessage;
+
+  /// No description provided for @billResumedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Resumed'**
+  String get billResumedMessage;
+
+  /// No description provided for @payAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get payAction;
+
+  /// No description provided for @receiveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive'**
+  String get receiveAction;
+
+  /// No description provided for @markPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as paid'**
+  String get markPaid;
+
+  /// No description provided for @markReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as received'**
+  String get markReceived;
+
+  /// No description provided for @paymentRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment recorded. Next due {date}.'**
+  String paymentRecorded(String date);
+
+  /// No description provided for @incomeRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Income recorded. Next expected {date}.'**
+  String incomeRecorded(String date);
+
+  /// No description provided for @skipOccurrence.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this time'**
+  String get skipOccurrence;
+
+  /// No description provided for @skippedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped. Next due {date}.'**
+  String skippedTo(String date);
+
+  /// No description provided for @dueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get dueToday;
+
+  /// No description provided for @dueTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Due tomorrow'**
+  String get dueTomorrow;
+
+  /// No description provided for @dueInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Due in {days} days'**
+  String dueInDays(int days);
+
+  /// No description provided for @dueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String dueOn(String date);
+
+  /// No description provided for @overdueDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day overdue} other{{days} days overdue}}'**
+  String overdueDays(int days);
+
+  /// No description provided for @expectedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected today'**
+  String get expectedToday;
+
+  /// No description provided for @expectedTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected tomorrow'**
+  String get expectedTomorrow;
+
+  /// No description provided for @expectedInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected in {days} days'**
+  String expectedInDays(int days);
+
+  /// No description provided for @expectedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected {date}'**
+  String expectedOn(String date);
+
+  /// No description provided for @lateDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day late} other{{days} days late}}'**
+  String lateDays(int days);
+
+  /// No description provided for @billsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue & due soon'**
+  String get billsAttention;
+
+  /// No description provided for @billsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get billsLater;
+
+  /// No description provided for @billsPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get billsPaused;
+
+  /// No description provided for @dueThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills still to pay this month'**
+  String get dueThisMonth;
+
+  /// No description provided for @noBillsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No bills yet'**
+  String get noBillsTitle;
+
+  /// No description provided for @noBillsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bills, subscriptions and regular income to see what\'s due and get reminders.'**
+  String get noBillsBody;
+
+  /// No description provided for @addBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bill'**
+  String get addBill;
+
+  /// No description provided for @upcomingBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming bills'**
+  String get upcomingBills;
+
+  /// No description provided for @billsCtaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your bills'**
+  String get billsCtaTitle;
+
+  /// No description provided for @billsCtaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Get reminded before TNB, Unifi or rent is due.'**
+  String get billsCtaBody;
+
+  /// No description provided for @nothingDueSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due in the next 7 days.'**
+  String get nothingDueSoon;
+
+  /// No description provided for @paymentHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment history'**
+  String get paymentHistory;
+
+  /// No description provided for @noPaymentsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments recorded yet.'**
+  String get noPaymentsYet;
+
+  /// No description provided for @billRemindersSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill reminders'**
+  String get billRemindersSetting;
+
+  /// No description provided for @billRemindersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications on this device before bills are due'**
+  String get billRemindersSubtitle;
+
+  /// No description provided for @notificationsDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for DuitKu. Turn them on in Android settings to get reminders.'**
+  String get notificationsDenied;
+
+  /// No description provided for @billRemindersChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill reminders'**
+  String get billRemindersChannel;
+
+  /// No description provided for @billRemindersChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders before bills and recurring income are due'**
+  String get billRemindersChannelDescription;
+
+  /// No description provided for @billReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {days, plural, =0{today} =1{tomorrow} other{in {days} days}}. Open DuitKu to mark it as paid.'**
+  String billReminderBody(int days);
+
+  /// No description provided for @incomeReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected {days, plural, =0{today} =1{tomorrow} other{in {days} days}}.'**
+  String incomeReminderBody(int days);
+
+  /// No description provided for @billPayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment'**
+  String get billPayTitle;
+
+  /// No description provided for @billReceiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record income'**
+  String get billReceiveTitle;
 }
 
 class _AppLocalizationsDelegate

@@ -9,8 +9,8 @@ features, no exposure of financial data.
 |---|---|---|
 | 1 | Foundation | ✅ Approved |
 | 2 | Budgeting & custom categories | ✅ Approved |
-| 3 | Wallets & accounts | ✅ Built, awaiting approval |
-| 4 | Bills & recurring payments | Planned |
+| 3 | Wallets & accounts | ✅ Approved |
+| 4 | Bills & recurring payments | ✅ Built, awaiting approval |
 | 5 | Debt management | Planned |
 | 6 | Savings goals | Planned |
 | 7 | Analytics & reports | Planned |
@@ -45,11 +45,14 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
 - *Delivered in 0.3.0. Credit cards are tracked as a balance (negative when money is owed);
   statement dates, limits and interest belong with debt management in Phase 5.*
 
-## Phase 4 — Bills & recurring payments
+## Phase 4 — Bills & recurring payments ✅
 - Recurring bills and subscriptions (TNB, Air, Unifi, Astro, phone, rent, insurance, streaming).
 - Due-date reminders with local notifications (no server).
 - Mark as paid, which creates the expense transaction; recurring income (salary).
 - Upcoming bills on the dashboard.
+- *Delivered in 0.4.0. Bills are never paid automatically: the user marks each one paid, with
+  the actual amount. Reminders cover each bill's next due date and are re-planned whenever the
+  app opens.*
 
 ## Phase 5 — Debt management
 - Track debts and loans: PTPTN, car loan, personal loan, credit cards, BNPL, money owed to or by

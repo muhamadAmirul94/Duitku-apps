@@ -524,8 +524,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count transactions',
-      one: '1 transaction',
+      other: '$count transactions or bills',
+      one: '1 transaction or bill',
     );
     return 'Used by $_temp0. Archive it instead.';
   }
@@ -688,4 +688,323 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openingBalanceInvalid => 'Enter a valid amount, e.g. 1500.00';
+
+  @override
+  String get billsTitle => 'Bills & recurring';
+
+  @override
+  String get billsSubtitle => 'Bills, subscriptions and regular income';
+
+  @override
+  String get newBill => 'New bill';
+
+  @override
+  String get newRecurringIncome => 'New recurring income';
+
+  @override
+  String get editBill => 'Edit bill';
+
+  @override
+  String get editRecurringIncome => 'Edit recurring income';
+
+  @override
+  String get billKindBill => 'Bill';
+
+  @override
+  String get billKindIncome => 'Income';
+
+  @override
+  String get billNameLabel => 'Name';
+
+  @override
+  String get billNameHint => 'e.g. TNB, Unifi, Netflix, Rent';
+
+  @override
+  String get billNameRequired => 'Please enter a name';
+
+  @override
+  String get billAmountLabel => 'Usual amount';
+
+  @override
+  String get billAmountHelp => 'You can change it each time you pay.';
+
+  @override
+  String get repeatsLabel => 'Repeats';
+
+  @override
+  String get frequencyWeekly => 'Weekly';
+
+  @override
+  String get frequencyMonthly => 'Monthly';
+
+  @override
+  String get frequencyYearly => 'Yearly';
+
+  @override
+  String everyWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks',
+      one: 'week',
+    );
+    return 'Every $_temp0';
+  }
+
+  @override
+  String everyMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: 'month',
+    );
+    return 'Every $_temp0';
+  }
+
+  @override
+  String everyYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: 'year',
+    );
+    return 'Every $_temp0';
+  }
+
+  @override
+  String get intervalLess => 'Less often';
+
+  @override
+  String get intervalMore => 'More often';
+
+  @override
+  String get firstDateLabel => 'First due date';
+
+  @override
+  String get nextDateLabel => 'Next due date';
+
+  @override
+  String get reminderLabel => 'Reminder';
+
+  @override
+  String get reminderNone => 'None';
+
+  @override
+  String get reminderOnDay => 'On the day';
+
+  @override
+  String reminderDaysBefore(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days before',
+      one: '1 day before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get billActiveLabel => 'Active';
+
+  @override
+  String get billActiveHelp => 'Paused items get no reminders.';
+
+  @override
+  String get billSaved => 'Saved';
+
+  @override
+  String get billDeleted => 'Deleted';
+
+  @override
+  String get deleteBillTitle => 'Delete this item?';
+
+  @override
+  String get deleteBillBody =>
+      'Payments already recorded stay in your transactions.';
+
+  @override
+  String get pauseBill => 'Pause';
+
+  @override
+  String get resumeBill => 'Resume';
+
+  @override
+  String get billPausedMessage => 'Paused';
+
+  @override
+  String get billResumedMessage => 'Resumed';
+
+  @override
+  String get payAction => 'Pay';
+
+  @override
+  String get receiveAction => 'Receive';
+
+  @override
+  String get markPaid => 'Mark as paid';
+
+  @override
+  String get markReceived => 'Mark as received';
+
+  @override
+  String paymentRecorded(String date) {
+    return 'Payment recorded. Next due $date.';
+  }
+
+  @override
+  String incomeRecorded(String date) {
+    return 'Income recorded. Next expected $date.';
+  }
+
+  @override
+  String get skipOccurrence => 'Skip this time';
+
+  @override
+  String skippedTo(String date) {
+    return 'Skipped. Next due $date.';
+  }
+
+  @override
+  String get dueToday => 'Due today';
+
+  @override
+  String get dueTomorrow => 'Due tomorrow';
+
+  @override
+  String dueInDays(int days) {
+    return 'Due in $days days';
+  }
+
+  @override
+  String dueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String overdueDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days overdue',
+      one: '1 day overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expectedToday => 'Expected today';
+
+  @override
+  String get expectedTomorrow => 'Expected tomorrow';
+
+  @override
+  String expectedInDays(int days) {
+    return 'Expected in $days days';
+  }
+
+  @override
+  String expectedOn(String date) {
+    return 'Expected $date';
+  }
+
+  @override
+  String lateDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days late',
+      one: '1 day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get billsAttention => 'Overdue & due soon';
+
+  @override
+  String get billsLater => 'Later';
+
+  @override
+  String get billsPaused => 'Paused';
+
+  @override
+  String get dueThisMonth => 'Bills still to pay this month';
+
+  @override
+  String get noBillsTitle => 'No bills yet';
+
+  @override
+  String get noBillsBody =>
+      'Add bills, subscriptions and regular income to see what\'s due and get reminders.';
+
+  @override
+  String get addBill => 'Add bill';
+
+  @override
+  String get upcomingBills => 'Upcoming bills';
+
+  @override
+  String get billsCtaTitle => 'Track your bills';
+
+  @override
+  String get billsCtaBody => 'Get reminded before TNB, Unifi or rent is due.';
+
+  @override
+  String get nothingDueSoon => 'Nothing due in the next 7 days.';
+
+  @override
+  String get paymentHistory => 'Payment history';
+
+  @override
+  String get noPaymentsYet => 'No payments recorded yet.';
+
+  @override
+  String get billRemindersSetting => 'Bill reminders';
+
+  @override
+  String get billRemindersSubtitle =>
+      'Notifications on this device before bills are due';
+
+  @override
+  String get notificationsDenied =>
+      'Notifications are off for DuitKu. Turn them on in Android settings to get reminders.';
+
+  @override
+  String get billRemindersChannel => 'Bill reminders';
+
+  @override
+  String get billRemindersChannelDescription =>
+      'Reminders before bills and recurring income are due';
+
+  @override
+  String billReminderBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'tomorrow',
+      zero: 'today',
+    );
+    return 'Due $_temp0. Open DuitKu to mark it as paid.';
+  }
+
+  @override
+  String incomeReminderBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'tomorrow',
+      zero: 'today',
+    );
+    return 'Expected $_temp0.';
+  }
+
+  @override
+  String get billPayTitle => 'Record payment';
+
+  @override
+  String get billReceiveTitle => 'Record income';
 }

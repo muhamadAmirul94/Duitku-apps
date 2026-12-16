@@ -36,5 +36,7 @@ class SettingsController extends AsyncNotifier<AppSettings> {
 
   Future<void> setLanguage(AppLanguage language) => _update((s) => s.copyWith(language: language));
 
+  Future<void> setBillReminders(bool enabled) => _update((s) => s.copyWith(billReminders: enabled));
+
   Future<void> completeOnboarding() => _update((s) => s.copyWith(onboardingComplete: true));
 }

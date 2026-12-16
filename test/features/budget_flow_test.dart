@@ -39,6 +39,7 @@ void main() {
   testWidgets('creates an overall budget from the Budget tab', (tester) async {
     await start(tester);
     // Dashboard invites the user to set a budget.
+    await scrollTo(tester, find.text('Set a monthly budget'));
     expect(find.text('Set a monthly budget'), findsOneWidget);
 
     await tester.tap(find.text('Budget'));
@@ -79,8 +80,7 @@ void main() {
     await start(tester);
 
     Future<void> addFood(String amount) async {
-      await tester.tap(find.text('Add expense'));
-      await tester.pumpAndSettle();
+      await scrollAndTap(tester, find.text('Add expense'), delta: -200);
       await tester.enterText(find.byKey(const Key('amountField')), amount);
       await tester.tap(find.text('Food & drinks'));
       await tester.tap(find.text('Save'));
@@ -90,6 +90,7 @@ void main() {
     await addFood('85');
     expect(find.text('Food & drinks: 85% of budget used'), findsOneWidget);
     // Dashboard budget card shows the category near its limit.
+    await scrollTo(tester, find.text('Budget this month'));
     expect(find.text('Budget this month'), findsOneWidget);
     expect(find.text('Almost at limit'), findsOneWidget);
 
@@ -130,8 +131,7 @@ void main() {
     await start(tester);
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Categories'));
-    await tester.pumpAndSettle();
+    await scrollAndTap(tester, find.text('Categories'));
     expect(find.text('Food & drinks'), findsOneWidget);
 
     await tester.tap(find.byTooltip('New category'));
@@ -194,8 +194,7 @@ void main() {
     await start(tester);
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Categories'));
-    await tester.pumpAndSettle();
+    await scrollAndTap(tester, find.text('Categories'));
     await tester.dragUntilVisible(find.text('Kopi'), find.byType(ReorderableListView), const Offset(0, -200));
     await tester.tap(find.text('Kopi'));
     await tester.pumpAndSettle();
@@ -205,7 +204,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, 'Delete'));
     await tester.pumpAndSettle();
-    expect(find.text('Used by 1 transaction. Archive it instead.'), findsOneWidget);
+    expect(find.text('Used by 1 transaction or bill. Archive it instead.'), findsOneWidget);
     expect(await db.query('categories', where: 'id = ?', whereArgs: [id]), hasLength(1));
   });
 

@@ -6,6 +6,30 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-16 — Phase 4: Bills & recurring payments
+
+### Added
+- **Bills & recurring** (Settings, and the dashboard): bills, subscriptions and recurring income
+  with a name, usual amount, category, wallet and schedule (weekly, monthly or yearly, every 1 to
+  12 periods). Monthly bills keep their day of the month, falling on the last day of shorter months.
+- Bills grouped as overdue & due soon, later and paused, with the total still to pay this month.
+- **Mark as paid / received** from a sheet with the actual amount, wallet and date. This records an
+  ordinary transaction linked to the bill (so balances, totals and budgets include it) and moves the
+  bill to its next due date. **Skip this time** moves on without a transaction.
+- Payment history on each bill; pause, resume and delete (recorded payments are kept).
+- Dashboard **Upcoming bills** card with Pay buttons, or a prompt to start tracking bills.
+- **Reminders** as local notifications at 9:00 on the due date or 1, 3 or 7 days before, in BM or
+  English, without amounts and hidden on the lock screen. They are re-planned after every change and
+  when the app is opened, and survive a restart. A **Bill reminders** switch in Settings turns them
+  off. Android 13+ asks for notification permission when a reminder is first needed.
+- Schema v4 migration: `bills` table and `transactions.bill_id`, with an upgrade test from v3.
+
+### Changed
+- Categories and wallets used by a bill can no longer be deleted (archive them instead).
+- "Delete all data" also removes bills and cancels their reminders.
+- Android: notification, boot-completed and vibrate permissions, notification receivers, core library
+  desugaring and compile SDK 37 for the notifications plugin. Still no internet permission.
+
 ## [0.3.0] - 2026-12-16 — Phase 3: Wallets & accounts
 
 ### Added

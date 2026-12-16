@@ -42,8 +42,7 @@ void main() {
   Future<void> openWallets(WidgetTester tester) async {
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Wallets'));
-    await tester.pumpAndSettle();
+    await scrollAndTap(tester, find.text('Wallets'));
   }
 
   testWidgets('creates a bank wallet with a starting balance from Settings', (tester) async {

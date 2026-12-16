@@ -12,6 +12,7 @@ class SettingsRepository {
   static const _kThemeMode = 'theme_mode';
   static const _kLanguage = 'language';
   static const _kOnboardingComplete = 'onboarding_complete';
+  static const _kBillReminders = 'bill_reminders';
 
   Future<AppSettings> load({required Locale deviceLocale}) async {
     final rows = await _db.query('settings');
@@ -25,6 +26,7 @@ class SettingsRepository {
           ? AppLanguage.fromCode(map[_kLanguage])
           : AppLanguage.fromDeviceLocale(deviceLocale),
       onboardingComplete: map[_kOnboardingComplete] == 'true',
+      billReminders: map[_kBillReminders] != 'false',
     );
   }
 
@@ -35,6 +37,7 @@ class SettingsRepository {
     put(_kThemeMode, settings.themeMode.name);
     put(_kLanguage, settings.language.code);
     put(_kOnboardingComplete, settings.onboardingComplete.toString());
+    put(_kBillReminders, settings.billReminders.toString());
     await batch.commit(noResult: true);
   }
 }

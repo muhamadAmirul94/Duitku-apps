@@ -6,6 +6,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../../../app/routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../bills/application/reminder_sync.dart';
 import '../../profile/application/profile_controller.dart';
 import '../../profile/presentation/profile_avatar.dart';
 import '../application/data_reset_service.dart';
@@ -91,6 +92,22 @@ class SettingsScreen extends ConsumerWidget {
             child: Column(
               children: [
                 ListTile(
+                  leading: const Icon(Icons.event_repeat_outlined),
+                  title: Text(l10n.billsTitle),
+                  subtitle: Text(l10n.billsSubtitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push(Routes.bills),
+                ),
+                const Divider(),
+                SwitchListTile(
+                  secondary: const Icon(Icons.notifications_active_outlined),
+                  title: Text(l10n.billRemindersSetting),
+                  subtitle: Text(l10n.billRemindersSubtitle),
+                  value: settings?.billReminders ?? true,
+                  onChanged: settings == null ? null : (v) => _setReminders(context, ref, v),
+                ),
+                const Divider(),
+                ListTile(
                   leading: const Icon(Icons.account_balance_wallet_outlined),
                   title: Text(l10n.walletsTitle),
                   subtitle: Text(l10n.walletsSubtitle),
@@ -168,6 +185,19 @@ class SettingsScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _setReminders(BuildContext context, WidgetRef ref, bool enabled) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    await ref.read(settingsControllerProvider.notifier).setBillReminders(enabled);
+    if (!enabled) return;
+    try {
+      final allowed = await ref.read(reminderSchedulerProvider).requestPermission();
+      if (!allowed) messenger.showMessage(l10n.notificationsDenied);
+    } catch (_) {
+      // No notification support on this platform.
+    }
   }
 
   Future<void> _confirmDeleteAll(BuildContext context, WidgetRef ref) async {

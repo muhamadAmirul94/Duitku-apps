@@ -3,7 +3,7 @@ description: "DuitKu - premium personal finance app by Owns Creative Studio."
 publish_to: 'none'
 
 # version: <semver>+<build number>. Increase the build number for every Play Store upload.
-version: 0.3.0+3
+version: 0.4.0+4
 
 environment:
   sdk: ^3.14.3
@@ -21,6 +21,8 @@ dependencies:
   package_info_plus: ^10.2.2
   flutter_localizations:
     sdk: flutter
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.2
 
 dev_dependencies:
   flutter_test:

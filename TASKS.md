@@ -88,7 +88,7 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Switch to Bahasa Melayu and dark mode and look over the Budget tab
 - [ ] Upgrade test: install over the Phase 1 build and confirm existing transactions remain
 
-## Phase 3 — Wallets & accounts (current, 0.3.0)
+## Phase 3 — Wallets & accounts (approved 2026-12-16, 0.3.0)
 
 ### Data
 - [x] Schema v3: `wallets` and `transfers` tables; `transactions.wallet_id` (NOT NULL, foreign key)
@@ -127,9 +127,56 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Reorder wallets; archive one and restore it; try to archive the last active wallet
 - [ ] Switch to Bahasa Melayu and dark mode and look over the wallet screens
 
-## Phase 4 — Bills & recurring payments (awaiting Phase 3 approval)
-- [ ] Recurring bills and subscriptions with due dates, paid from a wallet
-- [ ] Local due-date reminders (no server)
-- [ ] Mark as paid creates the expense; recurring income
-- [ ] Upcoming bills on the dashboard
-- [ ] Tests: schema migration, scheduling, reminders, UI flows
+## Phase 4 — Bills & recurring payments (current, 0.4.0)
+
+### Data
+- [x] Schema v4: `bills` table (weekly / monthly / yearly, every 1–12, yyyymmdd start date, reminder
+  days, paused flag) and `transactions.bill_id` (cleared when a bill is deleted)
+- [x] Migration upgrade test v3 → v4 on a real file database
+- [x] Due dates in pure Dart: monthly bills keep their day and clamp short months (31 Jan → 28 Feb
+  → 31 Mar), 29 Feb yearly bills, weekly across year ends
+- [x] Bill repository: create, edit (schedule restarts only when the date, frequency or interval
+  changes), pause/resume, delete (payments kept), pay (transaction + advance, atomic), skip
+- [x] Payments are ordinary transactions: they count in wallet balances, totals and budgets
+- [x] Categories and wallets used by a bill cannot be deleted
+- [x] "Delete all data" removes bills; their reminders are cancelled
+
+### Reminders
+- [x] Local notifications via flutter_local_notifications: 9:00 on the chosen day (on the day,
+  1, 3 or 7 days before), inexact alarms (no exact-alarm permission), survive reboot
+- [x] Planned in pure Dart (`ReminderPlanner`), re-planned after every change and when the app
+  returns to the foreground; missed reminder days fall back to the next 9:00 before the due date
+- [x] Notification text in BM/EN without amounts; hidden on the lock screen
+- [x] Permission asked on Android 13+ when a reminder is first needed; Settings switch to turn
+  reminders off (cancels them)
+
+### UI
+- [x] Bills & recurring screen (Settings, dashboard): still to pay this month, overdue & due soon
+  with Pay / Receive buttons, later, paused
+- [x] Bill form: bill or income, name, usual amount, repeats + every N, first/next due date,
+  reminder, category, wallet, active switch, payment history, pause/delete menu
+- [x] Pay sheet: amount (editable), wallet, date, mark as paid / received, skip this time
+- [x] Dashboard "Upcoming bills" card, or a "Track your bills" prompt
+- [x] Visual review (light, dark, BM): fixed truncated BM due labels and helper text, income
+  shown in green rather than amber
+
+### Quality
+- [x] 116 automated tests passing (30 new), analyzer clean
+- [x] Release APK builds; manifest adds only POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED and VIBRATE
+  (no INTERNET)
+- [~] Notifications cannot be checked in the cloud container (no emulator); owner checklist below
+
+### Owner device checklist (Phase 4 sign-off)
+- [ ] Upgrade over the Phase 3 build; transactions and wallets are unchanged
+- [ ] Add TNB (monthly) with a reminder; Android asks for notification permission; allow it
+- [ ] Add a bill due tomorrow with "1 day before": a notification arrives at 9:00 (or set the phone
+  clock forward); the lock screen hides the bill name
+- [ ] Pay a bill from the dashboard with a different amount; the transaction, wallet balance,
+  budget and next due date update
+- [ ] Add salary as recurring income and mark it received
+- [ ] Skip an occurrence; pause and resume a bill; delete one and check its payments remain
+- [ ] Turn Bill reminders off in Settings and on again
+- [ ] Restart the phone: reminders still arrive
+- [ ] Look over the Bills screens in Bahasa Melayu and dark mode
+
+## Phase 5 — Debt management (awaiting Phase 4 approval)

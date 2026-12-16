@@ -140,18 +140,19 @@ class WalletRepository {
     });
   }
 
-  /// Number of transactions and transfers that use the wallet.
+  /// Number of transactions, transfers and bills that use the wallet.
   Future<int> usageCount(int id) async {
     final rows = await _db.rawQuery(
       '''
       SELECT (SELECT COUNT(*) FROM transactions WHERE wallet_id = ?)
-           + (SELECT COUNT(*) FROM transfers WHERE from_wallet_id = ? OR to_wallet_id = ?) AS n''',
-      [id, id, id],
+           + (SELECT COUNT(*) FROM transfers WHERE from_wallet_id = ? OR to_wallet_id = ?)
+           + (SELECT COUNT(*) FROM bills WHERE wallet_id = ?) AS n''',
+      [id, id, id, id],
     );
     return rows.first['n'] as int;
   }
 
-  /// Deletes a wallet that has no transactions or transfers. The built-in
+  /// Deletes a wallet that has no transactions, transfers or bills. The built-in
   /// Cash wallet can only be archived.
   Future<void> delete(int id) async {
     final wallet = await byId(id);

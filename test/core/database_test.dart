@@ -23,7 +23,16 @@ void main() {
         .toSet();
     expect(
       tables,
-      containsAll(['settings', 'profile', 'categories', 'transactions', 'budgets', 'wallets', 'transfers']),
+      containsAll([
+        'settings',
+        'profile',
+        'categories',
+        'transactions',
+        'budgets',
+        'wallets',
+        'transfers',
+        'bills',
+      ]),
     );
   });
 
@@ -312,6 +321,97 @@ void main() {
       'updated_at': 0,
     });
     expect(next, greaterThan(b));
+    expect((await latest.rawQuery('PRAGMA foreign_key_check')), isEmpty);
+  });
+
+  group('v4 bills', () {
+    Map<String, Object?> bill({
+      String type = 'expense',
+      String name = 'TNB',
+      int sen = 1000,
+      int category = 8,
+      String frequency = 'monthly',
+      int interval = 1,
+      int start = 20270101,
+      int? remind,
+    }) => {
+      'type': type,
+      'name': name,
+      'amount_sen': sen,
+      'category_id': category,
+      'wallet_id': kCashWalletId,
+      'frequency': frequency,
+      'interval_count': interval,
+      'start_date': start,
+      'remind_days': remind,
+      'created_at': 0,
+      'updated_at': 0,
+    };
+
+    test('constraints', () async {
+      await db.insert('bills', bill());
+      for (final bad in [
+        bill(name: ' '),
+        bill(sen: 0),
+        bill(frequency: 'daily'),
+        bill(interval: 0),
+        bill(interval: 13),
+        bill(start: 270101),
+        bill(remind: 31),
+        bill(category: 999),
+      ]) {
+        expect(() => db.insert('bills', bad), throwsA(isA<DatabaseException>()), reason: '$bad');
+      }
+      final columns = await db.rawQuery('PRAGMA table_info(bills)');
+      expect(columns.firstWhere((c) => c['name'] == 'amount_sen')['type'], 'INTEGER');
+    });
+
+    test('deleting a bill clears the link on its payments', () async {
+      final billId = await db.insert('bills', bill());
+      final txId = await db.insert('transactions', {
+        'type': 'expense',
+        'amount_sen': 1000,
+        'category_id': 8,
+        'wallet_id': kCashWalletId,
+        'bill_id': billId,
+        'occurred_at': 0,
+        'created_at': 0,
+        'updated_at': 0,
+      });
+      await db.delete('bills', where: 'id = ?', whereArgs: [billId]);
+      expect((await db.query('transactions', where: 'id = ?', whereArgs: [txId])).single['bill_id'], isNull);
+    });
+  });
+
+  test('upgrades a v3 database to v4 and keeps transactions', () async {
+    sqfliteFfiInit();
+    final dir = await Directory.systemTemp.createTemp('duitku_migration_v4');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = '${dir.path}/upgrade.db';
+
+    final v3 = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate, version: 3);
+    final food = (await v3.query('categories', where: "system_key = 'food'")).first['id'];
+    final txId = await v3.insert('transactions', {
+      'type': 'expense',
+      'amount_sen': 1250,
+      'category_id': food,
+      'wallet_id': kCashWalletId,
+      'note': 'Nasi lemak',
+      'occurred_at': 5,
+      'created_at': 1,
+      'updated_at': 2,
+    });
+    await v3.close();
+
+    final latest = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate);
+    addTearDown(latest.close);
+    expect(await latest.getVersion(), Migrations.latestVersion);
+    final row = (await latest.query('transactions')).single;
+    expect(row['id'], txId);
+    expect(row['note'], 'Nasi lemak');
+    expect(row['bill_id'], isNull);
+    expect(await latest.query('bills'), isEmpty);
+    expect(await WalletRepository(latest).totalBalance(), -1250);
     expect((await latest.rawQuery('PRAGMA foreign_key_check')), isEmpty);
   });
 }

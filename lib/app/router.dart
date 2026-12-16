@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/bills/presentation/bill_form_screen.dart';
+import '../features/bills/presentation/bills_screen.dart';
 import '../features/budgets/presentation/budget_form_screen.dart';
 import '../features/budgets/presentation/budgets_screen.dart';
 import '../features/categories/presentation/categories_screen.dart';
@@ -99,6 +101,21 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/transfer/:id',
         parentNavigatorKey: _rootKey,
         builder: (_, state) => TransferFormScreen(transferId: int.tryParse(state.pathParameters['id'] ?? '')),
+      ),
+      GoRoute(path: Routes.bills, parentNavigatorKey: _rootKey, builder: (_, _) => const BillsScreen()),
+      GoRoute(
+        path: '/bill/new',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => BillFormScreen(
+          initialType: state.uri.queryParameters['type'] == 'income'
+              ? TransactionType.income
+              : TransactionType.expense,
+        ),
+      ),
+      GoRoute(
+        path: '/bill/:id',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => BillFormScreen(billId: int.tryParse(state.pathParameters['id'] ?? '')),
       ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => HomeShell(navigationShell: shell),

@@ -13,7 +13,8 @@ personal finance app for Android (iOS later) by **Owns Creative Studio**.
   do not add analytics, crash reporters or network calls without an approved phase that covers
   them. Never commit keystores, `key.properties`, `.env` files or API keys.
 - Keep the app working offline. The release build currently has **no INTERNET permission**; adding
-  one (AdMob, Phase 10) is a deliberate, documented decision.
+  one (AdMob, Phase 10) is a deliberate, documented decision. Phase 4 added only local
+  notifications (POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED); nothing leaves the device.
 
 ## Commands
 
@@ -52,7 +53,8 @@ lib/
 ```
 
 Features: `splash`, `onboarding`, `profile`, `shell` (bottom navigation), `dashboard`,
-`transactions`, `categories`, `budgets`, `wallets` (wallets and transfers), `settings`. The `Category` model lives in
+`transactions`, `categories`, `budgets`, `wallets` (wallets and transfers), `bills` (bills,
+recurring income, reminders), `settings`. The `Category` model lives in
 `transactions/domain`; category management (repository, providers, screens) lives in `categories`.
 
 ### State management (Riverpod 3)
@@ -104,6 +106,14 @@ screen decides between onboarding, profile setup and home.
   balance includes archived wallets. Opening balances may be negative (money owed). The built-in
   Cash wallet (`system_key = 'cash'`, id 1 in a fresh database, `kCashWalletId` in tests) can be
   renamed and archived but not deleted; the last active wallet cannot be archived or deleted.
+- **Bills:** due dates are calendar days stored as `yyyymmdd` (`AppDates.dateKey`). A bill's next
+  due date is `Recurrence.occurrence(start_date, frequency, interval, next_index)`, computed in Dart.
+  Paying records a normal transaction with `bill_id` and increments `next_index` in one DB
+  transaction; nothing is ever paid automatically. Payments count everywhere a transaction does.
+- **Reminders:** `ReminderPlanner` (pure Dart) decides what to schedule; `reminderSyncProvider`
+  replaces all scheduled notifications after every data change, on settings changes and on app
+  resume. Tests override `reminderSchedulerProvider` (`pumpApp` uses `FakeReminderScheduler`).
+  Notification text must never include amounts.
 - **Transfers** live in their own table and are never income, expenses or budget spending. Any new
   report or total must keep them out unless it is a per-wallet balance.
 
@@ -130,6 +140,9 @@ including upgrade from the previous version.
 
 ## Android
 
+- `compileSdk` is at least 37 and core library desugaring is on (required by
+  flutter_local_notifications). The notification icon is `res/drawable/ic_stat_duitku.xml`, kept
+  from resource shrinking by `res/raw/keep.xml`.
 - Package ID `com.ownscreative.duitku` (temporary until the first Play upload; it cannot change
   afterwards). Label `DuitKu`. `minSdk` follows Flutter's default (24), `targetSdk` 36.
 - `allowBackup="false"` plus `data_extraction_rules.xml` keep financial data out of Android cloud

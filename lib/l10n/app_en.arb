@@ -226,7 +226,7 @@
       }
     }
   },
-  "categoryInUse": "Used by {count, plural, =1{1 transaction} other{{count} transactions}}. Archive it instead.",
+  "categoryInUse": "Used by {count, plural, =1{1 transaction or bill} other{{count} transactions or bills}}. Archive it instead.",
   "@categoryInUse": {
     "placeholders": {
       "count": {
@@ -295,5 +295,188 @@
       }
     }
   },
-  "openingBalanceInvalid": "Enter a valid amount, e.g. 1500.00"
+  "openingBalanceInvalid": "Enter a valid amount, e.g. 1500.00",
+  "billsTitle": "Bills & recurring",
+  "billsSubtitle": "Bills, subscriptions and regular income",
+  "newBill": "New bill",
+  "newRecurringIncome": "New recurring income",
+  "editBill": "Edit bill",
+  "editRecurringIncome": "Edit recurring income",
+  "billKindBill": "Bill",
+  "billKindIncome": "Income",
+  "billNameLabel": "Name",
+  "billNameHint": "e.g. TNB, Unifi, Netflix, Rent",
+  "billNameRequired": "Please enter a name",
+  "billAmountLabel": "Usual amount",
+  "billAmountHelp": "You can change it each time you pay.",
+  "repeatsLabel": "Repeats",
+  "frequencyWeekly": "Weekly",
+  "frequencyMonthly": "Monthly",
+  "frequencyYearly": "Yearly",
+  "everyWeeks": "Every {count, plural, =1{week} other{{count} weeks}}",
+  "@everyWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "everyMonths": "Every {count, plural, =1{month} other{{count} months}}",
+  "@everyMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "everyYears": "Every {count, plural, =1{year} other{{count} years}}",
+  "@everyYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "intervalLess": "Less often",
+  "intervalMore": "More often",
+  "firstDateLabel": "First due date",
+  "nextDateLabel": "Next due date",
+  "reminderLabel": "Reminder",
+  "reminderNone": "None",
+  "reminderOnDay": "On the day",
+  "reminderDaysBefore": "{days, plural, =1{1 day before} other{{days} days before}}",
+  "@reminderDaysBefore": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "billActiveLabel": "Active",
+  "billActiveHelp": "Paused items get no reminders.",
+  "billSaved": "Saved",
+  "billDeleted": "Deleted",
+  "deleteBillTitle": "Delete this item?",
+  "deleteBillBody": "Payments already recorded stay in your transactions.",
+  "pauseBill": "Pause",
+  "resumeBill": "Resume",
+  "billPausedMessage": "Paused",
+  "billResumedMessage": "Resumed",
+  "payAction": "Pay",
+  "receiveAction": "Receive",
+  "markPaid": "Mark as paid",
+  "markReceived": "Mark as received",
+  "paymentRecorded": "Payment recorded. Next due {date}.",
+  "@paymentRecorded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "incomeRecorded": "Income recorded. Next expected {date}.",
+  "@incomeRecorded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "skipOccurrence": "Skip this time",
+  "skippedTo": "Skipped. Next due {date}.",
+  "@skippedTo": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dueToday": "Due today",
+  "dueTomorrow": "Due tomorrow",
+  "dueInDays": "Due in {days} days",
+  "@dueInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dueOn": "Due {date}",
+  "@dueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "overdueDays": "{days, plural, =1{1 day overdue} other{{days} days overdue}}",
+  "@overdueDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "expectedToday": "Expected today",
+  "expectedTomorrow": "Expected tomorrow",
+  "expectedInDays": "Expected in {days} days",
+  "@expectedInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "expectedOn": "Expected {date}",
+  "@expectedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lateDays": "{days, plural, =1{1 day late} other{{days} days late}}",
+  "@lateDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "billsAttention": "Overdue & due soon",
+  "billsLater": "Later",
+  "billsPaused": "Paused",
+  "dueThisMonth": "Bills still to pay this month",
+  "noBillsTitle": "No bills yet",
+  "noBillsBody": "Add bills, subscriptions and regular income to see what's due and get reminders.",
+  "addBill": "Add bill",
+  "upcomingBills": "Upcoming bills",
+  "billsCtaTitle": "Track your bills",
+  "billsCtaBody": "Get reminded before TNB, Unifi or rent is due.",
+  "nothingDueSoon": "Nothing due in the next 7 days.",
+  "paymentHistory": "Payment history",
+  "noPaymentsYet": "No payments recorded yet.",
+  "billRemindersSetting": "Bill reminders",
+  "billRemindersSubtitle": "Notifications on this device before bills are due",
+  "notificationsDenied": "Notifications are off for DuitKu. Turn them on in Android settings to get reminders.",
+  "billRemindersChannel": "Bill reminders",
+  "billRemindersChannelDescription": "Reminders before bills and recurring income are due",
+  "billReminderBody": "Due {days, plural, =0{today} =1{tomorrow} other{in {days} days}}. Open DuitKu to mark it as paid.",
+  "@billReminderBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "incomeReminderBody": "Expected {days, plural, =0{today} =1{tomorrow} other{in {days} days}}.",
+  "@incomeReminderBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "billPayTitle": "Record payment",
+  "billReceiveTitle": "Record income"
 }

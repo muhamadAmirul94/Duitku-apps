@@ -4,21 +4,22 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../utils/date_utils.dart';
 
-/// Tappable date row used by record forms. Dates in the future cannot be
-/// picked.
+/// Tappable date row used by record forms. Dates in the future can be
+/// picked only with [allowFuture] (for due dates).
 class DateField extends StatelessWidget {
-  const DateField({super.key, required this.value, required this.onChanged});
+  const DateField({super.key, required this.value, required this.onChanged, this.allowFuture = false});
 
   final DateTime value;
   final ValueChanged<DateTime> onChanged;
+  final bool allowFuture;
 
   Future<void> _pick(BuildContext context) async {
     final now = DateTime.now();
     final picked = await showDatePicker(
       context: context,
-      initialDate: value.isAfter(now) ? now : value,
+      initialDate: value.isAfter(now) && !allowFuture ? now : value,
       firstDate: DateTime(2000),
-      lastDate: now,
+      lastDate: allowFuture ? DateTime(now.year + 5, 12, 31) : now,
     );
     if (picked == null || AppDates.isSameDay(picked, value)) return;
     // Keep the real time for today; use midday for other days so the record

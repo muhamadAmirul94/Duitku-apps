@@ -9,7 +9,8 @@ import 'settings_controller.dart';
 final dataResetServiceProvider = Provider<DataResetService>((ref) => DataResetService(ref));
 
 /// Permanently erases the user's data from this device: transactions,
-/// transfers, budgets, custom categories and wallets, profile and settings.
+/// transfers, bills, budgets, custom categories and wallets, profile and
+/// settings. Scheduled bill reminders are cancelled by the next reminder sync.
 /// Built-in categories and the Cash wallet are kept but restored to their
 /// defaults.
 class DataResetService {
@@ -22,6 +23,7 @@ class DataResetService {
     await db.transaction((txn) async {
       await txn.delete('transfers');
       await txn.delete('transactions');
+      await txn.delete('bills');
       await txn.delete('budgets');
       // Keep only the built-in Cash wallet, restored to its defaults.
       await txn.delete('wallets', where: 'system_key IS NULL');
