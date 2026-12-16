@@ -9,6 +9,7 @@ class FinancePalette extends ThemeExtension<FinancePalette> {
   const FinancePalette({
     required this.income,
     required this.expense,
+    required this.warning,
     required this.cardGradient,
     required this.subtleText,
     required this.chartGrid,
@@ -16,6 +17,7 @@ class FinancePalette extends ThemeExtension<FinancePalette> {
 
   final Color income;
   final Color expense;
+  final Color warning;
   final Gradient cardGradient;
   final Color subtleText;
   final Color chartGrid;
@@ -24,12 +26,14 @@ class FinancePalette extends ThemeExtension<FinancePalette> {
   FinancePalette copyWith({
     Color? income,
     Color? expense,
+    Color? warning,
     Gradient? cardGradient,
     Color? subtleText,
     Color? chartGrid,
   }) => FinancePalette(
     income: income ?? this.income,
     expense: expense ?? this.expense,
+    warning: warning ?? this.warning,
     cardGradient: cardGradient ?? this.cardGradient,
     subtleText: subtleText ?? this.subtleText,
     chartGrid: chartGrid ?? this.chartGrid,
@@ -41,6 +45,7 @@ class FinancePalette extends ThemeExtension<FinancePalette> {
     return FinancePalette(
       income: Color.lerp(income, other.income, t)!,
       expense: Color.lerp(expense, other.expense, t)!,
+      warning: Color.lerp(warning, other.warning, t)!,
       cardGradient: Gradient.lerp(cardGradient, other.cardGradient, t)!,
       subtleText: Color.lerp(subtleText, other.subtleText, t)!,
       chartGrid: Color.lerp(chartGrid, other.chartGrid, t)!,
@@ -81,6 +86,7 @@ abstract final class AppTheme {
       palette: const FinancePalette(
         income: AppColors.emerald600,
         expense: AppColors.expenseLight,
+        warning: Color(0xFFD97706),
         cardGradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -118,6 +124,7 @@ abstract final class AppTheme {
       palette: const FinancePalette(
         income: AppColors.emerald400,
         expense: Color(0xFFFB7185),
+        warning: AppColors.warning,
         cardGradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,

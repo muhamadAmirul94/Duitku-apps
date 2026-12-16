@@ -9,6 +9,12 @@ Built with Flutter by **Owns Creative Studio**.
   <img src="docs/screenshots/12_transactions_light.png" width="200" alt="Transactions">
   <img src="docs/screenshots/20_dashboard_bm.png" width="200" alt="Dashboard in Bahasa Melayu">
 </p>
+<p>
+  <img src="docs/screenshots/p2_b_budgets_light.png" width="200" alt="Budgets">
+  <img src="docs/screenshots/p2_b_budgets_dark.png" width="200" alt="Budgets, dark theme">
+  <img src="docs/screenshots/p2_g_budgets_bm.png" width="200" alt="Budgets in Bahasa Melayu">
+  <img src="docs/screenshots/p2_d_categories_light.png" width="200" alt="Category management">
+</p>
 
 | | |
 |---|---|
@@ -17,9 +23,17 @@ Built with Flutter by **Owns Creative Studio**.
 | Currency | MYR (RM), stored as integer sen |
 | Languages | Bahasa Melayu, English |
 | Data | Offline-first SQLite on the device. No account, no server. |
-| Status | Phase 1 (Foundation), version 0.1.0. See [ROADMAP.md](ROADMAP.md) |
+| Status | Phase 2 (Budgeting), version 0.2.0. See [ROADMAP.md](ROADMAP.md) |
 
-## Features (Phase 1)
+## Features
+
+**Phase 2: Budgeting & custom categories**
+- Overall monthly budget and per-category budgets with on-track / almost-at-limit / over levels
+- Optional carry-over of unspent or overspent amounts to the next month
+- Daily spending allowance, budget card on the dashboard, alerts when an expense reaches 80% or more
+- Custom categories (name, colour, icon); rename, reorder, archive and restore categories
+
+**Phase 1: Foundation**
 
 - Branded splash, three-page onboarding with a BM/EN switch
 - Local profile (name and avatar colour); no registration
@@ -125,7 +139,7 @@ debug key otherwise (fine for testing, **not** accepted by Google Play).
 lib/
   app/        app widget, router, routes
   core/       database, money, theme, utils, shared widgets
-  features/   splash, onboarding, profile, shell, dashboard, transactions, settings
+  features/   splash, onboarding, profile, shell, dashboard, transactions, categories, budgets, settings
   l10n/       app_en.arb, app_ms.arb (+ generated code)
 test/         unit, repository and widget tests
 tool/         generate_icons.py (launcher and store icons)
@@ -135,7 +149,7 @@ docs/         screenshots
 ## Documentation
 
 - [ROADMAP.md](ROADMAP.md): the 10-phase plan
-- [TASKS.md](TASKS.md): current tasks and the Phase 1 sign-off checklist
+- [TASKS.md](TASKS.md): current tasks and the sign-off checklist for the current phase
 - [CHANGELOG.md](CHANGELOG.md): release history
 - [CLAUDE.md](CLAUDE.md): architecture and conventions
 

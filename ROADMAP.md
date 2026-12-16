@@ -7,8 +7,8 @@ features, no exposure of financial data.
 
 | Phase | Name | Status |
 |---|---|---|
-| 1 | Foundation | ✅ Built, awaiting approval |
-| 2 | Budgeting & custom categories | Planned |
+| 1 | Foundation | ✅ Approved |
+| 2 | Budgeting & custom categories | ✅ Built, awaiting approval |
 | 3 | Wallets & accounts | Planned |
 | 4 | Bills & recurring payments | Planned |
 | 5 | Debt management | Planned |
@@ -25,13 +25,15 @@ Splash, onboarding, local profile, home dashboard, bottom navigation, SQLite fou
 migrations, income and expense recording (add/edit/delete), settings (theme, language, delete
 data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests.
 
-## Phase 2 — Budgeting & custom categories
+## Phase 2 — Budgeting & custom categories ✅
 - Create, rename, recolour, reorder and archive categories (custom categories are already
   supported by the schema).
 - Monthly budget per category and an overall monthly budget.
 - Budget progress on the dashboard; over-budget and 80% warnings.
 - Budget carry-over option.
 - Schema v2 migration + upgrade tests.
+- *Delivered in 0.2.0. Budget amounts apply to every month from creation; per-month amount
+  history can be added later if needed.*
 
 ## Phase 3 — Wallets & accounts
 - Wallets: cash, bank accounts, e-wallets (Touch 'n Go eWallet, GrabPay, Boost, ShopeePay, etc.,

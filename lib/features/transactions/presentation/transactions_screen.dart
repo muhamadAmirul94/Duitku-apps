@@ -7,6 +7,7 @@ import '../../../app/routes.dart';
 import '../../../core/money/money.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/date_utils.dart';
+import '../../../core/widgets/month_switcher.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../application/transaction_providers.dart';
@@ -33,7 +34,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
       appBar: AppBar(title: Text(l10n.navTransactions)),
       body: Column(
         children: [
-          _MonthSwitcher(
+          MonthSwitcher(
             month: _month,
             canGoNext: !isCurrentMonth,
             onChanged: (m) => setState(() => _month = m),
@@ -53,48 +54,6 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                     )
                   : _TransactionList(items: items),
             ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _MonthSwitcher extends StatelessWidget {
-  const _MonthSwitcher({required this.month, required this.canGoNext, required this.onChanged});
-
-  final MonthKey month;
-  final bool canGoNext;
-  final ValueChanged<MonthKey> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final locale = Localizations.localeOf(context).toString();
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Row(
-        children: [
-          IconButton(
-            tooltip: l10n.previousMonth,
-            onPressed: () => onChanged(AppDates.addMonths(month, -1)),
-            icon: const Icon(Icons.chevron_left_rounded),
-          ),
-          Expanded(
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 200),
-              child: Text(
-                DateFormat.yMMMM(locale).format(AppDates.startOfMonth(month)),
-                key: ValueKey(month),
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-            ),
-          ),
-          IconButton(
-            tooltip: l10n.nextMonth,
-            onPressed: canGoNext ? () => onChanged(AppDates.addMonths(month, 1)) : null,
-            icon: const Icon(Icons.chevron_right_rounded),
           ),
         ],
       ),

@@ -7,6 +7,7 @@ import '../../../app/routes.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../budgets/presentation/widgets/budget_summary_card.dart';
 import '../../profile/application/profile_controller.dart';
 import '../../profile/presentation/profile_avatar.dart';
 import '../../transactions/domain/transaction_type.dart';
@@ -82,6 +83,8 @@ class _DashboardBody extends ConsumerWidget {
             ],
           ),
         ),
+        const SizedBox(height: 16),
+        const _Entrance(index: 2, child: BudgetSummaryCard()),
         const SizedBox(height: 24),
         if (data.isEmpty)
           _Entrance(

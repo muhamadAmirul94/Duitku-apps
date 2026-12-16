@@ -2,7 +2,7 @@
 
 Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 
-## Phase 1 — Foundation (current)
+## Phase 1 — Foundation (approved 2026-12-16)
 
 ### Environment
 - [x] Flutter 3.50.3 (Dart 3.14.3), Android SDK 36, JDK 21 set up in the cloud build environment
@@ -50,9 +50,47 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Delete all data returns to onboarding
 - [ ] Data persists after closing and reopening the app
 
-## Phase 2 — Budgeting & custom categories (awaiting Phase 1 approval)
-- [ ] Schema v2 migration: `budgets` table; category management fields
-- [ ] Category management screen (create, edit, archive, reorder)
-- [ ] Monthly category budgets and overall budget
-- [ ] Budget progress on dashboard, warnings at 80% and 100%
-- [ ] Tests: migration v1→v2, budget calculations, UI flows
+## Phase 2 — Budgeting & custom categories (current, 0.2.0)
+
+### Data
+- [x] Schema v2: `budgets` table (overall + one per category, cascade on category delete)
+- [x] Migration upgrade test v1 → v2 on a real file database
+- [x] Category repository: create, rename/restyle, reset name, reorder, archive/restore, delete unused
+- [x] Budget repository: CRUD, duplicate and income-category guards, monthly statuses
+- [x] Budget maths in pure Dart: levels (80% / over), carry-over, daily allowance — integer sen only
+- [x] "Delete all data" clears budgets and custom categories, restores built-in categories
+
+### UI
+- [x] Budget tab (4th bottom-nav tab) with month navigation, overall ring card, category list
+- [x] Budget form: target, monthly limit, carry-over; edit and delete
+- [x] Dashboard "Budget this month" card / set-a-budget prompt
+- [x] Alert snackbar when an expense takes a budget to 80% or over
+- [x] Settings → Categories: reorder by drag handle, archived section with restore
+- [x] Category form: name, 16 colours, 38 icons, archive / delete menu, use default name
+- [x] Archived category stays selectable on its existing transactions
+- [x] Visual review (light, dark, BM): fixed truncated budget rows and BM category names,
+  replaced spinner-like tab icon, scroll to errors in the budget form
+
+### Quality
+- [x] 61 automated tests passing (33 new), analyzer clean
+- [x] Tests now render with the real font for accurate layouts
+- [x] Release APK builds, still no INTERNET permission
+
+### Owner device checklist (Phase 2 sign-off)
+- [ ] Create an overall budget and two category budgets; Budget tab and dashboard show them
+- [ ] Add expenses until a category passes 80% and then 100%; alerts and colours change
+- [ ] Turn carry-over on, check the "carried over" line next month (or after changing the date)
+- [ ] Edit and delete a budget
+- [ ] Create a custom category, use it on a transaction, rename/recolour it
+- [ ] Reorder categories by dragging; the transaction form follows the new order
+- [ ] Archive a category: it disappears from the form; restore it
+- [ ] Try to delete a custom category that has transactions: you are told to archive it
+- [ ] Switch to Bahasa Melayu and dark mode and look over the Budget tab
+- [ ] Upgrade test: install over the Phase 1 build and confirm existing transactions remain
+
+## Phase 3 — Wallets & accounts (awaiting Phase 2 approval)
+- [ ] Schema v3: `wallets` table; `transactions.wallet_id`; migrate existing data to a default wallet
+- [ ] Wallet management (cash, bank, e-wallet, credit card) with opening balances
+- [ ] Transfers between wallets (excluded from income/expense and budgets)
+- [ ] Per-wallet balances and filters
+- [ ] Tests: migration v2→v3, balances, transfers, UI flows

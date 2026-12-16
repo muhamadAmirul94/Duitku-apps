@@ -322,4 +322,216 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get developer => 'Developer';
+
+  @override
+  String get navBudget => 'Budget';
+
+  @override
+  String get budgetsTitle => 'Budgets';
+
+  @override
+  String get overallBudget => 'Monthly budget';
+
+  @override
+  String get overallBudgetSubtitle => 'All expenses';
+
+  @override
+  String get categoryBudgets => 'Category budgets';
+
+  @override
+  String get addBudget => 'Add budget';
+
+  @override
+  String get newBudget => 'New budget';
+
+  @override
+  String get editBudget => 'Edit budget';
+
+  @override
+  String get budgetFor => 'Budget for';
+
+  @override
+  String get budgetAmountLabel => 'Monthly limit';
+
+  @override
+  String get rolloverTitle => 'Carry over to next month';
+
+  @override
+  String get rolloverBody =>
+      'Money you don\'t spend is added to next month\'s limit. Overspending is taken from it.';
+
+  @override
+  String get budgetsEmptyTitle => 'No budgets yet';
+
+  @override
+  String get budgetsEmptyBody =>
+      'Set a monthly limit for all spending or for a category, and DuitKu will track it for you.';
+
+  @override
+  String get budgetsNoneThisMonth => 'No budgets applied in this month.';
+
+  @override
+  String get budgetSaved => 'Budget saved';
+
+  @override
+  String get budgetDeleted => 'Budget deleted';
+
+  @override
+  String get deleteBudgetTitle => 'Delete this budget?';
+
+  @override
+  String get deleteBudgetBody => 'Your transactions are not affected.';
+
+  @override
+  String get budgetExists => 'A budget for this already exists.';
+
+  @override
+  String get allCategoriesBudgeted =>
+      'Every expense category already has a budget.';
+
+  @override
+  String get statusOnTrack => 'On track';
+
+  @override
+  String get statusWarning => 'Almost at limit';
+
+  @override
+  String get statusOver => 'Over budget';
+
+  @override
+  String get budgetThisMonth => 'Budget this month';
+
+  @override
+  String get dashboardBudgetCta => 'Set a monthly budget';
+
+  @override
+  String get dashboardBudgetCtaBody =>
+      'Stay in control of your spending every month.';
+
+  @override
+  String get archivedLabel => 'Archived';
+
+  @override
+  String get manageCategories => 'Categories';
+
+  @override
+  String get manageCategoriesSubtitle => 'Add, edit, reorder and archive';
+
+  @override
+  String get newCategory => 'New category';
+
+  @override
+  String get editCategory => 'Edit category';
+
+  @override
+  String get categoryNameLabel => 'Name';
+
+  @override
+  String get categoryNameRequired => 'Please enter a name';
+
+  @override
+  String get categoryIconLabel => 'Icon';
+
+  @override
+  String get categoryColorLabel => 'Colour';
+
+  @override
+  String get resetName => 'Use default name';
+
+  @override
+  String get archiveCategory => 'Archive';
+
+  @override
+  String get restoreCategory => 'Restore';
+
+  @override
+  String get categoryArchived => 'Category archived';
+
+  @override
+  String get categoryRestored => 'Category restored';
+
+  @override
+  String get categorySaved => 'Category saved';
+
+  @override
+  String get categoryDeleted => 'Category deleted';
+
+  @override
+  String get deleteCategoryTitle => 'Delete this category?';
+
+  @override
+  String get deleteCategoryBody =>
+      'Its budget, if any, will also be deleted. This cannot be undone.';
+
+  @override
+  String get reorderHint => 'Drag the handle to reorder.';
+
+  @override
+  String get archivedCategoriesHint =>
+      'Hidden when adding transactions. Existing transactions keep them.';
+
+  @override
+  String get reorderHandle => 'Reorder';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent of $limit';
+  }
+
+  @override
+  String budgetLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String budgetOverBy(String amount) {
+    return '$amount over';
+  }
+
+  @override
+  String budgetPerDay(String amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days more days',
+      one: '1 more day',
+    );
+    return 'About $amount a day for $_temp0';
+  }
+
+  @override
+  String budgetCarry(String amount) {
+    return 'Includes $amount carried over';
+  }
+
+  @override
+  String budgetCarryNegative(String amount) {
+    return 'Reduced by $amount overspent last month';
+  }
+
+  @override
+  String budgetWarningAlert(String name, int percent) {
+    return '$name: $percent% of budget used';
+  }
+
+  @override
+  String budgetOverAlert(String name, String amount) {
+    return '$name: over budget by $amount';
+  }
+
+  @override
+  String categoryInUse(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return 'Used by $_temp0. Archive it instead.';
+  }
+
+  @override
+  String percentUsed(int percent) {
+    return '$percent% used';
+  }
 }

@@ -3,17 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/database/database_provider.dart';
 import '../../../core/utils/date_utils.dart';
 import '../data/transaction_repository.dart';
-import '../domain/category.dart';
 import '../domain/money_transaction.dart';
-import '../domain/transaction_type.dart';
 
 final transactionRepositoryProvider = Provider<TransactionRepository>(
   (ref) => TransactionRepository(ref.watch(databaseProvider)),
 );
-
-final categoriesProvider = FutureProvider.autoDispose.family<List<Category>, TransactionType>((ref, type) {
-  return ref.watch(transactionRepositoryProvider).categories(type);
-});
 
 final monthTransactionsProvider = FutureProvider.autoDispose.family<List<MoneyTransaction>, MonthKey>((
   ref,

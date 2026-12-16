@@ -17,7 +17,8 @@ class TransactionRepository {
   static const _select = '''
     SELECT t.id, t.type, t.amount_sen, t.note, t.occurred_at,
            c.id AS c_id, c.type AS c_type, c.system_key AS c_system_key,
-           c.name AS c_name, c.icon AS c_icon, c.color AS c_color
+           c.name AS c_name, c.icon AS c_icon, c.color AS c_color,
+           c.sort_order AS c_sort_order, c.is_archived AS c_is_archived
     FROM transactions t
     JOIN categories c ON c.id = t.category_id''';
 
@@ -182,6 +183,8 @@ class TransactionRepository {
       'name': r['c_name'],
       'icon': r['c_icon'],
       'color': r['c_color'],
+      'sort_order': r['c_sort_order'],
+      'is_archived': r['c_is_archived'],
     }),
   );
 }

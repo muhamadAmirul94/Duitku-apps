@@ -101,5 +101,145 @@
   "deleteAllDataConfirm": "Delete everything",
   "sectionAbout": "About",
   "version": "Version",
-  "developer": "Developer"
+  "developer": "Developer",
+  "navBudget": "Budget",
+  "budgetsTitle": "Budgets",
+  "overallBudget": "Monthly budget",
+  "overallBudgetSubtitle": "All expenses",
+  "categoryBudgets": "Category budgets",
+  "addBudget": "Add budget",
+  "newBudget": "New budget",
+  "editBudget": "Edit budget",
+  "budgetFor": "Budget for",
+  "budgetAmountLabel": "Monthly limit",
+  "rolloverTitle": "Carry over to next month",
+  "rolloverBody": "Money you don't spend is added to next month's limit. Overspending is taken from it.",
+  "budgetsEmptyTitle": "No budgets yet",
+  "budgetsEmptyBody": "Set a monthly limit for all spending or for a category, and DuitKu will track it for you.",
+  "budgetsNoneThisMonth": "No budgets applied in this month.",
+  "budgetSaved": "Budget saved",
+  "budgetDeleted": "Budget deleted",
+  "deleteBudgetTitle": "Delete this budget?",
+  "deleteBudgetBody": "Your transactions are not affected.",
+  "budgetExists": "A budget for this already exists.",
+  "allCategoriesBudgeted": "Every expense category already has a budget.",
+  "statusOnTrack": "On track",
+  "statusWarning": "Almost at limit",
+  "statusOver": "Over budget",
+  "budgetThisMonth": "Budget this month",
+  "dashboardBudgetCta": "Set a monthly budget",
+  "dashboardBudgetCtaBody": "Stay in control of your spending every month.",
+  "archivedLabel": "Archived",
+  "manageCategories": "Categories",
+  "manageCategoriesSubtitle": "Add, edit, reorder and archive",
+  "newCategory": "New category",
+  "editCategory": "Edit category",
+  "categoryNameLabel": "Name",
+  "categoryNameRequired": "Please enter a name",
+  "categoryIconLabel": "Icon",
+  "categoryColorLabel": "Colour",
+  "resetName": "Use default name",
+  "archiveCategory": "Archive",
+  "restoreCategory": "Restore",
+  "categoryArchived": "Category archived",
+  "categoryRestored": "Category restored",
+  "categorySaved": "Category saved",
+  "categoryDeleted": "Category deleted",
+  "deleteCategoryTitle": "Delete this category?",
+  "deleteCategoryBody": "Its budget, if any, will also be deleted. This cannot be undone.",
+  "reorderHint": "Drag the handle to reorder.",
+  "archivedCategoriesHint": "Hidden when adding transactions. Existing transactions keep them.",
+  "reorderHandle": "Reorder",
+  "budgetSpentOf": "{spent} of {limit}",
+  "@budgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetLeft": "{amount} left",
+  "@budgetLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOverBy": "{amount} over",
+  "@budgetOverBy": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetPerDay": "About {amount} a day for {days, plural, =1{1 more day} other{{days} more days}}",
+  "@budgetPerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetCarry": "Includes {amount} carried over",
+  "@budgetCarry": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetCarryNegative": "Reduced by {amount} overspent last month",
+  "@budgetCarryNegative": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetWarningAlert": "{name}: {percent}% of budget used",
+  "@budgetWarningAlert": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetOverAlert": "{name}: over budget by {amount}",
+  "@budgetOverAlert": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryInUse": "Used by {count, plural, =1{1 transaction} other{{count} transactions}}. Archive it instead.",
+  "@categoryInUse": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "percentUsed": "{percent}% used",
+  "@percentUsed": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -18,12 +18,15 @@ abstract final class AppDatabase {
   }
 
   /// Opens the database at [path] (use [inMemoryDatabasePath] in tests).
-  static Future<Database> openAt(String path, {DatabaseFactory? factory}) {
+  ///
+  /// [version] defaults to the latest schema; tests pass an older version to
+  /// exercise upgrades.
+  static Future<Database> openAt(String path, {DatabaseFactory? factory, int? version}) {
     final dbFactory = factory ?? databaseFactory;
     return dbFactory.openDatabase(
       path,
       options: OpenDatabaseOptions(
-        version: Migrations.latestVersion,
+        version: version ?? Migrations.latestVersion,
         onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
         onCreate: (db, version) => Migrations.run(db, from: 0, to: version),
         onUpgrade: (db, from, to) => Migrations.run(db, from: from, to: to),

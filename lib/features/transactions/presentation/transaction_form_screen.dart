@@ -1,14 +1,19 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/money/amount_input_formatter.dart';
 import '../../../core/money/money.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../budgets/application/budget_providers.dart';
+import '../../budgets/domain/budget.dart';
+import '../../budgets/presentation/widgets/budget_summary_card.dart';
+import '../../budgets/presentation/widgets/budget_visuals.dart';
+import '../../categories/application/category_providers.dart';
 import '../application/transaction_providers.dart';
 import '../domain/category.dart';
 import '../domain/money_transaction.dart';
@@ -124,13 +129,31 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
       } else {
         await actions.create(draft);
       }
+      final alert = await _budgetAlert(draft);
       if (!mounted) return;
       context.pop();
-      messenger.showMessage(l10n.transactionSaved);
+      messenger.showMessage(alert ?? l10n.transactionSaved);
     } catch (_) {
       if (!mounted) return;
       setState(() => _saving = false);
       messenger.showMessage(l10n.saveFailed);
+    }
+  }
+
+  /// After saving an expense, a warning if its budgets are at 80% or over.
+  Future<String?> _budgetAlert(TransactionDraft draft) async {
+    if (draft.type != TransactionType.expense) return null;
+    try {
+      final statuses = await ref.read(budgetRepositoryProvider).statuses(AppDates.monthOf(draft.occurredAt));
+      final alert = budgetAlertFor(statuses, draft.categoryId);
+      if (alert == null || !mounted) return null;
+      final l10n = AppLocalizations.of(context);
+      final name = alert.budget.title(l10n);
+      return alert.level == BudgetLevel.over
+          ? l10n.budgetOverAlert(name, Money.format(-alert.remainingSen))
+          : l10n.budgetWarningAlert(name, alert.percentUsed);
+    } catch (_) {
+      return null; // The transaction is saved; the alert is best effort.
     }
   }
 
@@ -237,30 +260,38 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
             categories.when(
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (_, _) => ErrorState(onRetry: () => ref.invalidate(categoriesProvider(_type))),
-              data: (items) => Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: [
-                  for (final c in items)
-                    ChoiceChip(
-                      avatar: Icon(c.icon, size: 18, color: c == _category ? Colors.white : c.color),
-                      label: Text(c.label(l10n)),
-                      selected: c == _category,
-                      showCheckmark: false,
-                      selectedColor: c.color,
-                      labelStyle: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontWeight: FontWeight.w600,
-                        color: c == _category ? Colors.white : theme.colorScheme.onSurface,
+              data: (active) {
+                // Keep an archived category selectable on the transaction that uses it.
+                final items = [
+                  ...active,
+                  if (_category != null && _category!.type == _type && !active.contains(_category))
+                    _category!,
+                ];
+                return Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    for (final c in items)
+                      ChoiceChip(
+                        avatar: Icon(c.icon, size: 18, color: c == _category ? Colors.white : c.color),
+                        label: Text(c.label(l10n)),
+                        selected: c == _category,
+                        showCheckmark: false,
+                        selectedColor: c.color,
+                        labelStyle: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontWeight: FontWeight.w600,
+                          color: c == _category ? Colors.white : theme.colorScheme.onSurface,
+                        ),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        onSelected: (_) => setState(() {
+                          _category = c;
+                          _categoryError = false;
+                        }),
                       ),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                      onSelected: (_) => setState(() {
-                        _category = c;
-                        _categoryError = false;
-                      }),
-                    ),
-                ],
-              ),
+                  ],
+                );
+              },
             ),
             if (_categoryError)
               Padding(
@@ -322,18 +353,5 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
         ),
       ),
     );
-  }
-}
-
-/// Allows only digits with an optional decimal point and at most two
-/// decimal places, up to RM 999,999,999.99.
-class AmountInputFormatter extends TextInputFormatter {
-  static final _pattern = RegExp(r'^\d{0,9}(\.\d{0,2})?$');
-
-  @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
-    final text = newValue.text.replaceAll(',', '.');
-    if (!_pattern.hasMatch(text)) return oldValue;
-    return newValue.copyWith(text: text);
   }
 }

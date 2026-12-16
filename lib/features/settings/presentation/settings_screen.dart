@@ -87,10 +87,23 @@ class SettingsScreen extends ConsumerWidget {
           ),
           _SectionTitle(l10n.sectionGeneral),
           Card(
-            child: ListTile(
-              leading: const Icon(Icons.payments_outlined),
-              title: Text(l10n.currency),
-              subtitle: Text(l10n.currencyValue),
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.category_outlined),
+                  title: Text(l10n.manageCategories),
+                  subtitle: Text(l10n.manageCategoriesSubtitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push(Routes.categories),
+                ),
+                const Divider(),
+                ListTile(
+                  leading: const Icon(Icons.payments_outlined),
+                  title: Text(l10n.currency),
+                  subtitle: Text(l10n.currencyValue),
+                ),
+              ],
             ),
           ),
           _SectionTitle(l10n.sectionPrivacy),

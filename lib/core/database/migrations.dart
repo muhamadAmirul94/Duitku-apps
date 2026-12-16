@@ -9,7 +9,7 @@ import 'package:sqflite/sqflite.dart';
 abstract final class Migrations {
   static int get latestVersion => _steps.length;
 
-  static final List<Future<void> Function(Transaction txn)> _steps = [_v1];
+  static final List<Future<void> Function(Transaction txn)> _steps = [_v1, _v2];
 
   /// Applies every migration after [from] up to and including [to].
   static Future<void> run(Database db, {required int from, required int to}) {
@@ -91,5 +91,24 @@ abstract final class Migrations {
         'sort_order': i,
       });
     }
+  }
+
+  /// v2 (Phase 2): monthly budgets.
+  ///
+  /// `category_id` NULL is the overall budget (all expenses). The unique
+  /// expression index allows one budget per category and one overall budget.
+  /// `start_month` is `year * 100 + month`, the first month the budget applies.
+  static Future<void> _v2(Transaction txn) async {
+    await txn.execute('''
+      CREATE TABLE budgets (
+        id          INTEGER PRIMARY KEY AUTOINCREMENT,
+        category_id INTEGER REFERENCES categories (id) ON DELETE CASCADE,
+        amount_sen  INTEGER NOT NULL CHECK (amount_sen > 0),
+        rollover    INTEGER NOT NULL DEFAULT 0 CHECK (rollover IN (0, 1)),
+        start_month INTEGER NOT NULL CHECK (start_month BETWEEN 190001 AND 999912),
+        created_at  INTEGER NOT NULL,
+        updated_at  INTEGER NOT NULL
+      )''');
+    await txn.execute('CREATE UNIQUE INDEX idx_budgets_target ON budgets (IFNULL(category_id, 0))');
   }
 }

@@ -52,7 +52,8 @@ lib/
 ```
 
 Features: `splash`, `onboarding`, `profile`, `shell` (bottom navigation), `dashboard`,
-`transactions`, `settings`.
+`transactions`, `categories`, `budgets`, `settings`. The `Category` model lives in
+`transactions/domain`; category management (repository, providers, screens) lives in `categories`.
 
 ### State management (Riverpod 3)
 
@@ -66,8 +67,10 @@ Features: `splash`, `onboarding`, `profile`, `shell` (bottom navigation), `dashb
 
 ### Navigation
 
-`go_router` with a `StatefulShellRoute.indexedStack` for the three tabs (Home, Transactions,
-Settings). Full-screen routes (transaction form, profile edit) use the root navigator. The splash
+`go_router` with a `StatefulShellRoute.indexedStack` for the four tabs (Home, Transactions,
+Budget, Settings). Full-screen routes (transaction, budget and category forms, categories list,
+profile edit) use the root navigator. "By id" providers used to load a form are deliberately not
+refreshed on writes, so deleting an item does not flash an error while the form closes. The splash
 screen decides between onboarding, profile setup and home.
 
 ## Conventions
@@ -88,6 +91,14 @@ screen decides between onboarding, profile setup and home.
 - Colours come from `Theme.of(context).colorScheme` or `context.finance` (`FinancePalette`), not
   hard-coded per widget, except brand surfaces (splash, balance card).
 - Snackbars: use `ScaffoldMessenger.of(context).showMessage(...)` so messages replace each other.
+- **Categories:** built-in categories can be renamed (the `name` column overrides the translation;
+  `NULL` restores it), restyled, reordered and archived, but never deleted. Custom categories can be
+  deleted only when no transaction uses them. Icon keys in `categoryIcons` are stored in the
+  database: add new keys, never rename or remove one.
+- **Budgets:** `category_id NULL` is the overall budget. A budget's amount applies to every month
+  from `start_month` (`year * 100 + month`). Status maths (levels, carry-over, daily allowance) is
+  pure Dart in `budgets/domain/budget.dart` and uses integer sen only; the 80% check is
+  `spent * 100 >= limit * 80`, never a division.
 
 ## Database migrations
 
@@ -100,6 +111,11 @@ including upgrade from the previous version.
 
 - `test/helpers/test_app.dart`: `openTestDatabase()` (in-memory SQLite with the real migrations)
   and `pumpApp()` (full app at a 360x780 dp phone size).
+- `test/flutter_test_config.dart` loads the real Plus Jakarta Sans font for every test, so text has
+  phone-accurate widths. Do not remove it: the default test font is far wider and hides or
+  invents layout problems.
+- Migration upgrades are tested against a temporary file database opened with
+  `AppDatabase.openAt(path, version: n)` and then reopened at the latest version.
 - Every feature needs repository tests (SQL correctness, edge cases, month/day boundaries) and a
   widget test for its main user flow. Assert on the database, not just the UI.
 - Widgets in a lazy `ListView` may be off-screen: scroll with `dragUntilVisible` or use

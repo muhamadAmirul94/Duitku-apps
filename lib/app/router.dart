@@ -2,6 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/budgets/presentation/budget_form_screen.dart';
+import '../features/budgets/presentation/budgets_screen.dart';
+import '../features/categories/presentation/categories_screen.dart';
+import '../features/categories/presentation/category_form_screen.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/profile/presentation/profile_form_screen.dart';
@@ -43,6 +47,35 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) =>
             TransactionFormScreen(transactionId: int.tryParse(state.pathParameters['id'] ?? '')),
       ),
+      GoRoute(
+        path: Routes.newBudget,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const BudgetFormScreen(),
+      ),
+      GoRoute(
+        path: '/budget/:id',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => BudgetFormScreen(budgetId: int.tryParse(state.pathParameters['id'] ?? '')),
+      ),
+      GoRoute(
+        path: Routes.categories,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const CategoriesScreen(),
+      ),
+      GoRoute(
+        path: '/category/new',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => CategoryFormScreen(
+          type: state.uri.queryParameters['type'] == 'income'
+              ? TransactionType.income
+              : TransactionType.expense,
+        ),
+      ),
+      GoRoute(
+        path: '/category/:id',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => CategoryFormScreen(categoryId: int.tryParse(state.pathParameters['id'] ?? '')),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => HomeShell(navigationShell: shell),
         branches: [
@@ -51,6 +84,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [GoRoute(path: Routes.transactions, builder: (_, _) => const TransactionsScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.budgets, builder: (_, _) => const BudgetsScreen())],
           ),
           StatefulShellBranch(
             routes: [GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen())],

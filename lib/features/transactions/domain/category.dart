@@ -11,7 +11,11 @@ class Category {
     required this.customName,
     required this.iconKey,
     required this.color,
+    this.sortOrder = 0,
+    this.isArchived = false,
   });
+
+  static const int maxNameLength = 30;
 
   final int id;
   final TransactionType type;
@@ -23,6 +27,13 @@ class Category {
   final String? customName;
   final String iconKey;
   final Color color;
+  final int sortOrder;
+  final bool isArchived;
+
+  bool get isSystem => systemKey != null;
+
+  /// True when a built-in category has been given a custom name.
+  bool get isRenamed => isSystem && customName != null;
 
   factory Category.fromRow(Map<String, Object?> row) => Category(
     id: row['id'] as int,
@@ -31,6 +42,8 @@ class Category {
     customName: row['name'] as String?,
     iconKey: row['icon'] as String,
     color: Color(row['color'] as int),
+    sortOrder: (row['sort_order'] as int?) ?? 0,
+    isArchived: (row['is_archived'] as int?) == 1,
   );
 
   @override

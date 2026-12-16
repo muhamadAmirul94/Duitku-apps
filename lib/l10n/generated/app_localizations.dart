@@ -706,6 +706,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Developer'**
   String get developer;
+
+  /// No description provided for @navBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get navBudget;
+
+  /// No description provided for @budgetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get budgetsTitle;
+
+  /// No description provided for @overallBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly budget'**
+  String get overallBudget;
+
+  /// No description provided for @overallBudgetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All expenses'**
+  String get overallBudgetSubtitle;
+
+  /// No description provided for @categoryBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Category budgets'**
+  String get categoryBudgets;
+
+  /// No description provided for @addBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add budget'**
+  String get addBudget;
+
+  /// No description provided for @newBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'New budget'**
+  String get newBudget;
+
+  /// No description provided for @editBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit budget'**
+  String get editBudget;
+
+  /// No description provided for @budgetFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget for'**
+  String get budgetFor;
+
+  /// No description provided for @budgetAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly limit'**
+  String get budgetAmountLabel;
+
+  /// No description provided for @rolloverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry over to next month'**
+  String get rolloverTitle;
+
+  /// No description provided for @rolloverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you don\'t spend is added to next month\'s limit. Overspending is taken from it.'**
+  String get rolloverBody;
+
+  /// No description provided for @budgetsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No budgets yet'**
+  String get budgetsEmptyTitle;
+
+  /// No description provided for @budgetsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a monthly limit for all spending or for a category, and DuitKu will track it for you.'**
+  String get budgetsEmptyBody;
+
+  /// No description provided for @budgetsNoneThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No budgets applied in this month.'**
+  String get budgetsNoneThisMonth;
+
+  /// No description provided for @budgetSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget saved'**
+  String get budgetSaved;
+
+  /// No description provided for @budgetDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget deleted'**
+  String get budgetDeleted;
+
+  /// No description provided for @deleteBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this budget?'**
+  String get deleteBudgetTitle;
+
+  /// No description provided for @deleteBudgetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your transactions are not affected.'**
+  String get deleteBudgetBody;
+
+  /// No description provided for @budgetExists.
+  ///
+  /// In en, this message translates to:
+  /// **'A budget for this already exists.'**
+  String get budgetExists;
+
+  /// No description provided for @allCategoriesBudgeted.
+  ///
+  /// In en, this message translates to:
+  /// **'Every expense category already has a budget.'**
+  String get allCategoriesBudgeted;
+
+  /// No description provided for @statusOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'On track'**
+  String get statusOnTrack;
+
+  /// No description provided for @statusWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost at limit'**
+  String get statusWarning;
+
+  /// No description provided for @statusOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over budget'**
+  String get statusOver;
+
+  /// No description provided for @budgetThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget this month'**
+  String get budgetThisMonth;
+
+  /// No description provided for @dashboardBudgetCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a monthly budget'**
+  String get dashboardBudgetCta;
+
+  /// No description provided for @dashboardBudgetCtaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay in control of your spending every month.'**
+  String get dashboardBudgetCtaBody;
+
+  /// No description provided for @archivedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get archivedLabel;
+
+  /// No description provided for @manageCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get manageCategories;
+
+  /// No description provided for @manageCategoriesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add, edit, reorder and archive'**
+  String get manageCategoriesSubtitle;
+
+  /// No description provided for @newCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'New category'**
+  String get newCategory;
+
+  /// No description provided for @editCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit category'**
+  String get editCategory;
+
+  /// No description provided for @categoryNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get categoryNameLabel;
+
+  /// No description provided for @categoryNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a name'**
+  String get categoryNameRequired;
+
+  /// No description provided for @categoryIconLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get categoryIconLabel;
+
+  /// No description provided for @categoryColorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get categoryColorLabel;
+
+  /// No description provided for @resetName.
+  ///
+  /// In en, this message translates to:
+  /// **'Use default name'**
+  String get resetName;
+
+  /// No description provided for @archiveCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get archiveCategory;
+
+  /// No description provided for @restoreCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreCategory;
+
+  /// No description provided for @categoryArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Category archived'**
+  String get categoryArchived;
+
+  /// No description provided for @categoryRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Category restored'**
+  String get categoryRestored;
+
+  /// No description provided for @categorySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Category saved'**
+  String get categorySaved;
+
+  /// No description provided for @categoryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Category deleted'**
+  String get categoryDeleted;
+
+  /// No description provided for @deleteCategoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this category?'**
+  String get deleteCategoryTitle;
+
+  /// No description provided for @deleteCategoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its budget, if any, will also be deleted. This cannot be undone.'**
+  String get deleteCategoryBody;
+
+  /// No description provided for @reorderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the handle to reorder.'**
+  String get reorderHint;
+
+  /// No description provided for @archivedCategoriesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden when adding transactions. Existing transactions keep them.'**
+  String get archivedCategoriesHint;
+
+  /// No description provided for @reorderHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder'**
+  String get reorderHandle;
+
+  /// No description provided for @budgetSpentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {limit}'**
+  String budgetSpentOf(String spent, String limit);
+
+  /// No description provided for @budgetLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String budgetLeft(String amount);
+
+  /// No description provided for @budgetOverBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over'**
+  String budgetOverBy(String amount);
+
+  /// No description provided for @budgetPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} a day for {days, plural, =1{1 more day} other{{days} more days}}'**
+  String budgetPerDay(String amount, int days);
+
+  /// No description provided for @budgetCarry.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes {amount} carried over'**
+  String budgetCarry(String amount);
+
+  /// No description provided for @budgetCarryNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduced by {amount} overspent last month'**
+  String budgetCarryNegative(String amount);
+
+  /// No description provided for @budgetWarningAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {percent}% of budget used'**
+  String budgetWarningAlert(String name, int percent);
+
+  /// No description provided for @budgetOverAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: over budget by {amount}'**
+  String budgetOverAlert(String name, String amount);
+
+  /// No description provided for @categoryInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Used by {count, plural, =1{1 transaction} other{{count} transactions}}. Archive it instead.'**
+  String categoryInUse(int count);
+
+  /// No description provided for @percentUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% used'**
+  String percentUsed(int percent);
 }
 
 class _AppLocalizationsDelegate

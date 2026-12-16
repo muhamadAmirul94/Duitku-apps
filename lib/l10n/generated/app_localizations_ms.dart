@@ -322,4 +322,203 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get developer => 'Pembangun';
+
+  @override
+  String get navBudget => 'Bajet';
+
+  @override
+  String get budgetsTitle => 'Bajet';
+
+  @override
+  String get overallBudget => 'Bajet bulanan';
+
+  @override
+  String get overallBudgetSubtitle => 'Semua perbelanjaan';
+
+  @override
+  String get categoryBudgets => 'Bajet kategori';
+
+  @override
+  String get addBudget => 'Tambah bajet';
+
+  @override
+  String get newBudget => 'Bajet baharu';
+
+  @override
+  String get editBudget => 'Sunting bajet';
+
+  @override
+  String get budgetFor => 'Bajet untuk';
+
+  @override
+  String get budgetAmountLabel => 'Had bulanan';
+
+  @override
+  String get rolloverTitle => 'Bawa baki ke bulan depan';
+
+  @override
+  String get rolloverBody =>
+      'Wang yang tidak dibelanjakan ditambah ke had bulan depan. Lebihan belanja ditolak daripadanya.';
+
+  @override
+  String get budgetsEmptyTitle => 'Belum ada bajet';
+
+  @override
+  String get budgetsEmptyBody =>
+      'Tetapkan had bulanan untuk semua perbelanjaan atau satu kategori, dan DuitKu akan menjejakinya untuk anda.';
+
+  @override
+  String get budgetsNoneThisMonth => 'Tiada bajet digunakan pada bulan ini.';
+
+  @override
+  String get budgetSaved => 'Bajet disimpan';
+
+  @override
+  String get budgetDeleted => 'Bajet dipadam';
+
+  @override
+  String get deleteBudgetTitle => 'Padam bajet ini?';
+
+  @override
+  String get deleteBudgetBody => 'Transaksi anda tidak terjejas.';
+
+  @override
+  String get budgetExists => 'Bajet untuk ini sudah wujud.';
+
+  @override
+  String get allCategoriesBudgeted =>
+      'Semua kategori perbelanjaan sudah mempunyai bajet.';
+
+  @override
+  String get statusOnTrack => 'Terkawal';
+
+  @override
+  String get statusWarning => 'Hampir mencapai had';
+
+  @override
+  String get statusOver => 'Melebihi bajet';
+
+  @override
+  String get budgetThisMonth => 'Bajet bulan ini';
+
+  @override
+  String get dashboardBudgetCta => 'Tetapkan bajet bulanan';
+
+  @override
+  String get dashboardBudgetCtaBody => 'Kawal perbelanjaan anda setiap bulan.';
+
+  @override
+  String get archivedLabel => 'Diarkibkan';
+
+  @override
+  String get manageCategories => 'Kategori';
+
+  @override
+  String get manageCategoriesSubtitle => 'Tambah, sunting, susun dan arkib';
+
+  @override
+  String get newCategory => 'Kategori baharu';
+
+  @override
+  String get editCategory => 'Sunting kategori';
+
+  @override
+  String get categoryNameLabel => 'Nama';
+
+  @override
+  String get categoryNameRequired => 'Sila masukkan nama';
+
+  @override
+  String get categoryIconLabel => 'Ikon';
+
+  @override
+  String get categoryColorLabel => 'Warna';
+
+  @override
+  String get resetName => 'Guna nama asal';
+
+  @override
+  String get archiveCategory => 'Arkibkan';
+
+  @override
+  String get restoreCategory => 'Pulihkan';
+
+  @override
+  String get categoryArchived => 'Kategori diarkibkan';
+
+  @override
+  String get categoryRestored => 'Kategori dipulihkan';
+
+  @override
+  String get categorySaved => 'Kategori disimpan';
+
+  @override
+  String get categoryDeleted => 'Kategori dipadam';
+
+  @override
+  String get deleteCategoryTitle => 'Padam kategori ini?';
+
+  @override
+  String get deleteCategoryBody =>
+      'Bajetnya, jika ada, juga akan dipadam. Tindakan ini tidak boleh dibatalkan.';
+
+  @override
+  String get reorderHint => 'Seret pemegang untuk menyusun semula.';
+
+  @override
+  String get archivedCategoriesHint =>
+      'Disembunyikan semasa menambah transaksi. Transaksi sedia ada kekal.';
+
+  @override
+  String get reorderHandle => 'Susun semula';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent daripada $limit';
+  }
+
+  @override
+  String budgetLeft(String amount) {
+    return 'Baki $amount';
+  }
+
+  @override
+  String budgetOverBy(String amount) {
+    return 'Lebih $amount';
+  }
+
+  @override
+  String budgetPerDay(String amount, int days) {
+    return 'Kira-kira $amount sehari untuk $days hari lagi';
+  }
+
+  @override
+  String budgetCarry(String amount) {
+    return 'Termasuk $amount dibawa dari bulan lepas';
+  }
+
+  @override
+  String budgetCarryNegative(String amount) {
+    return 'Dikurangkan $amount kerana lebih belanja bulan lepas';
+  }
+
+  @override
+  String budgetWarningAlert(String name, int percent) {
+    return '$name: $percent% bajet telah digunakan';
+  }
+
+  @override
+  String budgetOverAlert(String name, String amount) {
+    return '$name: melebihi bajet sebanyak $amount';
+  }
+
+  @override
+  String categoryInUse(int count) {
+    return 'Digunakan oleh $count transaksi. Sila arkibkan sahaja.';
+  }
+
+  @override
+  String percentUsed(int percent) {
+    return '$percent% digunakan';
+  }
 }
