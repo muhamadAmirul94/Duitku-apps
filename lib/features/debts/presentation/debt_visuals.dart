@@ -1,7 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/money/money.dart';
+import '../../../core/money/rate.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../domain/debt.dart';
@@ -50,11 +50,7 @@ extension DebtPlanVisuals on DebtPlan {
 }
 
 /// A rate in basis points as a percentage, e.g. 350 -> "3.5%".
-String formatRate(int bp) {
-  var text = Money.toInputText(bp);
-  if (text.contains('.')) text = text.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
-  return '$text%';
-}
+String formatRate(int bp) => Rate.format(bp);
 
 extension DebtVisuals on Debt {
   String interestLabel(AppLocalizations l10n) {

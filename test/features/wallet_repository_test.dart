@@ -8,6 +8,11 @@ import 'package:mybudgetly/features/wallets/data/transfer_repository.dart';
 import 'package:mybudgetly/features/wallets/data/wallet_repository.dart';
 import 'package:mybudgetly/features/wallets/domain/transfer.dart';
 import 'package:mybudgetly/features/wallets/domain/wallet.dart';
+
+import 'dart:math';
+
+import 'package:mybudgetly/features/reports/domain/report.dart';
+import 'package:mybudgetly/features/transactions/domain/transaction_query.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -243,5 +248,69 @@ void main() {
   test('opening balances are limited to the money range', () async {
     expect(() => bank(opening: 100000000000), throwsArgumentError);
     expect(await bank(opening: -99999999999), isPositive);
+  });
+
+  test('pre-launch audit: balances, monthly totals and reports agree to the sen', () async {
+    final rng = Random(20261216);
+    final card = await wallets.create(
+      const WalletDraft(
+        kind: WalletKind.creditCard,
+        name: 'Card',
+        colorValue: 0xFF000000,
+        openingBalanceSen: -123456,
+      ),
+    );
+    final ids = [kCashWalletId, await bank(opening: 987654), card];
+    final opening = {kCashWalletId: 0, ids[1]: 987654, card: -123456};
+    final expected = Map.of(opening);
+    final income = <int, int>{}; // month -> sen
+    final expense = <int, int>{};
+    for (var i = 0; i < 400; i++) {
+      final month = 1 + rng.nextInt(3);
+      final at = DateTime(2026, month, 1 + rng.nextInt(28), rng.nextInt(24), rng.nextInt(60));
+      final sen = 1 + rng.nextInt(5000000);
+      final wallet = ids[rng.nextInt(ids.length)];
+      switch (rng.nextInt(3)) {
+        case 0:
+          await record(salary, sen, wallet, at);
+          expected[wallet] = expected[wallet]! + sen;
+          income[month] = (income[month] ?? 0) + sen;
+        case 1:
+          await record(food, sen, wallet, at);
+          expected[wallet] = expected[wallet]! - sen;
+          expense[month] = (expense[month] ?? 0) + sen;
+        default:
+          final to = ids[(ids.indexOf(wallet) + 1 + rng.nextInt(ids.length - 1)) % ids.length];
+          await move(wallet, to, sen, at);
+          expected[wallet] = expected[wallet]! - sen;
+          expected[to] = expected[to]! + sen;
+      }
+    }
+
+    // Every wallet, and the total: opening + income - expenses + transfers in - out.
+    expect(await balanceMap(), expected);
+    final total = expected.values.reduce((a, b) => a + b);
+    expect(await wallets.totalBalance(), total);
+    final allIncome = income.values.reduce((a, b) => a + b);
+    final allExpense = expense.values.reduce((a, b) => a + b);
+    // Transfers move money between wallets and never change the total.
+    expect(total, opening.values.reduce((a, b) => a + b) + allIncome - allExpense);
+
+    for (var month = 1; month <= 3; month++) {
+      final key = (year: 2026, month: month);
+      final totals = await transactions.monthTotals(key);
+      expect(totals.incomeSen, income[month] ?? 0, reason: 'income $month');
+      expect(totals.expenseSen, expense[month] ?? 0, reason: 'expense $month');
+      final byCategory = await transactions.categoryTotals(key, TransactionType.expense);
+      expect(byCategory.fold<int>(0, (a, c) => a + c.totalSen), expense[month] ?? 0);
+      final range = DateRange(DateTime(2026, month), DateTime(2026, month + 1));
+      final report = Report(
+        range: range,
+        transactions: await transactions.search(TransactionQuery(start: range.start, end: range.end)),
+        today: DateTime(2026, 4, 1),
+      );
+      expect(report.incomeSen, income[month] ?? 0, reason: 'report income $month');
+      expect(report.expenseSen, expense[month] ?? 0, reason: 'report expense $month');
+    }
   });
 }

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/routes.dart';
 import '../../../core/money/amount_input_formatter.dart';
 import '../../../core/money/money.dart';
+import '../../../core/money/rate.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../../core/widgets/state_views.dart';
@@ -76,7 +77,7 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
   late final TextEditingController _rate = TextEditingController(
     text: widget.existing == null || widget.existing!.rateBp == 0
         ? ''
-        : Money.toInputText(widget.existing!.rateBp),
+        : Rate.toInputText(widget.existing!.rateBp),
   );
   late final TextEditingController _payment = TextEditingController(
     text: widget.existing?.paymentSen == null ? '' : Money.toInputText(widget.existing!.paymentSen!),
@@ -157,7 +158,7 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
   ({int instalment, int interest, int total, int left})? get _instalmentPreview {
     final principal = _sen(_principal);
     final term = int.tryParse(_term.text);
-    final rate = _rate.text.trim().isEmpty ? 0 : _sen(_rate);
+    final rate = _rate.text.trim().isEmpty ? 0 : Rate.parseBp(_rate.text);
     final paid = int.tryParse(_paid.text) ?? 0;
     if (principal == null || principal <= 0 || term == null || term < 1 || term > Debt.maxTermMonths) {
       return null;
@@ -191,7 +192,7 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
       categoryId: category.id,
       walletId: wallet.id,
       balanceSen: _sen(_balance),
-      rateBp: _rate.text.trim().isEmpty ? 0 : _sen(_rate)!,
+      rateBp: _rate.text.trim().isEmpty ? 0 : Rate.parseBp(_rate.text)!,
       principalSen: _sen(_principal),
       termMonths: int.tryParse(_term.text),
       paidInstalments: int.tryParse(_paid.text) ?? 0,
@@ -234,7 +235,7 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
 
   String? _validRate(String? v, AppLocalizations l10n) {
     if (v == null || v.trim().isEmpty) return null;
-    final bp = Money.parseToSen(v);
+    final bp = Rate.parseBp(v);
     return (bp == null || bp > Debt.maxRateBp) ? l10n.rateInvalid : null;
   }
 
@@ -293,7 +294,7 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
         key: const Key('debtRateField'),
         controller: _rate,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        inputFormatters: [AmountInputFormatter()],
+        inputFormatters: [RateInputFormatter()],
         decoration: InputDecoration(
           labelText: labelText,
           helperText: helper,

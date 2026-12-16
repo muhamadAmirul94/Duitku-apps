@@ -1,3 +1,5 @@
+import 'package:mybudgetly/core/money/currency.dart';
+import 'package:mybudgetly/core/money/money.dart';
 import 'package:mybudgetly/features/debts/data/debt_repository.dart';
 import 'package:mybudgetly/features/debts/domain/debt.dart';
 import 'package:mybudgetly/features/debts/domain/payoff.dart';
@@ -25,7 +27,10 @@ void main() {
       'updated_at': 0,
     });
   });
-  tearDown(() => db.close());
+  tearDown(() {
+    Money.currency = Currency.myr;
+    return db.close();
+  });
 
   Future<int> categoryId(String key) async =>
       (await db.query('categories', where: 'system_key = ?', whereArgs: [key])).first['id']! as int;
@@ -112,6 +117,25 @@ void main() {
     expect(tester.widget<Text>(find.byKey(const Key('debtOutstanding'))).data, 'RM 29,236.16');
     expect((await statusOf(debt.debt.id)).outstandingSen, 2923616);
     expect(await cashBalance(), -51292);
+  });
+
+  testWidgets('interest rates keep their decimals in a currency without them', (tester) async {
+    await db.insert('settings', {'key': 'currency', 'value': 'JPY'});
+    final id = await addDebt(name: 'Car', plan: DebtPlan.reducing, sen: 100000000, rateBp: 350);
+    await start(tester);
+    await openDebts(tester);
+    await tester.tap(find.text('Car'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('3.5%'), findsWidgets);
+    await tester.tap(find.byTooltip('Edit debt'));
+    await tester.pumpAndSettle();
+    await scrollTo(tester, find.byKey(const Key('debtRateField')));
+    expect(tester.widget<TextFormField>(find.byKey(const Key('debtRateField'))).controller!.text, '3.5');
+    await tester.enterText(find.byKey(const Key('debtRateField')), '4.25');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect((await statusOf(id)).debt.rateBp, 425);
   });
 
   testWidgets('money lent: records the loan, a repayment and settles it', (tester) async {

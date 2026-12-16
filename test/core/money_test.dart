@@ -1,5 +1,6 @@
 import 'package:mybudgetly/core/money/currency.dart';
 import 'package:mybudgetly/core/money/money.dart';
+import 'package:mybudgetly/core/money/rate.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -118,6 +119,94 @@ void main() {
       Money.currency = Currency.fromCode('EUR');
       expect(Money.maxSen, 99999999999);
       expect(Money.roundUpToUnit(1501), 1501);
+    });
+  });
+
+  group('every currency (pre-launch audit)', () {
+    tearDown(() => Money.currency = Currency.myr);
+
+    test('input text and parsing round-trip for typical and extreme amounts', () {
+      for (final c in Currency.all) {
+        Money.currency = c;
+        final unit = Money.unitSen;
+        for (final sen in [0, unit, 5 * unit, 1234 * unit, 123456 * unit, c.maxSen]) {
+          final v = sen ~/ unit * unit;
+          expect(Money.parseToSen(Money.toInputText(v)), v, reason: '${c.code} $v');
+        }
+        expect(Money.parseToSen(Money.toInputText(c.maxSen)), c.maxSen, reason: c.code);
+        // One more digit than allowed is refused, never wrapped.
+        expect(Money.parseToSen('1${'0' * c.maxWholeDigits}'), isNull, reason: c.code);
+        if (c.hasDecimals) {
+          expect(Money.parseToSen('0.01'), 1, reason: c.code);
+        } else {
+          expect(Money.parseToSen('0.01'), isNull, reason: c.code);
+          expect(Money.maxSen % 100, 0, reason: c.code);
+        }
+      }
+    });
+
+    test('format shows exactly what was stored, with the symbol, for both signs', () {
+      for (final c in Currency.all) {
+        Money.currency = c;
+        final sen = c.hasDecimals ? 123456789 : 123456700;
+        final text = Money.format(sen);
+        expect(text, contains(c.symbol), reason: c.code);
+        expect(text, contains(c.hasDecimals ? '1,234,567.89' : '1,234,567'), reason: c.code);
+        expect(Money.format(-sen), '-$text', reason: c.code);
+        expect(Money.format(0), isNot(startsWith('-')), reason: c.code);
+      }
+    });
+
+    test('rounding up to the unit never asks for less than the exact amount', () {
+      for (final c in Currency.all) {
+        Money.currency = c;
+        for (final sen in [1, 49, 50, 99, 100, 101, 12345]) {
+          final r = Money.roundUpToUnit(sen);
+          expect(r >= sen && r - sen < Money.unitSen, isTrue, reason: '${c.code} $sen');
+          expect(r % Money.unitSen, 0, reason: '${c.code} $sen');
+        }
+      }
+    });
+
+    test('a year of maximum entries sums without overflow', () {
+      for (final c in Currency.all) {
+        // 100 maximum entries a day for a year stays far inside 64-bit integers.
+        final total = BigInt.from(c.maxSen) * BigInt.from(100 * 366);
+        expect(total < BigInt.parse('9223372036854775807'), isTrue, reason: c.code);
+      }
+    });
+  });
+
+  group('Rate', () {
+    tearDown(() => Money.currency = Currency.myr);
+
+    test('parses percentages to basis points', () {
+      expect(Rate.parseBp('3.5'), 350);
+      expect(Rate.parseBp('3.25'), 325);
+      expect(Rate.parseBp('12'), 1200);
+      expect(Rate.parseBp('.75'), 75);
+      expect(Rate.parseBp('0'), 0);
+      expect(Rate.parseBp('100'), 10000);
+      for (final bad in ['', '.', 'abc', '1.234', '-1', '1000', '3.5%']) {
+        expect(Rate.parseBp(bad), isNull, reason: bad);
+      }
+    });
+
+    test('keeps decimals whatever the currency', () {
+      for (final c in Currency.all) {
+        Money.currency = c;
+        expect(Rate.parseBp('3.5'), 350, reason: c.code);
+        expect(Rate.toInputText(350), '3.5', reason: c.code);
+        expect(Rate.format(325), '3.25%', reason: c.code);
+      }
+    });
+
+    test('input text round-trips', () {
+      for (final bp in [0, 1, 5, 10, 50, 99, 100, 350, 1205, 10000]) {
+        expect(Rate.parseBp(Rate.toInputText(bp)), bp, reason: '$bp');
+      }
+      expect(Rate.toInputText(1200), '12');
+      expect(Rate.format(5), '0.05%');
     });
   });
 }
