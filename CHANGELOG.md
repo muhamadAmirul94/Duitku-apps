@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- Official website in `website/` (English and Bahasa Melayu): home, features, Premium, Privacy
+  Policy, Terms & Conditions and Contact & Support with FAQ and backup / restore guides; light and
+  dark modes; `app-ads.txt` at the site root. Built by `tool/build_website.py`; publishing steps in
+  `docs/WEBSITE.md`.
+
+### Changed
+- `docs/PRIVACY_POLICY.md` has the support email and mentions the US state privacy message; the
+  full policy is the website page. `docs/website/app-ads.txt` moved to `website/app-ads.txt`.
+
 ## [1.0.0] - 2026-12-16 — Phase 10: Monetisation & Play Store release
 
 ### Changed

@@ -14,7 +14,9 @@ Facts used throughout:
 | Prices | Launch RM 29.90, regular RM 49.90 (one-time, no subscription) |
 | Free scans | 5 receipt scans a month; a rewarded ad adds 3 |
 | Store assets | `assets/branding/play_store_icon_512.png`, `assets/branding/play_feature_graphic_1024x500.png`, phone screenshots in `docs/screenshots/` |
-| Privacy policy | `docs/PRIVACY_POLICY.md` (must be hosted at a public URL) |
+| Website | `website/` (GitHub Pages; see `docs/WEBSITE.md`), e.g. `https://ownscreative.github.io` |
+| Privacy policy | `https://<site>/privacy/` (source: `tool/build_website.py`; summary in `docs/PRIVACY_POLICY.md`) |
+| Support email | ownscreativestudio@gmail.com |
 
 ---
 
@@ -44,9 +46,10 @@ get the listing removed. For extra safety, search the trademark register of MyIP
 3. In the app, **Ad units → Add**:
    - **Banner** → name `Home and Reports banner` → copy the ad unit ID (`ca-app-pub-…/…`).
    - **Rewarded** → name `Extra scans or PDF`, reward `1 unlock` → copy the ID.
-4. **Privacy & messaging → GDPR → Create message** for the app (needed for users in the EEA and
-   UK; MyBudgetly already shows Google's form when required). Publish it. Optionally do the same
-   for "US state regulations".
+4. **Privacy & messaging**: create and publish a **European regulations** (GDPR) message and a
+   **US state regulations** message for the app, with the privacy policy URL of the website.
+   MyBudgetly already shows Google's form when required. Step by step: `docs/WEBSITE.md`, "AdMob
+   privacy messages".
 5. Create `android/admob.properties` on your computer (it is gitignored; never commit it):
    ```properties
    appId=ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX
@@ -58,16 +61,14 @@ get the listing removed. For extra safety, search the trademark register of MyIP
    add it under **Settings → Test devices** in AdMob.
 7. After the app is live on Play, go back to AdMob → your app → **App settings → Link to store**.
 8. **app-ads.txt** (lets AdMob verify that ads in MyBudgetly are really yours; unverified apps
-   earn less). The file is ready in `docs/website/app-ads.txt`:
+   earn less). The file is `website/app-ads.txt` (published with the website, `docs/WEBSITE.md`):
    1. Replace `pub-0000000000000000` with your publisher ID (AdMob → Settings → Account
       information). Compare it with the line AdMob shows under **Apps → View all apps → app-ads.txt**.
    2. Put it at the **root** of the website you enter as "Website" on the Play listing, exactly
       `https://<your site>/app-ads.txt`, as plain text. A subfolder does not work, and Google Sites
-      cannot serve it. Free option: a public GitHub repository named `<github-name>.github.io`
-      (for example under a free GitHub organisation `ownscreative`, giving
-      `https://ownscreative.github.io`); upload `app-ads.txt` and the privacy policy there, then
-      **Settings → Pages → Deploy from branch**. A custom domain (e.g. `ownscreative.com`) can point
-      to the same site later.
+      cannot serve it. The website in `website/` is built for this: publish it as a public GitHub
+      repository named `<github-name>.github.io` (for example under a free GitHub organisation
+      `ownscreative`, giving `https://ownscreative.github.io`). Steps: `docs/WEBSITE.md`.
    3. Use that same site as the Play listing website (step 6, Contact details). AdMob crawls it
       after the app is live and linked; verification can take up to 24 hours (AdMob →
       app-ads.txt shows "Verified").
@@ -201,7 +202,8 @@ Satu bayaran, tiada langganan: tiada iklan, imbasan resit tanpa had, laporan PDF
   finances!) or use the images in `docs/screenshots/`. Show Home, Reports, Budgets, Bills, Debts,
   Savings, the app lock and Premium. Add Malay screenshots to the Malay listing.
 
-**Contact details:** a support email (required) and your website (needed for `app-ads.txt`).
+**Contact details:** support email `ownscreativestudio@gmail.com` (required) and the website
+`https://<site>` (needed for `app-ads.txt`).
 
 ### App content (Policy → App content)
 
@@ -209,7 +211,7 @@ Answer every item; the app cannot be published until all are done.
 
 | Item | Answer |
 |---|---|
-| Privacy policy | The public URL of `docs/PRIVACY_POLICY.md` (see below) |
+| Privacy policy | `https://<site>/privacy/` (see below) |
 | Ads | **Yes, my app contains ads** |
 | App access | All functionality is available without special access (no login) |
 | Content rating | Fill in the IARC questionnaire: category **Utility / Productivity**, no violence, no user-generated content shared with others, no gambling. Expect "Everyone / 3+" |
@@ -254,10 +256,9 @@ the answers. Where in doubt, this table declares more, not less.
 
 ### Privacy policy URL
 
-The policy must be a public web page. Easy free options:
-- **Google Sites** (<https://sites.google.com>): new site → paste the policy → Publish.
-- **GitHub Pages**: only if the repository (or a separate public one) is public.
-Fill in your contact email in the policy first.
+Use the website's policy page, `https://<site>/privacy/` (English, with Bahasa Melayu at
+`/ms/privacy/`). It is public, needs no login, and is the same page the AdMob privacy messages link
+to. Publishing steps: `docs/WEBSITE.md`.
 
 ## 7. Payments profile and the Premium product ⚠
 

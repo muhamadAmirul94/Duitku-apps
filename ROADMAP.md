@@ -144,6 +144,10 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   1.3x text size, in Malay and in dark mode. Play Console, AdMob and the closed test are owner
   steps that need the owner's accounts.
 
+- *Official website (before launch):* static, bilingual site for GitHub Pages in `website/`
+  (`tool/build_website.py`): home, features, Premium, privacy policy, terms, support/FAQ and
+  `app-ads.txt` at the site root. Publishing and AdMob privacy messages: `docs/WEBSITE.md`.
+
 ---
 
 ### Later (not scheduled)

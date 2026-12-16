@@ -260,7 +260,8 @@ lib/
   features/   splash, onboarding, profile, shell, dashboard, transactions, categories, budgets, settings
   l10n/       app_en.arb, app_ms.arb (+ generated code)
 test/         unit, repository and widget tests
-tool/         generate_icons.py (launcher icons, in-app logo and store graphics from the MB logo)
+tool/         generate_icons.py (launcher icons, in-app logo and store graphics from the MB logo),
+              build_website.py (the official website in website/; see docs/WEBSITE.md)
 docs/         screenshots, SECURITY.md, PLAY_STORE.md, PRIVACY_POLICY.md
 ```
 
