@@ -31,8 +31,9 @@ void main() {
   });
   tearDown(() => db.close());
 
-  Future<void> spend(Category c, int sen, DateTime at) =>
-      transactions.insert(TransactionDraft(type: c.type, amountSen: sen, categoryId: c.id, occurredAt: at));
+  Future<void> spend(Category c, int sen, DateTime at) => transactions.insert(
+    TransactionDraft(type: c.type, amountSen: sen, categoryId: c.id, walletId: kCashWalletId, occurredAt: at),
+  );
 
   test('create, read, update and delete', () async {
     final id = await budgets.create(

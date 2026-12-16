@@ -50,7 +50,7 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Delete all data returns to onboarding
 - [ ] Data persists after closing and reopening the app
 
-## Phase 2 — Budgeting & custom categories (current, 0.2.0)
+## Phase 2 — Budgeting & custom categories (approved 2026-12-16, 0.2.0)
 
 ### Data
 - [x] Schema v2: `budgets` table (overall + one per category, cascade on category delete)
@@ -88,9 +88,48 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Switch to Bahasa Melayu and dark mode and look over the Budget tab
 - [ ] Upgrade test: install over the Phase 1 build and confirm existing transactions remain
 
-## Phase 3 — Wallets & accounts (awaiting Phase 2 approval)
-- [ ] Schema v3: `wallets` table; `transactions.wallet_id`; migrate existing data to a default wallet
-- [ ] Wallet management (cash, bank, e-wallet, credit card) with opening balances
-- [ ] Transfers between wallets (excluded from income/expense and budgets)
-- [ ] Per-wallet balances and filters
-- [ ] Tests: migration v2→v3, balances, transfers, UI flows
+## Phase 3 — Wallets & accounts (current, 0.3.0)
+
+### Data
+- [x] Schema v3: `wallets` and `transfers` tables; `transactions.wallet_id` (NOT NULL, foreign key)
+- [x] Existing transactions move to a built-in Cash wallet (opening balance 0, so balances are unchanged)
+- [x] Migration upgrade test v2 → v3 on a real file database (ids, notes, dates, budgets, indexes kept)
+- [x] Wallet repository: create, rename/reset name, reorder, archive/restore, delete unused,
+  balances computed in SQLite on integer sen
+- [x] Transfer repository: create, edit, delete, month list with wallet filter; same-wallet and
+  unknown-wallet guards
+- [x] Transfers excluded from income/expense totals, category totals and budget spending (tested)
+- [x] The last active wallet cannot be archived or deleted; the Cash wallet can be archived, not deleted
+- [x] "Delete all data" clears transfers and custom wallets, restores the Cash wallet
+
+### UI
+- [x] Settings → Wallets and dashboard "Wallets" strip with balances
+- [x] Wallets screen: total, per-wallet balance, drag to reorder, archived section with restore
+- [x] Wallet form: name, type (cash, bank, e-wallet, credit card, other), starting balance,
+  "money owed" switch (on by default for credit cards), colour
+- [x] Transfer form (dashboard quick action and Wallets screen): amount, from, to, date, note
+- [x] Transaction form: wallet picker (archived wallet stays selectable on its own transaction)
+- [x] Transactions tab: wallet filter chips; transfers listed with signed amounts per wallet
+- [x] Visual review (light, dark, BM): equal-height quick actions, wallet strip hints at scrolling,
+  no duplicate "Cash / Cash" labels
+
+### Quality
+- [x] 86 automated tests passing (25 new), analyzer clean
+- [x] Release APK builds, still no INTERNET permission
+
+### Owner device checklist (Phase 3 sign-off)
+- [ ] Upgrade: install over the Phase 2 build; existing transactions appear under Cash and the total
+  balance is unchanged
+- [ ] Add a bank account, an e-wallet and a credit card with starting balances
+- [ ] Record an expense from the e-wallet; its balance drops and the dashboard total matches
+- [ ] Transfer from the bank to Cash; both balances change, income/expense and budgets do not
+- [ ] Filter the Transactions tab by each wallet; edit and delete a transfer
+- [ ] Reorder wallets; archive one and restore it; try to archive the last active wallet
+- [ ] Switch to Bahasa Melayu and dark mode and look over the wallet screens
+
+## Phase 4 — Bills & recurring payments (awaiting Phase 3 approval)
+- [ ] Recurring bills and subscriptions with due dates, paid from a wallet
+- [ ] Local due-date reminders (no server)
+- [ ] Mark as paid creates the expense; recurring income
+- [ ] Upcoming bills on the dashboard
+- [ ] Tests: schema migration, scheduling, reminders, UI flows

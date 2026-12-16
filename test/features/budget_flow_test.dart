@@ -187,6 +187,7 @@ void main() {
         type: TransactionType.expense,
         amountSen: 650,
         categoryId: id,
+        walletId: kCashWalletId,
         occurredAt: DateTime.now(),
       ),
     );

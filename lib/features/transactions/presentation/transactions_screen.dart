@@ -10,7 +10,11 @@ import '../../../core/utils/date_utils.dart';
 import '../../../core/widgets/month_switcher.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../application/transaction_providers.dart';
+import '../../wallets/application/wallet_providers.dart';
+import '../../wallets/domain/transfer.dart';
+import '../../wallets/domain/wallet.dart';
+import '../../wallets/presentation/wallet_visuals.dart';
+import '../../wallets/presentation/widgets/transfer_tile.dart';
 import '../domain/money_transaction.dart';
 import 'widgets/transaction_tile.dart';
 
@@ -24,11 +28,21 @@ class TransactionsScreen extends ConsumerStatefulWidget {
 class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
   MonthKey _month = AppDates.currentMonth();
 
+  /// Null shows every wallet.
+  int? _walletId;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final transactions = ref.watch(monthTransactionsProvider(_month));
+    final query = (month: _month, walletId: _walletId);
+    final ledger = ref.watch(monthLedgerProvider(query));
+    final wallets = ref.watch(walletBalancesProvider).value ?? const <WalletBalance>[];
     final isCurrentMonth = _month == AppDates.currentMonth();
+    // Active wallets, plus the filtered one if it has been archived.
+    final filterWallets = [
+      for (final b in wallets)
+        if (!b.wallet.isArchived || b.wallet.id == _walletId) b.wallet,
+    ];
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navTransactions)),
@@ -39,12 +53,18 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
             canGoNext: !isCurrentMonth,
             onChanged: (m) => setState(() => _month = m),
           ),
+          if (filterWallets.length > 1)
+            _WalletFilter(
+              wallets: filterWallets,
+              selectedId: _walletId,
+              onChanged: (id) => setState(() => _walletId = id),
+            ),
           Expanded(
-            child: transactions.when(
+            child: ledger.when(
               skipLoadingOnReload: true,
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (_, _) => ErrorState(onRetry: () => ref.invalidate(monthTransactionsProvider(_month))),
-              data: (items) => items.isEmpty
+              error: (_, _) => ErrorState(onRetry: () => ref.invalidate(monthLedgerProvider(query))),
+              data: (data) => data.isEmpty
                   ? Center(
                       child: EmptyState(
                         icon: Icons.event_note_rounded,
@@ -52,7 +72,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                         message: isCurrentMonth ? l10n.noTransactionsBody : null,
                       ),
                     )
-                  : _TransactionList(items: items),
+                  : _LedgerList(ledger: data, walletId: _walletId, showWallet: filterWallets.length > 1),
             ),
           ),
         ],
@@ -61,21 +81,107 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
   }
 }
 
-class _TransactionList extends StatelessWidget {
-  const _TransactionList({required this.items});
+class _WalletFilter extends StatelessWidget {
+  const _WalletFilter({required this.wallets, required this.selectedId, required this.onChanged});
 
-  final List<MoneyTransaction> items;
+  final List<Wallet> wallets;
+  final int? selectedId;
+  final ValueChanged<int?> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    return SizedBox(
+      height: 48,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: ChoiceChip(
+              label: Text(l10n.allWallets),
+              showCheckmark: false,
+              selected: selectedId == null,
+              onSelected: (_) => onChanged(null),
+            ),
+          ),
+          for (final w in wallets)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: ChoiceChip(
+                avatar: Icon(w.icon, size: 16, color: w.color),
+                label: Text(w.label(l10n)),
+                showCheckmark: false,
+                selected: selectedId == w.id,
+                onSelected: (_) => onChanged(selectedId == w.id ? null : w.id),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One row of the list: a transaction or a transfer.
+sealed class _Entry {
+  const _Entry();
+
+  DateTime get occurredAt;
+
+  /// Effect on the day's net for the current filter.
+  int netFor(int? walletId);
+}
+
+class _TxEntry extends _Entry {
+  const _TxEntry(this.transaction);
+
+  final MoneyTransaction transaction;
+
+  @override
+  DateTime get occurredAt => transaction.occurredAt;
+
+  @override
+  int netFor(int? walletId) => transaction.signedSen;
+}
+
+class _TransferEntry extends _Entry {
+  const _TransferEntry(this.transfer);
+
+  final Transfer transfer;
+
+  @override
+  DateTime get occurredAt => transfer.occurredAt;
+
+  // Across all wallets a transfer changes nothing.
+  @override
+  int netFor(int? walletId) => walletId == null ? 0 : transfer.signedFor(walletId);
+}
+
+class _LedgerList extends StatelessWidget {
+  const _LedgerList({required this.ledger, required this.walletId, required this.showWallet});
+
+  final MonthLedger ledger;
+  final int? walletId;
+  final bool showWallet;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final items = ledger.transactions;
+    // Transfers are not income or expenses, so the totals use transactions only.
     final income = items.where((t) => t.signedSen > 0).fold<int>(0, (s, t) => s + t.amountSen);
     final expense = items.where((t) => t.signedSen < 0).fold<int>(0, (s, t) => s + t.amountSen);
 
-    // Group by calendar day (items are already newest first).
-    final groups = <DateTime, List<MoneyTransaction>>{};
-    for (final t in items) {
-      groups.putIfAbsent(AppDates.startOfDay(t.occurredAt), () => []).add(t);
+    final entries = <_Entry>[
+      for (final t in ledger.transactions) _TxEntry(t),
+      for (final t in ledger.transfers) _TransferEntry(t),
+    ]..sort((a, b) => b.occurredAt.compareTo(a.occurredAt));
+
+    // Group by calendar day, newest first.
+    final groups = <DateTime, List<_Entry>>{};
+    for (final e in entries) {
+      groups.putIfAbsent(AppDates.startOfDay(e.occurredAt), () => []).add(e);
     }
 
     return ListView(
@@ -94,18 +200,27 @@ class _TransactionList extends StatelessWidget {
           ),
         ),
         for (final entry in groups.entries) ...[
-          _DayHeader(day: entry.key, items: entry.value),
+          _DayHeader(day: entry.key, net: entry.value.fold<int>(0, (s, e) => s + e.netFor(walletId))),
           Card(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               child: Column(
                 children: [
-                  for (final t in entry.value)
-                    TransactionTile(
-                      transaction: t,
-                      showDate: false,
-                      onTap: () => context.push(Routes.editTransaction(t.id)),
-                    ),
+                  for (final e in entry.value)
+                    switch (e) {
+                      _TxEntry(:final transaction) => TransactionTile(
+                        transaction: transaction,
+                        showDate: false,
+                        showWallet: showWallet && walletId == null,
+                        onTap: () => context.push(Routes.editTransaction(transaction.id)),
+                      ),
+                      _TransferEntry(:final transfer) => TransferTile(
+                        transfer: transfer,
+                        walletId: walletId,
+                        showDate: false,
+                        onTap: () => context.push(Routes.editTransfer(transfer.id)),
+                      ),
+                    },
                 ],
               ),
             ),
@@ -145,10 +260,10 @@ class _Stat extends StatelessWidget {
 }
 
 class _DayHeader extends StatelessWidget {
-  const _DayHeader({required this.day, required this.items});
+  const _DayHeader({required this.day, required this.net});
 
   final DateTime day;
-  final List<MoneyTransaction> items;
+  final int net;
 
   @override
   Widget build(BuildContext context) {
@@ -161,7 +276,6 @@ class _DayHeader extends StatelessWidget {
         : AppDates.isSameDay(day, now.subtract(const Duration(days: 1)))
         ? l10n.yesterday
         : DateFormat.MMMEd(locale).format(day);
-    final net = items.fold<int>(0, (s, t) => s + t.signedSen);
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(6, 20, 6, 8),

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../wallets/domain/wallet.dart';
 import 'category.dart';
 import 'transaction_type.dart';
 
@@ -12,6 +13,7 @@ class MoneyTransaction {
     required this.type,
     required this.amountSen,
     required this.category,
+    required this.wallet,
     required this.note,
     required this.occurredAt,
   });
@@ -20,6 +22,7 @@ class MoneyTransaction {
   final TransactionType type;
   final int amountSen;
   final Category category;
+  final Wallet wallet;
   final String? note;
   final DateTime occurredAt;
 
@@ -34,6 +37,7 @@ class TransactionDraft {
     required this.type,
     required this.amountSen,
     required this.categoryId,
+    required this.walletId,
     required this.occurredAt,
     this.note,
   });
@@ -41,6 +45,7 @@ class TransactionDraft {
   final TransactionType type;
   final int amountSen;
   final int categoryId;
+  final int walletId;
   final DateTime occurredAt;
   final String? note;
 }

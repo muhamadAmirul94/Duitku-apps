@@ -1054,6 +1054,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{percent}% used'**
   String percentUsed(int percent);
+
+  /// No description provided for @walletsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallets'**
+  String get walletsTitle;
+
+  /// No description provided for @walletsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash, bank accounts, e-wallets and cards'**
+  String get walletsSubtitle;
+
+  /// No description provided for @walletCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get walletCash;
+
+  /// No description provided for @walletKindCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get walletKindCash;
+
+  /// No description provided for @walletKindBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account'**
+  String get walletKindBank;
+
+  /// No description provided for @walletKindEwallet.
+  ///
+  /// In en, this message translates to:
+  /// **'E-wallet'**
+  String get walletKindEwallet;
+
+  /// No description provided for @walletKindCreditCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit card'**
+  String get walletKindCreditCard;
+
+  /// No description provided for @walletKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get walletKindOther;
+
+  /// No description provided for @newWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'New wallet'**
+  String get newWallet;
+
+  /// No description provided for @editWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit wallet'**
+  String get editWallet;
+
+  /// No description provided for @addWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add wallet'**
+  String get addWallet;
+
+  /// No description provided for @walletLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get walletLabel;
+
+  /// No description provided for @walletNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet name'**
+  String get walletNameLabel;
+
+  /// No description provided for @walletNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Maybank, Touch \'n Go eWallet'**
+  String get walletNameHint;
+
+  /// No description provided for @walletNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a name'**
+  String get walletNameRequired;
+
+  /// No description provided for @walletTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get walletTypeLabel;
+
+  /// No description provided for @openingBalanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting balance'**
+  String get openingBalanceLabel;
+
+  /// No description provided for @openingBalanceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance before the first transaction you record in DuitKu.'**
+  String get openingBalanceHelp;
+
+  /// No description provided for @openingOwedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'This is money owed'**
+  String get openingOwedLabel;
+
+  /// No description provided for @openingOwedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'For credit cards and overdrafts. Stored as a negative balance.'**
+  String get openingOwedHelp;
+
+  /// No description provided for @walletSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet saved'**
+  String get walletSaved;
+
+  /// No description provided for @walletArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet archived'**
+  String get walletArchived;
+
+  /// No description provided for @walletRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet restored'**
+  String get walletRestored;
+
+  /// No description provided for @walletDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet deleted'**
+  String get walletDeleted;
+
+  /// No description provided for @deleteWalletTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this wallet?'**
+  String get deleteWalletTitle;
+
+  /// No description provided for @deleteWalletBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get deleteWalletBody;
+
+  /// No description provided for @lastWalletError.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep at least one active wallet.'**
+  String get lastWalletError;
+
+  /// No description provided for @archivedWalletsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden when recording. They keep their history and still count in your total balance.'**
+  String get archivedWalletsHint;
+
+  /// No description provided for @allWallets.
+  ///
+  /// In en, this message translates to:
+  /// **'All wallets'**
+  String get allWallets;
+
+  /// No description provided for @walletRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a wallet'**
+  String get walletRequired;
+
+  /// No description provided for @manageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get manageAction;
+
+  /// No description provided for @transfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get transfer;
+
+  /// No description provided for @newTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'New transfer'**
+  String get newTransfer;
+
+  /// No description provided for @editTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit transfer'**
+  String get editTransfer;
+
+  /// No description provided for @transferFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get transferFrom;
+
+  /// No description provided for @transferTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get transferTo;
+
+  /// No description provided for @transferSameWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different wallets'**
+  String get transferSameWallet;
+
+  /// No description provided for @transferSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer saved'**
+  String get transferSaved;
+
+  /// No description provided for @transferDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer deleted'**
+  String get transferDeleted;
+
+  /// No description provided for @deleteTransferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this transfer?'**
+  String get deleteTransferTitle;
+
+  /// No description provided for @deleteTransferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Both wallet balances will be updated.'**
+  String get deleteTransferBody;
+
+  /// No description provided for @transferNeedsTwoWallets.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a second wallet to move money between wallets.'**
+  String get transferNeedsTwoWallets;
+
+  /// No description provided for @transferExplainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers move money between your wallets. They are not income, expenses or budget spending.'**
+  String get transferExplainer;
+
+  /// No description provided for @transferLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get transferLabel;
+
+  /// No description provided for @balanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get balanceLabel;
+
+  /// No description provided for @walletInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Used by {count, plural, =1{1 record} other{{count} records}}. Archive it instead.'**
+  String walletInUse(int count);
+
+  /// No description provided for @openingBalanceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount, e.g. 1500.00'**
+  String get openingBalanceInvalid;
 }
 
 class _AppLocalizationsDelegate

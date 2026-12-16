@@ -54,7 +54,7 @@ void main() {
 
     expect(find.textContaining('Nur'), findsWidgets);
     expect(find.text('Total balance'), findsOneWidget);
-    expect(find.text('No transactions yet'), findsOneWidget);
+    expect(find.text('No transactions yet', skipOffstage: false), findsOneWidget);
 
     // Persisted to SQLite.
     final settings = await db.query('settings', where: "key = 'onboarding_complete'");
@@ -117,8 +117,15 @@ void main() {
 
     expect(find.text('Transaction saved'), findsOneWidget);
     expect(find.text('-RM 12.50'), findsWidgets);
-    expect(find.text('Spending, last 7 days'), findsOneWidget);
-    expect(find.text('Spending by category', skipOffstage: false), findsOneWidget);
+    expect(find.text('Spending, last 7 days', skipOffstage: false), findsOneWidget);
+    await tester.dragUntilVisible(
+      find.text('Spending by category'),
+      find.byType(ListView).first,
+      const Offset(0, -300),
+    );
+    expect(find.text('Spending by category'), findsOneWidget);
+    // The expense came out of the built-in Cash wallet.
+    expect((await db.query('transactions')).single['wallet_id'], kCashWalletId);
 
     final rows = await db.query('transactions');
     expect(rows.single['amount_sen'], 1250);
@@ -135,6 +142,7 @@ void main() {
         type: TransactionType.income,
         amountSen: 350000,
         categoryId: salary.id,
+        walletId: kCashWalletId,
         occurredAt: DateTime.now(),
       ),
     );
@@ -198,6 +206,7 @@ void main() {
         type: TransactionType.expense,
         amountSen: 500,
         categoryId: food.id,
+        walletId: kCashWalletId,
         occurredAt: DateTime.now(),
       ),
     );

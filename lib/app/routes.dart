@@ -11,6 +11,9 @@ abstract final class Routes {
   static const budgets = '/budgets';
   static const newBudget = '/budget/new';
   static const categories = '/categories';
+  static const wallets = '/wallets';
+  static const newWallet = '/wallet/new';
+  static const newTransfer = '/transfer/new';
 
   static String editTransaction(int id) => '/transaction/$id';
 
@@ -19,4 +22,8 @@ abstract final class Routes {
   static String newCategory(String type) => '/category/new?type=$type';
 
   static String editCategory(int id) => '/category/$id';
+
+  static String editWallet(int id) => '/wallet/$id';
+
+  static String editTransfer(int id) => '/transfer/$id';
 }

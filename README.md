@@ -15,6 +15,12 @@ Built with Flutter by **Owns Creative Studio**.
   <img src="docs/screenshots/p2_g_budgets_bm.png" width="200" alt="Budgets in Bahasa Melayu">
   <img src="docs/screenshots/p2_d_categories_light.png" width="200" alt="Category management">
 </p>
+<p>
+  <img src="docs/screenshots/p3_wallets_light.png" width="200" alt="Wallets">
+  <img src="docs/screenshots/p3_wallets_dark.png" width="200" alt="Wallets, dark theme">
+  <img src="docs/screenshots/p3_transfer_light.png" width="200" alt="Transfer between wallets">
+  <img src="docs/screenshots/p3_wallets_bm.png" width="200" alt="Wallets in Bahasa Melayu">
+</p>
 
 | | |
 |---|---|
@@ -23,9 +29,17 @@ Built with Flutter by **Owns Creative Studio**.
 | Currency | MYR (RM), stored as integer sen |
 | Languages | Bahasa Melayu, English |
 | Data | Offline-first SQLite on the device. No account, no server. |
-| Status | Phase 2 (Budgeting), version 0.2.0. See [ROADMAP.md](ROADMAP.md) |
+| Status | Phase 3 (Wallets & accounts), version 0.3.0. See [ROADMAP.md](ROADMAP.md) |
 
 ## Features
+
+**Phase 3: Wallets & accounts**
+- Wallets for cash, bank accounts, e-wallets (Touch 'n Go eWallet, GrabPay, Boost, ShopeePay…)
+  and credit cards, entered manually. Nothing connects to a bank.
+- Starting balance per wallet, including money owed on a credit card
+- Every income and expense belongs to a wallet; balances per wallet and in total
+- Transfers between wallets, which are not counted as income, expenses or budget spending
+- Filter the transaction history by wallet; wallets on the dashboard; reorder and archive wallets
 
 **Phase 2: Budgeting & custom categories**
 - Overall monthly budget and per-category budgets with on-track / almost-at-limit / over levels

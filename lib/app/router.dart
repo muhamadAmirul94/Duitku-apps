@@ -15,6 +15,9 @@ import '../features/splash/presentation/splash_screen.dart';
 import '../features/transactions/domain/transaction_type.dart';
 import '../features/transactions/presentation/transaction_form_screen.dart';
 import '../features/transactions/presentation/transactions_screen.dart';
+import '../features/wallets/presentation/transfer_form_screen.dart';
+import '../features/wallets/presentation/wallet_form_screen.dart';
+import '../features/wallets/presentation/wallets_screen.dart';
 import 'routes.dart';
 
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -75,6 +78,27 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/category/:id',
         parentNavigatorKey: _rootKey,
         builder: (_, state) => CategoryFormScreen(categoryId: int.tryParse(state.pathParameters['id'] ?? '')),
+      ),
+      GoRoute(path: Routes.wallets, parentNavigatorKey: _rootKey, builder: (_, _) => const WalletsScreen()),
+      GoRoute(
+        path: Routes.newWallet,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const WalletFormScreen(),
+      ),
+      GoRoute(
+        path: '/wallet/:id',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => WalletFormScreen(walletId: int.tryParse(state.pathParameters['id'] ?? '')),
+      ),
+      GoRoute(
+        path: Routes.newTransfer,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const TransferFormScreen(),
+      ),
+      GoRoute(
+        path: '/transfer/:id',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => TransferFormScreen(transferId: int.tryParse(state.pathParameters['id'] ?? '')),
       ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => HomeShell(navigationShell: shell),

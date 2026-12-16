@@ -241,5 +241,59 @@
         "type": "int"
       }
     }
-  }
+  },
+  "walletsTitle": "Wallets",
+  "walletsSubtitle": "Cash, bank accounts, e-wallets and cards",
+  "walletCash": "Cash",
+  "walletKindCash": "Cash",
+  "walletKindBank": "Bank account",
+  "walletKindEwallet": "E-wallet",
+  "walletKindCreditCard": "Credit card",
+  "walletKindOther": "Other",
+  "newWallet": "New wallet",
+  "editWallet": "Edit wallet",
+  "addWallet": "Add wallet",
+  "walletLabel": "Wallet",
+  "walletNameLabel": "Wallet name",
+  "walletNameHint": "e.g. Maybank, Touch 'n Go eWallet",
+  "walletNameRequired": "Please enter a name",
+  "walletTypeLabel": "Type",
+  "openingBalanceLabel": "Starting balance",
+  "openingBalanceHelp": "The balance before the first transaction you record in DuitKu.",
+  "openingOwedLabel": "This is money owed",
+  "openingOwedHelp": "For credit cards and overdrafts. Stored as a negative balance.",
+  "walletSaved": "Wallet saved",
+  "walletArchived": "Wallet archived",
+  "walletRestored": "Wallet restored",
+  "walletDeleted": "Wallet deleted",
+  "deleteWalletTitle": "Delete this wallet?",
+  "deleteWalletBody": "This cannot be undone.",
+  "lastWalletError": "Keep at least one active wallet.",
+  "archivedWalletsHint": "Hidden when recording. They keep their history and still count in your total balance.",
+  "allWallets": "All wallets",
+  "walletRequired": "Choose a wallet",
+  "manageAction": "Manage",
+  "transfer": "Transfer",
+  "newTransfer": "New transfer",
+  "editTransfer": "Edit transfer",
+  "transferFrom": "From",
+  "transferTo": "To",
+  "transferSameWallet": "Choose two different wallets",
+  "transferSaved": "Transfer saved",
+  "transferDeleted": "Transfer deleted",
+  "deleteTransferTitle": "Delete this transfer?",
+  "deleteTransferBody": "Both wallet balances will be updated.",
+  "transferNeedsTwoWallets": "Add a second wallet to move money between wallets.",
+  "transferExplainer": "Transfers move money between your wallets. They are not income, expenses or budget spending.",
+  "transferLabel": "Transfer",
+  "balanceLabel": "Balance",
+  "walletInUse": "Used by {count, plural, =1{1 record} other{{count} records}}. Archive it instead.",
+  "@walletInUse": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openingBalanceInvalid": "Enter a valid amount, e.g. 1500.00"
 }

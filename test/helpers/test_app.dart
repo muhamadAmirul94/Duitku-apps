@@ -11,6 +11,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+/// Id of the built-in Cash wallet in a fresh database (the first row of
+/// `wallets`, created by schema v3).
+const kCashWalletId = 1;
+
 /// Opens a fresh in-memory database with the real schema and migrations.
 Future<Database> openTestDatabase() async {
   sqfliteFfiInit();

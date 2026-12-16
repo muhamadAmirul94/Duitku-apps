@@ -9,7 +9,7 @@ import 'package:sqflite/sqflite.dart';
 abstract final class Migrations {
   static int get latestVersion => _steps.length;
 
-  static final List<Future<void> Function(Transaction txn)> _steps = [_v1, _v2];
+  static final List<Future<void> Function(Transaction txn)> _steps = [_v1, _v2, _v3];
 
   /// Applies every migration after [from] up to and including [to].
   static Future<void> run(Database db, {required int from, required int to}) {
@@ -110,5 +110,80 @@ abstract final class Migrations {
         updated_at  INTEGER NOT NULL
       )''');
     await txn.execute('CREATE UNIQUE INDEX idx_budgets_target ON budgets (IFNULL(category_id, 0))');
+  }
+
+  /// v3 (Phase 3): wallets and transfers.
+  ///
+  /// Every transaction now belongs to a wallet. Existing transactions move to
+  /// a built-in "Cash" wallet (`system_key = 'cash'`, translated in the UI)
+  /// with an opening balance of 0, so balances are unchanged. The
+  /// transactions table is rebuilt because SQLite cannot add a NOT NULL
+  /// foreign key column in place.
+  static Future<void> _v3(Transaction txn) async {
+    await txn.execute('''
+      CREATE TABLE wallets (
+        id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+        kind                TEXT    NOT NULL
+                            CHECK (kind IN ('cash', 'bank', 'ewallet', 'credit_card', 'other')),
+        system_key          TEXT    UNIQUE,
+        name                TEXT,
+        opening_balance_sen INTEGER NOT NULL DEFAULT 0,
+        color               INTEGER NOT NULL,
+        sort_order          INTEGER NOT NULL DEFAULT 0,
+        is_archived         INTEGER NOT NULL DEFAULT 0,
+        created_at          INTEGER NOT NULL,
+        updated_at          INTEGER NOT NULL,
+        CHECK (system_key IS NOT NULL OR name IS NOT NULL)
+      )''');
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final cashId = await txn.insert('wallets', {
+      'kind': 'cash',
+      'system_key': 'cash',
+      'color': 0xFF10B981,
+      'sort_order': 0,
+      'created_at': now,
+      'updated_at': now,
+    });
+
+    await txn.execute('''
+      CREATE TABLE transactions_v3 (
+        id          INTEGER PRIMARY KEY AUTOINCREMENT,
+        type        TEXT    NOT NULL CHECK (type IN ('income', 'expense')),
+        amount_sen  INTEGER NOT NULL CHECK (amount_sen > 0),
+        category_id INTEGER NOT NULL REFERENCES categories (id),
+        wallet_id   INTEGER NOT NULL REFERENCES wallets (id),
+        note        TEXT,
+        occurred_at INTEGER NOT NULL,
+        created_at  INTEGER NOT NULL,
+        updated_at  INTEGER NOT NULL
+      )''');
+    await txn.rawInsert(
+      '''INSERT INTO transactions_v3
+           (id, type, amount_sen, category_id, wallet_id, note, occurred_at, created_at, updated_at)
+         SELECT id, type, amount_sen, category_id, ?, note, occurred_at, created_at, updated_at
+         FROM transactions''',
+      [cashId],
+    );
+    await txn.execute('DROP TABLE transactions');
+    await txn.execute('ALTER TABLE transactions_v3 RENAME TO transactions');
+    await txn.execute('CREATE INDEX idx_transactions_occurred_at ON transactions (occurred_at)');
+    await txn.execute('CREATE INDEX idx_transactions_category ON transactions (category_id)');
+    await txn.execute('CREATE INDEX idx_transactions_wallet ON transactions (wallet_id)');
+
+    await txn.execute('''
+      CREATE TABLE transfers (
+        id             INTEGER PRIMARY KEY AUTOINCREMENT,
+        from_wallet_id INTEGER NOT NULL REFERENCES wallets (id),
+        to_wallet_id   INTEGER NOT NULL REFERENCES wallets (id),
+        amount_sen     INTEGER NOT NULL CHECK (amount_sen > 0),
+        note           TEXT,
+        occurred_at    INTEGER NOT NULL,
+        created_at     INTEGER NOT NULL,
+        updated_at     INTEGER NOT NULL,
+        CHECK (from_wallet_id <> to_wallet_id)
+      )''');
+    await txn.execute('CREATE INDEX idx_transfers_occurred_at ON transfers (occurred_at)');
+    await txn.execute('CREATE INDEX idx_transfers_from ON transfers (from_wallet_id)');
+    await txn.execute('CREATE INDEX idx_transfers_to ON transfers (to_wallet_id)');
   }
 }

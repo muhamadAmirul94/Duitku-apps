@@ -2,6 +2,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../../../core/money/money.dart';
 import '../../../core/utils/date_utils.dart';
+import '../../wallets/domain/wallet.dart';
 import '../domain/category.dart';
 import '../domain/finance_summary.dart';
 import '../domain/money_transaction.dart';
@@ -18,9 +19,13 @@ class TransactionRepository {
     SELECT t.id, t.type, t.amount_sen, t.note, t.occurred_at,
            c.id AS c_id, c.type AS c_type, c.system_key AS c_system_key,
            c.name AS c_name, c.icon AS c_icon, c.color AS c_color,
-           c.sort_order AS c_sort_order, c.is_archived AS c_is_archived
+           c.sort_order AS c_sort_order, c.is_archived AS c_is_archived,
+           w.id AS w_id, w.kind AS w_kind, w.system_key AS w_system_key, w.name AS w_name,
+           w.color AS w_color, w.opening_balance_sen AS w_opening_balance_sen,
+           w.sort_order AS w_sort_order, w.is_archived AS w_is_archived
     FROM transactions t
-    JOIN categories c ON c.id = t.category_id''';
+    JOIN categories c ON c.id = t.category_id
+    JOIN wallets w ON w.id = t.wallet_id''';
 
   // ---------------------------------------------------------------- categories
 
@@ -39,6 +44,7 @@ class TransactionRepository {
   Future<int> insert(TransactionDraft draft) async {
     _validate(draft);
     await _checkCategory(draft);
+    await _checkWallet(draft);
     final now = DateTime.now().millisecondsSinceEpoch;
     return _db.insert('transactions', {..._draftColumns(draft), 'created_at': now, 'updated_at': now});
   }
@@ -46,6 +52,7 @@ class TransactionRepository {
   Future<void> update(int id, TransactionDraft draft) async {
     _validate(draft);
     await _checkCategory(draft);
+    await _checkWallet(draft);
     final count = await _db.update(
       'transactions',
       {..._draftColumns(draft), 'updated_at': DateTime.now().millisecondsSinceEpoch},
@@ -64,11 +71,14 @@ class TransactionRepository {
     return rows.isEmpty ? null : _fromRow(rows.first);
   }
 
-  Future<List<MoneyTransaction>> inMonth(MonthKey month) async {
+  /// Transactions in [month], newest first. With [walletId], only that
+  /// wallet's transactions.
+  Future<List<MoneyTransaction>> inMonth(MonthKey month, {int? walletId}) async {
     final rows = await _db.rawQuery(
       '$_select WHERE t.occurred_at >= ? AND t.occurred_at < ? '
+      '${walletId == null ? '' : 'AND t.wallet_id = ? '}'
       'ORDER BY t.occurred_at DESC, t.id DESC',
-      [_ms(AppDates.startOfMonth(month)), _ms(AppDates.endOfMonth(month))],
+      [_ms(AppDates.startOfMonth(month)), _ms(AppDates.endOfMonth(month)), ?walletId],
     );
     return rows.map(_fromRow).toList();
   }
@@ -76,15 +86,6 @@ class TransactionRepository {
   Future<List<MoneyTransaction>> recent({int limit = 5}) async {
     final rows = await _db.rawQuery('$_select ORDER BY t.occurred_at DESC, t.id DESC LIMIT ?', [limit]);
     return rows.map(_fromRow).toList();
-  }
-
-  /// Income minus expenses across all time.
-  Future<int> balance() async {
-    final rows = await _db.rawQuery('''
-      SELECT COALESCE(SUM(CASE WHEN type = 'income' THEN amount_sen
-                               ELSE -amount_sen END), 0) AS balance
-      FROM transactions''');
-    return rows.first['balance'] as int;
   }
 
   Future<PeriodTotals> totalsBetween(DateTime start, DateTime endExclusive) async {
@@ -151,6 +152,7 @@ class TransactionRepository {
       'type': d.type.dbValue,
       'amount_sen': d.amountSen,
       'category_id': d.categoryId,
+      'wallet_id': d.walletId,
       'note': (note == null || note.isEmpty) ? null : note,
       'occurred_at': _ms(d.occurredAt),
     };
@@ -170,6 +172,11 @@ class TransactionRepository {
     }
   }
 
+  Future<void> _checkWallet(TransactionDraft d) async {
+    final rows = await _db.query('wallets', columns: ['id'], where: 'id = ?', whereArgs: [d.walletId]);
+    if (rows.isEmpty) throw ArgumentError('Unknown wallet ${d.walletId}');
+  }
+
   static MoneyTransaction _fromRow(Map<String, Object?> r) => MoneyTransaction(
     id: r['id'] as int,
     type: TransactionType.fromDb(r['type'] as String),
@@ -185,6 +192,16 @@ class TransactionRepository {
       'color': r['c_color'],
       'sort_order': r['c_sort_order'],
       'is_archived': r['c_is_archived'],
+    }),
+    wallet: Wallet.fromRow({
+      'id': r['w_id'],
+      'kind': r['w_kind'],
+      'system_key': r['w_system_key'],
+      'name': r['w_name'],
+      'color': r['w_color'],
+      'opening_balance_sen': r['w_opening_balance_sen'],
+      'sort_order': r['w_sort_order'],
+      'is_archived': r['w_is_archived'],
     }),
   );
 }

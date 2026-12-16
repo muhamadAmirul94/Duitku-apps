@@ -6,14 +6,22 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/money_transaction.dart';
 import '../../domain/transaction_type.dart';
+import '../../../wallets/presentation/wallet_visuals.dart';
 import '../category_visuals.dart';
 
 class TransactionTile extends StatelessWidget {
-  const TransactionTile({super.key, required this.transaction, this.onTap, this.showDate = true});
+  const TransactionTile({
+    super.key,
+    required this.transaction,
+    this.onTap,
+    this.showDate = true,
+    this.showWallet = false,
+  });
 
   final MoneyTransaction transaction;
   final VoidCallback? onTap;
   final bool showDate;
+  final bool showWallet;
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +31,7 @@ class TransactionTile extends StatelessWidget {
     final isIncome = transaction.type == TransactionType.income;
     final subtitleParts = [
       if (showDate) DateFormat.MMMd(locale).format(transaction.occurredAt),
+      if (showWallet) transaction.wallet.label(l10n),
       if (transaction.note != null) transaction.note!,
     ];
 

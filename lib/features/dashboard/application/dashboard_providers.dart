@@ -7,6 +7,7 @@ import '../../transactions/application/transaction_providers.dart';
 import '../../transactions/domain/finance_summary.dart';
 import '../../transactions/domain/money_transaction.dart';
 import '../../transactions/domain/transaction_type.dart';
+import '../../wallets/application/wallet_providers.dart';
 
 /// Current time source, overridable in tests.
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
@@ -38,7 +39,7 @@ final dashboardProvider = FutureProvider.autoDispose<DashboardData>((ref) async 
   final now = ref.watch(clockProvider)();
   final month = AppDates.monthOf(now);
   final results = await (
-    repo.balance(),
+    ref.watch(walletRepositoryProvider).totalBalance(),
     repo.monthTotals(month),
     repo.dailyExpenses(today: now),
     repo.categoryTotals(month, TransactionType.expense),

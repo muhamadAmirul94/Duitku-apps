@@ -13,6 +13,7 @@ import '../../profile/presentation/profile_avatar.dart';
 import '../../transactions/domain/transaction_type.dart';
 import '../../transactions/presentation/widgets/transaction_tile.dart';
 import '../application/dashboard_providers.dart';
+import '../../wallets/presentation/widgets/wallets_strip.dart';
 import 'widgets/balance_card.dart';
 import 'widgets/category_breakdown_card.dart';
 import 'widgets/weekly_spending_card.dart';
@@ -59,30 +60,45 @@ class _DashboardBody extends ConsumerWidget {
         const SizedBox(height: 16),
         _Entrance(
           index: 1,
-          child: Row(
-            children: [
-              Expanded(
-                child: _QuickAction(
-                  icon: Icons.south_west_rounded,
-                  label: l10n.addIncome,
-                  income: true,
-                  onTap: () =>
-                      context.push('${Routes.newTransaction}?type=${TransactionType.income.dbValue}'),
+          // Equal-height cards even when one label wraps to two lines.
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.south_west_rounded,
+                    label: l10n.addIncome,
+                    color: Theme.of(context).colorScheme.primary,
+                    onTap: () =>
+                        context.push('${Routes.newTransaction}?type=${TransactionType.income.dbValue}'),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _QuickAction(
-                  icon: Icons.north_east_rounded,
-                  label: l10n.addExpense,
-                  income: false,
-                  onTap: () =>
-                      context.push('${Routes.newTransaction}?type=${TransactionType.expense.dbValue}'),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.north_east_rounded,
+                    label: l10n.addExpense,
+                    color: Theme.of(context).colorScheme.error,
+                    onTap: () =>
+                        context.push('${Routes.newTransaction}?type=${TransactionType.expense.dbValue}'),
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.swap_horiz_rounded,
+                    label: l10n.transfer,
+                    color: Theme.of(context).colorScheme.secondary,
+                    onTap: () => context.push(Routes.newTransfer),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
+        const SizedBox(height: 24),
+        const _Entrance(index: 2, child: WalletsStrip()),
         const SizedBox(height: 16),
         const _Entrance(index: 2, child: BudgetSummaryCard()),
         const SizedBox(height: 24),
@@ -183,17 +199,16 @@ class _Greeting extends ConsumerWidget {
 }
 
 class _QuickAction extends StatelessWidget {
-  const _QuickAction({required this.icon, required this.label, required this.income, required this.onTap});
+  const _QuickAction({required this.icon, required this.label, required this.color, required this.onTap});
 
   final IconData icon;
   final String label;
-  final bool income;
+  final Color color;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final color = income ? theme.colorScheme.primary : theme.colorScheme.error;
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(

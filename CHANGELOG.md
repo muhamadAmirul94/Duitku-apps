@@ -6,6 +6,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-16 — Phase 3: Wallets & accounts
+
+### Added
+- **Wallets** (Settings → Wallets, and a Wallets strip on the dashboard): cash, bank accounts,
+  e-wallets, credit cards and other accounts, entered manually. Each has a name, type, colour and
+  starting balance; a "money owed" switch (on by default for credit cards) stores a negative balance.
+- Balance per wallet (starting balance + income − expenses ± transfers) and a total balance that
+  includes archived wallets. Wallets can be renamed, reordered by drag, archived and restored;
+  unused wallets can be deleted.
+- **Transfers between wallets** from a new dashboard quick action or the Wallets screen: amount,
+  from, to, date and note; edit and delete from the transaction history. Transfers are never
+  counted as income, expenses or budget spending.
+- Wallet picker on the transaction form, and wallet filter chips on the Transactions tab.
+  Transfers appear in the history, signed for the selected wallet.
+- Schema v3 migration: `wallets` and `transfers` tables and `transactions.wallet_id`. Existing
+  transactions move to a built-in Cash wallet with a zero starting balance, so balances are unchanged.
+- Bahasa Melayu and English text for all wallet and transfer screens.
+
+### Changed
+- The dashboard total balance now includes wallet starting balances.
+- "Delete all data" also removes transfers and custom wallets and resets the Cash wallet.
+- Dashboard quick actions keep equal heights when a label wraps.
+
 ## [0.2.0] - 2026-12-16 — Phase 2: Budgeting & custom categories
 
 ### Added

@@ -2,14 +2,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/database_provider.dart';
 import '../../../core/database/default_categories.dart';
+import '../../../core/database/default_wallets.dart';
 import '../../profile/application/profile_controller.dart';
 import 'settings_controller.dart';
 
 final dataResetServiceProvider = Provider<DataResetService>((ref) => DataResetService(ref));
 
 /// Permanently erases the user's data from this device: transactions,
-/// budgets, custom categories, profile and settings. Built-in categories are
-/// kept but restored to their defaults.
+/// transfers, budgets, custom categories and wallets, profile and settings.
+/// Built-in categories and the Cash wallet are kept but restored to their
+/// defaults.
 class DataResetService {
   DataResetService(this._ref);
 
@@ -18,8 +20,20 @@ class DataResetService {
   Future<void> deleteAllData() async {
     final db = _ref.read(databaseProvider);
     await db.transaction((txn) async {
+      await txn.delete('transfers');
       await txn.delete('transactions');
       await txn.delete('budgets');
+      // Keep only the built-in Cash wallet, restored to its defaults.
+      await txn.delete('wallets', where: 'system_key IS NULL');
+      await txn.update('wallets', {
+        'kind': 'cash',
+        'name': null,
+        'color': DefaultWallets.cashColor,
+        'opening_balance_sen': 0,
+        'sort_order': 0,
+        'is_archived': 0,
+        'updated_at': DateTime.now().millisecondsSinceEpoch,
+      }, where: "system_key = 'cash'");
       await txn.delete('categories', where: 'system_key IS NULL');
       // Restore built-in categories to their original state.
       for (var i = 0; i < DefaultCategories.all.length; i++) {

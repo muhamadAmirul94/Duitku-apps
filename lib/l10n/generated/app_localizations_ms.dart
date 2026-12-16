@@ -521,4 +521,153 @@ class AppLocalizationsMs extends AppLocalizations {
   String percentUsed(int percent) {
     return '$percent% digunakan';
   }
+
+  @override
+  String get walletsTitle => 'Dompet';
+
+  @override
+  String get walletsSubtitle => 'Tunai, akaun bank, e-dompet dan kad';
+
+  @override
+  String get walletCash => 'Tunai';
+
+  @override
+  String get walletKindCash => 'Tunai';
+
+  @override
+  String get walletKindBank => 'Akaun bank';
+
+  @override
+  String get walletKindEwallet => 'E-dompet';
+
+  @override
+  String get walletKindCreditCard => 'Kad kredit';
+
+  @override
+  String get walletKindOther => 'Lain-lain';
+
+  @override
+  String get newWallet => 'Dompet baharu';
+
+  @override
+  String get editWallet => 'Sunting dompet';
+
+  @override
+  String get addWallet => 'Tambah dompet';
+
+  @override
+  String get walletLabel => 'Dompet';
+
+  @override
+  String get walletNameLabel => 'Nama dompet';
+
+  @override
+  String get walletNameHint => 'cth. Maybank, Touch \'n Go eWallet';
+
+  @override
+  String get walletNameRequired => 'Sila masukkan nama';
+
+  @override
+  String get walletTypeLabel => 'Jenis';
+
+  @override
+  String get openingBalanceLabel => 'Baki permulaan';
+
+  @override
+  String get openingBalanceHelp =>
+      'Baki sebelum transaksi pertama yang anda rekodkan dalam DuitKu.';
+
+  @override
+  String get openingOwedLabel => 'Ini wang terhutang';
+
+  @override
+  String get openingOwedHelp =>
+      'Untuk kad kredit dan overdraf. Disimpan sebagai baki negatif.';
+
+  @override
+  String get walletSaved => 'Dompet disimpan';
+
+  @override
+  String get walletArchived => 'Dompet diarkibkan';
+
+  @override
+  String get walletRestored => 'Dompet dipulihkan';
+
+  @override
+  String get walletDeleted => 'Dompet dipadam';
+
+  @override
+  String get deleteWalletTitle => 'Padam dompet ini?';
+
+  @override
+  String get deleteWalletBody => 'Tindakan ini tidak boleh dibatalkan.';
+
+  @override
+  String get lastWalletError =>
+      'Kekalkan sekurang-kurangnya satu dompet aktif.';
+
+  @override
+  String get archivedWalletsHint =>
+      'Disembunyikan semasa merekod. Sejarahnya kekal dan masih dikira dalam jumlah baki anda.';
+
+  @override
+  String get allWallets => 'Semua dompet';
+
+  @override
+  String get walletRequired => 'Pilih dompet';
+
+  @override
+  String get manageAction => 'Urus';
+
+  @override
+  String get transfer => 'Pindah';
+
+  @override
+  String get newTransfer => 'Pindahan baharu';
+
+  @override
+  String get editTransfer => 'Sunting pindahan';
+
+  @override
+  String get transferFrom => 'Dari';
+
+  @override
+  String get transferTo => 'Ke';
+
+  @override
+  String get transferSameWallet => 'Pilih dua dompet yang berbeza';
+
+  @override
+  String get transferSaved => 'Pindahan disimpan';
+
+  @override
+  String get transferDeleted => 'Pindahan dipadam';
+
+  @override
+  String get deleteTransferTitle => 'Padam pindahan ini?';
+
+  @override
+  String get deleteTransferBody => 'Baki kedua-dua dompet akan dikemas kini.';
+
+  @override
+  String get transferNeedsTwoWallets =>
+      'Tambah dompet kedua untuk memindahkan wang antara dompet.';
+
+  @override
+  String get transferExplainer =>
+      'Pindahan memindahkan wang antara dompet anda. Ia bukan pendapatan, perbelanjaan atau perbelanjaan bajet.';
+
+  @override
+  String get transferLabel => 'Pindahan';
+
+  @override
+  String get balanceLabel => 'Baki';
+
+  @override
+  String walletInUse(int count) {
+    return 'Digunakan oleh $count rekod. Sila arkibkan sahaja.';
+  }
+
+  @override
+  String get openingBalanceInvalid => 'Masukkan jumlah yang sah, cth. 1500.00';
 }

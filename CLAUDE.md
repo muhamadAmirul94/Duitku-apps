@@ -52,7 +52,7 @@ lib/
 ```
 
 Features: `splash`, `onboarding`, `profile`, `shell` (bottom navigation), `dashboard`,
-`transactions`, `categories`, `budgets`, `settings`. The `Category` model lives in
+`transactions`, `categories`, `budgets`, `wallets` (wallets and transfers), `settings`. The `Category` model lives in
 `transactions/domain`; category management (repository, providers, screens) lives in `categories`.
 
 ### State management (Riverpod 3)
@@ -99,6 +99,13 @@ screen decides between onboarding, profile setup and home.
   from `start_month` (`year * 100 + month`). Status maths (levels, carry-over, daily allowance) is
   pure Dart in `budgets/domain/budget.dart` and uses integer sen only; the 80% check is
   `spent * 100 >= limit * 80`, never a division.
+- **Wallets:** every transaction has a `wallet_id`. Balance = `opening_balance_sen` + income −
+  expenses + transfers in − transfers out, computed in SQLite (`WalletRepository`). The total
+  balance includes archived wallets. Opening balances may be negative (money owed). The built-in
+  Cash wallet (`system_key = 'cash'`, id 1 in a fresh database, `kCashWalletId` in tests) can be
+  renamed and archived but not deleted; the last active wallet cannot be archived or deleted.
+- **Transfers** live in their own table and are never income, expenses or budget spending. Any new
+  report or total must keep them out unless it is a per-wallet balance.
 
 ## Database migrations
 

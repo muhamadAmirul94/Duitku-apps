@@ -2,6 +2,7 @@ import 'package:duitku/features/transactions/data/transaction_repository.dart';
 import 'package:duitku/features/transactions/domain/category.dart';
 import 'package:duitku/features/transactions/domain/money_transaction.dart';
 import 'package:duitku/features/transactions/domain/transaction_type.dart';
+import 'package:duitku/features/wallets/data/wallet_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -25,8 +26,14 @@ void main() {
   });
   tearDown(() => db.close());
 
-  TransactionDraft draft(Category c, int sen, DateTime at, {String? note}) =>
-      TransactionDraft(type: c.type, amountSen: sen, categoryId: c.id, occurredAt: at, note: note);
+  TransactionDraft draft(Category c, int sen, DateTime at, {String? note}) => TransactionDraft(
+    type: c.type,
+    amountSen: sen,
+    categoryId: c.id,
+    walletId: kCashWalletId,
+    occurredAt: at,
+    note: note,
+  );
 
   test('insert, read back, update and delete', () async {
     final id = await repo.insert(draft(food, 1250, DateTime(2026, 12, 10, 13), note: '  Nasi lemak  '));
@@ -53,7 +60,13 @@ void main() {
     expect(() => repo.insert(draft(food, -5, at)), throwsArgumentError);
     expect(
       () => repo.insert(
-        TransactionDraft(type: TransactionType.income, amountSen: 100, categoryId: food.id, occurredAt: at),
+        TransactionDraft(
+          type: TransactionType.income,
+          amountSen: 100,
+          categoryId: food.id,
+          walletId: kCashWalletId,
+          occurredAt: at,
+        ),
       ),
       throwsArgumentError,
     );
@@ -68,7 +81,7 @@ void main() {
     }
     await repo.insert(draft(transport, 4520, DateTime(2026, 11, 30, 23, 59)));
 
-    expect(await repo.balance(), 350000 - 100 - 4520);
+    expect(await WalletRepository(db).totalBalance(), 350000 - 100 - 4520);
 
     final dec = await repo.monthTotals((year: 2026, month: 12));
     expect(dec.incomeSen, 350000);

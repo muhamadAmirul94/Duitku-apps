@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/money/amount_input_formatter.dart';
 import '../../../core/money/money.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/date_utils.dart';
+import '../../../core/widgets/date_field.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../budgets/application/budget_providers.dart';
@@ -14,6 +14,9 @@ import '../../budgets/domain/budget.dart';
 import '../../budgets/presentation/widgets/budget_summary_card.dart';
 import '../../budgets/presentation/widgets/budget_visuals.dart';
 import '../../categories/application/category_providers.dart';
+import '../../wallets/application/wallet_providers.dart';
+import '../../wallets/domain/wallet.dart';
+import '../../wallets/presentation/widgets/wallet_picker.dart';
 import '../application/transaction_providers.dart';
 import '../domain/category.dart';
 import '../domain/money_transaction.dart';
@@ -70,10 +73,18 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
   late final TextEditingController _note = TextEditingController(text: widget.existing?.note ?? '');
   late DateTime _date = widget.existing?.occurredAt ?? DateTime.now();
   late Category? _category = widget.existing?.category;
+  late Wallet? _wallet = widget.existing?.wallet;
   bool _categoryError = false;
+  bool _walletError = false;
   bool _saving = false;
 
   bool get _isEdit => widget.existing != null;
+
+  /// First active wallet, used until the user picks one.
+  Wallet? get _defaultWallet {
+    final wallets = ref.read(walletsProvider).value;
+    return (wallets == null || wallets.isEmpty) ? null : wallets.first;
+  }
 
   @override
   void dispose() {
@@ -90,33 +101,21 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
     });
   }
 
-  Future<void> _pickDate() async {
-    final now = DateTime.now();
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _date,
-      firstDate: DateTime(2000),
-      lastDate: now,
-    );
-    if (picked == null || !mounted) return;
-    setState(() {
-      if (AppDates.isSameDay(picked, _date)) return;
-      // Keep the real time for today; use midday for other days so the
-      // record stays on the chosen calendar day.
-      _date = AppDates.isSameDay(picked, now) ? now : DateTime(picked.year, picked.month, picked.day, 12);
-    });
-  }
-
   Future<void> _save() async {
     final l10n = AppLocalizations.of(context);
     final validForm = _formKey.currentState!.validate();
-    setState(() => _categoryError = _category == null);
-    if (!validForm || _category == null) return;
+    final wallet = _wallet ?? _defaultWallet;
+    setState(() {
+      _categoryError = _category == null;
+      _walletError = wallet == null;
+    });
+    if (!validForm || _category == null || wallet == null) return;
 
     final draft = TransactionDraft(
       type: _type,
       amountSen: Money.parseToSen(_amount.text)!,
       categoryId: _category!.id,
+      walletId: wallet.id,
       occurredAt: _date,
       note: _note.text,
     );
@@ -190,9 +189,9 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final locale = Localizations.localeOf(context).toString();
     final accent = _type == TransactionType.income ? context.finance.income : context.finance.expense;
     final categories = ref.watch(categoriesProvider(_type));
+    final wallets = ref.watch(walletsProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -302,36 +301,33 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
                 ),
               ),
             const SizedBox(height: 24),
-            Text(l10n.dateLabel, style: theme.textTheme.titleSmall),
-            const SizedBox(height: 8),
-            Material(
-              color: theme.inputDecorationTheme.fillColor,
-              borderRadius: BorderRadius.circular(16),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(16),
-                onTap: _pickDate,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-                  child: Row(
-                    children: [
-                      Icon(Icons.calendar_today_rounded, size: 20, color: theme.colorScheme.onSurfaceVariant),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          AppDates.isSameDay(_date, DateTime.now())
-                              ? '${l10n.today}, ${DateFormat.yMMMd(locale).format(_date)}'
-                              : DateFormat.yMMMEd(locale).format(_date),
-                          style: theme.textTheme.bodyLarge,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      Icon(Icons.expand_more_rounded, color: theme.colorScheme.onSurfaceVariant),
-                    ],
-                  ),
-                ),
+            Text(l10n.walletLabel, style: theme.textTheme.titleSmall),
+            const SizedBox(height: 12),
+            wallets.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (_, _) => ErrorState(onRetry: () => ref.invalidate(walletsProvider)),
+              data: (active) => WalletPicker(
+                // Keep an archived wallet selectable on the transaction that uses it.
+                wallets: [...active, if (_wallet != null && !active.contains(_wallet)) _wallet!],
+                selected: _wallet ?? (active.isEmpty ? null : active.first),
+                onSelected: (w) => setState(() {
+                  _wallet = w;
+                  _walletError = false;
+                }),
               ),
             ),
+            if (_walletError)
+              Padding(
+                padding: const EdgeInsets.only(top: 8, left: 4),
+                child: Text(
+                  l10n.walletRequired,
+                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+                ),
+              ),
+            const SizedBox(height: 24),
+            Text(l10n.dateLabel, style: theme.textTheme.titleSmall),
+            const SizedBox(height: 8),
+            DateField(value: _date, onChanged: (d) => setState(() => _date = d)),
             const SizedBox(height: 24),
             TextFormField(
               controller: _note,

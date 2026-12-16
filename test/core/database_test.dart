@@ -2,7 +2,9 @@ import 'dart:io';
 
 import 'package:duitku/core/database/app_database.dart';
 import 'package:duitku/core/database/default_categories.dart';
+import 'package:duitku/core/database/default_wallets.dart';
 import 'package:duitku/core/database/migrations.dart';
+import 'package:duitku/features/wallets/data/wallet_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -19,7 +21,10 @@ void main() {
     final tables = (await db.rawQuery("SELECT name FROM sqlite_master WHERE type = 'table'"))
         .map((r) => r['name'])
         .toSet();
-    expect(tables, containsAll(['settings', 'profile', 'categories', 'transactions']));
+    expect(
+      tables,
+      containsAll(['settings', 'profile', 'categories', 'transactions', 'budgets', 'wallets', 'transfers']),
+    );
   });
 
   test('seeds built-in income and expense categories', () async {
@@ -39,6 +44,7 @@ void main() {
       'type': 'expense',
       'amount_sen': sen,
       'category_id': categoryId,
+      'wallet_id': kCashWalletId,
       'occurred_at': 0,
       'created_at': 0,
       'updated_at': 0,
@@ -53,6 +59,7 @@ void main() {
         'type': 'expense',
         'amount_sen': 100,
         'category_id': 9999,
+        'wallet_id': kCashWalletId,
         'occurred_at': 0,
         'created_at': 0,
         'updated_at': 0,
@@ -149,5 +156,162 @@ void main() {
       'updated_at': 0,
     });
     expect(await latest.query('budgets'), hasLength(1));
+  });
+
+  group('v3 wallets and transfers', () {
+    Future<int> foodId() async =>
+        (await db.query('categories', where: "system_key = 'food'")).first['id']! as int;
+
+    test('seeds the built-in Cash wallet matching DefaultWallets', () async {
+      final row = (await db.query('wallets')).single;
+      expect(row['id'], kCashWalletId);
+      expect(row['system_key'], DefaultWallets.cashKey);
+      expect(row['kind'], 'cash');
+      expect(row['name'], isNull);
+      expect(row['color'], DefaultWallets.cashColor);
+      expect(row['opening_balance_sen'], 0);
+    });
+
+    test('opening balance is INTEGER and may be negative', () async {
+      final columns = await db.rawQuery('PRAGMA table_info(wallets)');
+      expect(columns.firstWhere((c) => c['name'] == 'opening_balance_sen')['type'], 'INTEGER');
+      await db.insert('wallets', {
+        'kind': 'credit_card',
+        'name': 'Visa',
+        'opening_balance_sen': -120000,
+        'color': 0,
+        'created_at': 0,
+        'updated_at': 0,
+      });
+    });
+
+    test('rejects unknown kinds, nameless custom wallets and missing wallets', () async {
+      Map<String, Object?> wallet(String kind, String? name) => {
+        'kind': kind,
+        'name': name,
+        'color': 0,
+        'created_at': 0,
+        'updated_at': 0,
+      };
+      expect(() => db.insert('wallets', wallet('crypto', 'X')), throwsA(isA<DatabaseException>()));
+      expect(() => db.insert('wallets', wallet('bank', null)), throwsA(isA<DatabaseException>()));
+      expect(
+        () => db.insert('transactions', {
+          'type': 'expense',
+          'amount_sen': 100,
+          'category_id': 1,
+          'occurred_at': 0,
+          'created_at': 0,
+          'updated_at': 0,
+        }),
+        throwsA(isA<DatabaseException>()),
+      );
+      expect(
+        () => db.insert('transactions', {
+          'type': 'expense',
+          'amount_sen': 100,
+          'category_id': 1,
+          'wallet_id': 999,
+          'occurred_at': 0,
+          'created_at': 0,
+          'updated_at': 0,
+        }),
+        throwsA(isA<DatabaseException>()),
+      );
+      expect(await foodId(), isPositive);
+    });
+
+    test('transfers need a positive amount and two different wallets', () async {
+      final bank = await db.insert('wallets', {
+        'kind': 'bank',
+        'name': 'Bank',
+        'color': 0,
+        'created_at': 0,
+        'updated_at': 0,
+      });
+      Map<String, Object?> transfer(int from, int to, int sen) => {
+        'from_wallet_id': from,
+        'to_wallet_id': to,
+        'amount_sen': sen,
+        'occurred_at': 0,
+        'created_at': 0,
+        'updated_at': 0,
+      };
+      await db.insert('transfers', transfer(kCashWalletId, bank, 100));
+      expect(() => db.insert('transfers', transfer(bank, bank, 100)), throwsA(isA<DatabaseException>()));
+      expect(
+        () => db.insert('transfers', transfer(kCashWalletId, bank, 0)),
+        throwsA(isA<DatabaseException>()),
+      );
+      expect(
+        () => db.insert('transfers', transfer(kCashWalletId, 999, 100)),
+        throwsA(isA<DatabaseException>()),
+      );
+    });
+  });
+
+  test('upgrades a v2 database to v3: existing transactions move to Cash', () async {
+    sqfliteFfiInit();
+    final dir = await Directory.systemTemp.createTemp('duitku_migration_v3');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = '${dir.path}/upgrade.db';
+
+    final v2 = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate, version: 2);
+    final food = (await v2.query('categories', where: "system_key = 'food'")).first['id'];
+    final salary = (await v2.query('categories', where: "system_key = 'salary'")).first['id'];
+    Future<int> insert(String type, Object? category, int sen, int at) => v2.insert('transactions', {
+      'type': type,
+      'amount_sen': sen,
+      'category_id': category,
+      'note': 'n$sen',
+      'occurred_at': at,
+      'created_at': 1,
+      'updated_at': 2,
+    });
+    final a = await insert('income', salary, 500000, 1000);
+    final b = await insert('expense', food, 1250, 2000);
+    await v2.insert('budgets', {
+      'category_id': food,
+      'amount_sen': 5000,
+      'start_month': 202612,
+      'created_at': 0,
+      'updated_at': 0,
+    });
+    await v2.close();
+
+    final latest = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate);
+    addTearDown(latest.close);
+    expect(await latest.getVersion(), Migrations.latestVersion);
+
+    final cash = (await latest.query('wallets')).single;
+    expect(cash['system_key'], 'cash');
+    final rows = await latest.query('transactions', orderBy: 'id');
+    expect(rows.map((r) => r['id']), [a, b]);
+    expect(rows.map((r) => r['wallet_id']).toSet(), {cash['id']});
+    expect(rows.first['note'], 'n500000');
+    expect(rows.first['created_at'], 1);
+    expect(rows.last['occurred_at'], 2000);
+    // Balance is unchanged: Cash opens at 0.
+    expect(await WalletRepository(latest).totalBalance(), 500000 - 1250);
+    expect(await latest.query('budgets'), hasLength(1));
+    // Indexes are recreated and new ids continue after the old ones.
+    final indexes = (await latest.rawQuery("SELECT name FROM sqlite_master WHERE type = 'index'"))
+        .map((r) => r['name'])
+        .toSet();
+    expect(
+      indexes,
+      containsAll(['idx_transactions_occurred_at', 'idx_transactions_category', 'idx_transactions_wallet']),
+    );
+    final next = await latest.insert('transactions', {
+      'type': 'expense',
+      'amount_sen': 100,
+      'category_id': food,
+      'wallet_id': cash['id'],
+      'occurred_at': 3000,
+      'created_at': 0,
+      'updated_at': 0,
+    });
+    expect(next, greaterThan(b));
+    expect((await latest.rawQuery('PRAGMA foreign_key_check')), isEmpty);
   });
 }

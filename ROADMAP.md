@@ -8,8 +8,8 @@ features, no exposure of financial data.
 | Phase | Name | Status |
 |---|---|---|
 | 1 | Foundation | ✅ Approved |
-| 2 | Budgeting & custom categories | ✅ Built, awaiting approval |
-| 3 | Wallets & accounts | Planned |
+| 2 | Budgeting & custom categories | ✅ Approved |
+| 3 | Wallets & accounts | ✅ Built, awaiting approval |
 | 4 | Bills & recurring payments | Planned |
 | 5 | Debt management | Planned |
 | 6 | Savings goals | Planned |
@@ -35,13 +35,15 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
 - *Delivered in 0.2.0. Budget amounts apply to every month from creation; per-month amount
   history can be added later if needed.*
 
-## Phase 3 — Wallets & accounts
+## Phase 3 — Wallets & accounts ✅
 - Wallets: cash, bank accounts, e-wallets (Touch 'n Go eWallet, GrabPay, Boost, ShopeePay, etc.,
   entered manually; no bank connections) and credit cards.
 - Opening balance per wallet; each transaction belongs to a wallet (existing data migrated to a
   default "Cash" wallet).
 - Transfers between wallets (not counted as income or expense).
 - Per-wallet balances and filters.
+- *Delivered in 0.3.0. Credit cards are tracked as a balance (negative when money is owed);
+  statement dates, limits and interest belong with debt management in Phase 5.*
 
 ## Phase 4 — Bills & recurring payments
 - Recurring bills and subscriptions (TNB, Air, Unifi, Astro, phone, rent, insurance, streaming).

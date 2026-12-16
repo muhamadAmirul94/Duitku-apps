@@ -86,6 +86,7 @@ void main() {
         type: TransactionType.expense,
         amountSen: 500,
         categoryId: food.id,
+        walletId: kCashWalletId,
         occurredAt: DateTime(2026, 12, 1),
       ),
     );
@@ -114,6 +115,7 @@ void main() {
         type: TransactionType.expense,
         amountSen: 500,
         categoryId: id,
+        walletId: kCashWalletId,
         occurredAt: DateTime(2026, 12, 1),
       ),
     );

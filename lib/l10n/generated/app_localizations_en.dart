@@ -534,4 +534,158 @@ class AppLocalizationsEn extends AppLocalizations {
   String percentUsed(int percent) {
     return '$percent% used';
   }
+
+  @override
+  String get walletsTitle => 'Wallets';
+
+  @override
+  String get walletsSubtitle => 'Cash, bank accounts, e-wallets and cards';
+
+  @override
+  String get walletCash => 'Cash';
+
+  @override
+  String get walletKindCash => 'Cash';
+
+  @override
+  String get walletKindBank => 'Bank account';
+
+  @override
+  String get walletKindEwallet => 'E-wallet';
+
+  @override
+  String get walletKindCreditCard => 'Credit card';
+
+  @override
+  String get walletKindOther => 'Other';
+
+  @override
+  String get newWallet => 'New wallet';
+
+  @override
+  String get editWallet => 'Edit wallet';
+
+  @override
+  String get addWallet => 'Add wallet';
+
+  @override
+  String get walletLabel => 'Wallet';
+
+  @override
+  String get walletNameLabel => 'Wallet name';
+
+  @override
+  String get walletNameHint => 'e.g. Maybank, Touch \'n Go eWallet';
+
+  @override
+  String get walletNameRequired => 'Please enter a name';
+
+  @override
+  String get walletTypeLabel => 'Type';
+
+  @override
+  String get openingBalanceLabel => 'Starting balance';
+
+  @override
+  String get openingBalanceHelp =>
+      'The balance before the first transaction you record in DuitKu.';
+
+  @override
+  String get openingOwedLabel => 'This is money owed';
+
+  @override
+  String get openingOwedHelp =>
+      'For credit cards and overdrafts. Stored as a negative balance.';
+
+  @override
+  String get walletSaved => 'Wallet saved';
+
+  @override
+  String get walletArchived => 'Wallet archived';
+
+  @override
+  String get walletRestored => 'Wallet restored';
+
+  @override
+  String get walletDeleted => 'Wallet deleted';
+
+  @override
+  String get deleteWalletTitle => 'Delete this wallet?';
+
+  @override
+  String get deleteWalletBody => 'This cannot be undone.';
+
+  @override
+  String get lastWalletError => 'Keep at least one active wallet.';
+
+  @override
+  String get archivedWalletsHint =>
+      'Hidden when recording. They keep their history and still count in your total balance.';
+
+  @override
+  String get allWallets => 'All wallets';
+
+  @override
+  String get walletRequired => 'Choose a wallet';
+
+  @override
+  String get manageAction => 'Manage';
+
+  @override
+  String get transfer => 'Transfer';
+
+  @override
+  String get newTransfer => 'New transfer';
+
+  @override
+  String get editTransfer => 'Edit transfer';
+
+  @override
+  String get transferFrom => 'From';
+
+  @override
+  String get transferTo => 'To';
+
+  @override
+  String get transferSameWallet => 'Choose two different wallets';
+
+  @override
+  String get transferSaved => 'Transfer saved';
+
+  @override
+  String get transferDeleted => 'Transfer deleted';
+
+  @override
+  String get deleteTransferTitle => 'Delete this transfer?';
+
+  @override
+  String get deleteTransferBody => 'Both wallet balances will be updated.';
+
+  @override
+  String get transferNeedsTwoWallets =>
+      'Add a second wallet to move money between wallets.';
+
+  @override
+  String get transferExplainer =>
+      'Transfers move money between your wallets. They are not income, expenses or budget spending.';
+
+  @override
+  String get transferLabel => 'Transfer';
+
+  @override
+  String get balanceLabel => 'Balance';
+
+  @override
+  String walletInUse(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '1 record',
+    );
+    return 'Used by $_temp0. Archive it instead.';
+  }
+
+  @override
+  String get openingBalanceInvalid => 'Enter a valid amount, e.g. 1500.00';
 }
