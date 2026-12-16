@@ -57,8 +57,20 @@ get the listing removed. For extra safety, search the trademark register of MyIP
 6. **Never tap your own real ads.** AdMob closes accounts for this. While testing on your own phone,
    add it under **Settings → Test devices** in AdMob.
 7. After the app is live on Play, go back to AdMob → your app → **App settings → Link to store**.
-   AdMob also asks for an `app-ads.txt` file on your developer website (the website you enter on
-   the Play listing); put the line AdMob gives you at `https://yourwebsite/app-ads.txt`.
+8. **app-ads.txt** (lets AdMob verify that ads in MyBudgetly are really yours; unverified apps
+   earn less). The file is ready in `docs/website/app-ads.txt`:
+   1. Replace `pub-0000000000000000` with your publisher ID (AdMob → Settings → Account
+      information). Compare it with the line AdMob shows under **Apps → View all apps → app-ads.txt**.
+   2. Put it at the **root** of the website you enter as "Website" on the Play listing, exactly
+      `https://<your site>/app-ads.txt`, as plain text. A subfolder does not work, and Google Sites
+      cannot serve it. Free option: a public GitHub repository named `<github-name>.github.io`
+      (for example under a free GitHub organisation `ownscreative`, giving
+      `https://ownscreative.github.io`); upload `app-ads.txt` and the privacy policy there, then
+      **Settings → Pages → Deploy from branch**. A custom domain (e.g. `ownscreative.com`) can point
+      to the same site later.
+   3. Use that same site as the Play listing website (step 6, Contact details). AdMob crawls it
+      after the app is live and linked; verification can take up to 24 hours (AdMob →
+      app-ads.txt shows "Verified").
 
 ## 4. Upload key
 
@@ -290,7 +302,7 @@ Fill in your contact email in the policy first.
 
 ## 10. After launch
 
-- Link the app in AdMob (step 3.7) and publish `app-ads.txt`.
+- Link the app in AdMob (step 3.7) and check that `app-ads.txt` shows "Verified" (step 3.8).
 - Check AdMob → Policy center and Play Console → Policy status weekly.
 - Reply to reviews; ask happy users to rate the app.
 - Every update: raise the build number, build the `.aab`, upload to internal testing first, then
