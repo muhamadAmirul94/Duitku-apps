@@ -6,6 +6,30 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-16 — Phase 6: Savings goals & currencies
+
+### Added
+- **Savings goals** (Settings → Savings, and a dashboard card): emergency fund, Hari Raya, wedding,
+  Hajj / Umrah, house deposit, education, travel, vehicle, gadget or anything else, with a target
+  amount, an optional target date and money already saved.
+- How much to **save each month** to reach the target in time, and how much is still to save this
+  month; progress, reached and overdue states.
+- **Add money / Take out.** When a goal is kept in a wallet, the money can also be moved from or to
+  another wallet; DuitKu records an ordinary transfer, so it never counts as spending. Entry
+  history with delete (which undoes the transfer). Mark as done, reopen, edit, delete.
+- **ASB, Tabung Haji, EPF/KWSP, SSPN and PRS tracking**: balances you type in from your
+  statements, with history, the change since the last balance and this year. DuitKu never connects
+  to these schemes, and they are not added to your wallet balance.
+- **More currencies**: choose from 24 currencies in Settings or during first-run setup (ringgit,
+  Singapore and Brunei dollars, rupiah, baht, peso, dong, yuan, Hong Kong and Taiwan dollars, yen,
+  won, rupees, taka, riyal, dirham, US dollar, euro, pound, Australian, New Zealand and Canadian
+  dollars, Swiss franc). Rupiah, dong, yen and won use whole amounts. Changing the currency
+  relabels amounts; it does not convert them.
+- Schema v6 migration with an upgrade test from v5.
+
+### Changed
+- The "invalid amount" message no longer mentions ringgit.
+
 ## [0.5.0] - 2026-12-16 — Phase 5: Debt management
 
 ### Added

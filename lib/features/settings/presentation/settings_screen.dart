@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../app/routes.dart';
+import '../../../core/money/currency.dart';
+import '../../../core/money/money.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../bills/application/reminder_sync.dart';
@@ -12,6 +14,7 @@ import '../../profile/presentation/profile_avatar.dart';
 import '../application/data_reset_service.dart';
 import '../application/settings_controller.dart';
 import '../domain/app_settings.dart';
+import 'currency_picker.dart';
 import '../../../core/widgets/feedback.dart';
 
 final packageInfoProvider = FutureProvider<PackageInfo>((ref) => PackageInfo.fromPlatform());
@@ -116,6 +119,14 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 const Divider(),
                 ListTile(
+                  leading: const Icon(Icons.savings_outlined),
+                  title: Text(l10n.savingsTitle),
+                  subtitle: Text(l10n.savingsSubtitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push(Routes.savings),
+                ),
+                const Divider(),
+                ListTile(
                   leading: const Icon(Icons.account_balance_wallet_outlined),
                   title: Text(l10n.walletsTitle),
                   subtitle: Text(l10n.walletsSubtitle),
@@ -132,9 +143,12 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 const Divider(),
                 ListTile(
+                  key: const Key('currencyTile'),
                   leading: const Icon(Icons.payments_outlined),
                   title: Text(l10n.currency),
-                  subtitle: Text(l10n.currencyValue),
+                  subtitle: Text(currencyLabel(l10n, Currency.fromCode(settings?.currencyCode))),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: settings == null ? null : () => _changeCurrency(context, ref),
                 ),
               ],
             ),
@@ -205,6 +219,43 @@ class SettingsScreen extends ConsumerWidget {
       if (!allowed) messenger.showMessage(l10n.notificationsDenied);
     } catch (_) {
       // No notification support on this platform.
+    }
+  }
+
+  Future<void> _changeCurrency(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final current = Money.currency;
+    final picked = await showCurrencyPicker(context, current: current);
+    if (picked == null || picked == current || !context.mounted) return;
+    // Show what an existing amount will look like, so it is clear nothing is converted.
+    const sample = 125000;
+    final before = Money.format(sample);
+    Money.currency = picked;
+    final after = Money.format(sample);
+    Money.currency = current;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.currency_exchange_rounded),
+        title: Text(l10n.currencyChangeTitle(currencyName(l10n, picked))),
+        content: Text(l10n.currencyChangeBody(before, after)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
+          TextButton(
+            key: const Key('confirmCurrencyChange'),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.currencyChange),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(settingsControllerProvider.notifier).setCurrency(picked);
+      messenger.showMessage(l10n.currencyChanged(picked.code));
+    } catch (_) {
+      messenger.showMessage(l10n.saveFailed);
     }
   }
 

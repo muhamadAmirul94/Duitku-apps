@@ -9,7 +9,7 @@ import 'package:sqflite/sqflite.dart';
 abstract final class Migrations {
   static int get latestVersion => _steps.length;
 
-  static final List<Future<void> Function(Transaction txn)> _steps = [_v1, _v2, _v3, _v4, _v5];
+  static final List<Future<void> Function(Transaction txn)> _steps = [_v1, _v2, _v3, _v4, _v5, _v6];
 
   /// Applies every migration after [from] up to and including [to].
   static Future<void> run(Database db, {required int from, required int to}) {
@@ -280,5 +280,58 @@ abstract final class Migrations {
         'sort_order': next + i,
       });
     }
+  }
+
+  /// v6 (Phase 6): savings goals and manually tracked long-term savings.
+  ///
+  /// A goal's saved amount is the sum of its `goal_entries` (positive: money
+  /// added, negative: money taken out). An entry that moved money between
+  /// wallets points at its transfer, whose amount and date win, so editing
+  /// the transfer keeps the goal in step; deleting the transfer removes the
+  /// entry. `target_date` and `recorded_on` are `yyyymmdd` calendar days.
+  /// Savings accounts (ASB, Tabung Haji, EPF...) are balances typed in by the
+  /// user: never wallets, never in any total balance.
+  static Future<void> _v6(Transaction txn) async {
+    await txn.execute('''
+      CREATE TABLE goals (
+        id          INTEGER PRIMARY KEY AUTOINCREMENT,
+        kind        TEXT    NOT NULL CHECK (kind IN ('emergency', 'hari_raya', 'wedding', 'hajj', 'house',
+                                                     'education', 'travel', 'vehicle', 'gadget', 'other')),
+        name        TEXT    NOT NULL CHECK (length(trim(name)) BETWEEN 1 AND 40),
+        target_sen  INTEGER NOT NULL CHECK (target_sen > 0),
+        target_date INTEGER CHECK (target_date IS NULL OR target_date BETWEEN 19000101 AND 99991231),
+        wallet_id   INTEGER REFERENCES wallets (id) ON DELETE SET NULL,
+        archived_at INTEGER,
+        created_at  INTEGER NOT NULL,
+        updated_at  INTEGER NOT NULL
+      )''');
+    await txn.execute('''
+      CREATE TABLE goal_entries (
+        id          INTEGER PRIMARY KEY AUTOINCREMENT,
+        goal_id     INTEGER NOT NULL REFERENCES goals (id) ON DELETE CASCADE,
+        amount_sen  INTEGER NOT NULL CHECK (amount_sen <> 0),
+        transfer_id INTEGER UNIQUE REFERENCES transfers (id) ON DELETE CASCADE,
+        occurred_at INTEGER NOT NULL,
+        created_at  INTEGER NOT NULL
+      )''');
+    await txn.execute('CREATE INDEX idx_goal_entries_goal ON goal_entries (goal_id)');
+    await txn.execute('''
+      CREATE TABLE savings_accounts (
+        id         INTEGER PRIMARY KEY AUTOINCREMENT,
+        kind       TEXT    NOT NULL CHECK (kind IN ('asb', 'tabung_haji', 'epf', 'sspn', 'prs', 'other')),
+        name       TEXT    CHECK (name IS NULL OR length(trim(name)) BETWEEN 1 AND 40),
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL,
+        CHECK (kind <> 'other' OR name IS NOT NULL)
+      )''');
+    await txn.execute('''
+      CREATE TABLE savings_balances (
+        id          INTEGER PRIMARY KEY AUTOINCREMENT,
+        account_id  INTEGER NOT NULL REFERENCES savings_accounts (id) ON DELETE CASCADE,
+        balance_sen INTEGER NOT NULL CHECK (balance_sen >= 0),
+        recorded_on INTEGER NOT NULL CHECK (recorded_on BETWEEN 19000101 AND 99991231),
+        created_at  INTEGER NOT NULL,
+        UNIQUE (account_id, recorded_on)
+      )''');
   }
 }

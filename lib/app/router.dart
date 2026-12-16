@@ -14,6 +14,11 @@ import '../features/debts/presentation/debt_detail_screen.dart';
 import '../features/debts/presentation/debt_form_screen.dart';
 import '../features/debts/presentation/debts_screen.dart';
 import '../features/debts/presentation/payoff_planner_screen.dart';
+import '../features/savings/presentation/goal_detail_screen.dart';
+import '../features/savings/presentation/goal_form_screen.dart';
+import '../features/savings/presentation/savings_account_detail_screen.dart';
+import '../features/savings/presentation/savings_account_form_screen.dart';
+import '../features/savings/presentation/savings_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/profile/presentation/profile_form_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
@@ -147,6 +152,33 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootKey,
         builder: (_, state) => _debtScreen(state, (id) => DebtFormScreen(debtId: id)),
       ),
+      GoRoute(path: Routes.savings, parentNavigatorKey: _rootKey, builder: (_, _) => const SavingsScreen()),
+      GoRoute(path: Routes.newGoal, parentNavigatorKey: _rootKey, builder: (_, _) => const GoalFormScreen()),
+      GoRoute(
+        path: '/goal/:id',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => _savingsScreen(state, (id) => GoalDetailScreen(goalId: id)),
+      ),
+      GoRoute(
+        path: '/goal/:id/edit',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => _savingsScreen(state, (id) => GoalFormScreen(goalId: id)),
+      ),
+      GoRoute(
+        path: Routes.newSavingsAccount,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const SavingsAccountFormScreen(),
+      ),
+      GoRoute(
+        path: '/savings-account/:id',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => _savingsScreen(state, (id) => SavingsAccountDetailScreen(accountId: id)),
+      ),
+      GoRoute(
+        path: '/savings-account/:id/edit',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => _savingsScreen(state, (id) => SavingsAccountFormScreen(accountId: id)),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => HomeShell(navigationShell: shell),
         branches: [
@@ -174,4 +206,11 @@ final routerProvider = Provider<GoRouter>((ref) {
 Widget _debtScreen(GoRouterState state, Widget Function(int id) build) {
   final id = int.tryParse(state.pathParameters['id'] ?? '');
   return id == null ? const DebtsScreen() : build(id);
+}
+
+/// Goal and savings account routes need a numeric id; anything else shows the
+/// savings screen.
+Widget _savingsScreen(GoRouterState state, Widget Function(int id) build) {
+  final id = int.tryParse(state.pathParameters['id'] ?? '');
+  return id == null ? const SavingsScreen() : build(id);
 }

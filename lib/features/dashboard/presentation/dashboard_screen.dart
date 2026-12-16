@@ -11,6 +11,7 @@ import '../../bills/presentation/widgets/upcoming_bills_card.dart';
 import '../../budgets/presentation/widgets/budget_summary_card.dart';
 import '../../debts/presentation/widgets/debt_summary_card.dart';
 import '../../profile/application/profile_controller.dart';
+import '../../savings/presentation/widgets/savings_summary_card.dart';
 import '../../profile/presentation/profile_avatar.dart';
 import '../../transactions/domain/transaction_type.dart';
 import '../../transactions/presentation/widgets/transaction_tile.dart';
@@ -104,8 +105,9 @@ class _DashboardBody extends ConsumerWidget {
         const SizedBox(height: 16),
         const _Entrance(index: 2, child: UpcomingBillsCard()),
         const SizedBox(height: 16),
-        // Adds its own spacing below, and nothing when there are no debts.
+        // These add their own spacing below, and nothing when they have nothing to show.
         const _Entrance(index: 2, child: DebtSummaryCard()),
+        const _Entrance(index: 2, child: SavingsSummaryCard()),
         const _Entrance(index: 2, child: BudgetSummaryCard()),
         const SizedBox(height: 24),
         if (data.isEmpty)

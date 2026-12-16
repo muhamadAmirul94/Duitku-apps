@@ -3,8 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes.dart';
+import '../../../core/money/money.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../settings/application/settings_controller.dart';
+import '../../settings/presentation/currency_picker.dart';
 import '../application/profile_controller.dart';
 import '../domain/user_profile.dart';
 import 'profile_avatar.dart';
@@ -58,6 +61,18 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
       if (!mounted) return;
       setState(() => _saving = false);
       ScaffoldMessenger.of(context).showMessage(AppLocalizations.of(context).saveFailed);
+    }
+  }
+
+  // Nothing is recorded yet on first run, so the currency changes without a warning.
+  Future<void> _pickCurrency() async {
+    final picked = await showCurrencyPicker(context, current: Money.currency);
+    if (picked == null || !mounted) return;
+    try {
+      await ref.read(settingsControllerProvider.notifier).setCurrency(picked);
+      if (mounted) setState(() {});
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showMessage(AppLocalizations.of(context).saveFailed);
     }
   }
 
@@ -134,6 +149,23 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
                     ),
                 ],
               ),
+              if (widget.isFirstRun) ...[
+                const SizedBox(height: 24),
+                Text(l10n.currency, style: theme.textTheme.titleSmall),
+                const SizedBox(height: 8),
+                Card(
+                  margin: EdgeInsets.zero,
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    key: const Key('setupCurrencyTile'),
+                    leading: const Icon(Icons.payments_outlined),
+                    title: Text(currencyLabel(l10n, Money.currency)),
+                    subtitle: Text(l10n.currencySetupHint),
+                    trailing: const Icon(Icons.expand_more_rounded),
+                    onTap: _pickCurrency,
+                  ),
+                ),
+              ],
               const SizedBox(height: 40),
               FilledButton(
                 onPressed: _saving ? null : _save,

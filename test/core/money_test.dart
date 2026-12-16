@@ -1,3 +1,4 @@
+import 'package:duitku/core/money/currency.dart';
 import 'package:duitku/core/money/money.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -65,6 +66,58 @@ void main() {
       }
       expect(Money.toInputText(1200), '12');
       expect(Money.toInputText(1205), '12.05');
+    });
+  });
+
+  group('other currencies', () {
+    tearDown(() => Money.currency = Currency.myr);
+
+    test('unknown or missing codes fall back to ringgit', () {
+      expect(Currency.fromCode(null), Currency.myr);
+      expect(Currency.fromCode('XYZ'), Currency.myr);
+      expect(Currency.fromCode('SGD').symbol, r'S$');
+      expect(Currency.all.map((c) => c.code).toSet(), hasLength(Currency.all.length));
+    });
+
+    test('sign-like symbols sit next to the amount, letters get a space', () {
+      Money.currency = Currency.fromCode('USD');
+      expect(Money.format(123456), r'$1,234.56');
+      expect(Money.format(-1250), r'-$12.50');
+      Money.currency = Currency.fromCode('SGD');
+      expect(Money.format(1250, showPlusSign: true), r'+S$12.50');
+      Money.currency = Currency.fromCode('CHF');
+      expect(Money.format(1250), 'CHF 12.50');
+      expect(Money.formatCompact(125000), 'CHF 1.2K');
+    });
+
+    test('currencies without decimals take and show whole amounts', () {
+      Money.currency = Currency.fromCode('IDR');
+      expect(Money.parseToSen('15000'), 1500000);
+      expect(Money.parseToSen('1,500,000'), 150000000);
+      expect(Money.parseToSen('15000.50'), isNull);
+      expect(Money.parseToSen('15000.'), isNull);
+      expect(Money.format(150000000), 'Rp 1,500,000');
+      // Computed values that are not whole units round for display.
+      expect(Money.format(1549), 'Rp 15');
+      expect(Money.format(1550), 'Rp 16');
+      expect(Money.format(-49), 'Rp 0');
+      expect(Money.toInputText(1500000), '15000');
+      expect(Money.unitSen, 100);
+      expect(Money.roundUpToUnit(1501), 1600);
+      expect(Money.roundUpToUnit(1500), 1500);
+      expect(Money.formatCompact(250000000000), 'Rp 2.5B');
+    });
+
+    test('small-unit currencies allow larger amounts, still within 64-bit sums', () {
+      Money.currency = Currency.fromCode('VND');
+      expect(Money.maxSen, 9999999999900);
+      expect(Money.parseToSen('99999999999'), Money.maxSen);
+      expect(Money.parseToSen('100000000000'), isNull);
+      Money.currency = Currency.fromCode('JPY');
+      expect(Money.format(Money.maxSen), '¥99,999,999,999');
+      Money.currency = Currency.fromCode('EUR');
+      expect(Money.maxSen, 99999999999);
+      expect(Money.roundUpToUnit(1501), 1501);
     });
   });
 }

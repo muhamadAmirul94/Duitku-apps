@@ -104,7 +104,7 @@ void main() {
     // Missing amount and category are reported.
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
-    expect(find.text('Enter a valid amount greater than RM 0.00'), findsOneWidget);
+    expect(find.text('Enter an amount greater than zero'), findsOneWidget);
     expect(find.text('Choose a category', skipOffstage: false), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('amountField')), '12.50');

@@ -26,6 +26,7 @@ class AppSettings {
     required this.language,
     required this.onboardingComplete,
     this.billReminders = true,
+    this.currencyCode = 'MYR',
   });
 
   final ThemeMode themeMode;
@@ -36,16 +37,21 @@ class AppSettings {
   /// asks the user for notification permission.
   final bool billReminders;
 
+  /// ISO 4217 code of the app currency (`Currency.fromCode`).
+  final String currencyCode;
+
   AppSettings copyWith({
     ThemeMode? themeMode,
     AppLanguage? language,
     bool? onboardingComplete,
     bool? billReminders,
+    String? currencyCode,
   }) => AppSettings(
     themeMode: themeMode ?? this.themeMode,
     language: language ?? this.language,
     onboardingComplete: onboardingComplete ?? this.onboardingComplete,
     billReminders: billReminders ?? this.billReminders,
+    currencyCode: currencyCode ?? this.currencyCode,
   );
 
   @override
@@ -54,8 +60,9 @@ class AppSettings {
       other.themeMode == themeMode &&
       other.language == language &&
       other.onboardingComplete == onboardingComplete &&
-      other.billReminders == billReminders;
+      other.billReminders == billReminders &&
+      other.currencyCode == currencyCode;
 
   @override
-  int get hashCode => Object.hash(themeMode, language, onboardingComplete, billReminders);
+  int get hashCode => Object.hash(themeMode, language, onboardingComplete, billReminders, currencyCode);
 }

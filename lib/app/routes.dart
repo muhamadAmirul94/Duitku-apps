@@ -17,6 +17,9 @@ abstract final class Routes {
   static const bills = '/bills';
   static const debts = '/debts';
   static const payoffPlanner = '/debts/planner';
+  static const savings = '/savings';
+  static const newGoal = '/goal/new';
+  static const newSavingsAccount = '/savings-account/new';
 
   static String editTransaction(int id) => '/transaction/$id';
 
@@ -39,4 +42,12 @@ abstract final class Routes {
   static String debt(int id) => '/debt/$id';
 
   static String editDebt(int id) => '/debt/$id/edit';
+
+  static String goal(int id) => '/goal/$id';
+
+  static String editGoal(int id) => '/goal/$id/edit';
+
+  static String savingsAccount(int id) => '/savings-account/$id';
+
+  static String editSavingsAccount(int id) => '/savings-account/$id/edit';
 }

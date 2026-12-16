@@ -54,7 +54,8 @@ lib/
 
 Features: `splash`, `onboarding`, `profile`, `shell` (bottom navigation), `dashboard`,
 `transactions`, `categories`, `budgets`, `wallets` (wallets and transfers), `bills` (bills,
-recurring income, reminders), `debts` (debts, loans, payoff planner), `settings`. The `Category` model lives in
+recurring income, reminders), `debts` (debts, loans, payoff planner), `savings` (goals, ASB / Tabung
+Haji / EPF tracking), `settings`. The `Category` model lives in
 `transactions/domain`; category management (repository, providers, screens) lives in `categories`.
 
 ### State management (Riverpod 3)
@@ -80,6 +81,13 @@ screen decides between onboarding, profile setup and home.
 - **Money is integer sen.** `amount_sen INTEGER` in SQLite, `int` in Dart. Parse with
   `Money.parseToSen`, display with `Money.format`. Never store or sum money as `double`. Charts may
   convert to `double` for geometry only, never for labels or totals.
+- **Currency:** one app currency (`core/money/currency.dart`, 24 choices) held in the static
+  `Money.currency`, set by `SettingsController` when settings load or change; changing it bumps
+  `dataRevisionProvider` so every screen redraws. "Sen" always means 1/100 of the major unit.
+  Currencies with `decimals: 0` (IDR, VND, JPY, KRW) only accept whole amounts (stored as multiples
+  of 100) and round computed values for display; use `Money.roundUpToUnit` for amounts the user
+  must pay or save. Never hard-code "RM" in text; use `Money.symbol`. Changing the currency never
+  converts stored amounts. Tests that change it must reset `Money.currency = Currency.myr`.
 - **Amounts are positive;** direction comes from `type` (`income` / `expense`).
 - **Dates** are stored as `INTEGER` milliseconds since epoch, created from local `DateTime`s. Group
   by calendar day in Dart, not SQLite (SQLite does not know the device timezone).
@@ -121,6 +129,13 @@ screen decides between onboarding, profile setup and home.
   paid by transfer. Flat-rate and payoff maths are pure Dart in integer sen (`debts/domain/
   payoff.dart`); rates are basis points. Interest is never added to a stored balance. A debt's
   monthly reminder is a bill with `debt_id`; paying either records the repayment.
+- **Savings:** a goal's saved amount is the sum of `goal_entries` (signed). An entry with
+  `transfer_id` takes its amount and date from that transfer (edits follow; deleting the transfer
+  deletes the entry); deleting an entry deletes its transfer; deleting a goal keeps transfers.
+  Withdrawals never exceed what is saved. Goal maths (months left, monthly need from the balance at
+  the start of the month) is pure Dart in `savings/domain/goal.dart`. ASB / Tabung Haji / EPF are
+  `savings_accounts` with typed-in `savings_balances` (one per day); they are never wallets and
+  never part of any balance or total.
 - **Transfers** live in their own table and are never income, expenses or budget spending. Any new
   report or total must keep them out unless it is a per-wallet balance.
 

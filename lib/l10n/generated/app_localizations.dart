@@ -434,7 +434,7 @@ abstract class AppLocalizations {
   /// No description provided for @amountInvalid.
   ///
   /// In en, this message translates to:
-  /// **'Enter a valid amount greater than RM 0.00'**
+  /// **'Enter an amount greater than zero'**
   String get amountInvalid;
 
   /// No description provided for @categoryLabel.
@@ -640,12 +640,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Currency'**
   String get currency;
-
-  /// No description provided for @currencyValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Malaysian Ringgit (RM)'**
-  String get currencyValue;
 
   /// No description provided for @sectionPrivacy.
   ///
@@ -2662,6 +2656,834 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Time left'**
   String get timeLeft;
+
+  /// No description provided for @currencyPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose currency'**
+  String get currencyPickerTitle;
+
+  /// No description provided for @currencySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search currency'**
+  String get currencySearchHint;
+
+  /// No description provided for @currencySetupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this later in Settings'**
+  String get currencySetupHint;
+
+  /// No description provided for @currencyChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to {name}?'**
+  String currencyChangeTitle(String name);
+
+  /// No description provided for @currencyChangeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts are not converted: {before} will show as {after}. Use this if your records are already in this currency or you are starting fresh. DuitKu works offline, so it does not fetch exchange rates.'**
+  String currencyChangeBody(String before, String after);
+
+  /// No description provided for @currencyChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch'**
+  String get currencyChange;
+
+  /// No description provided for @currencyChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts now show in {code}'**
+  String currencyChanged(String code);
+
+  /// No description provided for @curMYR.
+  ///
+  /// In en, this message translates to:
+  /// **'Malaysian Ringgit'**
+  String get curMYR;
+
+  /// No description provided for @curSGD.
+  ///
+  /// In en, this message translates to:
+  /// **'Singapore Dollar'**
+  String get curSGD;
+
+  /// No description provided for @curBND.
+  ///
+  /// In en, this message translates to:
+  /// **'Brunei Dollar'**
+  String get curBND;
+
+  /// No description provided for @curIDR.
+  ///
+  /// In en, this message translates to:
+  /// **'Indonesian Rupiah'**
+  String get curIDR;
+
+  /// No description provided for @curTHB.
+  ///
+  /// In en, this message translates to:
+  /// **'Thai Baht'**
+  String get curTHB;
+
+  /// No description provided for @curPHP.
+  ///
+  /// In en, this message translates to:
+  /// **'Philippine Peso'**
+  String get curPHP;
+
+  /// No description provided for @curVND.
+  ///
+  /// In en, this message translates to:
+  /// **'Vietnamese Dong'**
+  String get curVND;
+
+  /// No description provided for @curCNY.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese Yuan'**
+  String get curCNY;
+
+  /// No description provided for @curHKD.
+  ///
+  /// In en, this message translates to:
+  /// **'Hong Kong Dollar'**
+  String get curHKD;
+
+  /// No description provided for @curTWD.
+  ///
+  /// In en, this message translates to:
+  /// **'New Taiwan Dollar'**
+  String get curTWD;
+
+  /// No description provided for @curJPY.
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese Yen'**
+  String get curJPY;
+
+  /// No description provided for @curKRW.
+  ///
+  /// In en, this message translates to:
+  /// **'South Korean Won'**
+  String get curKRW;
+
+  /// No description provided for @curINR.
+  ///
+  /// In en, this message translates to:
+  /// **'Indian Rupee'**
+  String get curINR;
+
+  /// No description provided for @curPKR.
+  ///
+  /// In en, this message translates to:
+  /// **'Pakistani Rupee'**
+  String get curPKR;
+
+  /// No description provided for @curBDT.
+  ///
+  /// In en, this message translates to:
+  /// **'Bangladeshi Taka'**
+  String get curBDT;
+
+  /// No description provided for @curSAR.
+  ///
+  /// In en, this message translates to:
+  /// **'Saudi Riyal'**
+  String get curSAR;
+
+  /// No description provided for @curAED.
+  ///
+  /// In en, this message translates to:
+  /// **'UAE Dirham'**
+  String get curAED;
+
+  /// No description provided for @curUSD.
+  ///
+  /// In en, this message translates to:
+  /// **'US Dollar'**
+  String get curUSD;
+
+  /// No description provided for @curEUR.
+  ///
+  /// In en, this message translates to:
+  /// **'Euro'**
+  String get curEUR;
+
+  /// No description provided for @curGBP.
+  ///
+  /// In en, this message translates to:
+  /// **'British Pound'**
+  String get curGBP;
+
+  /// No description provided for @curAUD.
+  ///
+  /// In en, this message translates to:
+  /// **'Australian Dollar'**
+  String get curAUD;
+
+  /// No description provided for @curNZD.
+  ///
+  /// In en, this message translates to:
+  /// **'New Zealand Dollar'**
+  String get curNZD;
+
+  /// No description provided for @curCAD.
+  ///
+  /// In en, this message translates to:
+  /// **'Canadian Dollar'**
+  String get curCAD;
+
+  /// No description provided for @curCHF.
+  ///
+  /// In en, this message translates to:
+  /// **'Swiss Franc'**
+  String get curCHF;
+
+  /// No description provided for @savingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings'**
+  String get savingsTitle;
+
+  /// No description provided for @savingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals, ASB, Tabung Haji and EPF'**
+  String get savingsSubtitle;
+
+  /// No description provided for @addGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get addGoal;
+
+  /// No description provided for @newGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'New savings goal'**
+  String get newGoal;
+
+  /// No description provided for @editGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get editGoal;
+
+  /// No description provided for @noSavingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start saving for something'**
+  String get noSavingsTitle;
+
+  /// No description provided for @noSavingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a goal like an emergency fund or Hari Raya, and see how much to put aside each month.'**
+  String get noSavingsBody;
+
+  /// No description provided for @trackLongTermSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Track ASB, Tabung Haji or EPF'**
+  String get trackLongTermSavings;
+
+  /// No description provided for @goalsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get goalsSection;
+
+  /// No description provided for @noActiveGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'No open goals. Start one for your next big plan.'**
+  String get noActiveGoals;
+
+  /// No description provided for @completedGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completedGoals;
+
+  /// No description provided for @savedForGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved for goals'**
+  String get savedForGoals;
+
+  /// No description provided for @longTermSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-term savings'**
+  String get longTermSavings;
+
+  /// No description provided for @longTermSavingsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances you type in from your statements. DuitKu does not connect to these schemes, and they are not part of your wallet balance.'**
+  String get longTermSavingsNote;
+
+  /// No description provided for @addSavingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addSavingsAccount;
+
+  /// No description provided for @goalSavedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target}'**
+  String goalSavedOf(String saved, String target);
+
+  /// No description provided for @goalTargetOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {target}'**
+  String goalTargetOf(String target);
+
+  /// No description provided for @goalSavedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get goalSavedLabel;
+
+  /// No description provided for @goalRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to go'**
+  String goalRemaining(String amount);
+
+  /// No description provided for @goalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get goalReached;
+
+  /// No description provided for @goalReachedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done! You reached {name}.'**
+  String goalReachedMessage(String name);
+
+  /// No description provided for @goalReachedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'You saved the full amount. Mark the goal as done once you have used the money.'**
+  String get goalReachedBanner;
+
+  /// No description provided for @goalOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'The target date has passed'**
+  String get goalOverdue;
+
+  /// No description provided for @goalOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'On track this month'**
+  String get goalOnTrack;
+
+  /// No description provided for @goalNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No target date'**
+  String get goalNoDate;
+
+  /// No description provided for @goalSaveMoreThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {amount} more this month'**
+  String goalSaveMoreThisMonth(String amount);
+
+  /// No description provided for @goalByDate.
+  ///
+  /// In en, this message translates to:
+  /// **'By {date}'**
+  String goalByDate(String date);
+
+  /// No description provided for @goalKindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving for'**
+  String get goalKindLabel;
+
+  /// No description provided for @goalKindEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency fund'**
+  String get goalKindEmergency;
+
+  /// No description provided for @goalKindHariRaya.
+  ///
+  /// In en, this message translates to:
+  /// **'Hari Raya'**
+  String get goalKindHariRaya;
+
+  /// No description provided for @goalKindWedding.
+  ///
+  /// In en, this message translates to:
+  /// **'Wedding'**
+  String get goalKindWedding;
+
+  /// No description provided for @goalKindHajj.
+  ///
+  /// In en, this message translates to:
+  /// **'Hajj / Umrah'**
+  String get goalKindHajj;
+
+  /// No description provided for @goalKindHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'House deposit'**
+  String get goalKindHouse;
+
+  /// No description provided for @goalKindEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get goalKindEducation;
+
+  /// No description provided for @goalKindTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get goalKindTravel;
+
+  /// No description provided for @goalKindVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get goalKindVehicle;
+
+  /// No description provided for @goalKindGadget.
+  ///
+  /// In en, this message translates to:
+  /// **'Gadget'**
+  String get goalKindGadget;
+
+  /// No description provided for @goalKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get goalKindOther;
+
+  /// No description provided for @goalNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal name'**
+  String get goalNameLabel;
+
+  /// No description provided for @goalNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name for this goal'**
+  String get goalNameRequired;
+
+  /// No description provided for @goalTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Target amount'**
+  String get goalTargetLabel;
+
+  /// No description provided for @goalAlreadySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Already saved (optional)'**
+  String get goalAlreadySaved;
+
+  /// No description provided for @goalAlreadySavedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you have put aside for this already. No wallet balance changes.'**
+  String get goalAlreadySavedHelp;
+
+  /// No description provided for @goalHasDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a target date'**
+  String get goalHasDate;
+
+  /// No description provided for @goalTargetDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Target date'**
+  String get goalTargetDate;
+
+  /// No description provided for @goalMonthlyPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {amount} a month for {months, plural, =1{1 month} other{{months} months}} to get there.'**
+  String goalMonthlyPreview(String amount, int months);
+
+  /// No description provided for @goalWalletLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept in (optional)'**
+  String get goalWalletLabel;
+
+  /// No description provided for @goalWalletHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the wallet where you keep this money, and DuitKu can record a transfer each time you add to the goal from another wallet.'**
+  String get goalWalletHelp;
+
+  /// No description provided for @goalNoWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get goalNoWallet;
+
+  /// No description provided for @goalArchivedWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived wallet'**
+  String get goalArchivedWallet;
+
+  /// No description provided for @goalSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal saved'**
+  String get goalSaved;
+
+  /// No description provided for @goalMonthlyNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed each month'**
+  String get goalMonthlyNeed;
+
+  /// No description provided for @goalThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved this month'**
+  String get goalThisMonth;
+
+  /// No description provided for @goalKeptIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept in'**
+  String get goalKeptIn;
+
+  /// No description provided for @addToGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Add money'**
+  String get addToGoal;
+
+  /// No description provided for @withdrawFromGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Take out'**
+  String get withdrawFromGoal;
+
+  /// No description provided for @goalMoveFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Move it from another wallet'**
+  String get goalMoveFrom;
+
+  /// No description provided for @goalMoveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move it to another wallet'**
+  String get goalMoveTo;
+
+  /// No description provided for @goalTransferHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Also records a transfer from {from} to {to}.'**
+  String goalTransferHelp(String from, String to);
+
+  /// No description provided for @goalNotMovedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the goal changes; wallet balances stay the same.'**
+  String get goalNotMovedHelp;
+
+  /// No description provided for @goalMoneyAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your goal'**
+  String get goalMoneyAdded;
+
+  /// No description provided for @goalMoneyTakenOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken out of your goal'**
+  String get goalMoneyTakenOut;
+
+  /// No description provided for @goalWithdrawTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take out at most {amount}'**
+  String goalWithdrawTooHigh(String amount);
+
+  /// No description provided for @goalHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get goalHistory;
+
+  /// No description provided for @goalNoEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing added yet.'**
+  String get goalNoEntries;
+
+  /// No description provided for @goalEntryFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {wallet}'**
+  String goalEntryFrom(String wallet);
+
+  /// No description provided for @goalEntryTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To {wallet}'**
+  String goalEntryTo(String wallet);
+
+  /// No description provided for @goalEntryNotMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal only'**
+  String get goalEntryNotMoved;
+
+  /// No description provided for @deleteGoalEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry?'**
+  String get deleteGoalEntryTitle;
+
+  /// No description provided for @deleteGoalEntryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The goal\'s saved amount will change.'**
+  String get deleteGoalEntryBody;
+
+  /// No description provided for @deleteGoalEntryTransferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The goal\'s saved amount will change, and the transfer between wallets is deleted too.'**
+  String get deleteGoalEntryTransferBody;
+
+  /// No description provided for @goalEntryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry deleted'**
+  String get goalEntryDeleted;
+
+  /// No description provided for @goalEntryDeleteBelowZero.
+  ///
+  /// In en, this message translates to:
+  /// **'This would take the goal below zero. Delete the money taken out first.'**
+  String get goalEntryDeleteBelowZero;
+
+  /// No description provided for @markGoalDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get markGoalDone;
+
+  /// No description provided for @reopenGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen goal'**
+  String get reopenGoal;
+
+  /// No description provided for @goalMarkedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal moved to Completed'**
+  String get goalMarkedDone;
+
+  /// No description provided for @goalReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reopened'**
+  String get goalReopened;
+
+  /// No description provided for @deleteGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this goal?'**
+  String get deleteGoalTitle;
+
+  /// No description provided for @deleteGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its history is deleted. Transfers it recorded between wallets stay, because that money really moved.'**
+  String get deleteGoalBody;
+
+  /// No description provided for @goalDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal deleted'**
+  String get goalDeleted;
+
+  /// No description provided for @newSavingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Track savings'**
+  String get newSavingsAccount;
+
+  /// No description provided for @editSavingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit savings'**
+  String get editSavingsAccount;
+
+  /// No description provided for @accountKindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get accountKindLabel;
+
+  /// No description provided for @accountKindAsb.
+  ///
+  /// In en, this message translates to:
+  /// **'ASB'**
+  String get accountKindAsb;
+
+  /// No description provided for @accountKindTabungHaji.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabung Haji'**
+  String get accountKindTabungHaji;
+
+  /// No description provided for @accountKindEpf.
+  ///
+  /// In en, this message translates to:
+  /// **'EPF'**
+  String get accountKindEpf;
+
+  /// No description provided for @accountKindSspn.
+  ///
+  /// In en, this message translates to:
+  /// **'SSPN'**
+  String get accountKindSspn;
+
+  /// No description provided for @accountKindPrs.
+  ///
+  /// In en, this message translates to:
+  /// **'PRS'**
+  String get accountKindPrs;
+
+  /// No description provided for @accountKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get accountKindOther;
+
+  /// No description provided for @accountNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get accountNameLabel;
+
+  /// No description provided for @accountNameOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get accountNameOptionalLabel;
+
+  /// No description provided for @accountNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Akaun 2, ASB for Aisyah'**
+  String get accountNameHint;
+
+  /// No description provided for @accountNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get accountNameRequired;
+
+  /// No description provided for @accountBalanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current balance'**
+  String get accountBalanceLabel;
+
+  /// No description provided for @accountBalanceDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance as of'**
+  String get accountBalanceDate;
+
+  /// No description provided for @balanceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid balance'**
+  String get balanceInvalid;
+
+  /// No description provided for @balanceUpdatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String balanceUpdatedOn(String date);
+
+  /// No description provided for @changeSince.
+  ///
+  /// In en, this message translates to:
+  /// **'since {date}'**
+  String changeSince(String date);
+
+  /// No description provided for @changeThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'this year'**
+  String get changeThisYear;
+
+  /// No description provided for @balanceHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance history'**
+  String get balanceHistory;
+
+  /// No description provided for @balanceSameDayHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A balance already recorded on this day is replaced.'**
+  String get balanceSameDayHelp;
+
+  /// No description provided for @deleteBalanceRecordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this balance?'**
+  String get deleteBalanceRecordTitle;
+
+  /// No description provided for @balanceRecordDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance deleted'**
+  String get balanceRecordDeleted;
+
+  /// No description provided for @deleteSavingsAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteSavingsAccountTitle(String name);
+
+  /// No description provided for @deleteSavingsAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its balance history is deleted from DuitKu. Nothing else changes.'**
+  String get deleteSavingsAccountBody;
+
+  /// No description provided for @savingsAccountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get savingsAccountDeleted;
+
+  /// No description provided for @savingsAccountSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get savingsAccountSaved;
 }
 
 class _AppLocalizationsDelegate

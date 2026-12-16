@@ -183,7 +183,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get amountLabel => 'Amount';
 
   @override
-  String get amountInvalid => 'Enter a valid amount greater than RM 0.00';
+  String get amountInvalid => 'Enter an amount greater than zero';
 
   @override
   String get categoryLabel => 'Category';
@@ -286,9 +286,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get currency => 'Currency';
-
-  @override
-  String get currencyValue => 'Malaysian Ringgit (RM)';
 
   @override
   String get sectionPrivacy => 'Privacy & data';
@@ -1525,4 +1522,470 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timeLeft => 'Time left';
+
+  @override
+  String get currencyPickerTitle => 'Choose currency';
+
+  @override
+  String get currencySearchHint => 'Search currency';
+
+  @override
+  String get currencySetupHint => 'You can change this later in Settings';
+
+  @override
+  String currencyChangeTitle(String name) {
+    return 'Switch to $name?';
+  }
+
+  @override
+  String currencyChangeBody(String before, String after) {
+    return 'Amounts are not converted: $before will show as $after. Use this if your records are already in this currency or you are starting fresh. DuitKu works offline, so it does not fetch exchange rates.';
+  }
+
+  @override
+  String get currencyChange => 'Switch';
+
+  @override
+  String currencyChanged(String code) {
+    return 'Amounts now show in $code';
+  }
+
+  @override
+  String get curMYR => 'Malaysian Ringgit';
+
+  @override
+  String get curSGD => 'Singapore Dollar';
+
+  @override
+  String get curBND => 'Brunei Dollar';
+
+  @override
+  String get curIDR => 'Indonesian Rupiah';
+
+  @override
+  String get curTHB => 'Thai Baht';
+
+  @override
+  String get curPHP => 'Philippine Peso';
+
+  @override
+  String get curVND => 'Vietnamese Dong';
+
+  @override
+  String get curCNY => 'Chinese Yuan';
+
+  @override
+  String get curHKD => 'Hong Kong Dollar';
+
+  @override
+  String get curTWD => 'New Taiwan Dollar';
+
+  @override
+  String get curJPY => 'Japanese Yen';
+
+  @override
+  String get curKRW => 'South Korean Won';
+
+  @override
+  String get curINR => 'Indian Rupee';
+
+  @override
+  String get curPKR => 'Pakistani Rupee';
+
+  @override
+  String get curBDT => 'Bangladeshi Taka';
+
+  @override
+  String get curSAR => 'Saudi Riyal';
+
+  @override
+  String get curAED => 'UAE Dirham';
+
+  @override
+  String get curUSD => 'US Dollar';
+
+  @override
+  String get curEUR => 'Euro';
+
+  @override
+  String get curGBP => 'British Pound';
+
+  @override
+  String get curAUD => 'Australian Dollar';
+
+  @override
+  String get curNZD => 'New Zealand Dollar';
+
+  @override
+  String get curCAD => 'Canadian Dollar';
+
+  @override
+  String get curCHF => 'Swiss Franc';
+
+  @override
+  String get savingsTitle => 'Savings';
+
+  @override
+  String get savingsSubtitle => 'Goals, ASB, Tabung Haji and EPF';
+
+  @override
+  String get addGoal => 'New goal';
+
+  @override
+  String get newGoal => 'New savings goal';
+
+  @override
+  String get editGoal => 'Edit goal';
+
+  @override
+  String get noSavingsTitle => 'Start saving for something';
+
+  @override
+  String get noSavingsBody =>
+      'Set a goal like an emergency fund or Hari Raya, and see how much to put aside each month.';
+
+  @override
+  String get trackLongTermSavings => 'Track ASB, Tabung Haji or EPF';
+
+  @override
+  String get goalsSection => 'Goals';
+
+  @override
+  String get noActiveGoals =>
+      'No open goals. Start one for your next big plan.';
+
+  @override
+  String get completedGoals => 'Completed';
+
+  @override
+  String get savedForGoals => 'Saved for goals';
+
+  @override
+  String get longTermSavings => 'Long-term savings';
+
+  @override
+  String get longTermSavingsNote =>
+      'Balances you type in from your statements. DuitKu does not connect to these schemes, and they are not part of your wallet balance.';
+
+  @override
+  String get addSavingsAccount => 'Add';
+
+  @override
+  String goalSavedOf(String saved, String target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String goalTargetOf(String target) {
+    return 'of $target';
+  }
+
+  @override
+  String get goalSavedLabel => 'Saved';
+
+  @override
+  String goalRemaining(String amount) {
+    return '$amount to go';
+  }
+
+  @override
+  String get goalReached => 'Goal reached';
+
+  @override
+  String goalReachedMessage(String name) {
+    return 'Well done! You reached $name.';
+  }
+
+  @override
+  String get goalReachedBanner =>
+      'You saved the full amount. Mark the goal as done once you have used the money.';
+
+  @override
+  String get goalOverdue => 'The target date has passed';
+
+  @override
+  String get goalOnTrack => 'On track this month';
+
+  @override
+  String get goalNoDate => 'No target date';
+
+  @override
+  String goalSaveMoreThisMonth(String amount) {
+    return 'Save $amount more this month';
+  }
+
+  @override
+  String goalByDate(String date) {
+    return 'By $date';
+  }
+
+  @override
+  String get goalKindLabel => 'Saving for';
+
+  @override
+  String get goalKindEmergency => 'Emergency fund';
+
+  @override
+  String get goalKindHariRaya => 'Hari Raya';
+
+  @override
+  String get goalKindWedding => 'Wedding';
+
+  @override
+  String get goalKindHajj => 'Hajj / Umrah';
+
+  @override
+  String get goalKindHouse => 'House deposit';
+
+  @override
+  String get goalKindEducation => 'Education';
+
+  @override
+  String get goalKindTravel => 'Travel';
+
+  @override
+  String get goalKindVehicle => 'Vehicle';
+
+  @override
+  String get goalKindGadget => 'Gadget';
+
+  @override
+  String get goalKindOther => 'Other';
+
+  @override
+  String get goalNameLabel => 'Goal name';
+
+  @override
+  String get goalNameRequired => 'Enter a name for this goal';
+
+  @override
+  String get goalTargetLabel => 'Target amount';
+
+  @override
+  String get goalAlreadySaved => 'Already saved (optional)';
+
+  @override
+  String get goalAlreadySavedHelp =>
+      'Money you have put aside for this already. No wallet balance changes.';
+
+  @override
+  String get goalHasDate => 'Set a target date';
+
+  @override
+  String get goalTargetDate => 'Target date';
+
+  @override
+  String goalMonthlyPreview(String amount, int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months months',
+      one: '1 month',
+    );
+    return 'Save $amount a month for $_temp0 to get there.';
+  }
+
+  @override
+  String get goalWalletLabel => 'Kept in (optional)';
+
+  @override
+  String get goalWalletHelp =>
+      'Pick the wallet where you keep this money, and DuitKu can record a transfer each time you add to the goal from another wallet.';
+
+  @override
+  String get goalNoWallet => 'Not set';
+
+  @override
+  String get goalArchivedWallet => 'Archived wallet';
+
+  @override
+  String get goalSaved => 'Goal saved';
+
+  @override
+  String get goalMonthlyNeed => 'Needed each month';
+
+  @override
+  String get goalThisMonth => 'Saved this month';
+
+  @override
+  String get goalKeptIn => 'Kept in';
+
+  @override
+  String get addToGoal => 'Add money';
+
+  @override
+  String get withdrawFromGoal => 'Take out';
+
+  @override
+  String get goalMoveFrom => 'Move it from another wallet';
+
+  @override
+  String get goalMoveTo => 'Move it to another wallet';
+
+  @override
+  String goalTransferHelp(String from, String to) {
+    return 'Also records a transfer from $from to $to.';
+  }
+
+  @override
+  String get goalNotMovedHelp =>
+      'Only the goal changes; wallet balances stay the same.';
+
+  @override
+  String get goalMoneyAdded => 'Added to your goal';
+
+  @override
+  String get goalMoneyTakenOut => 'Taken out of your goal';
+
+  @override
+  String goalWithdrawTooHigh(String amount) {
+    return 'You can take out at most $amount';
+  }
+
+  @override
+  String get goalHistory => 'History';
+
+  @override
+  String get goalNoEntries => 'Nothing added yet.';
+
+  @override
+  String goalEntryFrom(String wallet) {
+    return 'From $wallet';
+  }
+
+  @override
+  String goalEntryTo(String wallet) {
+    return 'To $wallet';
+  }
+
+  @override
+  String get goalEntryNotMoved => 'Goal only';
+
+  @override
+  String get deleteGoalEntryTitle => 'Delete this entry?';
+
+  @override
+  String get deleteGoalEntryBody => 'The goal\'s saved amount will change.';
+
+  @override
+  String get deleteGoalEntryTransferBody =>
+      'The goal\'s saved amount will change, and the transfer between wallets is deleted too.';
+
+  @override
+  String get goalEntryDeleted => 'Entry deleted';
+
+  @override
+  String get goalEntryDeleteBelowZero =>
+      'This would take the goal below zero. Delete the money taken out first.';
+
+  @override
+  String get markGoalDone => 'Mark as done';
+
+  @override
+  String get reopenGoal => 'Reopen goal';
+
+  @override
+  String get goalMarkedDone => 'Goal moved to Completed';
+
+  @override
+  String get goalReopened => 'Goal reopened';
+
+  @override
+  String get deleteGoalTitle => 'Delete this goal?';
+
+  @override
+  String get deleteGoalBody =>
+      'Its history is deleted. Transfers it recorded between wallets stay, because that money really moved.';
+
+  @override
+  String get goalDeleted => 'Goal deleted';
+
+  @override
+  String get newSavingsAccount => 'Track savings';
+
+  @override
+  String get editSavingsAccount => 'Edit savings';
+
+  @override
+  String get accountKindLabel => 'Type';
+
+  @override
+  String get accountKindAsb => 'ASB';
+
+  @override
+  String get accountKindTabungHaji => 'Tabung Haji';
+
+  @override
+  String get accountKindEpf => 'EPF';
+
+  @override
+  String get accountKindSspn => 'SSPN';
+
+  @override
+  String get accountKindPrs => 'PRS';
+
+  @override
+  String get accountKindOther => 'Other';
+
+  @override
+  String get accountNameLabel => 'Name';
+
+  @override
+  String get accountNameOptionalLabel => 'Name (optional)';
+
+  @override
+  String get accountNameHint => 'e.g. Akaun 2, ASB for Aisyah';
+
+  @override
+  String get accountNameRequired => 'Enter a name';
+
+  @override
+  String get accountBalanceLabel => 'Current balance';
+
+  @override
+  String get accountBalanceDate => 'Balance as of';
+
+  @override
+  String get balanceInvalid => 'Enter a valid balance';
+
+  @override
+  String balanceUpdatedOn(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String changeSince(String date) {
+    return 'since $date';
+  }
+
+  @override
+  String get changeThisYear => 'this year';
+
+  @override
+  String get balanceHistory => 'Balance history';
+
+  @override
+  String get balanceSameDayHelp =>
+      'A balance already recorded on this day is replaced.';
+
+  @override
+  String get deleteBalanceRecordTitle => 'Delete this balance?';
+
+  @override
+  String get balanceRecordDeleted => 'Balance deleted';
+
+  @override
+  String deleteSavingsAccountTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteSavingsAccountBody =>
+      'Its balance history is deleted from DuitKu. Nothing else changes.';
+
+  @override
+  String get savingsAccountDeleted => 'Deleted';
+
+  @override
+  String get savingsAccountSaved => 'Saved';
 }

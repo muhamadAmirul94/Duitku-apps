@@ -56,7 +56,7 @@
   "newTransaction": "New transaction",
   "editTransaction": "Edit transaction",
   "amountLabel": "Amount",
-  "amountInvalid": "Enter a valid amount greater than RM 0.00",
+  "amountInvalid": "Enter an amount greater than zero",
   "categoryLabel": "Category",
   "categoryRequired": "Choose a category",
   "dateLabel": "Date",
@@ -91,7 +91,6 @@
   "language": "Language",
   "sectionGeneral": "General",
   "currency": "Currency",
-  "currencyValue": "Malaysian Ringgit (RM)",
   "sectionPrivacy": "Privacy & data",
   "privacyNote": "All your data is stored only on this device. DuitKu has no account and does not send your financial data anywhere.",
   "deleteAllData": "Delete all data",
@@ -818,5 +817,274 @@
   "planSaved": "Plan saved",
   "factDue": "Due",
   "factTerm": "Term",
-  "timeLeft": "Time left"
+  "timeLeft": "Time left",
+  "currencyPickerTitle": "Choose currency",
+  "currencySearchHint": "Search currency",
+  "currencySetupHint": "You can change this later in Settings",
+  "currencyChangeTitle": "Switch to {name}?",
+  "@currencyChangeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyChangeBody": "Amounts are not converted: {before} will show as {after}. Use this if your records are already in this currency or you are starting fresh. DuitKu works offline, so it does not fetch exchange rates.",
+  "@currencyChangeBody": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyChange": "Switch",
+  "currencyChanged": "Amounts now show in {code}",
+  "@currencyChanged": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "curMYR": "Malaysian Ringgit",
+  "curSGD": "Singapore Dollar",
+  "curBND": "Brunei Dollar",
+  "curIDR": "Indonesian Rupiah",
+  "curTHB": "Thai Baht",
+  "curPHP": "Philippine Peso",
+  "curVND": "Vietnamese Dong",
+  "curCNY": "Chinese Yuan",
+  "curHKD": "Hong Kong Dollar",
+  "curTWD": "New Taiwan Dollar",
+  "curJPY": "Japanese Yen",
+  "curKRW": "South Korean Won",
+  "curINR": "Indian Rupee",
+  "curPKR": "Pakistani Rupee",
+  "curBDT": "Bangladeshi Taka",
+  "curSAR": "Saudi Riyal",
+  "curAED": "UAE Dirham",
+  "curUSD": "US Dollar",
+  "curEUR": "Euro",
+  "curGBP": "British Pound",
+  "curAUD": "Australian Dollar",
+  "curNZD": "New Zealand Dollar",
+  "curCAD": "Canadian Dollar",
+  "curCHF": "Swiss Franc",
+  "savingsTitle": "Savings",
+  "savingsSubtitle": "Goals, ASB, Tabung Haji and EPF",
+  "addGoal": "New goal",
+  "newGoal": "New savings goal",
+  "editGoal": "Edit goal",
+  "noSavingsTitle": "Start saving for something",
+  "noSavingsBody": "Set a goal like an emergency fund or Hari Raya, and see how much to put aside each month.",
+  "trackLongTermSavings": "Track ASB, Tabung Haji or EPF",
+  "goalsSection": "Goals",
+  "noActiveGoals": "No open goals. Start one for your next big plan.",
+  "completedGoals": "Completed",
+  "savedForGoals": "Saved for goals",
+  "longTermSavings": "Long-term savings",
+  "longTermSavingsNote": "Balances you type in from your statements. DuitKu does not connect to these schemes, and they are not part of your wallet balance.",
+  "addSavingsAccount": "Add",
+  "goalSavedOf": "{saved} of {target}",
+  "@goalSavedOf": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "goalTargetOf": "of {target}",
+  "@goalTargetOf": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "goalSavedLabel": "Saved",
+  "goalRemaining": "{amount} to go",
+  "@goalRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReached": "Goal reached",
+  "goalReachedMessage": "Well done! You reached {name}.",
+  "@goalReachedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReachedBanner": "You saved the full amount. Mark the goal as done once you have used the money.",
+  "goalOverdue": "The target date has passed",
+  "goalOnTrack": "On track this month",
+  "goalNoDate": "No target date",
+  "goalSaveMoreThisMonth": "Save {amount} more this month",
+  "@goalSaveMoreThisMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalByDate": "By {date}",
+  "@goalByDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalKindLabel": "Saving for",
+  "goalKindEmergency": "Emergency fund",
+  "goalKindHariRaya": "Hari Raya",
+  "goalKindWedding": "Wedding",
+  "goalKindHajj": "Hajj / Umrah",
+  "goalKindHouse": "House deposit",
+  "goalKindEducation": "Education",
+  "goalKindTravel": "Travel",
+  "goalKindVehicle": "Vehicle",
+  "goalKindGadget": "Gadget",
+  "goalKindOther": "Other",
+  "goalNameLabel": "Goal name",
+  "goalNameRequired": "Enter a name for this goal",
+  "goalTargetLabel": "Target amount",
+  "goalAlreadySaved": "Already saved (optional)",
+  "goalAlreadySavedHelp": "Money you have put aside for this already. No wallet balance changes.",
+  "goalHasDate": "Set a target date",
+  "goalTargetDate": "Target date",
+  "goalMonthlyPreview": "Save {amount} a month for {months, plural, =1{1 month} other{{months} months}} to get there.",
+  "@goalMonthlyPreview": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "goalWalletLabel": "Kept in (optional)",
+  "goalWalletHelp": "Pick the wallet where you keep this money, and DuitKu can record a transfer each time you add to the goal from another wallet.",
+  "goalNoWallet": "Not set",
+  "goalArchivedWallet": "Archived wallet",
+  "goalSaved": "Goal saved",
+  "goalMonthlyNeed": "Needed each month",
+  "goalThisMonth": "Saved this month",
+  "goalKeptIn": "Kept in",
+  "addToGoal": "Add money",
+  "withdrawFromGoal": "Take out",
+  "goalMoveFrom": "Move it from another wallet",
+  "goalMoveTo": "Move it to another wallet",
+  "goalTransferHelp": "Also records a transfer from {from} to {to}.",
+  "@goalTransferHelp": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "goalNotMovedHelp": "Only the goal changes; wallet balances stay the same.",
+  "goalMoneyAdded": "Added to your goal",
+  "goalMoneyTakenOut": "Taken out of your goal",
+  "goalWithdrawTooHigh": "You can take out at most {amount}",
+  "@goalWithdrawTooHigh": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalHistory": "History",
+  "goalNoEntries": "Nothing added yet.",
+  "goalEntryFrom": "From {wallet}",
+  "@goalEntryFrom": {
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "goalEntryTo": "To {wallet}",
+  "@goalEntryTo": {
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "goalEntryNotMoved": "Goal only",
+  "deleteGoalEntryTitle": "Delete this entry?",
+  "deleteGoalEntryBody": "The goal's saved amount will change.",
+  "deleteGoalEntryTransferBody": "The goal's saved amount will change, and the transfer between wallets is deleted too.",
+  "goalEntryDeleted": "Entry deleted",
+  "goalEntryDeleteBelowZero": "This would take the goal below zero. Delete the money taken out first.",
+  "markGoalDone": "Mark as done",
+  "reopenGoal": "Reopen goal",
+  "goalMarkedDone": "Goal moved to Completed",
+  "goalReopened": "Goal reopened",
+  "deleteGoalTitle": "Delete this goal?",
+  "deleteGoalBody": "Its history is deleted. Transfers it recorded between wallets stay, because that money really moved.",
+  "goalDeleted": "Goal deleted",
+  "newSavingsAccount": "Track savings",
+  "editSavingsAccount": "Edit savings",
+  "accountKindLabel": "Type",
+  "accountKindAsb": "ASB",
+  "accountKindTabungHaji": "Tabung Haji",
+  "accountKindEpf": "EPF",
+  "accountKindSspn": "SSPN",
+  "accountKindPrs": "PRS",
+  "accountKindOther": "Other",
+  "accountNameLabel": "Name",
+  "accountNameOptionalLabel": "Name (optional)",
+  "accountNameHint": "e.g. Akaun 2, ASB for Aisyah",
+  "accountNameRequired": "Enter a name",
+  "accountBalanceLabel": "Current balance",
+  "accountBalanceDate": "Balance as of",
+  "balanceInvalid": "Enter a valid balance",
+  "balanceUpdatedOn": "Updated {date}",
+  "@balanceUpdatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "changeSince": "since {date}",
+  "@changeSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "changeThisYear": "this year",
+  "balanceHistory": "Balance history",
+  "balanceSameDayHelp": "A balance already recorded on this day is replaced.",
+  "deleteBalanceRecordTitle": "Delete this balance?",
+  "balanceRecordDeleted": "Balance deleted",
+  "deleteSavingsAccountTitle": "Delete {name}?",
+  "@deleteSavingsAccountTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteSavingsAccountBody": "Its balance history is deleted from DuitKu. Nothing else changes.",
+  "savingsAccountDeleted": "Deleted",
+  "savingsAccountSaved": "Saved"
 }

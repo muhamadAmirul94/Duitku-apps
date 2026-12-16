@@ -11,8 +11,8 @@ features, no exposure of financial data.
 | 2 | Budgeting & custom categories | ✅ Approved |
 | 3 | Wallets & accounts | ✅ Approved |
 | 4 | Bills & recurring payments | ✅ Approved |
-| 5 | Debt management | ✅ Built, awaiting approval |
-| 6 | Savings goals | Planned |
+| 5 | Debt management | ✅ Approved |
+| 6 | Savings goals & currencies | ✅ Built, awaiting approval |
 | 7 | Analytics & reports | Planned |
 | 8 | Receipt scanning | Planned |
 | 9 | Security & backup | Planned |
@@ -65,10 +65,19 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   not added to the balance: the user updates the balance from a statement. Monthly reminders reuse
   Phase 4 bills.*
 
-## Phase 6 — Savings goals
+## Phase 6 — Savings goals & currencies ✅
 - Goals with target amount and date (Hari Raya, wedding, emergency fund, Hajj/Umrah, house deposit).
 - Contributions linked to wallets; progress and required monthly saving.
 - Optional manual tracking of ASB, Tabung Haji and EPF/KWSP balances (no external connections).
+- **Added by the owner on 2026-12-16: more currencies.** One app currency chosen from 24 (ringgit,
+  the region, major world currencies), in Settings or at first-run setup, with correct symbols and
+  whole-number currencies (rupiah, dong, yen, won).
+- *Delivered in 0.6.0. A goal's saved amount is the sum of its entries; money added can also be
+  moved from another wallet into the wallet the goal is kept in, recorded as an ordinary transfer
+  (so it is never income, spending or budget use). Tracked ASB/TH/EPF balances are typed in by the
+  user and never counted in wallet balances. Changing the currency relabels amounts and never
+  converts them: converting needs exchange rates, which need the internet, which DuitKu does not
+  use before Phase 10. Per-wallet currencies with exchange rates stay under "Later".*
 
 ## Phase 7 — Analytics & reports
 - Trends by month and year, income vs expense, category drill-down, cash-flow chart.
@@ -108,4 +117,4 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
 ---
 
 ### Later (not scheduled)
-iOS release, home-screen widgets, multi-currency for travel, shared/family budgets, Wear OS.
+iOS release, home-screen widgets, per-wallet currencies with exchange rates (travel), shared/family budgets, Wear OS.

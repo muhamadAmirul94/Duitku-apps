@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../../../core/money/currency.dart';
 import '../domain/app_settings.dart';
 
 /// Persists app preferences in the `settings` key/value table.
@@ -13,6 +14,7 @@ class SettingsRepository {
   static const _kLanguage = 'language';
   static const _kOnboardingComplete = 'onboarding_complete';
   static const _kBillReminders = 'bill_reminders';
+  static const _kCurrency = 'currency';
 
   Future<AppSettings> load({required Locale deviceLocale}) async {
     final rows = await _db.query('settings');
@@ -27,6 +29,7 @@ class SettingsRepository {
           : AppLanguage.fromDeviceLocale(deviceLocale),
       onboardingComplete: map[_kOnboardingComplete] == 'true',
       billReminders: map[_kBillReminders] != 'false',
+      currencyCode: Currency.fromCode(map[_kCurrency]).code,
     );
   }
 
@@ -38,6 +41,7 @@ class SettingsRepository {
     put(_kLanguage, settings.language.code);
     put(_kOnboardingComplete, settings.onboardingComplete.toString());
     put(_kBillReminders, settings.billReminders.toString());
+    put(_kCurrency, settings.currencyCode);
     await batch.commit(noResult: true);
   }
 }

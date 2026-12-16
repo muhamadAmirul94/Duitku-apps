@@ -183,7 +183,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get amountLabel => 'Jumlah';
 
   @override
-  String get amountInvalid => 'Masukkan jumlah sah melebihi RM 0.00';
+  String get amountInvalid => 'Masukkan jumlah melebihi sifar';
 
   @override
   String get categoryLabel => 'Kategori';
@@ -286,9 +286,6 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get currency => 'Mata wang';
-
-  @override
-  String get currencyValue => 'Ringgit Malaysia (RM)';
 
   @override
   String get sectionPrivacy => 'Privasi & data';
@@ -1480,4 +1477,465 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get timeLeft => 'Masa berbaki';
+
+  @override
+  String get currencyPickerTitle => 'Pilih mata wang';
+
+  @override
+  String get currencySearchHint => 'Cari mata wang';
+
+  @override
+  String get currencySetupHint =>
+      'Anda boleh menukarnya kemudian dalam Tetapan';
+
+  @override
+  String currencyChangeTitle(String name) {
+    return 'Tukar kepada $name?';
+  }
+
+  @override
+  String currencyChangeBody(String before, String after) {
+    return 'Jumlah tidak ditukar nilai: $before akan dipaparkan sebagai $after. Gunakan ini jika rekod anda memang dalam mata wang ini atau anda baru bermula. DuitKu berfungsi di luar talian, jadi kadar pertukaran tidak diambil.';
+  }
+
+  @override
+  String get currencyChange => 'Tukar';
+
+  @override
+  String currencyChanged(String code) {
+    return 'Jumlah kini dipaparkan dalam $code';
+  }
+
+  @override
+  String get curMYR => 'Ringgit Malaysia';
+
+  @override
+  String get curSGD => 'Dolar Singapura';
+
+  @override
+  String get curBND => 'Dolar Brunei';
+
+  @override
+  String get curIDR => 'Rupiah Indonesia';
+
+  @override
+  String get curTHB => 'Baht Thailand';
+
+  @override
+  String get curPHP => 'Peso Filipina';
+
+  @override
+  String get curVND => 'Dong Vietnam';
+
+  @override
+  String get curCNY => 'Yuan China';
+
+  @override
+  String get curHKD => 'Dolar Hong Kong';
+
+  @override
+  String get curTWD => 'Dolar Baharu Taiwan';
+
+  @override
+  String get curJPY => 'Yen Jepun';
+
+  @override
+  String get curKRW => 'Won Korea Selatan';
+
+  @override
+  String get curINR => 'Rupee India';
+
+  @override
+  String get curPKR => 'Rupee Pakistan';
+
+  @override
+  String get curBDT => 'Taka Bangladesh';
+
+  @override
+  String get curSAR => 'Riyal Saudi';
+
+  @override
+  String get curAED => 'Dirham UAE';
+
+  @override
+  String get curUSD => 'Dolar AS';
+
+  @override
+  String get curEUR => 'Euro';
+
+  @override
+  String get curGBP => 'Paun British';
+
+  @override
+  String get curAUD => 'Dolar Australia';
+
+  @override
+  String get curNZD => 'Dolar New Zealand';
+
+  @override
+  String get curCAD => 'Dolar Kanada';
+
+  @override
+  String get curCHF => 'Franc Switzerland';
+
+  @override
+  String get savingsTitle => 'Simpanan';
+
+  @override
+  String get savingsSubtitle => 'Matlamat, ASB, Tabung Haji dan KWSP';
+
+  @override
+  String get addGoal => 'Matlamat baharu';
+
+  @override
+  String get newGoal => 'Matlamat simpanan baharu';
+
+  @override
+  String get editGoal => 'Edit matlamat';
+
+  @override
+  String get noSavingsTitle => 'Mula menyimpan untuk sesuatu';
+
+  @override
+  String get noSavingsBody =>
+      'Tetapkan matlamat seperti dana kecemasan atau Hari Raya, dan lihat berapa perlu disimpan setiap bulan.';
+
+  @override
+  String get trackLongTermSavings => 'Jejak ASB, Tabung Haji atau KWSP';
+
+  @override
+  String get goalsSection => 'Matlamat';
+
+  @override
+  String get noActiveGoals =>
+      'Tiada matlamat aktif. Mulakan satu untuk rancangan besar anda.';
+
+  @override
+  String get completedGoals => 'Selesai';
+
+  @override
+  String get savedForGoals => 'Disimpan untuk matlamat';
+
+  @override
+  String get longTermSavings => 'Simpanan jangka panjang';
+
+  @override
+  String get longTermSavingsNote =>
+      'Baki yang anda masukkan daripada penyata. DuitKu tidak berhubung dengan skim ini, dan ia bukan sebahagian daripada baki dompet anda.';
+
+  @override
+  String get addSavingsAccount => 'Tambah';
+
+  @override
+  String goalSavedOf(String saved, String target) {
+    return '$saved daripada $target';
+  }
+
+  @override
+  String goalTargetOf(String target) {
+    return 'daripada $target';
+  }
+
+  @override
+  String get goalSavedLabel => 'Disimpan';
+
+  @override
+  String goalRemaining(String amount) {
+    return 'Lagi $amount';
+  }
+
+  @override
+  String get goalReached => 'Matlamat tercapai';
+
+  @override
+  String goalReachedMessage(String name) {
+    return 'Tahniah! Anda mencapai $name.';
+  }
+
+  @override
+  String get goalReachedBanner =>
+      'Anda telah menyimpan jumlah penuh. Tandakan matlamat sebagai selesai selepas wang itu digunakan.';
+
+  @override
+  String get goalOverdue => 'Tarikh sasaran telah berlalu';
+
+  @override
+  String get goalOnTrack => 'Mengikut sasaran bulan ini';
+
+  @override
+  String get goalNoDate => 'Tiada tarikh sasaran';
+
+  @override
+  String goalSaveMoreThisMonth(String amount) {
+    return 'Simpan $amount lagi bulan ini';
+  }
+
+  @override
+  String goalByDate(String date) {
+    return 'Sebelum $date';
+  }
+
+  @override
+  String get goalKindLabel => 'Simpan untuk';
+
+  @override
+  String get goalKindEmergency => 'Dana kecemasan';
+
+  @override
+  String get goalKindHariRaya => 'Hari Raya';
+
+  @override
+  String get goalKindWedding => 'Perkahwinan';
+
+  @override
+  String get goalKindHajj => 'Haji / Umrah';
+
+  @override
+  String get goalKindHouse => 'Deposit rumah';
+
+  @override
+  String get goalKindEducation => 'Pendidikan';
+
+  @override
+  String get goalKindTravel => 'Percutian';
+
+  @override
+  String get goalKindVehicle => 'Kenderaan';
+
+  @override
+  String get goalKindGadget => 'Gajet';
+
+  @override
+  String get goalKindOther => 'Lain-lain';
+
+  @override
+  String get goalNameLabel => 'Nama matlamat';
+
+  @override
+  String get goalNameRequired => 'Masukkan nama untuk matlamat ini';
+
+  @override
+  String get goalTargetLabel => 'Jumlah sasaran';
+
+  @override
+  String get goalAlreadySaved => 'Sudah disimpan (pilihan)';
+
+  @override
+  String get goalAlreadySavedHelp =>
+      'Wang yang sudah anda simpan untuk ini. Baki dompet tidak berubah.';
+
+  @override
+  String get goalHasDate => 'Tetapkan tarikh sasaran';
+
+  @override
+  String get goalTargetDate => 'Tarikh sasaran';
+
+  @override
+  String goalMonthlyPreview(String amount, int months) {
+    return 'Simpan $amount sebulan selama $months bulan untuk mencapainya.';
+  }
+
+  @override
+  String get goalWalletLabel => 'Disimpan dalam (pilihan)';
+
+  @override
+  String get goalWalletHelp =>
+      'Pilih dompet tempat wang ini disimpan, dan DuitKu boleh merekod pindahan setiap kali anda menambah ke matlamat dari dompet lain.';
+
+  @override
+  String get goalNoWallet => 'Tidak ditetapkan';
+
+  @override
+  String get goalArchivedWallet => 'Dompet diarkibkan';
+
+  @override
+  String get goalSaved => 'Matlamat disimpan';
+
+  @override
+  String get goalMonthlyNeed => 'Perlu setiap bulan';
+
+  @override
+  String get goalThisMonth => 'Disimpan bulan ini';
+
+  @override
+  String get goalKeptIn => 'Disimpan dalam';
+
+  @override
+  String get addToGoal => 'Tambah wang';
+
+  @override
+  String get withdrawFromGoal => 'Keluarkan';
+
+  @override
+  String get goalMoveFrom => 'Pindahkan dari dompet lain';
+
+  @override
+  String get goalMoveTo => 'Pindahkan ke dompet lain';
+
+  @override
+  String goalTransferHelp(String from, String to) {
+    return 'Turut merekod pindahan dari $from ke $to.';
+  }
+
+  @override
+  String get goalNotMovedHelp =>
+      'Hanya matlamat berubah; baki dompet kekal sama.';
+
+  @override
+  String get goalMoneyAdded => 'Ditambah ke matlamat anda';
+
+  @override
+  String get goalMoneyTakenOut => 'Dikeluarkan dari matlamat anda';
+
+  @override
+  String goalWithdrawTooHigh(String amount) {
+    return 'Anda boleh keluarkan paling banyak $amount';
+  }
+
+  @override
+  String get goalHistory => 'Sejarah';
+
+  @override
+  String get goalNoEntries => 'Belum ada wang ditambah.';
+
+  @override
+  String goalEntryFrom(String wallet) {
+    return 'Dari $wallet';
+  }
+
+  @override
+  String goalEntryTo(String wallet) {
+    return 'Ke $wallet';
+  }
+
+  @override
+  String get goalEntryNotMoved => 'Matlamat sahaja';
+
+  @override
+  String get deleteGoalEntryTitle => 'Padam catatan ini?';
+
+  @override
+  String get deleteGoalEntryBody => 'Jumlah simpanan matlamat akan berubah.';
+
+  @override
+  String get deleteGoalEntryTransferBody =>
+      'Jumlah simpanan matlamat akan berubah, dan pindahan antara dompet turut dipadam.';
+
+  @override
+  String get goalEntryDeleted => 'Catatan dipadam';
+
+  @override
+  String get goalEntryDeleteBelowZero =>
+      'Ini akan menjadikan matlamat kurang daripada sifar. Padam wang yang dikeluarkan dahulu.';
+
+  @override
+  String get markGoalDone => 'Tandakan selesai';
+
+  @override
+  String get reopenGoal => 'Buka semula matlamat';
+
+  @override
+  String get goalMarkedDone => 'Matlamat dipindahkan ke Selesai';
+
+  @override
+  String get goalReopened => 'Matlamat dibuka semula';
+
+  @override
+  String get deleteGoalTitle => 'Padam matlamat ini?';
+
+  @override
+  String get deleteGoalBody =>
+      'Sejarahnya akan dipadam. Pindahan antara dompet yang direkodkan kekal, kerana wang itu memang telah dipindahkan.';
+
+  @override
+  String get goalDeleted => 'Matlamat dipadam';
+
+  @override
+  String get newSavingsAccount => 'Jejak simpanan';
+
+  @override
+  String get editSavingsAccount => 'Edit simpanan';
+
+  @override
+  String get accountKindLabel => 'Jenis';
+
+  @override
+  String get accountKindAsb => 'ASB';
+
+  @override
+  String get accountKindTabungHaji => 'Tabung Haji';
+
+  @override
+  String get accountKindEpf => 'KWSP';
+
+  @override
+  String get accountKindSspn => 'SSPN';
+
+  @override
+  String get accountKindPrs => 'PRS';
+
+  @override
+  String get accountKindOther => 'Lain-lain';
+
+  @override
+  String get accountNameLabel => 'Nama';
+
+  @override
+  String get accountNameOptionalLabel => 'Nama (pilihan)';
+
+  @override
+  String get accountNameHint => 'cth. Akaun 2, ASB untuk Aisyah';
+
+  @override
+  String get accountNameRequired => 'Masukkan nama';
+
+  @override
+  String get accountBalanceLabel => 'Baki semasa';
+
+  @override
+  String get accountBalanceDate => 'Baki pada';
+
+  @override
+  String get balanceInvalid => 'Masukkan baki yang sah';
+
+  @override
+  String balanceUpdatedOn(String date) {
+    return 'Dikemas kini $date';
+  }
+
+  @override
+  String changeSince(String date) {
+    return 'sejak $date';
+  }
+
+  @override
+  String get changeThisYear => 'tahun ini';
+
+  @override
+  String get balanceHistory => 'Sejarah baki';
+
+  @override
+  String get balanceSameDayHelp =>
+      'Baki yang sudah direkodkan pada hari ini akan diganti.';
+
+  @override
+  String get deleteBalanceRecordTitle => 'Padam baki ini?';
+
+  @override
+  String get balanceRecordDeleted => 'Baki dipadam';
+
+  @override
+  String deleteSavingsAccountTitle(String name) {
+    return 'Padam $name?';
+  }
+
+  @override
+  String get deleteSavingsAccountBody =>
+      'Sejarah bakinya dipadam daripada DuitKu. Tiada perkara lain berubah.';
+
+  @override
+  String get savingsAccountDeleted => 'Dipadam';
+
+  @override
+  String get savingsAccountSaved => 'Disimpan';
 }

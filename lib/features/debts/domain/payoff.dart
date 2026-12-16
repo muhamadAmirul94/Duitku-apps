@@ -1,22 +1,27 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/money/money.dart';
 import 'debt.dart';
 
 /// Flat-rate loan arithmetic as used for Malaysian hire purchase and
 /// personal loans: interest = principal x annual rate x years, added up
 /// front and repaid in equal monthly instalments. Integer sen throughout.
 abstract final class FlatLoan {
-  /// Total interest, rounded to the nearest sen.
+  /// Total interest, rounded to the nearest sen. The product is taken in
+  /// [BigInt] so large amounts in small-unit currencies cannot overflow.
   static int totalInterest({required int principalSen, required int rateBp, required int months}) =>
-      (principalSen * rateBp * months + 60000) ~/ 120000;
+      ((BigInt.from(principalSen) * BigInt.from(rateBp) * BigInt.from(months) + BigInt.from(60000)) ~/
+              BigInt.from(120000))
+          .toInt();
 
   static int totalPayable({required int principalSen, required int rateBp, required int months}) =>
       principalSen + totalInterest(principalSen: principalSen, rateBp: rateBp, months: months);
 
-  /// Monthly instalment, rounded up to the sen; the last one is smaller.
+  /// Monthly instalment, rounded up to the sen (to the whole unit for
+  /// currencies without decimals); the last one is smaller.
   static int instalment({required int principalSen, required int rateBp, required int months}) {
     final total = totalPayable(principalSen: principalSen, rateBp: rateBp, months: months);
-    return (total + months - 1) ~/ months;
+    return Money.roundUpToUnit((total + months - 1) ~/ months);
   }
 
   /// Still owed after [paid] instalments.

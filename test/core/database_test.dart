@@ -33,6 +33,10 @@ void main() {
         'transfers',
         'bills',
         'debts',
+        'goals',
+        'goal_entries',
+        'savings_accounts',
+        'savings_balances',
       ]),
     );
   });
@@ -560,6 +564,143 @@ void main() {
       orderBy: 'sort_order',
     );
     expect(added.map((r) => r['sort_order']), [16, 17]);
+    expect((await latest.rawQuery('PRAGMA foreign_key_check')), isEmpty);
+  });
+
+  group('v6 savings', () {
+    Map<String, Object?> goal({String name = 'Raya', int target = 100000, int? date, int? wallet}) => {
+      'kind': 'hari_raya',
+      'name': name,
+      'target_sen': target,
+      'target_date': date,
+      'wallet_id': wallet,
+      'created_at': 0,
+      'updated_at': 0,
+    };
+
+    Future<int> transfer(int to) => db.insert('transfers', {
+      'from_wallet_id': kCashWalletId,
+      'to_wallet_id': to,
+      'amount_sen': 5000,
+      'occurred_at': 0,
+      'created_at': 0,
+      'updated_at': 0,
+    });
+
+    Future<int> bank() =>
+        db.insert('wallets', {'kind': 'bank', 'name': 'Bank', 'color': 0, 'created_at': 0, 'updated_at': 0});
+
+    test('goal constraints', () async {
+      await db.insert('goals', goal(date: 20270330));
+      for (final bad in [
+        goal(name: '  '),
+        goal(target: 0),
+        goal(date: 2027),
+        {...goal(), 'kind': 'car'},
+        goal(wallet: 999),
+      ]) {
+        expect(() => db.insert('goals', bad), throwsA(isA<DatabaseException>()), reason: '$bad');
+      }
+    });
+
+    test('entries are non-zero, deleted with their goal or their transfer', () async {
+      final wallet = await bank();
+      final id = await db.insert('goals', goal(wallet: wallet));
+      Future<int> entry(int sen, {int? transferId}) => db.insert('goal_entries', {
+        'goal_id': id,
+        'amount_sen': sen,
+        'transfer_id': transferId,
+        'occurred_at': 0,
+        'created_at': 0,
+      });
+      expect(() => entry(0), throwsA(isA<DatabaseException>()));
+      final t = await transfer(wallet);
+      await entry(5000, transferId: t);
+      await entry(-100);
+      expect(
+        () => entry(100, transferId: t),
+        throwsA(isA<DatabaseException>()),
+        reason: 'one entry per transfer',
+      );
+      await db.delete('transfers', where: 'id = ?', whereArgs: [t]);
+      expect(await db.query('goal_entries'), hasLength(1));
+      await db.delete('goals', where: 'id = ?', whereArgs: [id]);
+      expect(await db.query('goal_entries'), isEmpty);
+    });
+
+    test('deleting the wallet a goal is kept in clears the link', () async {
+      final wallet = await bank();
+      await db.insert('goals', goal(wallet: wallet));
+      await db.delete('wallets', where: 'id = ?', whereArgs: [wallet]);
+      expect((await db.query('goals')).single['wallet_id'], isNull);
+    });
+
+    test('savings accounts and balances', () async {
+      Future<int> account(String kind, {String? name}) =>
+          db.insert('savings_accounts', {'kind': kind, 'name': name, 'created_at': 0, 'updated_at': 0});
+      final asb = await account('asb');
+      expect(() => account('other'), throwsA(isA<DatabaseException>()), reason: 'other needs a name');
+      expect(() => account('unit_trust'), throwsA(isA<DatabaseException>()));
+      await account('other', name: 'Gold');
+      Future<int> balance(int sen, int day) => db.insert('savings_balances', {
+        'account_id': asb,
+        'balance_sen': sen,
+        'recorded_on': day,
+        'created_at': 0,
+      });
+      await balance(1000000, 20270101);
+      expect(() => balance(2000000, 20270101), throwsA(isA<DatabaseException>()), reason: 'one per day');
+      expect(() => balance(-1, 20270102), throwsA(isA<DatabaseException>()));
+      await db.delete('savings_accounts', where: 'id = ?', whereArgs: [asb]);
+      expect(await db.query('savings_balances'), isEmpty);
+    });
+  });
+
+  test('upgrades a v5 database to v6 and keeps debts and transfers', () async {
+    sqfliteFfiInit();
+    final dir = await Directory.systemTemp.createTemp('duitku_migration_v6');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = '${dir.path}/upgrade.db';
+
+    final v5 = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate, version: 5);
+    final wallet = await v5.insert('wallets', {
+      'kind': 'bank',
+      'name': 'Bank',
+      'color': 0,
+      'created_at': 0,
+      'updated_at': 0,
+    });
+    final transferId = await v5.insert('transfers', {
+      'from_wallet_id': kCashWalletId,
+      'to_wallet_id': wallet,
+      'amount_sen': 5000,
+      'occurred_at': 0,
+      'created_at': 0,
+      'updated_at': 0,
+    });
+    final category = (await v5.query('categories', where: "system_key = 'debt_out'")).single['id'];
+    await v5.insert('debts', {
+      'direction': 'borrowed',
+      'kind': 'person',
+      'name': 'Ali',
+      'plan': 'flexible',
+      'balance_sen': 10000,
+      'original_sen': 10000,
+      'balance_at': 0,
+      'category_id': category,
+      'wallet_id': kCashWalletId,
+      'created_at': 0,
+      'updated_at': 0,
+    });
+    await v5.close();
+
+    final latest = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate);
+    addTearDown(latest.close);
+    expect(await latest.getVersion(), Migrations.latestVersion);
+    expect((await latest.query('transfers')).single['id'], transferId);
+    expect(await latest.query('debts'), hasLength(1));
+    expect(await latest.query('goals'), isEmpty);
+    expect(await latest.query('savings_accounts'), isEmpty);
     expect((await latest.rawQuery('PRAGMA foreign_key_check')), isEmpty);
   });
 }

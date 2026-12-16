@@ -54,7 +54,7 @@ void main() {
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
     expect(find.text('Choose a category', skipOffstage: false), findsOneWidget);
-    expect(find.text('Enter a valid amount greater than RM 0.00'), findsOneWidget);
+    expect(find.text('Enter an amount greater than zero'), findsOneWidget);
 
     await tester.tap(find.text('All expenses'));
     await tester.enterText(find.byKey(const Key('budgetAmountField')), '2000');

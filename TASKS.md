@@ -179,7 +179,7 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Restart the phone: reminders still arrive
 - [ ] Look over the Bills screens in Bahasa Melayu and dark mode
 
-## Phase 5 — Debt management (current, 0.5.0)
+## Phase 5 — Debt management (approved 2026-12-16)
 
 ### Data
 - [x] Schema v5: `debts` table (owed / lent, kind, plan, balance and when it was set, rate in basis
@@ -229,4 +229,52 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Open the payoff planner, try Snowball and Avalanche with an extra amount, save
 - [ ] Look over the debt screens in Bahasa Melayu and dark mode
 
-## Phase 6 — Savings goals (awaiting Phase 5 approval)
+## Phase 6 — Savings goals & currencies (current, 0.6.0)
+
+### Currencies (owner request, 2026-12-16)
+- [x] 24 currencies (`Currency`): MYR, SGD, BND, IDR, THB, PHP, VND, CNY, HKD, TWD, JPY, KRW, INR,
+  PKR, BDT, SAR, AED, USD, EUR, GBP, AUD, NZD, CAD, CHF; names in BM and EN
+- [x] Amounts stay integer hundredths for every currency; IDR, VND, JPY and KRW take and show whole
+  amounts only and allow up to 11 digits; symbols like `$`, `€` sit next to the amount
+- [x] Currency picker with search in Settings (warns that amounts are relabelled, not converted)
+  and at first-run profile setup; every screen redraws on change
+- [x] Flat-rate interest computed without 64-bit overflow for large amounts; instalments rounded up
+  to whole units where there are no decimals
+- [x] No exchange rates and no network access (decision recorded in ROADMAP)
+
+### Savings goals
+- [x] Schema v6: `goals` (kind, name, target, target date, wallet kept in, archived),
+  `goal_entries` (signed amounts, optional link to the transfer that moved the money),
+  `savings_accounts` and `savings_balances` (one balance per account per day)
+- [x] Migration upgrade test v5 → v6, constraint and cascade tests
+- [x] Goal maths (pure Dart): progress, months left, monthly saving needed (from the balance at the
+  start of the month, rounded up), still to save this month, reached, overdue
+- [x] Add money / take out (never more than saved), optionally moved between wallets as a transfer;
+  an entry follows edits to its transfer and disappears with it; deleting an entry undoes its
+  transfer; deleting a goal keeps its transfers
+- [x] Mark as done / reopen, edit, delete
+- [x] Savings screen (Settings → Savings, dashboard card): totals, open goals, long-term savings,
+  completed goals; goal form with a live "save X a month" preview; goal detail with plan and history
+
+### ASB, Tabung Haji, EPF (manual)
+- [x] Track ASB, Tabung Haji, EPF/KWSP, SSPN, PRS or other savings by balance and date; change since
+  the last balance and this year; history; never part of wallet balances or totals
+- [x] "Delete all data" removes goals, entries, tracked savings and the currency setting
+
+### Quality
+- [x] 195 automated tests passing (36 new), analyzer clean
+- [x] Visual review (light, dark, BM): goal buttons on one line, account dates beside balances,
+  emergency fund colour no longer reads as an alert
+- [x] Release APK builds; no new permissions
+
+### Owner device checklist (Phase 6 sign-off)
+- [ ] Upgrade over the Phase 5 build; everything is unchanged and the currency is still RM
+- [ ] Create a goal (e.g. Hari Raya) with a target date; check the monthly amount
+- [ ] Set "Kept in" to your savings account, add money from your main account, and check both
+  wallet balances and the transfer in Transactions
+- [ ] Take some out, delete an entry, mark a reached goal as done
+- [ ] Add your ASB, Tabung Haji or EPF balance; update it later and see the change
+- [ ] Settings → Currency: switch to another currency and back; nothing is converted
+- [ ] Look over the savings screens in Bahasa Melayu and dark mode
+
+## Phase 7 — Analytics & reports (awaiting Phase 6 approval)

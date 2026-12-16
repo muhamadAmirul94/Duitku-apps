@@ -33,17 +33,33 @@ Built with Flutter by **Owns Creative Studio**.
   <img src="docs/screenshots/p5_planner_light.png" width="200" alt="Payoff planner">
   <img src="docs/screenshots/p5_debts_bm.png" width="200" alt="Debts in Bahasa Melayu">
 </p>
+<p>
+  <img src="docs/screenshots/p6_savings_light.png" width="200" alt="Savings goals">
+  <img src="docs/screenshots/p6_goal_dark.png" width="200" alt="A savings goal, dark theme">
+  <img src="docs/screenshots/p6_asb_light.png" width="200" alt="Tracking an ASB balance">
+  <img src="docs/screenshots/p6_currency_light.png" width="200" alt="Choosing a currency">
+</p>
 
 | | |
 |---|---|
 | Platform | Android (iOS planned) |
 | Package ID | `com.ownscreative.duitku` (temporary) |
-| Currency | MYR (RM), stored as integer sen |
+| Currency | MYR (RM) by default; 24 currencies to choose from. Stored as integer hundredths |
 | Languages | Bahasa Melayu, English |
 | Data | Offline-first SQLite on the device. No account, no server. |
-| Status | Phase 5 (Debt management), version 0.5.0. See [ROADMAP.md](ROADMAP.md) |
+| Status | Phase 6 (Savings goals & currencies), version 0.6.0. See [ROADMAP.md](ROADMAP.md) |
 
 ## Features
+
+**Phase 6: Savings goals & currencies**
+- Goals for an emergency fund, Hari Raya, a wedding, Hajj / Umrah, a house deposit and more, with
+  a target amount and date; see how much to save each month and how much is left this month
+- Add money or take it out; when a goal is kept in a savings wallet, DuitKu can record the
+  transfer from your main account for you
+- Track ASB, Tabung Haji, EPF/KWSP, SSPN and PRS balances by hand, with history and the change this
+  year. Nothing connects to these schemes
+- 24 currencies (ringgit, Singapore dollar, rupiah, baht, US dollar, euro, pound, yen and more).
+  Changing currency relabels amounts; nothing is converted, because DuitKu stays offline
 
 **Phase 5: Debt management**
 - PTPTN, car, home and personal loans, credit cards, PayLater (BNPL), family and friends, and
