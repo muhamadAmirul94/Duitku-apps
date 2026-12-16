@@ -9,7 +9,7 @@ import 'package:sqflite/sqflite.dart';
 abstract final class Migrations {
   static int get latestVersion => _steps.length;
 
-  static final List<Future<void> Function(Transaction txn)> _steps = [_v1, _v2, _v3, _v4];
+  static final List<Future<void> Function(Transaction txn)> _steps = [_v1, _v2, _v3, _v4, _v5];
 
   /// Applies every migration after [from] up to and including [to].
   static Future<void> run(Database db, {required int from, required int to}) {
@@ -216,5 +216,69 @@ abstract final class Migrations {
       'ALTER TABLE transactions ADD COLUMN bill_id INTEGER REFERENCES bills (id) ON DELETE SET NULL',
     );
     await txn.execute('CREATE INDEX idx_transactions_bill ON transactions (bill_id)');
+  }
+
+  /// v5 (Phase 5): debts and loans.
+  ///
+  /// `direction` is 'borrowed' (the user owes) or 'lent' (owed to the user).
+  /// For a standalone debt, `balance_sen` is what was owed when it was last
+  /// set (`balance_at`, ms); repayments recorded after that (transactions
+  /// with `debt_id` and an id above `balance_after_id`) reduce it. A credit
+  /// card can instead follow a credit-card wallet (`card_wallet_id`), whose
+  /// negative balance is the amount owed; then
+  /// `balance_sen` and `original_sen` are NULL. `rate_bp` is an annual rate in
+  /// basis points (350 = 3.50%). Bills can be linked to a debt as monthly
+  /// reminders. Two built-in categories record repayments and loans.
+  static Future<void> _v5(Transaction txn) async {
+    await txn.execute('''
+      CREATE TABLE debts (
+        id               INTEGER PRIMARY KEY AUTOINCREMENT,
+        direction        TEXT    NOT NULL CHECK (direction IN ('borrowed', 'lent')),
+        kind             TEXT    NOT NULL CHECK (kind IN ('ptptn', 'car', 'home', 'personal',
+                                 'credit_card', 'bnpl', 'person', 'other')),
+        name             TEXT    NOT NULL CHECK (length(trim(name)) > 0),
+        plan             TEXT    NOT NULL CHECK (plan IN ('instalment', 'reducing', 'flexible')),
+        balance_sen      INTEGER CHECK (balance_sen IS NULL OR balance_sen >= 0),
+        original_sen     INTEGER CHECK (original_sen IS NULL OR original_sen > 0),
+        balance_at       INTEGER NOT NULL,
+        balance_after_id INTEGER NOT NULL DEFAULT 0,
+        rate_bp          INTEGER NOT NULL DEFAULT 0 CHECK (rate_bp BETWEEN 0 AND 10000),
+        principal_sen    INTEGER CHECK (principal_sen IS NULL OR principal_sen > 0),
+        term_months      INTEGER CHECK (term_months IS NULL OR term_months BETWEEN 1 AND 600),
+        payment_sen      INTEGER CHECK (payment_sen IS NULL OR payment_sen > 0),
+        due_day          INTEGER CHECK (due_day IS NULL OR due_day BETWEEN 1 AND 31),
+        category_id      INTEGER NOT NULL REFERENCES categories (id),
+        wallet_id        INTEGER NOT NULL REFERENCES wallets (id),
+        card_wallet_id   INTEGER UNIQUE REFERENCES wallets (id),
+        credit_limit_sen INTEGER CHECK (credit_limit_sen IS NULL OR credit_limit_sen > 0),
+        created_at       INTEGER NOT NULL,
+        updated_at       INTEGER NOT NULL,
+        CHECK ((card_wallet_id IS NULL) = (balance_sen IS NOT NULL)),
+        CHECK ((balance_sen IS NULL) = (original_sen IS NULL))
+      )''');
+    await txn.execute(
+      'ALTER TABLE transactions ADD COLUMN debt_id INTEGER REFERENCES debts (id) ON DELETE SET NULL',
+    );
+    await txn.execute('CREATE INDEX idx_transactions_debt ON transactions (debt_id)');
+    await txn.execute(
+      'ALTER TABLE bills ADD COLUMN debt_id INTEGER REFERENCES debts (id) ON DELETE SET NULL',
+    );
+
+    final rows = await txn.rawQuery('SELECT COALESCE(MAX(sort_order), -1) + 1 AS next FROM categories');
+    final next = rows.first['next']! as int;
+    const added = [
+      ('expense', 'debt_out', 'debt_out', 0xFF78716C),
+      ('income', 'debt_in', 'debt_in', 0xFF84CC16),
+    ];
+    for (var i = 0; i < added.length; i++) {
+      final (type, key, icon, color) = added[i];
+      await txn.insert('categories', {
+        'type': type,
+        'system_key': key,
+        'icon': icon,
+        'color': color,
+        'sort_order': next + i,
+      });
+    }
   }
 }

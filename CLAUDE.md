@@ -54,7 +54,7 @@ lib/
 
 Features: `splash`, `onboarding`, `profile`, `shell` (bottom navigation), `dashboard`,
 `transactions`, `categories`, `budgets`, `wallets` (wallets and transfers), `bills` (bills,
-recurring income, reminders), `settings`. The `Category` model lives in
+recurring income, reminders), `debts` (debts, loans, payoff planner), `settings`. The `Category` model lives in
 `transactions/domain`; category management (repository, providers, screens) lives in `categories`.
 
 ### State management (Riverpod 3)
@@ -114,6 +114,13 @@ screen decides between onboarding, profile setup and home.
   replaces all scheduled notifications after every data change, on settings changes and on app
   resume. Tests override `reminderSchedulerProvider` (`pumpApp` uses `FakeReminderScheduler`).
   Notification text must never include amounts.
+- **Debts:** `direction` is borrowed or lent; repayments are transactions with `debt_id` of the
+  repayment type (expense when borrowed, income when lent) in the built-in `debt_out` / `debt_in`
+  categories. Outstanding = `balance_sen` − repayments with `id > balance_after_id` ("Update
+  balance" moves that mark). A credit card with `card_wallet_id` owes −(card wallet balance) and is
+  paid by transfer. Flat-rate and payoff maths are pure Dart in integer sen (`debts/domain/
+  payoff.dart`); rates are basis points. Interest is never added to a stored balance. A debt's
+  monthly reminder is a bill with `debt_id`; paying either records the repayment.
 - **Transfers** live in their own table and are never income, expenses or budget spending. Any new
   report or total must keep them out unless it is a per-wallet balance.
 

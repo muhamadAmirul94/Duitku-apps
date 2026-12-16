@@ -108,6 +108,14 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 const Divider(),
                 ListTile(
+                  leading: const Icon(Icons.handshake_outlined),
+                  title: Text(l10n.debtsTitle),
+                  subtitle: Text(l10n.debtsSubtitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push(Routes.debts),
+                ),
+                const Divider(),
+                ListTile(
                   leading: const Icon(Icons.account_balance_wallet_outlined),
                   title: Text(l10n.walletsTitle),
                   subtitle: Text(l10n.walletsSubtitle),

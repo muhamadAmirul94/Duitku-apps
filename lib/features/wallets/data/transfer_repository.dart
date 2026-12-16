@@ -7,9 +7,10 @@ import '../domain/wallet.dart';
 
 /// All SQL for transfers between wallets.
 class TransferRepository {
+  /// Accepts a database or an open transaction.
   TransferRepository(this._db);
 
-  final Database _db;
+  final DatabaseExecutor _db;
 
   static const _select = '''
     SELECT x.id, x.amount_sen, x.note, x.occurred_at,
@@ -59,6 +60,15 @@ class TransferRepository {
         AppDates.endOfMonth(month).millisecondsSinceEpoch,
         if (walletId != null) ...[walletId, walletId],
       ],
+    );
+    return rows.map(_fromRow).toList();
+  }
+
+  /// Transfers into [walletId], newest first (payments to a credit card).
+  Future<List<Transfer>> into(int walletId, {int limit = 12}) async {
+    final rows = await _db.rawQuery(
+      '$_select WHERE x.to_wallet_id = ? ORDER BY x.occurred_at DESC, x.id DESC LIMIT ?',
+      [walletId, limit],
     );
     return rows.map(_fromRow).toList();
   }

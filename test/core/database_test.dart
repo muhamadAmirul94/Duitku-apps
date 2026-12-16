@@ -32,6 +32,7 @@ void main() {
         'wallets',
         'transfers',
         'bills',
+        'debts',
       ]),
     );
   });
@@ -39,8 +40,9 @@ void main() {
   test('seeds built-in income and expense categories', () async {
     final income = await db.query('categories', where: "type = 'income'");
     final expense = await db.query('categories', where: "type = 'expense'");
-    expect(income, hasLength(5));
-    expect(expense, hasLength(10));
+    // v1 seeds 5 + 10; v5 adds one of each for debts.
+    expect(income, hasLength(6));
+    expect(expense, hasLength(11));
   });
 
   test('money column is INTEGER and rejects zero or negative amounts', () async {
@@ -85,7 +87,7 @@ void main() {
     );
   });
 
-  test('DefaultCategories matches the v1 seed', () async {
+  test('DefaultCategories matches the v1 and v5 seeds', () async {
     final rows = await db.query('categories', orderBy: 'sort_order');
     expect(
       rows.map((r) => (r['type'], r['system_key'], r['icon'], r['color'])).toList(),
@@ -412,6 +414,152 @@ void main() {
     expect(row['bill_id'], isNull);
     expect(await latest.query('bills'), isEmpty);
     expect(await WalletRepository(latest).totalBalance(), -1250);
+    expect((await latest.rawQuery('PRAGMA foreign_key_check')), isEmpty);
+  });
+
+  group('v5 debts', () {
+    Future<int> categoryId(String key) async =>
+        (await db.query('categories', where: 'system_key = ?', whereArgs: [key])).first['id']! as int;
+
+    Future<Map<String, Object?>> debt({
+      String direction = 'borrowed',
+      String kind = 'car',
+      String name = 'Car',
+      String plan = 'flexible',
+      int? balance = 1000,
+      int? original = 1000,
+      int rate = 0,
+      int? term,
+      int? dueDay,
+      int? cardWalletId,
+      int? category,
+    }) async => {
+      'direction': direction,
+      'kind': kind,
+      'name': name,
+      'plan': plan,
+      'balance_sen': balance,
+      'original_sen': original,
+      'balance_at': 0,
+      'rate_bp': rate,
+      'term_months': term,
+      'due_day': dueDay,
+      'category_id': category ?? await categoryId('debt_out'),
+      'wallet_id': kCashWalletId,
+      'card_wallet_id': cardWalletId,
+      'created_at': 0,
+      'updated_at': 0,
+    };
+
+    test('adds the debt categories after the v1 ones', () async {
+      final rows = await db.query(
+        'categories',
+        where: "system_key IN ('debt_out', 'debt_in')",
+        orderBy: 'sort_order',
+      );
+      expect(rows.map((r) => (r['type'], r['sort_order'])), [('expense', 15), ('income', 16)]);
+    });
+
+    test('constraints', () async {
+      await db.insert('debts', await debt());
+      for (final bad in [
+        await debt(direction: 'owed'),
+        await debt(kind: 'loan_shark'),
+        await debt(name: '  '),
+        await debt(plan: 'weekly'),
+        await debt(balance: -1),
+        await debt(original: 0),
+        await debt(rate: 10001),
+        await debt(term: 601),
+        await debt(dueDay: 32),
+        // A standalone debt needs a balance; a card debt follows its wallet.
+        await debt(balance: null, original: null),
+        await debt(cardWalletId: kCashWalletId),
+        await debt(original: null),
+        await debt(category: 999),
+      ]) {
+        expect(() => db.insert('debts', bad), throwsA(isA<DatabaseException>()), reason: '$bad');
+      }
+      await db.insert('debts', await debt(balance: null, original: null, cardWalletId: kCashWalletId));
+      expect(
+        () async =>
+            db.insert('debts', await debt(balance: null, original: null, cardWalletId: kCashWalletId)),
+        throwsA(isA<DatabaseException>()),
+      );
+    });
+
+    test('deleting a debt clears the link on transactions and bills', () async {
+      final debtId = await db.insert('debts', await debt());
+      final expense = await categoryId('debt_out');
+      final txId = await db.insert('transactions', {
+        'type': 'expense',
+        'amount_sen': 100,
+        'category_id': expense,
+        'wallet_id': kCashWalletId,
+        'debt_id': debtId,
+        'occurred_at': 0,
+        'created_at': 0,
+        'updated_at': 0,
+      });
+      final billId = await db.insert('bills', {
+        'type': 'expense',
+        'name': 'Car',
+        'amount_sen': 100,
+        'category_id': expense,
+        'wallet_id': kCashWalletId,
+        'frequency': 'monthly',
+        'start_date': 20270101,
+        'debt_id': debtId,
+        'created_at': 0,
+        'updated_at': 0,
+      });
+      await db.delete('debts', where: 'id = ?', whereArgs: [debtId]);
+      expect((await db.query('transactions', where: 'id = ?', whereArgs: [txId])).single['debt_id'], isNull);
+      expect((await db.query('bills', where: 'id = ?', whereArgs: [billId])).single['debt_id'], isNull);
+    });
+  });
+
+  test('upgrades a v4 database to v5 and keeps bills and custom categories', () async {
+    sqfliteFfiInit();
+    final dir = await Directory.systemTemp.createTemp('duitku_migration_v5');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = '${dir.path}/upgrade.db';
+
+    final v4 = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate, version: 4);
+    final custom = await v4.insert('categories', {
+      'type': 'expense',
+      'name': 'Kopi',
+      'icon': 'coffee',
+      'color': 0,
+      'sort_order': 15,
+    });
+    final billId = await v4.insert('bills', {
+      'type': 'expense',
+      'name': 'TNB',
+      'amount_sen': 15000,
+      'category_id': custom,
+      'wallet_id': kCashWalletId,
+      'frequency': 'monthly',
+      'start_date': 20270101,
+      'created_at': 0,
+      'updated_at': 0,
+    });
+    await v4.close();
+
+    final latest = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate);
+    addTearDown(latest.close);
+    expect(await latest.getVersion(), Migrations.latestVersion);
+    final bill = (await latest.query('bills')).single;
+    expect(bill['id'], billId);
+    expect(bill['debt_id'], isNull);
+    expect(await latest.query('debts'), isEmpty);
+    // New categories go after everything that existed, custom ones included.
+    final added = await latest.query(
+      'categories',
+      where: "system_key IN ('debt_out', 'debt_in')",
+      orderBy: 'sort_order',
+    );
+    expect(added.map((r) => r['sort_order']), [16, 17]);
     expect((await latest.rawQuery('PRAGMA foreign_key_check')), isEmpty);
   });
 }

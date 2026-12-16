@@ -9,6 +9,11 @@ import '../features/budgets/presentation/budgets_screen.dart';
 import '../features/categories/presentation/categories_screen.dart';
 import '../features/categories/presentation/category_form_screen.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
+import '../features/debts/domain/debt.dart';
+import '../features/debts/presentation/debt_detail_screen.dart';
+import '../features/debts/presentation/debt_form_screen.dart';
+import '../features/debts/presentation/debts_screen.dart';
+import '../features/debts/presentation/payoff_planner_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/profile/presentation/profile_form_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
@@ -117,6 +122,31 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootKey,
         builder: (_, state) => BillFormScreen(billId: int.tryParse(state.pathParameters['id'] ?? '')),
       ),
+      GoRoute(path: Routes.debts, parentNavigatorKey: _rootKey, builder: (_, _) => const DebtsScreen()),
+      GoRoute(
+        path: Routes.payoffPlanner,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const PayoffPlannerScreen(),
+      ),
+      GoRoute(
+        path: '/debt/new',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => DebtFormScreen(
+          initialDirection: state.uri.queryParameters['direction'] == DebtDirection.lent.dbValue
+              ? DebtDirection.lent
+              : DebtDirection.borrowed,
+        ),
+      ),
+      GoRoute(
+        path: '/debt/:id',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => _debtScreen(state, (id) => DebtDetailScreen(debtId: id)),
+      ),
+      GoRoute(
+        path: '/debt/:id/edit',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => _debtScreen(state, (id) => DebtFormScreen(debtId: id)),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => HomeShell(navigationShell: shell),
         branches: [
@@ -139,3 +169,9 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// Debt routes need a numeric id; anything else shows the debts list.
+Widget _debtScreen(GoRouterState state, Widget Function(int id) build) {
+  final id = int.tryParse(state.pathParameters['id'] ?? '');
+  return id == null ? const DebtsScreen() : build(id);
+}

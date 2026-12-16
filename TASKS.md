@@ -127,7 +127,7 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Reorder wallets; archive one and restore it; try to archive the last active wallet
 - [ ] Switch to Bahasa Melayu and dark mode and look over the wallet screens
 
-## Phase 4 — Bills & recurring payments (current, 0.4.0)
+## Phase 4 — Bills & recurring payments (approved 2026-12-16, 0.4.0)
 
 ### Data
 - [x] Schema v4: `bills` table (weekly / monthly / yearly, every 1–12, yyyymmdd start date, reminder
@@ -179,4 +179,54 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Restart the phone: reminders still arrive
 - [ ] Look over the Bills screens in Bahasa Melayu and dark mode
 
-## Phase 5 — Debt management (awaiting Phase 4 approval)
+## Phase 5 — Debt management (current, 0.5.0)
+
+### Data
+- [x] Schema v5: `debts` table (owed / lent, kind, plan, balance and when it was set, rate in basis
+  points, flat-loan terms, monthly payment, due day, credit-card wallet link, credit limit),
+  `transactions.debt_id`, `bills.debt_id`, built-in "Debts & loans" categories (expense and income)
+- [x] Migration upgrade test v4 → v5 (new categories after custom ones), constraint tests
+- [x] Flat-rate maths in integer sen (Malaysian hire purchase / personal loans): total interest,
+  instalment rounded up, what is left after N instalments
+- [x] Repository: create (optionally recording the money lent or borrowed in a wallet), edit,
+  update balance (earlier repayments no longer count), delete (reminder removed, payments kept),
+  pay (cannot exceed what is owed), settled debts stop their reminders
+- [x] Credit card following a card wallet: owes the negative wallet balance, paid by transfer so
+  card spending is not counted twice
+- [x] Wallets and categories used by a debt cannot be deleted; "Delete all data" removes debts
+
+### Planning
+- [x] Payoff simulation (pure Dart, integer sen): monthly interest on balance-based debts, minimum
+  payments, extra money and freed payments rolled over in snowball or avalanche order, 50-year cap
+- [x] Per-debt payment plan and payoff date; planner with savings versus paying each debt alone;
+  strategy and extra amount saved
+- [x] "This month already paid" from a recorded repayment or a balance entered after the due day
+
+### UI
+- [x] Debts & loans screen (Settings, dashboard card): you owe / owed to you, debt-free date,
+  monthly payments, sections for owing, owed to you and settled
+- [x] Debt form: I owe / owed to me, type, instalments / balance / flexible with a live instalment
+  preview, rate, term, instalments already paid, monthly payment, due day, credit limit, card
+  wallet link, record the money now, wallet, repayment category
+- [x] Debt detail: left to pay, progress, facts, payment plan (full list in a sheet), history,
+  record payment, update balance, delete, "Remind me each month" (creates a linked bill)
+- [x] Paying the debt moves its reminder bill on (once a month); paying the bill repays the debt
+- [x] Payoff planner screen
+- [x] Visual review (light, dark, BM): wrapped tile subtitles, shorter detail labels, form spacing
+
+### Quality
+- [x] 159 automated tests passing (43 new), analyzer clean
+- [x] Release APK builds; no new permissions
+
+### Owner device checklist (Phase 5 sign-off)
+- [ ] Upgrade over the Phase 4 build; transactions, wallets and bills are unchanged
+- [ ] Add your car loan (amount, flat rate, term, instalments already paid) and compare the
+  instalment with your bank's
+- [ ] Record a payment; check the wallet balance, the transaction and what is left
+- [ ] Turn on "Remind me each month"; the bill appears in Bills & recurring and on the dashboard
+- [ ] Add a credit card that follows your card wallet; spend on the card, then pay it
+- [ ] Add money you lent to someone; record their repayment until it shows Settled
+- [ ] Open the payoff planner, try Snowball and Avalanche with an extra amount, save
+- [ ] Look over the debt screens in Bahasa Melayu and dark mode
+
+## Phase 6 — Savings goals (awaiting Phase 5 approval)

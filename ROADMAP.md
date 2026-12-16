@@ -10,8 +10,8 @@ features, no exposure of financial data.
 | 1 | Foundation | ✅ Approved |
 | 2 | Budgeting & custom categories | ✅ Approved |
 | 3 | Wallets & accounts | ✅ Approved |
-| 4 | Bills & recurring payments | ✅ Built, awaiting approval |
-| 5 | Debt management | Planned |
+| 4 | Bills & recurring payments | ✅ Approved |
+| 5 | Debt management | ✅ Built, awaiting approval |
 | 6 | Savings goals | Planned |
 | 7 | Analytics & reports | Planned |
 | 8 | Receipt scanning | Planned |
@@ -54,11 +54,16 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   the actual amount. Reminders cover each bill's next due date and are re-planned whenever the
   app opens.*
 
-## Phase 5 — Debt management
+## Phase 5 — Debt management ✅
 - Track debts and loans: PTPTN, car loan, personal loan, credit cards, BNPL, money owed to or by
   friends and family.
 - Instalment schedule, interest-free and flat-rate calculations, payment history.
 - Payoff planner (snowball / avalanche) with projected payoff date.
+- *Delivered in 0.5.0. Repayments are ordinary transactions in a built-in "Debts & loans"
+  category, so they count as spending; a credit card can follow its card wallet instead, paid by
+  transfer so card spending is never counted twice. Interest on balance-based debts is projected,
+  not added to the balance: the user updates the balance from a statement. Monthly reminders reuse
+  Phase 4 bills.*
 
 ## Phase 6 — Savings goals
 - Goals with target amount and date (Hari Raya, wedding, emergency fund, Hajj/Umrah, house deposit).
@@ -87,9 +92,13 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
 ## Phase 10 — Monetisation & Play Store release
 - **AdMob:** banner/native ads only in non-intrusive places, never on data entry screens. Adds the
   INTERNET permission. Google UMP consent flow; privacy policy covering PDPA (Malaysia).
-- **Google Play Billing:** DuitKu Premium (remove ads plus premium features to be decided, e.g.
-  unlimited wallets, receipt scanning, export). Purchase restore; server-side verification
-  decision documented.
+- **Google Play Billing:** DuitKu Premium. Pricing approved by the owner on 2026-12-16 (Malaysia,
+  Google Play): monthly RM 3.90 (optional), **yearly RM 19.90**, **lifetime RM 49.90** with a launch
+  price of RM 29.90 for the first 2-3 months. Free forever: everything delivered in Phases 1-4,
+  app lock and basic backup/restore. Premium candidates: no ads, receipt scanning (Phase 8),
+  CSV/PDF export and advanced reports (Phase 7), the debt payoff planner (Phase 5), ASB / Tabung
+  Haji / EPF tracking (Phase 6), Google Drive backup, extra themes. Nothing is locked before Phase
+  10. Purchase restore; server-side verification decision documented.
 - **Play Store release:** upload key and Play App Signing, final package ID, App Bundle, store
   listing in BM and EN, screenshots, feature graphic, privacy policy URL, Data safety form,
   content rating, target audience, internal → closed → production tracks. New personal developer

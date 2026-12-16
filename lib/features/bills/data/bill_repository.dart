@@ -2,6 +2,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../../../core/money/money.dart';
 import '../../../core/utils/date_utils.dart';
+import '../../debts/data/debt_repository.dart';
 import '../../transactions/data/transaction_repository.dart';
 import '../../transactions/domain/category.dart';
 import '../../transactions/domain/money_transaction.dart';
@@ -86,12 +87,15 @@ class BillRepository {
 
   /// Records the current occurrence as paid (or received): one transaction
   /// with the bill's category, linked to the bill, and the bill moves to its
-  /// next due date. Both happen atomically.
+  /// next due date. Both happen atomically. A debt's reminder bill also
+  /// records a repayment of the debt, which cannot exceed what is owed.
   Future<int> pay(int id, {required int amountSen, required int walletId, required DateTime paidAt}) {
     return _db.transaction((txn) async {
       final rows = await txn.query('bills', where: 'id = ?', whereArgs: [id]);
       if (rows.isEmpty) throw StateError('Bill $id not found');
       final row = rows.first;
+      final debtId = row['debt_id'] as int?;
+      if (debtId != null) await DebtRepository.checkRepayment(txn, debtId, amountSen);
       final transactionId = await TransactionRepository(txn).insert(
         TransactionDraft(
           type: TransactionType.fromDb(row['type']! as String),
@@ -102,20 +106,23 @@ class BillRepository {
           note: row['name']! as String,
         ),
         billId: id,
+        debtId: debtId,
       );
-      await _advance(txn, id);
+      await advanceOccurrence(txn, id);
+      if (debtId != null) await DebtRepository.afterRepayment(txn, debtId);
       return transactionId;
     });
   }
 
   /// Moves to the next due date without recording a payment.
-  Future<void> skip(int id) => _db.transaction((txn) => _advance(txn, id));
+  Future<void> skip(int id) => _db.transaction((txn) => advanceOccurrence(txn, id));
 
   /// Payments recorded for a bill, newest first.
   Future<List<MoneyTransaction>> payments(int billId, {int limit = 12}) =>
       TransactionRepository(_db).forBill(billId, limit: limit);
 
-  static Future<void> _advance(Transaction txn, int id) async {
+  /// Moves bill [id] to its next due date inside an open write.
+  static Future<void> advanceOccurrence(DatabaseExecutor txn, int id) async {
     final count = await txn.rawUpdate(
       'UPDATE bills SET next_index = next_index + 1, updated_at = ? WHERE id = ?',
       [DateTime.now().millisecondsSinceEpoch, id],
@@ -174,6 +181,7 @@ class BillRepository {
     nextIndex: r['next_index']! as int,
     remindDaysBefore: r['remind_days'] as int?,
     isActive: r['is_active'] == 1,
+    debtId: r['debt_id'] as int?,
     category: Category.fromRow({
       'id': r['c_id'],
       'type': r['c_type'],

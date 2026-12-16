@@ -46,6 +46,9 @@ const Map<String, IconData> categoryIcons = {
   'books': Icons.menu_book_rounded,
   'freelance': Icons.work_rounded,
   'rental_income': Icons.key_rounded,
+  // Built-in debt categories (Phase 5).
+  'debt_out': Icons.credit_score_rounded,
+  'debt_in': Icons.handshake_rounded,
 };
 
 /// Colours offered for categories.
@@ -89,6 +92,7 @@ extension CategoryVisuals on Category {
       'education' => l10n.catEducation,
       'family' => l10n.catFamily,
       'other_expense' => l10n.catOtherExpense,
+      'debt_out' || 'debt_in' => l10n.catDebts,
       _ => systemKey ?? '',
     };
   }

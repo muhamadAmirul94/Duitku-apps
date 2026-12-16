@@ -514,7 +514,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String categoryInUse(int count) {
-    return 'Digunakan oleh $count transaksi atau bil. Sila arkibkan sahaja.';
+    return 'Digunakan oleh $count rekod. Sila arkibkan sahaja.';
   }
 
   @override
@@ -973,4 +973,511 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get billReceiveTitle => 'Rekod pendapatan';
+
+  @override
+  String get catDebts => 'Hutang & pinjaman';
+
+  @override
+  String get debtsTitle => 'Hutang & pinjaman';
+
+  @override
+  String get debtsSubtitle => 'Pinjaman, kad kredit dan wang dipinjamkan';
+
+  @override
+  String get addDebt => 'Tambah hutang';
+
+  @override
+  String get addMoneyLent => 'Tambah wang yang saya pinjamkan';
+
+  @override
+  String get newDebt => 'Hutang baharu';
+
+  @override
+  String get newMoneyLent => 'Wang yang saya pinjamkan';
+
+  @override
+  String get editDebt => 'Sunting hutang';
+
+  @override
+  String get noDebtsTitle => 'Tiada hutang direkodkan';
+
+  @override
+  String get noDebtsBody =>
+      'Tambah pinjaman, kad kredit dan hutang dengan keluarga atau kawan. Rekod bayaran balik untuk lihat baki dan bila anda bebas hutang.';
+
+  @override
+  String get debtsYouOwe => 'Hutang anda';
+
+  @override
+  String get debtsOwedToYou => 'Hutang kepada anda';
+
+  @override
+  String get debtsSettled => 'Selesai';
+
+  @override
+  String get debtSettled => 'Selesai';
+
+  @override
+  String debtFreeBy(String month) {
+    return 'Bebas hutang pada $month';
+  }
+
+  @override
+  String get debtFreeLabel => 'Bebas hutang pada';
+
+  @override
+  String get planNotFinished =>
+      'Tidak selesai dalam 50 tahun dengan bayaran ini';
+
+  @override
+  String get planNotFinishedLong =>
+      'Dengan bayaran ini, sebahagian hutang tidak selesai dalam 50 tahun kerana bayaran tidak menampung faedah. Bayar lebih setiap bulan.';
+
+  @override
+  String monthlyPaymentsTotal(String amount) {
+    return '$amount bayaran sebulan';
+  }
+
+  @override
+  String get payoffPlanner => 'Perancang bayar hutang';
+
+  @override
+  String perMonth(String amount) {
+    return '$amount sebulan';
+  }
+
+  @override
+  String dueDayShort(int day) {
+    return 'setiap $day hb';
+  }
+
+  @override
+  String dueDayEveryMonth(int day) {
+    return '$day hb setiap bulan';
+  }
+
+  @override
+  String dueDayOption(int day) {
+    return '$day haribulan';
+  }
+
+  @override
+  String get dueDayLabel => 'Hari bayaran setiap bulan';
+
+  @override
+  String get dueDayNone => 'Tidak ditetapkan';
+
+  @override
+  String get notSet => 'Tidak ditetapkan';
+
+  @override
+  String get debtKindLabel => 'Jenis';
+
+  @override
+  String get debtKindPtptn => 'PTPTN';
+
+  @override
+  String get debtKindCar => 'Pinjaman kereta';
+
+  @override
+  String get debtKindHome => 'Pinjaman rumah';
+
+  @override
+  String get debtKindPersonal => 'Pinjaman peribadi';
+
+  @override
+  String get debtKindCard => 'Kad kredit';
+
+  @override
+  String get debtKindBnpl => 'PayLater (BNPL)';
+
+  @override
+  String get debtKindPerson => 'Keluarga & kawan';
+
+  @override
+  String get debtKindOther => 'Lain-lain';
+
+  @override
+  String get debtIOwe => 'Saya berhutang';
+
+  @override
+  String get debtOwedToMe => 'Dihutang kepada saya';
+
+  @override
+  String get debtNameLabel => 'Nama';
+
+  @override
+  String get debtNameHint => 'cth. Pinjaman Proton Saga';
+
+  @override
+  String get debtNameLentLabel => 'Siapa berhutang dengan anda';
+
+  @override
+  String get debtNameLentHint => 'cth. Aiman';
+
+  @override
+  String get debtNameRequired => 'Masukkan nama';
+
+  @override
+  String get debtPlanLabel => 'Bagaimana ia dibayar?';
+
+  @override
+  String get debtPlanInstalment => 'Ansuran';
+
+  @override
+  String get debtPlanReducing => 'Baki';
+
+  @override
+  String get debtPlanFlexible => 'Fleksibel';
+
+  @override
+  String get debtPlanInstalmentHelp =>
+      'Ansuran bulanan tetap dengan faedah kadar rata, seperti sewa beli, pinjaman peribadi, PTPTN atau PayLater. Guna 0% jika tanpa faedah.';
+
+  @override
+  String get debtPlanReducingHelp =>
+      'Faedah dikenakan atas baki, seperti kad kredit dan pinjaman rumah.';
+
+  @override
+  String get debtPlanFlexibleHelp =>
+      'Tiada faedah dan tiada jadual tetap, seperti wang dipinjam daripada keluarga.';
+
+  @override
+  String get debtPrincipalLabel => 'Jumlah dipinjam';
+
+  @override
+  String get debtFlatRateLabel => 'Kadar faedah rata (% setahun)';
+
+  @override
+  String get debtRateLabel => 'Kadar faedah (% setahun)';
+
+  @override
+  String get debtRateZeroHelp => 'Biarkan kosong atau 0 jika tanpa faedah';
+
+  @override
+  String get rateInvalid => 'Masukkan kadar 0 hingga 100';
+
+  @override
+  String get debtTermLabel => 'Tempoh (bulan)';
+
+  @override
+  String get debtTermInvalid => '1 hingga 600 bulan';
+
+  @override
+  String get debtPaidLabel => 'Sudah dibayar';
+
+  @override
+  String get debtPaidInvalid => 'Kurang daripada tempoh';
+
+  @override
+  String get debtBalanceLabel => 'Jumlah hutang sekarang';
+
+  @override
+  String get debtLentAmountLabel => 'Jumlah hutang kepada anda';
+
+  @override
+  String get debtPaymentLabel => 'Bayaran bulanan';
+
+  @override
+  String get debtPaymentHelp =>
+      'Pilihan. Diperlukan untuk tarikh selesai dan peringatan.';
+
+  @override
+  String instalmentFixed(String amount) {
+    return 'Ansuran bulanan: $amount';
+  }
+
+  @override
+  String get creditLimitLabel => 'Had kredit (pilihan)';
+
+  @override
+  String get debtBalanceEditHint =>
+      'Untuk menukar jumlah hutang, guna Kemas kini baki pada hutang ini.';
+
+  @override
+  String get followCardWallet => 'Guna dompet kad kredit saya';
+
+  @override
+  String get followCardWalletHelp =>
+      'Jumlah hutang mengikut dompet kad. Perbelanjaan dengan kad menambahnya; bayaran ialah pindahan ke kad.';
+
+  @override
+  String cardPaymentsAreTransfers(String wallet) {
+    return 'Bayaran direkod sebagai pindahan ke $wallet, jadi perbelanjaan kad tidak dikira dua kali.';
+  }
+
+  @override
+  String get recordLentTitle => 'Rekod wang yang saya pinjamkan';
+
+  @override
+  String get recordLentHelp =>
+      'Dikeluarkan daripada dompet di bawah hari ini, dalam Hutang & pinjaman';
+
+  @override
+  String get recordBorrowedTitle => 'Rekod wang yang saya terima';
+
+  @override
+  String get recordBorrowedHelp =>
+      'Ditambah ke dompet di bawah hari ini, dalam Hutang & pinjaman. Matikan untuk pinjaman bank yang dibayar terus kepada penjual.';
+
+  @override
+  String get payFromLabel => 'Dibayar dari';
+
+  @override
+  String get receiveIntoLabel => 'Diterima ke dalam';
+
+  @override
+  String get repaymentCategoryLabel => 'Kategori bayaran balik';
+
+  @override
+  String get monthlyInstalment => 'Ansuran bulanan';
+
+  @override
+  String get totalInterest => 'Jumlah faedah';
+
+  @override
+  String get totalPayable => 'Jumlah perlu dibayar';
+
+  @override
+  String get leftToPay => 'Baki perlu dibayar';
+
+  @override
+  String get stillOwedToYou => 'Masih dihutang kepada anda';
+
+  @override
+  String stillOwed(String amount) {
+    return 'Baki $amount';
+  }
+
+  @override
+  String get debtSaved => 'Disimpan';
+
+  @override
+  String get debtDeleted => 'Dipadam';
+
+  @override
+  String get deleteDebtTitle => 'Padam hutang ini?';
+
+  @override
+  String get deleteDebtBody =>
+      'Bayaran yang direkod kekal dalam transaksi anda. Peringatan bulanannya dibuang.';
+
+  @override
+  String get updateBalance => 'Kemas kini baki';
+
+  @override
+  String get updateBalanceBody =>
+      'Masukkan jumlah hutang hari ini, contohnya daripada penyata terkini. Bayaran yang direkod selepas ini akan mengurangkannya.';
+
+  @override
+  String get balanceUpdated => 'Baki dikemas kini';
+
+  @override
+  String get recordDebtPayment => 'Rekod bayaran';
+
+  @override
+  String get recordRepaymentReceived => 'Rekod bayaran balik diterima';
+
+  @override
+  String debtPaymentRecorded(String amount) {
+    return 'Bayaran direkod. Baki $amount.';
+  }
+
+  @override
+  String get debtFullyRepaid => 'Hutang selesai. Syabas!';
+
+  @override
+  String get loanFullyReceived => 'Hutang kepada anda sudah dibayar sepenuhnya';
+
+  @override
+  String get cardPaymentRecorded => 'Bayaran kad direkod';
+
+  @override
+  String debtAmountTooHigh(String amount) {
+    return 'Melebihi baki $amount';
+  }
+
+  @override
+  String debtRepaidOf(String paid, String total) {
+    return '$paid dibayar daripada $total';
+  }
+
+  @override
+  String debtReceivedOf(String paid, String total) {
+    return '$paid diterima daripada $total';
+  }
+
+  @override
+  String creditAvailable(String available, String limit) {
+    return '$available baki daripada had $limit';
+  }
+
+  @override
+  String followsWallet(String wallet) {
+    return 'Mengikut $wallet';
+  }
+
+  @override
+  String get interestLabel => 'Faedah';
+
+  @override
+  String get interestFree => 'Tanpa faedah';
+
+  @override
+  String interestFlat(String rate) {
+    return '$rate kadar rata setahun';
+  }
+
+  @override
+  String interestReducing(String rate) {
+    return '$rate setahun atas baki';
+  }
+
+  @override
+  String get paidOffBy => 'Selesai pada';
+
+  @override
+  String get interestStillToPay => 'Faedah yang akan dibayar';
+
+  @override
+  String get debtNeedsPayment =>
+      'Tambah bayaran bulanan untuk lihat bila ia selesai.';
+
+  @override
+  String get paymentBelowInterest =>
+      'Bayaran ini tidak menampung faedah, jadi hutang tidak selesai. Bayar lebih setiap bulan.';
+
+  @override
+  String get interestNotAddedNote =>
+      'Faedah tidak ditambah ke baki secara automatik. Kemas kini baki daripada penyata anda dari semasa ke semasa.';
+
+  @override
+  String get debtRemindMe => 'Ingatkan saya setiap bulan';
+
+  @override
+  String get debtReminderAdded =>
+      'Peringatan bulanan ditambah ke Bil & berulang';
+
+  @override
+  String get debtReminderOn => 'Peringatan bulanan aktif';
+
+  @override
+  String get debtReminderOnHelp =>
+      'Sehari sebelum setiap tarikh bayaran. Urus dalam Bil & berulang.';
+
+  @override
+  String get debtReminderNeedsDetails =>
+      'Tetapkan bayaran bulanan dan hari bayaran untuk menerima peringatan.';
+
+  @override
+  String get billLinkedToDebt =>
+      'Peringatan untuk hutang: membayarnya turut mengurangkan hutang anda.';
+
+  @override
+  String get paymentPlan => 'Pelan bayaran';
+
+  @override
+  String balanceAfter(String amount) {
+    return 'Baki $amount';
+  }
+
+  @override
+  String seeAllPayments(int count) {
+    return 'Lihat semua $count bayaran';
+  }
+
+  @override
+  String durationMonths(int months) {
+    return '$months bulan';
+  }
+
+  @override
+  String durationYears(int years) {
+    return '$years tahun';
+  }
+
+  @override
+  String durationYearsMonths(String years, String months) {
+    return '$years $months';
+  }
+
+  @override
+  String get plannerIntro =>
+      'Bayar bayaran bulanan setiap hutang, kemudian salurkan wang tambahan, dan bayaran daripada hutang yang sudah selesai, kepada satu hutang pada satu masa.';
+
+  @override
+  String get strategyAvalanche => 'Avalanche';
+
+  @override
+  String get strategySnowball => 'Snowball';
+
+  @override
+  String get strategyAvalancheHelp =>
+      'Kadar faedah tertinggi dahulu. Anda membayar faedah paling sedikit.';
+
+  @override
+  String get strategySnowballHelp =>
+      'Baki terkecil dahulu. Kejayaan awal membuat anda terus bersemangat.';
+
+  @override
+  String get plannerExtraLabel => 'Tambahan setiap bulan';
+
+  @override
+  String plannerExtraHelp(String amount) {
+    return 'Selain $amount bayaran bulanan';
+  }
+
+  @override
+  String get interestToPay => 'Faedah perlu dibayar';
+
+  @override
+  String plannerSavings(String time, String amount) {
+    return '$time lebih awal dan faedah $amount lebih rendah berbanding membayar setiap hutang secara berasingan';
+  }
+
+  @override
+  String get plannerOrder => 'Turutan bayaran';
+
+  @override
+  String paidOffIn(String month) {
+    return 'Selesai $month';
+  }
+
+  @override
+  String get notPaidOff => 'Tidak dalam 50 tahun';
+
+  @override
+  String plannerNotIncluded(String names) {
+    return 'Tidak termasuk kerana tiada bayaran bulanan: $names';
+  }
+
+  @override
+  String get plannerDisclaimer =>
+      'Anggaran sahaja. Faedah atas baki dikira setiap bulan. Pinjaman ansuran sudah termasuk faedah, dan rebat penyelesaian awal tidak dikira.';
+
+  @override
+  String get plannerEmptyTitle => 'Belum ada untuk dirancang';
+
+  @override
+  String get plannerEmptyBody =>
+      'Tambah hutang anda untuk lihat bila anda boleh bebas hutang.';
+
+  @override
+  String get plannerNeedsPayments =>
+      'Tambah bayaran bulanan pada hutang anda untuk lihat tarikh bebas hutang.';
+
+  @override
+  String get savePlan => 'Simpan pelan';
+
+  @override
+  String get planSaved => 'Pelan disimpan';
+
+  @override
+  String get factDue => 'Tarikh bayaran';
+
+  @override
+  String get factTerm => 'Tempoh';
+
+  @override
+  String get timeLeft => 'Masa berbaki';
 }

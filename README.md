@@ -27,6 +27,12 @@ Built with Flutter by **Owns Creative Studio**.
   <img src="docs/screenshots/p4_pay_light.png" width="200" alt="Recording a bill payment">
   <img src="docs/screenshots/p4_bills_bm.png" width="200" alt="Bills in Bahasa Melayu">
 </p>
+<p>
+  <img src="docs/screenshots/p5_debts_light.png" width="200" alt="Debts and loans">
+  <img src="docs/screenshots/p5_detail_dark.png" width="200" alt="A car loan, dark theme">
+  <img src="docs/screenshots/p5_planner_light.png" width="200" alt="Payoff planner">
+  <img src="docs/screenshots/p5_debts_bm.png" width="200" alt="Debts in Bahasa Melayu">
+</p>
 
 | | |
 |---|---|
@@ -35,9 +41,19 @@ Built with Flutter by **Owns Creative Studio**.
 | Currency | MYR (RM), stored as integer sen |
 | Languages | Bahasa Melayu, English |
 | Data | Offline-first SQLite on the device. No account, no server. |
-| Status | Phase 4 (Bills & recurring payments), version 0.4.0. See [ROADMAP.md](ROADMAP.md) |
+| Status | Phase 5 (Debt management), version 0.5.0. See [ROADMAP.md](ROADMAP.md) |
 
 ## Features
+
+**Phase 5: Debt management**
+- PTPTN, car, home and personal loans, credit cards, PayLater (BNPL), family and friends, and
+  money owed to you
+- Flat-rate instalment loans with the monthly instalment worked out for you; balance-based debts
+  with interest; flexible loans between people
+- Record repayments, see what is left, the payment plan and the payoff date; update the balance
+  from a statement; monthly reminders through Bills
+- Credit cards can follow their card wallet, so spending is never counted twice
+- Payoff planner: snowball or avalanche, with an extra monthly amount and your debt-free date
 
 **Phase 4: Bills & recurring payments**
 - Bills and subscriptions (TNB, Air, Unifi, Astro, rent, insurance, streaming…) and recurring

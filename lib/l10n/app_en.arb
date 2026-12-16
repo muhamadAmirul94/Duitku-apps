@@ -226,7 +226,7 @@
       }
     }
   },
-  "categoryInUse": "Used by {count, plural, =1{1 transaction or bill} other{{count} transactions or bills}}. Archive it instead.",
+  "categoryInUse": "Used by {count, plural, =1{1 record} other{{count} records}}. Archive it instead.",
   "@categoryInUse": {
     "placeholders": {
       "count": {
@@ -478,5 +478,345 @@
     }
   },
   "billPayTitle": "Record payment",
-  "billReceiveTitle": "Record income"
+  "billReceiveTitle": "Record income",
+  "catDebts": "Debts & loans",
+  "debtsTitle": "Debts & loans",
+  "debtsSubtitle": "Loans, credit cards and money lent",
+  "addDebt": "Add debt",
+  "addMoneyLent": "Add money I lent",
+  "newDebt": "New debt",
+  "newMoneyLent": "Money I lent",
+  "editDebt": "Edit debt",
+  "noDebtsTitle": "No debts tracked",
+  "noDebtsBody": "Add loans, credit cards and money owed to or by family and friends. Record repayments to see what is left and when you will be debt-free.",
+  "debtsYouOwe": "You owe",
+  "debtsOwedToYou": "Owed to you",
+  "debtsSettled": "Settled",
+  "debtSettled": "Settled",
+  "debtFreeBy": "Debt-free by {month}",
+  "@debtFreeBy": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFreeLabel": "Debt-free by",
+  "planNotFinished": "Not paid off within 50 years at these payments",
+  "planNotFinishedLong": "At these payments some debts are not paid off within 50 years, because the payment does not cover the interest. Pay more each month.",
+  "monthlyPaymentsTotal": "{amount} in monthly payments",
+  "@monthlyPaymentsTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payoffPlanner": "Payoff planner",
+  "perMonth": "{amount} a month",
+  "@perMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dueDayShort": "due on the {day}",
+  "@dueDayShort": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDayEveryMonth": "Day {day} every month",
+  "@dueDayEveryMonth": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDayOption": "Day {day}",
+  "@dueDayOption": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDayLabel": "Due day each month",
+  "dueDayNone": "Not set",
+  "notSet": "Not set",
+  "debtKindLabel": "Type",
+  "debtKindPtptn": "PTPTN",
+  "debtKindCar": "Car loan",
+  "debtKindHome": "Home loan",
+  "debtKindPersonal": "Personal loan",
+  "debtKindCard": "Credit card",
+  "debtKindBnpl": "PayLater (BNPL)",
+  "debtKindPerson": "Family & friends",
+  "debtKindOther": "Other",
+  "debtIOwe": "I owe",
+  "debtOwedToMe": "Owed to me",
+  "debtNameLabel": "Name",
+  "debtNameHint": "e.g. Proton Saga loan",
+  "debtNameLentLabel": "Who owes you",
+  "debtNameLentHint": "e.g. Aiman",
+  "debtNameRequired": "Enter a name",
+  "debtPlanLabel": "How is it repaid?",
+  "debtPlanInstalment": "Instalments",
+  "debtPlanReducing": "Balance",
+  "debtPlanFlexible": "Flexible",
+  "debtPlanInstalmentHelp": "Fixed monthly instalments with flat-rate interest, like hire purchase, personal loans, PTPTN or PayLater. Use 0% if interest-free.",
+  "debtPlanReducingHelp": "Interest is charged on the remaining balance, like credit cards and home loans.",
+  "debtPlanFlexibleHelp": "No interest and no fixed schedule, like money borrowed from family.",
+  "debtPrincipalLabel": "Amount borrowed",
+  "debtFlatRateLabel": "Flat interest rate (% a year)",
+  "debtRateLabel": "Interest rate (% a year)",
+  "debtRateZeroHelp": "Leave empty or 0 if interest-free",
+  "rateInvalid": "Enter a rate from 0 to 100",
+  "debtTermLabel": "Term (months)",
+  "debtTermInvalid": "1 to 600 months",
+  "debtPaidLabel": "Already paid",
+  "debtPaidInvalid": "Less than the term",
+  "debtBalanceLabel": "Amount owed now",
+  "debtLentAmountLabel": "Amount owed to you",
+  "debtPaymentLabel": "Monthly payment",
+  "debtPaymentHelp": "Optional. Needed for the payoff date and reminders.",
+  "instalmentFixed": "Monthly instalment: {amount}",
+  "@instalmentFixed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "creditLimitLabel": "Credit limit (optional)",
+  "debtBalanceEditHint": "To change the amount owed, use Update balance on the debt.",
+  "followCardWallet": "Use my credit card wallet",
+  "followCardWalletHelp": "The amount owed follows the card wallet. Spending on the card adds to it; payments are transfers to the card.",
+  "cardPaymentsAreTransfers": "Payments are recorded as transfers to {wallet}, so card spending is not counted twice.",
+  "@cardPaymentsAreTransfers": {
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "recordLentTitle": "Record the money I lent",
+  "recordLentHelp": "Taken out of the wallet below today, under Debts & loans",
+  "recordBorrowedTitle": "Record the money I received",
+  "recordBorrowedHelp": "Added to the wallet below today, under Debts & loans. Leave off for bank loans paid straight to a seller.",
+  "payFromLabel": "Paid from",
+  "receiveIntoLabel": "Received into",
+  "repaymentCategoryLabel": "Category for repayments",
+  "monthlyInstalment": "Monthly instalment",
+  "totalInterest": "Total interest",
+  "totalPayable": "Total to repay",
+  "leftToPay": "Left to pay",
+  "stillOwedToYou": "Still owed to you",
+  "stillOwed": "{amount} owed",
+  "@stillOwed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtSaved": "Saved",
+  "debtDeleted": "Deleted",
+  "deleteDebtTitle": "Delete this debt?",
+  "deleteDebtBody": "Recorded payments stay in your transactions. Its monthly reminder is removed.",
+  "updateBalance": "Update balance",
+  "updateBalanceBody": "Enter what is owed today, for example from your latest statement. Payments you record from now on reduce it.",
+  "balanceUpdated": "Balance updated",
+  "recordDebtPayment": "Record payment",
+  "recordRepaymentReceived": "Record repayment received",
+  "debtPaymentRecorded": "Payment recorded. {amount} left.",
+  "@debtPaymentRecorded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFullyRepaid": "Fully repaid. Well done!",
+  "loanFullyReceived": "Fully repaid to you",
+  "cardPaymentRecorded": "Card payment recorded",
+  "debtAmountTooHigh": "More than the {amount} still owed",
+  "@debtAmountTooHigh": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtRepaidOf": "{paid} repaid of {total}",
+  "@debtRepaidOf": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "debtReceivedOf": "{paid} received of {total}",
+  "@debtReceivedOf": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "creditAvailable": "{available} available of {limit} limit",
+  "@creditAvailable": {
+    "placeholders": {
+      "available": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "followsWallet": "Follows {wallet}",
+  "@followsWallet": {
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "interestLabel": "Interest",
+  "interestFree": "Interest-free",
+  "interestFlat": "{rate} flat a year",
+  "@interestFlat": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "interestReducing": "{rate} a year on the balance",
+  "@interestReducing": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "paidOffBy": "Paid off by",
+  "interestStillToPay": "Interest still to pay",
+  "debtNeedsPayment": "Add a monthly payment to see when it will be paid off.",
+  "paymentBelowInterest": "This payment does not cover the interest, so the debt is not paid off. Pay more each month.",
+  "interestNotAddedNote": "Interest is not added to the balance automatically. Update the balance from your statement now and then.",
+  "debtRemindMe": "Remind me each month",
+  "debtReminderAdded": "Monthly reminder added to Bills & recurring",
+  "debtReminderOn": "Monthly reminder on",
+  "debtReminderOnHelp": "A day before each due date. Manage it in Bills & recurring.",
+  "debtReminderNeedsDetails": "Set a monthly payment and due day to get reminders.",
+  "billLinkedToDebt": "Reminder for a debt: paying it also reduces what you owe.",
+  "paymentPlan": "Payment plan",
+  "balanceAfter": "{amount} left",
+  "@balanceAfter": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "seeAllPayments": "See all {count} payments",
+  "@seeAllPayments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMonths": "{months, plural, =1{1 month} other{{months} months}}",
+  "@durationMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "durationYears": "{years, plural, =1{1 year} other{{years} years}}",
+  "@durationYears": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "durationYearsMonths": "{years} {months}",
+  "@durationYearsMonths": {
+    "placeholders": {
+      "years": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerIntro": "Pay the monthly payment on every debt, then put anything extra, and every payment freed by a debt you finish, on one debt at a time.",
+  "strategyAvalanche": "Avalanche",
+  "strategySnowball": "Snowball",
+  "strategyAvalancheHelp": "Highest interest rate first. You pay the least interest.",
+  "strategySnowballHelp": "Smallest balance first. Quick wins keep you going.",
+  "plannerExtraLabel": "Extra each month",
+  "plannerExtraHelp": "On top of {amount} in monthly payments",
+  "@plannerExtraHelp": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "interestToPay": "Interest to pay",
+  "plannerSavings": "{time} sooner and {amount} less interest than paying each debt on its own",
+  "@plannerSavings": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerOrder": "Order to pay off",
+  "paidOffIn": "Done {month}",
+  "@paidOffIn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "notPaidOff": "Not within 50 years",
+  "plannerNotIncluded": "Not included, no monthly payment: {names}",
+  "@plannerNotIncluded": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerDisclaimer": "Estimates only. Interest on balances is worked out monthly. Instalment loans already include their interest, and early-settlement rebates are not counted.",
+  "plannerEmptyTitle": "Nothing to plan yet",
+  "plannerEmptyBody": "Add the debts you owe to see when you could be debt-free.",
+  "plannerNeedsPayments": "Add a monthly payment to the debts you owe to see your debt-free date.",
+  "savePlan": "Save plan",
+  "planSaved": "Plan saved",
+  "factDue": "Due",
+  "factTerm": "Term",
+  "timeLeft": "Time left"
 }

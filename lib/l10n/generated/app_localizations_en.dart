@@ -524,8 +524,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count transactions or bills',
-      one: '1 transaction or bill',
+      other: '$count records',
+      one: '1 record',
     );
     return 'Used by $_temp0. Archive it instead.';
   }
@@ -1007,4 +1007,522 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billReceiveTitle => 'Record income';
+
+  @override
+  String get catDebts => 'Debts & loans';
+
+  @override
+  String get debtsTitle => 'Debts & loans';
+
+  @override
+  String get debtsSubtitle => 'Loans, credit cards and money lent';
+
+  @override
+  String get addDebt => 'Add debt';
+
+  @override
+  String get addMoneyLent => 'Add money I lent';
+
+  @override
+  String get newDebt => 'New debt';
+
+  @override
+  String get newMoneyLent => 'Money I lent';
+
+  @override
+  String get editDebt => 'Edit debt';
+
+  @override
+  String get noDebtsTitle => 'No debts tracked';
+
+  @override
+  String get noDebtsBody =>
+      'Add loans, credit cards and money owed to or by family and friends. Record repayments to see what is left and when you will be debt-free.';
+
+  @override
+  String get debtsYouOwe => 'You owe';
+
+  @override
+  String get debtsOwedToYou => 'Owed to you';
+
+  @override
+  String get debtsSettled => 'Settled';
+
+  @override
+  String get debtSettled => 'Settled';
+
+  @override
+  String debtFreeBy(String month) {
+    return 'Debt-free by $month';
+  }
+
+  @override
+  String get debtFreeLabel => 'Debt-free by';
+
+  @override
+  String get planNotFinished =>
+      'Not paid off within 50 years at these payments';
+
+  @override
+  String get planNotFinishedLong =>
+      'At these payments some debts are not paid off within 50 years, because the payment does not cover the interest. Pay more each month.';
+
+  @override
+  String monthlyPaymentsTotal(String amount) {
+    return '$amount in monthly payments';
+  }
+
+  @override
+  String get payoffPlanner => 'Payoff planner';
+
+  @override
+  String perMonth(String amount) {
+    return '$amount a month';
+  }
+
+  @override
+  String dueDayShort(int day) {
+    return 'due on the $day';
+  }
+
+  @override
+  String dueDayEveryMonth(int day) {
+    return 'Day $day every month';
+  }
+
+  @override
+  String dueDayOption(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get dueDayLabel => 'Due day each month';
+
+  @override
+  String get dueDayNone => 'Not set';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get debtKindLabel => 'Type';
+
+  @override
+  String get debtKindPtptn => 'PTPTN';
+
+  @override
+  String get debtKindCar => 'Car loan';
+
+  @override
+  String get debtKindHome => 'Home loan';
+
+  @override
+  String get debtKindPersonal => 'Personal loan';
+
+  @override
+  String get debtKindCard => 'Credit card';
+
+  @override
+  String get debtKindBnpl => 'PayLater (BNPL)';
+
+  @override
+  String get debtKindPerson => 'Family & friends';
+
+  @override
+  String get debtKindOther => 'Other';
+
+  @override
+  String get debtIOwe => 'I owe';
+
+  @override
+  String get debtOwedToMe => 'Owed to me';
+
+  @override
+  String get debtNameLabel => 'Name';
+
+  @override
+  String get debtNameHint => 'e.g. Proton Saga loan';
+
+  @override
+  String get debtNameLentLabel => 'Who owes you';
+
+  @override
+  String get debtNameLentHint => 'e.g. Aiman';
+
+  @override
+  String get debtNameRequired => 'Enter a name';
+
+  @override
+  String get debtPlanLabel => 'How is it repaid?';
+
+  @override
+  String get debtPlanInstalment => 'Instalments';
+
+  @override
+  String get debtPlanReducing => 'Balance';
+
+  @override
+  String get debtPlanFlexible => 'Flexible';
+
+  @override
+  String get debtPlanInstalmentHelp =>
+      'Fixed monthly instalments with flat-rate interest, like hire purchase, personal loans, PTPTN or PayLater. Use 0% if interest-free.';
+
+  @override
+  String get debtPlanReducingHelp =>
+      'Interest is charged on the remaining balance, like credit cards and home loans.';
+
+  @override
+  String get debtPlanFlexibleHelp =>
+      'No interest and no fixed schedule, like money borrowed from family.';
+
+  @override
+  String get debtPrincipalLabel => 'Amount borrowed';
+
+  @override
+  String get debtFlatRateLabel => 'Flat interest rate (% a year)';
+
+  @override
+  String get debtRateLabel => 'Interest rate (% a year)';
+
+  @override
+  String get debtRateZeroHelp => 'Leave empty or 0 if interest-free';
+
+  @override
+  String get rateInvalid => 'Enter a rate from 0 to 100';
+
+  @override
+  String get debtTermLabel => 'Term (months)';
+
+  @override
+  String get debtTermInvalid => '1 to 600 months';
+
+  @override
+  String get debtPaidLabel => 'Already paid';
+
+  @override
+  String get debtPaidInvalid => 'Less than the term';
+
+  @override
+  String get debtBalanceLabel => 'Amount owed now';
+
+  @override
+  String get debtLentAmountLabel => 'Amount owed to you';
+
+  @override
+  String get debtPaymentLabel => 'Monthly payment';
+
+  @override
+  String get debtPaymentHelp =>
+      'Optional. Needed for the payoff date and reminders.';
+
+  @override
+  String instalmentFixed(String amount) {
+    return 'Monthly instalment: $amount';
+  }
+
+  @override
+  String get creditLimitLabel => 'Credit limit (optional)';
+
+  @override
+  String get debtBalanceEditHint =>
+      'To change the amount owed, use Update balance on the debt.';
+
+  @override
+  String get followCardWallet => 'Use my credit card wallet';
+
+  @override
+  String get followCardWalletHelp =>
+      'The amount owed follows the card wallet. Spending on the card adds to it; payments are transfers to the card.';
+
+  @override
+  String cardPaymentsAreTransfers(String wallet) {
+    return 'Payments are recorded as transfers to $wallet, so card spending is not counted twice.';
+  }
+
+  @override
+  String get recordLentTitle => 'Record the money I lent';
+
+  @override
+  String get recordLentHelp =>
+      'Taken out of the wallet below today, under Debts & loans';
+
+  @override
+  String get recordBorrowedTitle => 'Record the money I received';
+
+  @override
+  String get recordBorrowedHelp =>
+      'Added to the wallet below today, under Debts & loans. Leave off for bank loans paid straight to a seller.';
+
+  @override
+  String get payFromLabel => 'Paid from';
+
+  @override
+  String get receiveIntoLabel => 'Received into';
+
+  @override
+  String get repaymentCategoryLabel => 'Category for repayments';
+
+  @override
+  String get monthlyInstalment => 'Monthly instalment';
+
+  @override
+  String get totalInterest => 'Total interest';
+
+  @override
+  String get totalPayable => 'Total to repay';
+
+  @override
+  String get leftToPay => 'Left to pay';
+
+  @override
+  String get stillOwedToYou => 'Still owed to you';
+
+  @override
+  String stillOwed(String amount) {
+    return '$amount owed';
+  }
+
+  @override
+  String get debtSaved => 'Saved';
+
+  @override
+  String get debtDeleted => 'Deleted';
+
+  @override
+  String get deleteDebtTitle => 'Delete this debt?';
+
+  @override
+  String get deleteDebtBody =>
+      'Recorded payments stay in your transactions. Its monthly reminder is removed.';
+
+  @override
+  String get updateBalance => 'Update balance';
+
+  @override
+  String get updateBalanceBody =>
+      'Enter what is owed today, for example from your latest statement. Payments you record from now on reduce it.';
+
+  @override
+  String get balanceUpdated => 'Balance updated';
+
+  @override
+  String get recordDebtPayment => 'Record payment';
+
+  @override
+  String get recordRepaymentReceived => 'Record repayment received';
+
+  @override
+  String debtPaymentRecorded(String amount) {
+    return 'Payment recorded. $amount left.';
+  }
+
+  @override
+  String get debtFullyRepaid => 'Fully repaid. Well done!';
+
+  @override
+  String get loanFullyReceived => 'Fully repaid to you';
+
+  @override
+  String get cardPaymentRecorded => 'Card payment recorded';
+
+  @override
+  String debtAmountTooHigh(String amount) {
+    return 'More than the $amount still owed';
+  }
+
+  @override
+  String debtRepaidOf(String paid, String total) {
+    return '$paid repaid of $total';
+  }
+
+  @override
+  String debtReceivedOf(String paid, String total) {
+    return '$paid received of $total';
+  }
+
+  @override
+  String creditAvailable(String available, String limit) {
+    return '$available available of $limit limit';
+  }
+
+  @override
+  String followsWallet(String wallet) {
+    return 'Follows $wallet';
+  }
+
+  @override
+  String get interestLabel => 'Interest';
+
+  @override
+  String get interestFree => 'Interest-free';
+
+  @override
+  String interestFlat(String rate) {
+    return '$rate flat a year';
+  }
+
+  @override
+  String interestReducing(String rate) {
+    return '$rate a year on the balance';
+  }
+
+  @override
+  String get paidOffBy => 'Paid off by';
+
+  @override
+  String get interestStillToPay => 'Interest still to pay';
+
+  @override
+  String get debtNeedsPayment =>
+      'Add a monthly payment to see when it will be paid off.';
+
+  @override
+  String get paymentBelowInterest =>
+      'This payment does not cover the interest, so the debt is not paid off. Pay more each month.';
+
+  @override
+  String get interestNotAddedNote =>
+      'Interest is not added to the balance automatically. Update the balance from your statement now and then.';
+
+  @override
+  String get debtRemindMe => 'Remind me each month';
+
+  @override
+  String get debtReminderAdded => 'Monthly reminder added to Bills & recurring';
+
+  @override
+  String get debtReminderOn => 'Monthly reminder on';
+
+  @override
+  String get debtReminderOnHelp =>
+      'A day before each due date. Manage it in Bills & recurring.';
+
+  @override
+  String get debtReminderNeedsDetails =>
+      'Set a monthly payment and due day to get reminders.';
+
+  @override
+  String get billLinkedToDebt =>
+      'Reminder for a debt: paying it also reduces what you owe.';
+
+  @override
+  String get paymentPlan => 'Payment plan';
+
+  @override
+  String balanceAfter(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String seeAllPayments(int count) {
+    return 'See all $count payments';
+  }
+
+  @override
+  String durationMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationYears(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years years',
+      one: '1 year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationYearsMonths(String years, String months) {
+    return '$years $months';
+  }
+
+  @override
+  String get plannerIntro =>
+      'Pay the monthly payment on every debt, then put anything extra, and every payment freed by a debt you finish, on one debt at a time.';
+
+  @override
+  String get strategyAvalanche => 'Avalanche';
+
+  @override
+  String get strategySnowball => 'Snowball';
+
+  @override
+  String get strategyAvalancheHelp =>
+      'Highest interest rate first. You pay the least interest.';
+
+  @override
+  String get strategySnowballHelp =>
+      'Smallest balance first. Quick wins keep you going.';
+
+  @override
+  String get plannerExtraLabel => 'Extra each month';
+
+  @override
+  String plannerExtraHelp(String amount) {
+    return 'On top of $amount in monthly payments';
+  }
+
+  @override
+  String get interestToPay => 'Interest to pay';
+
+  @override
+  String plannerSavings(String time, String amount) {
+    return '$time sooner and $amount less interest than paying each debt on its own';
+  }
+
+  @override
+  String get plannerOrder => 'Order to pay off';
+
+  @override
+  String paidOffIn(String month) {
+    return 'Done $month';
+  }
+
+  @override
+  String get notPaidOff => 'Not within 50 years';
+
+  @override
+  String plannerNotIncluded(String names) {
+    return 'Not included, no monthly payment: $names';
+  }
+
+  @override
+  String get plannerDisclaimer =>
+      'Estimates only. Interest on balances is worked out monthly. Instalment loans already include their interest, and early-settlement rebates are not counted.';
+
+  @override
+  String get plannerEmptyTitle => 'Nothing to plan yet';
+
+  @override
+  String get plannerEmptyBody =>
+      'Add the debts you owe to see when you could be debt-free.';
+
+  @override
+  String get plannerNeedsPayments =>
+      'Add a monthly payment to the debts you owe to see your debt-free date.';
+
+  @override
+  String get savePlan => 'Save plan';
+
+  @override
+  String get planSaved => 'Plan saved';
+
+  @override
+  String get factDue => 'Due';
+
+  @override
+  String get factTerm => 'Term';
+
+  @override
+  String get timeLeft => 'Time left';
 }

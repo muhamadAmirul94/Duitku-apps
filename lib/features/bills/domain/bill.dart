@@ -24,6 +24,7 @@ class Bill {
     required this.nextIndex,
     required this.remindDaysBefore,
     required this.isActive,
+    this.debtId,
   });
 
   static const int maxNameLength = 40;
@@ -51,6 +52,10 @@ class Bill {
 
   /// Paused bills are listed separately and get no reminders.
   final bool isActive;
+
+  /// Set when the bill is the monthly reminder for a debt: paying it also
+  /// records a repayment of that debt.
+  final int? debtId;
 
   bool get isIncome => type == TransactionType.income;
 

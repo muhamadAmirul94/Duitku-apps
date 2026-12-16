@@ -204,7 +204,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, 'Delete'));
     await tester.pumpAndSettle();
-    expect(find.text('Used by 1 transaction or bill. Archive it instead.'), findsOneWidget);
+    expect(find.text('Used by 1 record. Archive it instead.'), findsOneWidget);
     expect(await db.query('categories', where: 'id = ?', whereArgs: [id]), hasLength(1));
   });
 

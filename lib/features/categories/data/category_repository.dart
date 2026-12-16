@@ -3,7 +3,7 @@ import 'package:sqflite/sqflite.dart';
 import '../../transactions/domain/category.dart';
 import '../../transactions/domain/transaction_type.dart';
 
-/// Thrown when a category cannot be deleted because transactions or bills
+/// Thrown when a category cannot be deleted because transactions, bills or debts
 /// use it.
 class CategoryInUseException implements Exception {
   const CategoryInUseException(this.usageCount);
@@ -110,12 +110,13 @@ class CategoryRepository {
     return rows.first['n'] as int;
   }
 
-  /// Transactions and bills that use the category.
+  /// Transactions, bills and debts that use the category.
   Future<int> usageCount(int id) async {
     final rows = await _db.rawQuery(
       'SELECT (SELECT COUNT(*) FROM transactions WHERE category_id = ?) '
-      '+ (SELECT COUNT(*) FROM bills WHERE category_id = ?) AS n',
-      [id, id],
+      '+ (SELECT COUNT(*) FROM bills WHERE category_id = ?) '
+      '+ (SELECT COUNT(*) FROM debts WHERE category_id = ?) AS n',
+      [id, id, id],
     );
     return rows.first['n'] as int;
   }

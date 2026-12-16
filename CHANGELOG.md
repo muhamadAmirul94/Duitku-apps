@@ -6,6 +6,33 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-16 — Phase 5: Debt management
+
+### Added
+- **Debts & loans** (Settings, and a dashboard card once a debt exists): PTPTN, car, home and
+  personal loans, credit cards, PayLater (BNPL), family and friends, and money owed to you.
+- Three repayment plans: **instalments** with flat-rate interest (0% for interest-free), with a live
+  preview of the monthly instalment, total interest and what is left; **balance** with interest on
+  the remaining balance; and **flexible**.
+- **Record payment** (or repayment received): an ordinary transaction in the new built-in "Debts &
+  loans" category, which cannot exceed what is owed. Money lent or borrowed can be recorded in a
+  wallet when the debt is added.
+- **Credit cards can follow a card wallet**: the amount owed is the card's balance and payments are
+  transfers, so card spending is never counted twice. Credit limit and available credit.
+- Debt detail: what is left, progress, terms, projected payoff date, interest still to pay, the
+  month-by-month payment plan and payment history. **Update balance** from a statement.
+- **Remind me each month** creates a monthly bill linked to the debt (with the Phase 4 reminders).
+  Paying either one records the repayment and moves the bill on; reminders stop when the debt is
+  settled.
+- **Payoff planner**: snowball or avalanche with an extra monthly amount, debt-free date, interest
+  to pay, time and interest saved, and the order debts are paid off. The plan is saved.
+- Schema v5 migration with an upgrade test from v4.
+
+### Changed
+- Wallets and categories used by a debt can no longer be deleted; the "in use" message now counts
+  all records.
+- "Delete all data" also removes debts and the saved payoff plan.
+
 ## [0.4.0] - 2026-12-16 — Phase 4: Bills & recurring payments
 
 ### Added

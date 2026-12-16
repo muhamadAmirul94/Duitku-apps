@@ -412,6 +412,23 @@ class _BillFormState extends ConsumerState<_BillForm> {
               ),
             ),
             if (b != null) ...[
+              if (b.debtId != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.handshake_outlined, size: 18, color: context.finance.subtleText),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          l10n.billLinkedToDebt,
+                          style: theme.textTheme.bodySmall?.copyWith(color: context.finance.subtleText),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               const SizedBox(height: 12),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,

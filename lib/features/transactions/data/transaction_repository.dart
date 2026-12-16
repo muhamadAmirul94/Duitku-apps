@@ -43,9 +43,10 @@ class TransactionRepository {
 
   // -------------------------------------------------------------------- writes
 
-  /// Records a transaction. [billId] links a payment of a bill; it is set
-  /// only here, so editing the transaction later keeps the link.
-  Future<int> insert(TransactionDraft draft, {int? billId}) async {
+  /// Records a transaction. [billId] links a payment of a bill and [debtId]
+  /// a loan or repayment of a debt; they are set only here, so editing the
+  /// transaction later keeps the links.
+  Future<int> insert(TransactionDraft draft, {int? billId, int? debtId}) async {
     _validate(draft);
     await _checkCategory(draft);
     await _checkWallet(draft);
@@ -53,6 +54,7 @@ class TransactionRepository {
     return _db.insert('transactions', {
       ..._draftColumns(draft),
       'bill_id': ?billId,
+      'debt_id': ?debtId,
       'created_at': now,
       'updated_at': now,
     });
@@ -97,6 +99,15 @@ class TransactionRepository {
     final rows = await _db.rawQuery(
       '$_select WHERE t.bill_id = ? ORDER BY t.occurred_at DESC, t.id DESC LIMIT ?',
       [billId, limit],
+    );
+    return rows.map(_fromRow).toList();
+  }
+
+  /// Transactions linked to a debt (the loan itself and repayments), newest first.
+  Future<List<MoneyTransaction>> forDebt(int debtId, {int limit = 12}) async {
+    final rows = await _db.rawQuery(
+      '$_select WHERE t.debt_id = ? ORDER BY t.occurred_at DESC, t.id DESC LIMIT ?',
+      [debtId, limit],
     );
     return rows.map(_fromRow).toList();
   }

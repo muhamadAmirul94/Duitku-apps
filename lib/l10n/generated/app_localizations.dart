@@ -1046,7 +1046,7 @@ abstract class AppLocalizations {
   /// No description provided for @categoryInUse.
   ///
   /// In en, this message translates to:
-  /// **'Used by {count, plural, =1{1 transaction or bill} other{{count} transactions or bills}}. Archive it instead.'**
+  /// **'Used by {count, plural, =1{1 record} other{{count} records}}. Archive it instead.'**
   String categoryInUse(int count);
 
   /// No description provided for @percentUsed.
@@ -1804,6 +1804,864 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record income'**
   String get billReceiveTitle;
+
+  /// No description provided for @catDebts.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts & loans'**
+  String get catDebts;
+
+  /// No description provided for @debtsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts & loans'**
+  String get debtsTitle;
+
+  /// No description provided for @debtsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans, credit cards and money lent'**
+  String get debtsSubtitle;
+
+  /// No description provided for @addDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Add debt'**
+  String get addDebt;
+
+  /// No description provided for @addMoneyLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Add money I lent'**
+  String get addMoneyLent;
+
+  /// No description provided for @newDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'New debt'**
+  String get newDebt;
+
+  /// No description provided for @newMoneyLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Money I lent'**
+  String get newMoneyLent;
+
+  /// No description provided for @editDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit debt'**
+  String get editDebt;
+
+  /// No description provided for @noDebtsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No debts tracked'**
+  String get noDebtsTitle;
+
+  /// No description provided for @noDebtsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add loans, credit cards and money owed to or by family and friends. Record repayments to see what is left and when you will be debt-free.'**
+  String get noDebtsBody;
+
+  /// No description provided for @debtsYouOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get debtsYouOwe;
+
+  /// No description provided for @debtsOwedToYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to you'**
+  String get debtsOwedToYou;
+
+  /// No description provided for @debtsSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get debtsSettled;
+
+  /// No description provided for @debtSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get debtSettled;
+
+  /// No description provided for @debtFreeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt-free by {month}'**
+  String debtFreeBy(String month);
+
+  /// No description provided for @debtFreeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt-free by'**
+  String get debtFreeLabel;
+
+  /// No description provided for @planNotFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid off within 50 years at these payments'**
+  String get planNotFinished;
+
+  /// No description provided for @planNotFinishedLong.
+  ///
+  /// In en, this message translates to:
+  /// **'At these payments some debts are not paid off within 50 years, because the payment does not cover the interest. Pay more each month.'**
+  String get planNotFinishedLong;
+
+  /// No description provided for @monthlyPaymentsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} in monthly payments'**
+  String monthlyPaymentsTotal(String amount);
+
+  /// No description provided for @payoffPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Payoff planner'**
+  String get payoffPlanner;
+
+  /// No description provided for @perMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month'**
+  String perMonth(String amount);
+
+  /// No description provided for @dueDayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'due on the {day}'**
+  String dueDayShort(int day);
+
+  /// No description provided for @dueDayEveryMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} every month'**
+  String dueDayEveryMonth(int day);
+
+  /// No description provided for @dueDayOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String dueDayOption(int day);
+
+  /// No description provided for @dueDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Due day each month'**
+  String get dueDayLabel;
+
+  /// No description provided for @dueDayNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get dueDayNone;
+
+  /// No description provided for @notSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
+
+  /// No description provided for @debtKindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get debtKindLabel;
+
+  /// No description provided for @debtKindPtptn.
+  ///
+  /// In en, this message translates to:
+  /// **'PTPTN'**
+  String get debtKindPtptn;
+
+  /// No description provided for @debtKindCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Car loan'**
+  String get debtKindCar;
+
+  /// No description provided for @debtKindHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home loan'**
+  String get debtKindHome;
+
+  /// No description provided for @debtKindPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal loan'**
+  String get debtKindPersonal;
+
+  /// No description provided for @debtKindCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit card'**
+  String get debtKindCard;
+
+  /// No description provided for @debtKindBnpl.
+  ///
+  /// In en, this message translates to:
+  /// **'PayLater (BNPL)'**
+  String get debtKindBnpl;
+
+  /// No description provided for @debtKindPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Family & friends'**
+  String get debtKindPerson;
+
+  /// No description provided for @debtKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get debtKindOther;
+
+  /// No description provided for @debtIOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'I owe'**
+  String get debtIOwe;
+
+  /// No description provided for @debtOwedToMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to me'**
+  String get debtOwedToMe;
+
+  /// No description provided for @debtNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get debtNameLabel;
+
+  /// No description provided for @debtNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Proton Saga loan'**
+  String get debtNameHint;
+
+  /// No description provided for @debtNameLentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Who owes you'**
+  String get debtNameLentLabel;
+
+  /// No description provided for @debtNameLentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Aiman'**
+  String get debtNameLentHint;
+
+  /// No description provided for @debtNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get debtNameRequired;
+
+  /// No description provided for @debtPlanLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How is it repaid?'**
+  String get debtPlanLabel;
+
+  /// No description provided for @debtPlanInstalment.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalments'**
+  String get debtPlanInstalment;
+
+  /// No description provided for @debtPlanReducing.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get debtPlanReducing;
+
+  /// No description provided for @debtPlanFlexible.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexible'**
+  String get debtPlanFlexible;
+
+  /// No description provided for @debtPlanInstalmentHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed monthly instalments with flat-rate interest, like hire purchase, personal loans, PTPTN or PayLater. Use 0% if interest-free.'**
+  String get debtPlanInstalmentHelp;
+
+  /// No description provided for @debtPlanReducingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest is charged on the remaining balance, like credit cards and home loans.'**
+  String get debtPlanReducingHelp;
+
+  /// No description provided for @debtPlanFlexibleHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'No interest and no fixed schedule, like money borrowed from family.'**
+  String get debtPlanFlexibleHelp;
+
+  /// No description provided for @debtPrincipalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount borrowed'**
+  String get debtPrincipalLabel;
+
+  /// No description provided for @debtFlatRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat interest rate (% a year)'**
+  String get debtFlatRateLabel;
+
+  /// No description provided for @debtRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest rate (% a year)'**
+  String get debtRateLabel;
+
+  /// No description provided for @debtRateZeroHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty or 0 if interest-free'**
+  String get debtRateZeroHelp;
+
+  /// No description provided for @rateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a rate from 0 to 100'**
+  String get rateInvalid;
+
+  /// No description provided for @debtTermLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Term (months)'**
+  String get debtTermLabel;
+
+  /// No description provided for @debtTermInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'1 to 600 months'**
+  String get debtTermInvalid;
+
+  /// No description provided for @debtPaidLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Already paid'**
+  String get debtPaidLabel;
+
+  /// No description provided for @debtPaidInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Less than the term'**
+  String get debtPaidInvalid;
+
+  /// No description provided for @debtBalanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount owed now'**
+  String get debtBalanceLabel;
+
+  /// No description provided for @debtLentAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount owed to you'**
+  String get debtLentAmountLabel;
+
+  /// No description provided for @debtPaymentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly payment'**
+  String get debtPaymentLabel;
+
+  /// No description provided for @debtPaymentHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Needed for the payoff date and reminders.'**
+  String get debtPaymentHelp;
+
+  /// No description provided for @instalmentFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly instalment: {amount}'**
+  String instalmentFixed(String amount);
+
+  /// No description provided for @creditLimitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit limit (optional)'**
+  String get creditLimitLabel;
+
+  /// No description provided for @debtBalanceEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To change the amount owed, use Update balance on the debt.'**
+  String get debtBalanceEditHint;
+
+  /// No description provided for @followCardWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my credit card wallet'**
+  String get followCardWallet;
+
+  /// No description provided for @followCardWalletHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount owed follows the card wallet. Spending on the card adds to it; payments are transfers to the card.'**
+  String get followCardWalletHelp;
+
+  /// No description provided for @cardPaymentsAreTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments are recorded as transfers to {wallet}, so card spending is not counted twice.'**
+  String cardPaymentsAreTransfers(String wallet);
+
+  /// No description provided for @recordLentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the money I lent'**
+  String get recordLentTitle;
+
+  /// No description provided for @recordLentHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken out of the wallet below today, under Debts & loans'**
+  String get recordLentHelp;
+
+  /// No description provided for @recordBorrowedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the money I received'**
+  String get recordBorrowedTitle;
+
+  /// No description provided for @recordBorrowedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the wallet below today, under Debts & loans. Leave off for bank loans paid straight to a seller.'**
+  String get recordBorrowedHelp;
+
+  /// No description provided for @payFromLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid from'**
+  String get payFromLabel;
+
+  /// No description provided for @receiveIntoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Received into'**
+  String get receiveIntoLabel;
+
+  /// No description provided for @repaymentCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category for repayments'**
+  String get repaymentCategoryLabel;
+
+  /// No description provided for @monthlyInstalment.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly instalment'**
+  String get monthlyInstalment;
+
+  /// No description provided for @totalInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Total interest'**
+  String get totalInterest;
+
+  /// No description provided for @totalPayable.
+  ///
+  /// In en, this message translates to:
+  /// **'Total to repay'**
+  String get totalPayable;
+
+  /// No description provided for @leftToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to pay'**
+  String get leftToPay;
+
+  /// No description provided for @stillOwedToYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Still owed to you'**
+  String get stillOwedToYou;
+
+  /// No description provided for @stillOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} owed'**
+  String stillOwed(String amount);
+
+  /// No description provided for @debtSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get debtSaved;
+
+  /// No description provided for @debtDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get debtDeleted;
+
+  /// No description provided for @deleteDebtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this debt?'**
+  String get deleteDebtTitle;
+
+  /// No description provided for @deleteDebtBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded payments stay in your transactions. Its monthly reminder is removed.'**
+  String get deleteDebtBody;
+
+  /// No description provided for @updateBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Update balance'**
+  String get updateBalance;
+
+  /// No description provided for @updateBalanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter what is owed today, for example from your latest statement. Payments you record from now on reduce it.'**
+  String get updateBalanceBody;
+
+  /// No description provided for @balanceUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance updated'**
+  String get balanceUpdated;
+
+  /// No description provided for @recordDebtPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment'**
+  String get recordDebtPayment;
+
+  /// No description provided for @recordRepaymentReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Record repayment received'**
+  String get recordRepaymentReceived;
+
+  /// No description provided for @debtPaymentRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment recorded. {amount} left.'**
+  String debtPaymentRecorded(String amount);
+
+  /// No description provided for @debtFullyRepaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully repaid. Well done!'**
+  String get debtFullyRepaid;
+
+  /// No description provided for @loanFullyReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully repaid to you'**
+  String get loanFullyReceived;
+
+  /// No description provided for @cardPaymentRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Card payment recorded'**
+  String get cardPaymentRecorded;
+
+  /// No description provided for @debtAmountTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'More than the {amount} still owed'**
+  String debtAmountTooHigh(String amount);
+
+  /// No description provided for @debtRepaidOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} repaid of {total}'**
+  String debtRepaidOf(String paid, String total);
+
+  /// No description provided for @debtReceivedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} received of {total}'**
+  String debtReceivedOf(String paid, String total);
+
+  /// No description provided for @creditAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{available} available of {limit} limit'**
+  String creditAvailable(String available, String limit);
+
+  /// No description provided for @followsWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows {wallet}'**
+  String followsWallet(String wallet);
+
+  /// No description provided for @interestLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest'**
+  String get interestLabel;
+
+  /// No description provided for @interestFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest-free'**
+  String get interestFree;
+
+  /// No description provided for @interestFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} flat a year'**
+  String interestFlat(String rate);
+
+  /// No description provided for @interestReducing.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} a year on the balance'**
+  String interestReducing(String rate);
+
+  /// No description provided for @paidOffBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid off by'**
+  String get paidOffBy;
+
+  /// No description provided for @interestStillToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest still to pay'**
+  String get interestStillToPay;
+
+  /// No description provided for @debtNeedsPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a monthly payment to see when it will be paid off.'**
+  String get debtNeedsPayment;
+
+  /// No description provided for @paymentBelowInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment does not cover the interest, so the debt is not paid off. Pay more each month.'**
+  String get paymentBelowInterest;
+
+  /// No description provided for @interestNotAddedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest is not added to the balance automatically. Update the balance from your statement now and then.'**
+  String get interestNotAddedNote;
+
+  /// No description provided for @debtRemindMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me each month'**
+  String get debtRemindMe;
+
+  /// No description provided for @debtReminderAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly reminder added to Bills & recurring'**
+  String get debtReminderAdded;
+
+  /// No description provided for @debtReminderOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly reminder on'**
+  String get debtReminderOn;
+
+  /// No description provided for @debtReminderOnHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A day before each due date. Manage it in Bills & recurring.'**
+  String get debtReminderOnHelp;
+
+  /// No description provided for @debtReminderNeedsDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a monthly payment and due day to get reminders.'**
+  String get debtReminderNeedsDetails;
+
+  /// No description provided for @billLinkedToDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder for a debt: paying it also reduces what you owe.'**
+  String get billLinkedToDebt;
+
+  /// No description provided for @paymentPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment plan'**
+  String get paymentPlan;
+
+  /// No description provided for @balanceAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String balanceAfter(String amount);
+
+  /// No description provided for @seeAllPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count} payments'**
+  String seeAllPayments(int count);
+
+  /// No description provided for @durationMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, =1{1 month} other{{months} months}}'**
+  String durationMonths(int months);
+
+  /// No description provided for @durationYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{years, plural, =1{1 year} other{{years} years}}'**
+  String durationYears(int years);
+
+  /// No description provided for @durationYearsMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{years} {months}'**
+  String durationYearsMonths(String years, String months);
+
+  /// No description provided for @plannerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the monthly payment on every debt, then put anything extra, and every payment freed by a debt you finish, on one debt at a time.'**
+  String get plannerIntro;
+
+  /// No description provided for @strategyAvalanche.
+  ///
+  /// In en, this message translates to:
+  /// **'Avalanche'**
+  String get strategyAvalanche;
+
+  /// No description provided for @strategySnowball.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowball'**
+  String get strategySnowball;
+
+  /// No description provided for @strategyAvalancheHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest interest rate first. You pay the least interest.'**
+  String get strategyAvalancheHelp;
+
+  /// No description provided for @strategySnowballHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest balance first. Quick wins keep you going.'**
+  String get strategySnowballHelp;
+
+  /// No description provided for @plannerExtraLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra each month'**
+  String get plannerExtraLabel;
+
+  /// No description provided for @plannerExtraHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'On top of {amount} in monthly payments'**
+  String plannerExtraHelp(String amount);
+
+  /// No description provided for @interestToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest to pay'**
+  String get interestToPay;
+
+  /// No description provided for @plannerSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} sooner and {amount} less interest than paying each debt on its own'**
+  String plannerSavings(String time, String amount);
+
+  /// No description provided for @plannerOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order to pay off'**
+  String get plannerOrder;
+
+  /// No description provided for @paidOffIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Done {month}'**
+  String paidOffIn(String month);
+
+  /// No description provided for @notPaidOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not within 50 years'**
+  String get notPaidOff;
+
+  /// No description provided for @plannerNotIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not included, no monthly payment: {names}'**
+  String plannerNotIncluded(String names);
+
+  /// No description provided for @plannerDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimates only. Interest on balances is worked out monthly. Instalment loans already include their interest, and early-settlement rebates are not counted.'**
+  String get plannerDisclaimer;
+
+  /// No description provided for @plannerEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to plan yet'**
+  String get plannerEmptyTitle;
+
+  /// No description provided for @plannerEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the debts you owe to see when you could be debt-free.'**
+  String get plannerEmptyBody;
+
+  /// No description provided for @plannerNeedsPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a monthly payment to the debts you owe to see your debt-free date.'**
+  String get plannerNeedsPayments;
+
+  /// No description provided for @savePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Save plan'**
+  String get savePlan;
+
+  /// No description provided for @planSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan saved'**
+  String get planSaved;
+
+  /// No description provided for @factDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get factDue;
+
+  /// No description provided for @factTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Term'**
+  String get factTerm;
+
+  /// No description provided for @timeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Time left'**
+  String get timeLeft;
 }
 
 class _AppLocalizationsDelegate
