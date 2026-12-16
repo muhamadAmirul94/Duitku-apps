@@ -6,6 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-16 — Phase 8: Receipt scanning
+
+### Added
+- **Receipt photos**: take a photo or choose one from the gallery and attach up to 5 to a
+  transaction; open them full screen and zoom. A receipt icon marks transactions with photos.
+- **Scan receipt**: DuitKu reads the receipt on the phone (Google ML Kit, offline) and suggests the
+  total, the date and the shop name. You tick what to use; nothing is filled in without you.
+- **Settings → Receipt photos**: how much space receipts use, delete photos of older transactions
+  or delete them all. Transactions are always kept.
+
+### Privacy
+- Photos are stored in the app's private storage: not in the gallery, not in Android backup, never
+  uploaded. Deleting a transaction or erasing all data deletes its photos.
+- The network permissions ML Kit asks for are removed; the app still has no internet access.
+
+### Changed
+- The release APK is about 13 MB larger because the text-reading model is bundled for offline use.
+
 ## [0.7.0] - 2026-12-16 — Phase 7: Analytics & reports
 
 ### Added

@@ -62,7 +62,8 @@ import 'app_localizations_ms.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -81,13 +83,17 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    ...GlobalMaterialLocalizations.delegates,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ms')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ms'),
+  ];
 
   /// No description provided for @appName.
   ///
@@ -3940,9 +3946,196 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'History'**
   String get navHistory;
+
+  /// No description provided for @receiptsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get receiptsLabel;
+
+  /// No description provided for @receiptScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan receipt'**
+  String get receiptScan;
+
+  /// No description provided for @receiptTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get receiptTakePhoto;
+
+  /// No description provided for @receiptChoosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get receiptChoosePhoto;
+
+  /// No description provided for @receiptReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading…'**
+  String get receiptReading;
+
+  /// No description provided for @receiptOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open receipt'**
+  String get receiptOpen;
+
+  /// No description provided for @receiptRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove receipt'**
+  String get receiptRemove;
+
+  /// No description provided for @receiptLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {count} receipts per transaction'**
+  String receiptLimit(int count);
+
+  /// No description provided for @receiptPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and the text read from them stay on this phone.'**
+  String get receiptPrivacyNote;
+
+  /// No description provided for @receiptPickFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the camera or photos. Please try again.'**
+  String get receiptPickFailed;
+
+  /// No description provided for @receiptNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read this receipt. The photo is attached; enter the details yourself.'**
+  String get receiptNotRead;
+
+  /// No description provided for @receiptFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Found on the receipt'**
+  String get receiptFoundTitle;
+
+  /// No description provided for @receiptFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check these before using them. Untick anything that is wrong.'**
+  String get receiptFoundBody;
+
+  /// No description provided for @receiptMerchantAsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop (as the note)'**
+  String get receiptMerchantAsNote;
+
+  /// No description provided for @receiptSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get receiptSkip;
+
+  /// No description provided for @receiptUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use selected'**
+  String get receiptUse;
+
+  /// No description provided for @receiptViewerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get receiptViewerTitle;
+
+  /// No description provided for @receiptAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt attached'**
+  String get receiptAttached;
+
+  /// No description provided for @receiptStorageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt photos'**
+  String get receiptStorageTitle;
+
+  /// No description provided for @receiptCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No receipts} =1{1 receipt} other{{count} receipts}}'**
+  String receiptCount(int count);
+
+  /// No description provided for @receiptOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest from {date}'**
+  String receiptOldest(String date);
+
+  /// No description provided for @receiptDeleteOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete older receipts'**
+  String get receiptDeleteOlder;
+
+  /// No description provided for @receiptDeleteOlderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps the transactions; removes only the photos'**
+  String get receiptDeleteOlderHint;
+
+  /// No description provided for @receiptDeleteOlderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete receipts of transactions older than'**
+  String get receiptDeleteOlderTitle;
+
+  /// No description provided for @receiptOlderMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} months'**
+  String receiptOlderMonths(int count);
+
+  /// No description provided for @receiptOlderYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year} other{{count} years}}'**
+  String receiptOlderYears(int count);
+
+  /// No description provided for @receiptDeleteAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all receipt photos'**
+  String get receiptDeleteAll;
+
+  /// No description provided for @receiptDeleteAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all receipt photos?'**
+  String get receiptDeleteAllTitle;
+
+  /// No description provided for @receiptDeleteAllBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your transactions stay. The photos cannot be recovered.'**
+  String get receiptDeleteAllBody;
+
+  /// No description provided for @receiptsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No receipts to delete} =1{1 receipt deleted} other{{count} receipts deleted}}'**
+  String receiptsDeleted(int count);
+
+  /// No description provided for @receiptStorageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt photos are kept in DuitKu\'s private storage on this phone. They are not in your gallery, not backed up to the cloud and never uploaded. Text is read on the phone.'**
+  String get receiptStorageNote;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -3951,7 +4144,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'ms'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'ms'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

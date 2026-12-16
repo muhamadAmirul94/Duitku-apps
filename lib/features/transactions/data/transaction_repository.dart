@@ -25,7 +25,8 @@ class TransactionRepository {
            c.sort_order AS c_sort_order, c.is_archived AS c_is_archived,
            w.id AS w_id, w.kind AS w_kind, w.system_key AS w_system_key, w.name AS w_name,
            w.color AS w_color, w.opening_balance_sen AS w_opening_balance_sen,
-           w.sort_order AS w_sort_order, w.is_archived AS w_is_archived
+           w.sort_order AS w_sort_order, w.is_archived AS w_is_archived,
+           (SELECT COUNT(*) FROM receipts r WHERE r.transaction_id = t.id) AS receipt_count
     FROM transactions t
     JOIN categories c ON c.id = t.category_id
     JOIN wallets w ON w.id = t.wallet_id''';
@@ -271,6 +272,7 @@ class TransactionRepository {
     amountSen: r['amount_sen'] as int,
     note: r['note'] as String?,
     occurredAt: DateTime.fromMillisecondsSinceEpoch(r['occurred_at'] as int),
+    receiptCount: r['receipt_count'] as int? ?? 0,
     category: Category.fromRow({
       'id': r['c_id'],
       'type': r['c_type'],

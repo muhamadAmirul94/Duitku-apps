@@ -37,6 +37,7 @@ void main() {
         'goal_entries',
         'savings_accounts',
         'savings_balances',
+        'receipts',
       ]),
     );
   });
@@ -701,6 +702,78 @@ void main() {
     expect(await latest.query('debts'), hasLength(1));
     expect(await latest.query('goals'), isEmpty);
     expect(await latest.query('savings_accounts'), isEmpty);
+    expect((await latest.rawQuery('PRAGMA foreign_key_check')), isEmpty);
+  });
+
+  group('v7 receipts', () {
+    Future<int> tx() async {
+      final food = (await db.query('categories', where: "system_key = 'food'")).single['id'];
+      return db.insert('transactions', {
+        'type': 'expense',
+        'amount_sen': 1000,
+        'category_id': food,
+        'wallet_id': kCashWalletId,
+        'occurred_at': 0,
+        'created_at': 0,
+        'updated_at': 0,
+      });
+    }
+
+    Map<String, Object?> receipt(int txId, {String name = 'receipt_1.jpg', int size = 10}) => {
+      'transaction_id': txId,
+      'file_name': name,
+      'size_bytes': size,
+      'created_at': 0,
+    };
+
+    test('constraints and cascade with the transaction', () async {
+      final id = await tx();
+      await db.insert('receipts', receipt(id));
+      for (final bad in [
+        receipt(id), // same file name
+        receipt(id, name: 'a.jp'),
+        receipt(id, name: 'receipt_2.jpg', size: -1),
+        receipt(999, name: 'receipt_3.jpg'),
+      ]) {
+        await expectLater(db.insert('receipts', bad), throwsA(isA<DatabaseException>()), reason: '$bad');
+      }
+      await db.delete('transactions', where: 'id = ?', whereArgs: [id]);
+      expect(await db.query('receipts'), isEmpty);
+    });
+  });
+
+  test('upgrades from v6 to v7 keeping data', () async {
+    sqfliteFfiInit();
+    final dir = await Directory.systemTemp.createTemp('duitku_migration_v7');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = '${dir.path}/upgrade.db';
+
+    final v6 = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate, version: 6);
+    final food = (await v6.query('categories', where: "system_key = 'food'")).single['id'];
+    final txId = await v6.insert('transactions', {
+      'type': 'expense',
+      'amount_sen': 2350,
+      'category_id': food,
+      'wallet_id': kCashWalletId,
+      'occurred_at': 0,
+      'created_at': 0,
+      'updated_at': 0,
+    });
+    await v6.insert('goals', {
+      'kind': 'other',
+      'name': 'Laptop',
+      'target_sen': 300000,
+      'created_at': 0,
+      'updated_at': 0,
+    });
+    await v6.close();
+
+    final latest = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate);
+    addTearDown(latest.close);
+    expect(await latest.getVersion(), Migrations.latestVersion);
+    expect((await latest.query('transactions')).single['id'], txId);
+    expect(await latest.query('goals'), hasLength(1));
+    expect(await latest.query('receipts'), isEmpty);
     expect((await latest.rawQuery('PRAGMA foreign_key_check')), isEmpty);
   });
 }

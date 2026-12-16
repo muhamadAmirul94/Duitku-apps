@@ -1,10 +1,17 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Bill reminders (Phase 4): local notifications only, nothing leaves the device.
          POST_NOTIFICATIONS is asked for at runtime on Android 13+. Reminders use inexact
          alarms, so no exact-alarm permission is needed. Boot permission lets scheduled
          reminders survive a restart. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- Receipt scanning (Phase 8) uses ML Kit text recognition with the model bundled in the
+         app, so it works with no connection. ML Kit's libraries ask for network access only to
+         send Google usage statistics; DuitKu removes those permissions so nothing, including
+         receipt text, can leave the device. Network access is a Phase 10 decision. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove"/>
     <application
         android:label="DuitKu"
         android:name="${applicationName}"

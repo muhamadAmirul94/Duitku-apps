@@ -16,6 +16,7 @@ class MoneyTransaction {
     required this.wallet,
     required this.note,
     required this.occurredAt,
+    this.receiptCount = 0,
   });
 
   final int id;
@@ -25,6 +26,9 @@ class MoneyTransaction {
   final Wallet wallet;
   final String? note;
   final DateTime occurredAt;
+
+  /// Receipt photos attached (Phase 8).
+  final int receiptCount;
 
   /// Amount with sign applied: positive for income, negative for expense.
   int get signedSen => type == TransactionType.income ? amountSen : -amountSen;

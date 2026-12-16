@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/database_provider.dart';
+import '../../receipts/application/receipt_providers.dart';
 import '../data/transaction_repository.dart';
 import '../domain/money_transaction.dart';
 
@@ -23,9 +24,11 @@ class TransactionActions {
 
   TransactionRepository get _repo => _ref.read(transactionRepositoryProvider);
 
-  Future<void> create(TransactionDraft draft) async {
-    await _repo.insert(draft);
+  /// Returns the new transaction's id.
+  Future<int> create(TransactionDraft draft) async {
+    final id = await _repo.insert(draft);
     _ref.read(dataRevisionProvider.notifier).bump();
+    return id;
   }
 
   Future<void> update(int id, TransactionDraft draft) async {
@@ -33,8 +36,11 @@ class TransactionActions {
     _ref.read(dataRevisionProvider.notifier).bump();
   }
 
+  /// Deletes the transaction and its receipt images.
   Future<void> delete(int id) async {
+    final receipts = await _ref.read(receiptRepositoryProvider).fileNamesFor(id);
     await _repo.delete(id);
+    _ref.read(receiptFilesProvider).deleteAll(receipts);
     _ref.read(dataRevisionProvider.notifier).bump();
   }
 }

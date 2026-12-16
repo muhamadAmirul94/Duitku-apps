@@ -45,6 +45,12 @@ Built with Flutter by **Owns Creative Studio**.
   <img src="docs/screenshots/p7_category_light.png" width="200" alt="A category drill-down">
   <img src="docs/screenshots/p7_reports_bm.png" width="200" alt="Reports in Bahasa Melayu">
 </p>
+<p>
+  <img src="docs/screenshots/p8_scan_light.png" width="200" alt="Details found on a receipt">
+  <img src="docs/screenshots/p8_form_dark.png" width="200" alt="Scan receipt, dark theme">
+  <img src="docs/screenshots/p8_storage_light.png" width="200" alt="Receipt photo storage">
+  <img src="docs/screenshots/p8_scan_bm.png" width="200" alt="Receipt scanning in Bahasa Melayu">
+</p>
 
 | | |
 |---|---|
@@ -53,9 +59,16 @@ Built with Flutter by **Owns Creative Studio**.
 | Currency | MYR (RM) by default; 24 currencies to choose from. Stored as integer hundredths |
 | Languages | Bahasa Melayu, English |
 | Data | Offline-first SQLite on the device. No account, no server. |
-| Status | Phase 7 (Analytics & reports), version 0.7.0. See [ROADMAP.md](ROADMAP.md) |
+| Status | Phase 8 (Receipt scanning), version 0.8.0. See [ROADMAP.md](ROADMAP.md) |
 
 ## Features
+
+**Phase 8: Receipt scanning**
+- Photograph a receipt or pick one from the gallery and attach it to a transaction (up to 5)
+- DuitKu reads the receipt on your phone and suggests the total, the date and the shop; you
+  check them before anything is used. Works offline; photos never leave the phone
+- Photos are kept privately in the app, not in your gallery
+- See how much space receipts use and delete older ones
 
 **Phase 7: Analytics & reports**
 - A Reports tab for any period (this month, last 6 months, this year, custom dates…), for one

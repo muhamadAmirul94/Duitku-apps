@@ -89,11 +89,17 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   them: the Android share sheet or the system "save as" dialog, so no storage permission and no
   internet are needed. CSV and PDF export are free until the Premium decision in Phase 10.*
 
-## Phase 8 — Receipt scanning
+## Phase 8 — Receipt scanning ✅
 - Capture or pick a receipt photo and attach it to a transaction.
 - **On-device** OCR (e.g. Google ML Kit text recognition) to suggest amount, date and merchant;
   the user always confirms. No receipt images leave the device.
 - Receipt storage management (size, cleanup).
+- *Delivered in 0.8.0. Up to 5 photos per transaction, kept in the app's private storage (not the
+  gallery, not in Android backup). Text is read by ML Kit's bundled Latin-script model, so it
+  works offline; this adds about 13 MB to the APK. ML Kit's library also asks for INTERNET and
+  ACCESS_NETWORK_STATE (for Google's usage logging); DuitKu removes both from the merged manifest,
+  so the app still cannot reach the network. Suggestions are only applied when the user taps
+  "Use selected".*
 
 ## Phase 9 — Security & backup
 - App lock with PIN and biometrics; auto-lock timeout.

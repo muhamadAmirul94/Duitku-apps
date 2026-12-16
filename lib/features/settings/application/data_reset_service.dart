@@ -4,6 +4,7 @@ import '../../../core/database/database_provider.dart';
 import '../../../core/database/default_categories.dart';
 import '../../../core/database/default_wallets.dart';
 import '../../profile/application/profile_controller.dart';
+import '../../receipts/application/receipt_providers.dart';
 import 'settings_controller.dart';
 
 final dataResetServiceProvider = Provider<DataResetService>((ref) => DataResetService(ref));
@@ -21,6 +22,7 @@ class DataResetService {
   Future<void> deleteAllData() async {
     final db = _ref.read(databaseProvider);
     await db.transaction((txn) async {
+      await txn.delete('receipts');
       await txn.delete('goal_entries');
       await txn.delete('goals');
       await txn.delete('savings_balances');
@@ -55,6 +57,7 @@ class DataResetService {
       await txn.delete('profile');
       await txn.delete('settings');
     });
+    _ref.read(receiptFilesProvider).clear();
     // Rebuild the file so deleted rows do not linger in free pages.
     await db.execute('VACUUM');
     _ref.invalidate(settingsControllerProvider);

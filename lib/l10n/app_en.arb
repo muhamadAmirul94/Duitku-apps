@@ -1294,5 +1294,78 @@
       }
     }
   },
-  "navHistory": "History"
+  "navHistory": "History",
+  "receiptsLabel": "Receipt",
+  "receiptScan": "Scan receipt",
+  "receiptTakePhoto": "Camera",
+  "receiptChoosePhoto": "Gallery",
+  "receiptReading": "Reading…",
+  "receiptOpen": "Open receipt",
+  "receiptRemove": "Remove receipt",
+  "receiptLimit": "Up to {count} receipts per transaction",
+  "@receiptLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "receiptPrivacyNote": "Photos and the text read from them stay on this phone.",
+  "receiptPickFailed": "Couldn't open the camera or photos. Please try again.",
+  "receiptNotRead": "Couldn't read this receipt. The photo is attached; enter the details yourself.",
+  "receiptFoundTitle": "Found on the receipt",
+  "receiptFoundBody": "Check these before using them. Untick anything that is wrong.",
+  "receiptMerchantAsNote": "Shop (as the note)",
+  "receiptSkip": "Skip",
+  "receiptUse": "Use selected",
+  "receiptViewerTitle": "Receipt",
+  "receiptAttached": "Receipt attached",
+  "receiptStorageTitle": "Receipt photos",
+  "receiptCount": "{count, plural, =0{No receipts} =1{1 receipt} other{{count} receipts}}",
+  "@receiptCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "receiptOldest": "Oldest from {date}",
+  "@receiptOldest": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptDeleteOlder": "Delete older receipts",
+  "receiptDeleteOlderHint": "Keeps the transactions; removes only the photos",
+  "receiptDeleteOlderTitle": "Delete receipts of transactions older than",
+  "receiptOlderMonths": "{count} months",
+  "@receiptOlderMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "receiptOlderYears": "{count, plural, =1{1 year} other{{count} years}}",
+  "@receiptOlderYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "receiptDeleteAll": "Delete all receipt photos",
+  "receiptDeleteAllTitle": "Delete all receipt photos?",
+  "receiptDeleteAllBody": "Your transactions stay. The photos cannot be recovered.",
+  "receiptsDeleted": "{count, plural, =0{No receipts to delete} =1{1 receipt deleted} other{{count} receipts deleted}}",
+  "@receiptsDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "receiptStorageNote": "Receipt photos are kept in DuitKu's private storage on this phone. They are not in your gallery, not backed up to the cloud and never uploaded. Text is read on the phone."
 }

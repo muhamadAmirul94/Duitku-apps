@@ -9,7 +9,7 @@ import 'package:sqflite/sqflite.dart';
 abstract final class Migrations {
   static int get latestVersion => _steps.length;
 
-  static final List<Future<void> Function(Transaction txn)> _steps = [_v1, _v2, _v3, _v4, _v5, _v6];
+  static final List<Future<void> Function(Transaction txn)> _steps = [_v1, _v2, _v3, _v4, _v5, _v6, _v7];
 
   /// Applies every migration after [from] up to and including [to].
   static Future<void> run(Database db, {required int from, required int to}) {
@@ -333,5 +333,20 @@ abstract final class Migrations {
         created_at  INTEGER NOT NULL,
         UNIQUE (account_id, recorded_on)
       )''');
+  }
+
+  /// Phase 8: receipt photos attached to transactions. The images are files
+  /// in the app's private storage; a row records the file name and size.
+  /// Rows go with their transaction; files without a row are swept.
+  static Future<void> _v7(Transaction txn) async {
+    await txn.execute('''
+      CREATE TABLE receipts (
+        id             INTEGER PRIMARY KEY AUTOINCREMENT,
+        transaction_id INTEGER NOT NULL REFERENCES transactions (id) ON DELETE CASCADE,
+        file_name      TEXT    NOT NULL UNIQUE CHECK (length(file_name) BETWEEN 5 AND 80),
+        size_bytes     INTEGER NOT NULL CHECK (size_bytes >= 0),
+        created_at     INTEGER NOT NULL
+      )''');
+    await txn.execute('CREATE INDEX idx_receipts_transaction ON receipts (transaction_id)');
   }
 }

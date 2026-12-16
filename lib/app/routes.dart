@@ -22,6 +22,7 @@ abstract final class Routes {
   static const newSavingsAccount = '/savings-account/new';
   static const reports = '/reports';
   static const search = '/search';
+  static const receiptStorage = '/receipts';
 
   static String categoryReport(int id) => '/category-report/$id';
 

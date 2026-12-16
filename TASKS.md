@@ -277,7 +277,7 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Settings → Currency: switch to another currency and back; nothing is converted
 - [ ] Look over the savings screens in Bahasa Melayu and dark mode
 
-## Phase 7 — Analytics & reports (current, 0.7.0)
+## Phase 7 — Analytics & reports (approved, 0.7.0)
 
 ### Reports tab
 - [x] Fifth tab "Reports" (the Transactions tab is labelled "History" in English so five labels fit
@@ -326,4 +326,58 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
   then open it in Excel or Google Sheets
 - [ ] Look over Reports in Bahasa Melayu and dark mode
 
-## Phase 8 — Receipt scanning (awaiting Phase 7 approval)
+## Phase 8 — Receipt scanning (current, 0.8.0)
+
+### Photos
+- [x] Attach up to 5 receipt photos to a transaction from the camera or the gallery (system
+  picker; no storage permission). Photos are resized to at most 2000 px and saved as JPEG/PNG in
+  the app's private `receipts` folder; nothing is added to the gallery
+- [x] Thumbnails in the transaction form; tap to open a full-screen zoomable viewer; remove a
+  photo (deleted from the phone when the transaction is saved)
+- [x] A receipt icon on transactions that have photos
+- [x] Deleting a transaction deletes its photos; leaving the form without saving discards new
+  photos; files without a database row are swept at start-up; "Erase all data" removes them all
+
+### Reading receipts (on the device)
+- [x] "Scan receipt" in the amount row, or add a photo: Google ML Kit text recognition (Latin
+  model bundled in the app, works offline) reads the text
+- [x] Suggests the total (English and Malay keywords, never cash, change, tax or subtotal lines;
+  0-decimal currencies supported), the date (day-first, ISO and month names in English and Malay;
+  never in the future or more than 5 years old) and the shop name (company numbers and Sdn Bhd
+  removed)
+- [x] A sheet shows what was found; the user unticks anything wrong and taps "Use selected".
+  The shop name is only offered for the note when the note is empty. Nothing is saved until the
+  user saves the transaction
+- [x] Parsing is pure Dart (`receipts/domain/receipt_parser.dart`) and tested without ML Kit
+
+### Storage
+- [x] Settings → Privacy → Receipt photos: total size, count and oldest receipt
+- [x] Delete photos of transactions older than 3, 6, 12 or 24 months (transactions are kept), or
+  delete all receipt photos
+
+### Privacy and Android
+- [x] ML Kit's INTERNET and ACCESS_NETWORK_STATE permissions are removed from the merged manifest
+  (`tools:node="remove"`): the release APK still has no network permission (checked with aapt2)
+- [x] R8 rules for ML Kit's unused Chinese, Devanagari, Japanese and Korean models
+- [x] Database v7: `receipts` table (cascade-deleted with the transaction)
+
+### Quality
+- [x] 240 automated tests passing (26 new: parser, repository, migration, five widget flows),
+  analyzer clean
+- [x] Visual review (light, dark, BM); fixed the wrapped photo button labels and the viewer title
+  colour
+- [x] Release APK builds; arm64 APK grows from about 23 MB to 36 MB because of the bundled text
+  model
+
+### Owner device checklist (Phase 8 sign-off)
+- [ ] Upgrade over the Phase 7 build; everything is unchanged
+- [ ] New transaction → Scan receipt → Camera: photograph a real receipt; check the amount, date
+  and shop it suggests, untick anything wrong and save
+- [ ] Try a receipt from the gallery, and a photo that is not a receipt (nothing should be filled)
+- [ ] Open the photo from the form and zoom; remove a photo and save
+- [ ] Check that receipt photos do not appear in your phone's gallery
+- [ ] Settings → Receipt photos: check the size; delete older photos
+- [ ] Turn on airplane mode and scan again: it still works
+- [ ] Look over the receipt screens in Bahasa Melayu and dark mode
+
+## Phase 9 — Security & backup (awaiting Phase 8 approval)

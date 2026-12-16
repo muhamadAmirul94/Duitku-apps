@@ -48,11 +48,26 @@ class TransactionTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    transaction.category.label(l10n),
-                    style: theme.textTheme.titleSmall,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          transaction.category.label(l10n),
+                          style: theme.textTheme.titleSmall,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (transaction.receiptCount > 0) ...[
+                        const SizedBox(width: 6),
+                        Icon(
+                          Icons.receipt_long_rounded,
+                          size: 14,
+                          color: context.finance.subtleText,
+                          semanticLabel: l10n.receiptAttached,
+                        ),
+                      ],
+                    ],
                   ),
                   if (subtitleParts.isNotEmpty) ...[
                     const SizedBox(height: 2),

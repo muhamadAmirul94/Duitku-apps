@@ -11,6 +11,8 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../bills/application/reminder_sync.dart';
 import '../../profile/application/profile_controller.dart';
 import '../../profile/presentation/profile_avatar.dart';
+import '../../receipts/application/receipt_providers.dart';
+import '../../receipts/domain/receipt.dart';
 import '../application/data_reset_service.dart';
 import '../application/settings_controller.dart';
 import '../domain/app_settings.dart';
@@ -30,6 +32,7 @@ class SettingsScreen extends ConsumerWidget {
     final profile = ref.watch(profileControllerProvider).value;
     final controller = ref.read(settingsControllerProvider.notifier);
     final version = ref.watch(packageInfoProvider).value;
+    final receiptUsage = ref.watch(receiptUsageProvider).value;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navSettings)),
@@ -178,6 +181,18 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 const Divider(),
+                ListTile(
+                  key: const Key('receiptStorageTile'),
+                  leading: const Icon(Icons.receipt_long_outlined),
+                  title: Text(l10n.receiptStorageTitle),
+                  subtitle: Text(
+                    receiptUsage == null
+                        ? ''
+                        : '${l10n.receiptCount(receiptUsage.count)} · ${formatBytes(receiptUsage.totalBytes)}',
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push(Routes.receiptStorage),
+                ),
                 ListTile(
                   leading: Icon(Icons.delete_forever_outlined, color: theme.colorScheme.error),
                   title: Text(l10n.deleteAllData, style: TextStyle(color: theme.colorScheme.error)),

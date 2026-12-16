@@ -14,6 +14,9 @@ import '../../budgets/domain/budget.dart';
 import '../../budgets/presentation/widgets/budget_summary_card.dart';
 import '../../budgets/presentation/widgets/budget_visuals.dart';
 import '../../categories/application/category_providers.dart';
+import '../../receipts/application/receipt_providers.dart';
+import '../../receipts/domain/receipt.dart';
+import '../../receipts/presentation/receipt_widgets.dart';
 import '../../wallets/application/wallet_providers.dart';
 import '../../wallets/domain/wallet.dart';
 import '../../wallets/presentation/widgets/wallet_picker.dart';
@@ -78,7 +81,33 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
   bool _walletError = false;
   bool _saving = false;
 
+  /// Receipts already saved with this transaction.
+  List<Receipt> _savedReceipts = const [];
+
+  /// Saved receipts the user removed; deleted when the form is saved.
+  final Set<int> _removedReceipts = {};
+
+  /// Photos taken in this form; attached when it is saved, discarded if not.
+  final List<String> _newReceipts = [];
+  bool _scanning = false;
+  late final ReceiptActions _receiptActions;
+
   bool get _isEdit => widget.existing != null;
+
+  int get _receiptCount =>
+      _savedReceipts.where((r) => !_removedReceipts.contains(r.id)).length + _newReceipts.length;
+
+  @override
+  void initState() {
+    super.initState();
+    // Read now: ref cannot be used in dispose.
+    _receiptActions = ref.read(receiptActionsProvider);
+    if (_isEdit) {
+      ref.read(receiptsForTransactionProvider(widget.existing!.id).future).then((receipts) {
+        if (mounted) setState(() => _savedReceipts = receipts);
+      }, onError: (_) {});
+    }
+  }
 
   /// First active wallet, used until the user picks one.
   Wallet? get _defaultWallet {
@@ -88,6 +117,8 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
 
   @override
   void dispose() {
+    // Photos taken here but never saved.
+    _receiptActions.discard(_newReceipts);
     _amount.dispose();
     _note.dispose();
     super.dispose();
@@ -123,11 +154,15 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
     final messenger = ScaffoldMessenger.of(context);
     try {
       final actions = ref.read(transactionActionsProvider);
+      final int id;
       if (_isEdit) {
-        await actions.update(widget.existing!.id, draft);
+        id = widget.existing!.id;
+        await actions.update(id, draft);
       } else {
-        await actions.create(draft);
+        id = await actions.create(draft);
       }
+      await _receiptActions.change(id, add: _newReceipts, remove: _removedReceipts);
+      _newReceipts.clear();
       final alert = await _budgetAlert(draft);
       if (!mounted) return;
       context.pop();
@@ -185,10 +220,83 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
     }
   }
 
+  Future<void> _addReceipt(ReceiptSource source) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    if (_receiptCount >= kMaxReceiptsPerTransaction) {
+      messenger.showMessage(l10n.receiptLimit(kMaxReceiptsPerTransaction));
+      return;
+    }
+    final String? name;
+    try {
+      name = await _receiptActions.capture(source);
+    } catch (_) {
+      messenger.showMessage(l10n.receiptPickFailed);
+      return;
+    }
+    if (name == null) return;
+    if (!mounted) {
+      _receiptActions.discard([name]);
+      return;
+    }
+    setState(() {
+      _newReceipts.add(name!);
+      _scanning = true;
+    });
+    final suggestion = await _receiptActions.scan(name);
+    if (!mounted) return;
+    setState(() => _scanning = false);
+    if (suggestion.isEmpty) {
+      messenger.showMessage(l10n.receiptNotRead);
+      return;
+    }
+    final applied = await showReceiptSuggestionSheet(
+      context,
+      suggestion,
+      noteIsEmpty: _note.text.trim().isEmpty,
+    );
+    if (applied == null || !mounted) return;
+    setState(() {
+      if (applied.amountSen != null) _amount.text = Money.toInputText(applied.amountSen!);
+      final d = applied.date;
+      if (d != null && !AppDates.isSameDay(d, _date)) {
+        // Today keeps the current time; other days use midday, as the date field does.
+        final now = DateTime.now();
+        _date = AppDates.isSameDay(d, now) ? now : DateTime(d.year, d.month, d.day, 12);
+      }
+      if (applied.merchant != null) _note.text = applied.merchant!;
+    });
+    _formKey.currentState?.validate();
+  }
+
+  void _openReceipt(ReceiptThumb thumb) {
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => ReceiptViewerScreen(file: thumb.file)));
+  }
+
+  void _removeReceipt(ReceiptThumb thumb) {
+    setState(() {
+      if (thumb.key.startsWith('new:')) {
+        final name = thumb.key.substring(4);
+        _newReceipts.remove(name);
+        _receiptActions.discard([name]);
+      } else {
+        _removedReceipts.add(int.parse(thumb.key.substring(6)));
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final files = ref.watch(receiptFilesProvider);
+    final thumbs = [
+      for (final r in _savedReceipts)
+        if (!_removedReceipts.contains(r.id))
+          ReceiptThumb(key: 'saved:${r.id}', file: files.file(r.fileName)),
+      for (final name in _newReceipts) ReceiptThumb(key: 'new:$name', file: files.file(name)),
+    ];
     final accent = _type == TransactionType.income ? context.finance.income : context.finance.expense;
     final categories = ref.watch(categoriesProvider(_type));
     final wallets = ref.watch(walletsProvider);
@@ -228,7 +336,19 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
               onSelectionChanged: (s) => _setType(s.first),
             ),
             const SizedBox(height: 28),
-            Text(l10n.amountLabel, style: theme.textTheme.titleSmall),
+            Row(
+              children: [
+                Expanded(child: Text(l10n.amountLabel, style: theme.textTheme.titleSmall)),
+                if (thumbs.isEmpty)
+                  TextButton.icon(
+                    key: const Key('scanReceiptButton'),
+                    onPressed: _scanning ? null : () => _addReceipt(ReceiptSource.camera),
+                    icon: const Icon(Icons.document_scanner_outlined, size: 18),
+                    label: Text(l10n.receiptScan),
+                    style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+                  ),
+              ],
+            ),
             const SizedBox(height: 8),
             TextFormField(
               key: const Key('amountField'),
@@ -330,6 +450,7 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
             DateField(value: _date, onChanged: (d) => setState(() => _date = d)),
             const SizedBox(height: 24),
             TextFormField(
+              key: const Key('noteField'),
               controller: _note,
               maxLength: 120,
               textCapitalization: TextCapitalization.sentences,
@@ -338,6 +459,16 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
                 hintText: l10n.noteHint,
                 prefixIcon: const Icon(Icons.notes_rounded),
               ),
+            ),
+            const SizedBox(height: 16),
+            ReceiptSection(
+              thumbs: thumbs,
+              canAdd: _receiptCount < kMaxReceiptsPerTransaction,
+              busy: _scanning,
+              onCamera: () => _addReceipt(ReceiptSource.camera),
+              onGallery: () => _addReceipt(ReceiptSource.gallery),
+              onOpen: _openReceipt,
+              onRemove: _removeReceipt,
             ),
           ],
         ),

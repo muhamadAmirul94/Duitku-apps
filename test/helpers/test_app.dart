@@ -1,9 +1,13 @@
+import 'dart:io';
+
 import 'package:duitku/app/app.dart';
 import 'package:duitku/core/database/app_database.dart';
 import 'package:duitku/core/database/database_provider.dart';
 import 'package:duitku/features/bills/application/reminder_scheduler.dart';
 import 'package:duitku/features/bills/application/reminder_sync.dart';
 import 'package:duitku/features/dashboard/application/dashboard_providers.dart';
+import 'package:duitku/features/receipts/application/receipt_providers.dart';
+import 'package:duitku/features/receipts/domain/receipt_parser.dart';
 import 'package:duitku/features/reports/application/export_delivery.dart';
 import 'package:duitku/features/settings/application/settings_controller.dart';
 import 'package:duitku/features/settings/presentation/settings_screen.dart';
@@ -54,6 +58,55 @@ class FakeExportDelivery implements ExportDelivery {
   }
 }
 
+/// A 1x1 PNG, a valid image for receipt tests.
+const kTinyPng = <int>[
+  0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52, //
+  0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4,
+  0x89, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0xF8, 0xCF, 0xC0, 0xF0,
+  0x1F, 0x00, 0x05, 0x00, 0x01, 0xFF, 0x89, 0x99, 0x3D, 0x1D, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45,
+  0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
+];
+
+/// Hands back a fresh temporary photo, as the camera would, or null when
+/// [cancel] is set.
+class FakeReceiptPicker implements ReceiptPicker {
+  bool cancel = false;
+  final sources = <ReceiptSource>[];
+
+  @override
+  Future<String?> pick(ReceiptSource source) async {
+    sources.add(source);
+    if (cancel) return null;
+    final dir = Directory.systemTemp.createTempSync('duitku_pick');
+    final file = File('${dir.path}/photo.jpg')..writeAsBytesSync(kTinyPng);
+    return file.path;
+  }
+}
+
+/// Returns [lines] as the text of any image.
+class FakeReceiptScanner implements ReceiptScanner {
+  FakeReceiptScanner([this.lines = const []]);
+
+  List<OcrLine> lines;
+  int reads = 0;
+
+  @override
+  Future<List<OcrLine>> read(String imagePath) async {
+    reads++;
+    if (!File(imagePath).existsSync()) throw StateError('missing image');
+    return lines;
+  }
+}
+
+/// A fresh, empty folder for receipt images, removed after the test.
+Directory tempReceiptDir() {
+  final dir = Directory.systemTemp.createTempSync('duitku_receipts');
+  addTearDown(() {
+    if (dir.existsSync()) dir.deleteSync(recursive: true);
+  });
+  return dir;
+}
+
 /// Opens a fresh in-memory database with the real schema and migrations.
 Future<Database> openTestDatabase() async {
   sqfliteFfiInit();
@@ -68,6 +121,9 @@ Future<void> pumpApp(
   DateTime? now,
   ReminderScheduler? reminders,
   ExportDelivery? exports,
+  Directory? receiptDir,
+  ReceiptPicker? picker,
+  ReceiptScanner? scanner,
 }) async {
   await initializeDateFormatting();
   // A typical Android phone: 1080 x 2340 px at 3x = 360 x 780 dp.
@@ -82,6 +138,9 @@ Future<void> pumpApp(
         if (now != null) clockProvider.overrideWithValue(() => now),
         reminderSchedulerProvider.overrideWithValue(reminders ?? FakeReminderScheduler()),
         exportDeliveryProvider.overrideWithValue(exports ?? FakeExportDelivery()),
+        receiptDirectoryProvider.overrideWithValue(receiptDir ?? tempReceiptDir()),
+        receiptPickerProvider.overrideWithValue(picker ?? FakeReceiptPicker()),
+        receiptScannerProvider.overrideWithValue(scanner ?? FakeReceiptScanner()),
         packageInfoProvider.overrideWith(
           (ref) => PackageInfo(
             appName: 'DuitKu',

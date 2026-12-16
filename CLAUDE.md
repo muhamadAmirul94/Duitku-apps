@@ -14,7 +14,9 @@ personal finance app for Android (iOS later) by **Owns Creative Studio**.
   them. Never commit keystores, `key.properties`, `.env` files or API keys.
 - Keep the app working offline. The release build currently has **no INTERNET permission**; adding
   one (AdMob, Phase 10) is a deliberate, documented decision. Phase 4 added only local
-  notifications (POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED); nothing leaves the device.
+  notifications (POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED); nothing leaves the device. Phase 8's
+  ML Kit merges INTERNET and ACCESS_NETWORK_STATE; `AndroidManifest.xml` removes them with
+  `tools:node="remove"`. Check every new plugin's merged permissions with `aapt2 dump permissions`.
 
 ## Commands
 
@@ -55,7 +57,8 @@ lib/
 Features: `splash`, `onboarding`, `profile`, `shell` (bottom navigation), `dashboard`,
 `transactions`, `categories`, `budgets`, `wallets` (wallets and transfers), `bills` (bills,
 recurring income, reminders), `debts` (debts, loans, payoff planner), `savings` (goals, ASB / Tabung
-Haji / EPF tracking), `reports` (reports, category drill-down, search, CSV/PDF export), `settings`. The `Category` model lives in
+Haji / EPF tracking), `reports` (reports, category drill-down, search, CSV/PDF export), `receipts`
+(receipt photos, on-device OCR, storage), `settings`. The `Category` model lives in
 `transactions/domain`; category management (repository, providers, screens) lives in `categories`.
 
 ### State management (Riverpod 3)
@@ -145,6 +148,15 @@ screen decides between onboarding, profile setup and home.
   `exportDeliveryProvider` (share sheet or system save dialog; tests use `FakeExportDelivery`). No
   storage permission. PDFs print amounts without symbols ("Amounts in MYR") so the bundled font
   covers every currency. CSV text that starts with `= + - @` is prefixed with `'`.
+- **Receipts:** photo files live in `<app documents>/receipts` (`ReceiptFiles`, overridden by
+  `receiptDirectoryProvider`); the `receipts` table holds `file_name` and `size_bytes` and cascades
+  with its transaction. Files are written by `ReceiptActions.capture` before the transaction is
+  saved; the form calls `ReceiptActions.change` after saving and `discard` when it closes. Unknown
+  files are swept at start-up, so a file without a row is never kept. OCR goes through
+  `ReceiptScanner` (ML Kit, Latin only; `proguard-rules.pro` covers the other scripts) and the pure
+  Dart `ReceiptParser`; suggestions are applied only after the user confirms them. Tests override
+  the picker and scanner (`pumpApp`: `FakeReceiptPicker`, `FakeReceiptScanner`, `receiptDir`).
+  Never log OCR text.
 - **Transfers** live in their own table and are never income, expenses or budget spending. Any new
   report or total must keep them out unless it is a per-wallet balance.
 

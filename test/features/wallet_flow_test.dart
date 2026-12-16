@@ -200,8 +200,7 @@ void main() {
     await tester.enterText(find.byKey(const Key('amountField')), '9.90');
     await tester.tap(find.text('Food & drinks'));
     final chip = find.widgetWithText(ChoiceChip, 'Maybank');
-    await tester.ensureVisible(chip);
-    await tester.pumpAndSettle();
+    await scrollTo(tester, chip);
     await tester.tap(chip);
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();

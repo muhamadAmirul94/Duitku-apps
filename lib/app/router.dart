@@ -14,6 +14,7 @@ import '../features/debts/presentation/debt_detail_screen.dart';
 import '../features/debts/presentation/debt_form_screen.dart';
 import '../features/debts/presentation/debts_screen.dart';
 import '../features/debts/presentation/payoff_planner_screen.dart';
+import '../features/receipts/presentation/receipt_storage_screen.dart';
 import '../features/reports/presentation/category_report_screen.dart';
 import '../features/reports/presentation/reports_screen.dart';
 import '../features/reports/presentation/search_screen.dart';
@@ -183,6 +184,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => _savingsScreen(state, (id) => SavingsAccountFormScreen(accountId: id)),
       ),
       GoRoute(path: Routes.search, parentNavigatorKey: _rootKey, builder: (_, _) => const SearchScreen()),
+      GoRoute(
+        path: Routes.receiptStorage,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const ReceiptStorageScreen(),
+      ),
       GoRoute(
         path: '/category-report/:id',
         parentNavigatorKey: _rootKey,
