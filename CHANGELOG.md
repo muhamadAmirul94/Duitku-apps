@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to DuitKu are documented here.
+All notable changes to MyBudgetly (formerly DuitKu) are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
@@ -9,8 +9,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [1.0.0] - 2026-12-16 — Phase 10: Monetisation & Play Store release
 
 ### Changed
-- **The app is now called MyBudgetly** (package `com.ownscreative.mybudgetly`), with a new "M"
-  mark. It installs as a new app; move data from a DuitKu test build with Backup & restore.
+- **The app is now called MyBudgetly** (package `com.ownscreative.mybudgetly`), with the final
+  MB logo on the launcher, splash, lock screen and store graphics. It installs as a new app; move data from a DuitKu test build with Backup & restore.
 - Backup files now end in `.mybudgetly`; DuitKu backups still restore.
 
 ### Added
@@ -21,7 +21,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Ads from Google AdMob in the free version: one banner at the end of Home and Reports, never on
   screens where you enter data. Google's consent form where required, and Settings → Ad privacy
   choices.
-- `docs/PRIVACY_POLICY.md`, `docs/PLAY_STORE.md` (publishing guide) and a Play feature graphic.
+- `docs/PRIVACY_POLICY.md`, `docs/PLAY_STORE.md` (publishing guide), an `app-ads.txt` template
+  and a Play feature graphic.
+
+### Fixed
+- Interest rates kept their decimals only in currencies with cents: with rupiah, dong, yen or won a
+  3.5% rate showed as 4%, could not be typed, and editing the debt saved 4%.
+
+### Security
+- Receipt photos are now encrypted on the phone (AES-256-GCM, key in the Android Keystore-backed
+  secure store), like the database. Photos from earlier test builds are encrypted at the next
+  start; backups still carry them inside the password-encrypted file.
 
 ### Privacy
 - The app now has internet access, used only by Google AdMob and Google Play Billing (and ML Kit's

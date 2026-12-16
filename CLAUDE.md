@@ -34,7 +34,7 @@ dart format -l 110 lib test     # formatting (line length 110)
 flutter run                     # on a connected device or emulator
 flutter build apk --release     # release APK
 flutter build appbundle         # Play Store bundle (needs android/key.properties; see docs/PLAY_STORE.md)
-python3 tool/generate_icons.py  # regenerate launcher icons (needs Pillow)
+python3 tool/generate_icons.py  # icons and store graphics from assets/branding/logo_source.png (Pillow, numpy)
 ```
 
 ## Architecture

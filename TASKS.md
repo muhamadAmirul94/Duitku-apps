@@ -453,11 +453,11 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Try restoring with a wrong password
 - [ ] Look over the security and backup screens in Bahasa Melayu and dark mode
 
-## Phase 10 — Monetisation & Play Store release (current, 1.0.0)
+## Phase 10 — Monetisation & Play Store release (approved 2026-12-16, 1.0.0)
 
 ### Rename
 - [x] Public name **MyBudgetly**; package `com.ownscreative.mybudgetly` (Android and iOS); Dart
-  package `mybudgetly`; brand mark "M" (launcher icons, splash, notification); backup files
+  package `mybudgetly`; brand mark "M" (replaced by the final MB logo before launch, see below); backup files
   `.mybudgetly` (backups made by DuitKu test builds still restore)
 
 ### Premium (lifetime, one-time purchase)
@@ -514,3 +514,40 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Open the payoff planner as a free user (locked) — Premium can only be bought once the
   product exists in Play Console
 - [ ] Look over the Premium screens in Bahasa Melayu and dark mode
+
+## Pre-launch (1.0.0, before production approval)
+
+Owner's list from the Phase 10 approval. No new features; nothing is published automatically.
+
+- [x] Final **MB logo**: launcher icons (legacy, adaptive, themed), Android 12+ and older launch
+  screens, in-app logo (splash, lock screen, database error screen), Play icon 512 and feature
+  graphic, all cut from `assets/branding/logo_source.png` by `tool/generate_icons.py`. The splash
+  no longer repeats the name (the logo carries it)
+- [x] **Currency and money audit**: no `double` in money maths (charts only); round trips for all
+  24 currencies; balances, monthly and category totals and reports agree to the sen. Fixed: debt
+  interest rates lost their decimals in IDR, VND, JPY and KRW (3.5% showed as 4% and an edit saved
+  4%)
+- [x] **Receipt photos encrypted** (AES-256-GCM, key in the Keystore-backed secure store); older
+  plain photos are encrypted at the next start; backups unchanged
+- [x] **app-ads.txt** template in `docs/website/` with hosting steps (PLAY_STORE.md step 3.8)
+- [x] **Data safety** rows checked against Google's AdMob, UMP and ML Kit disclosure pages; crash
+  logs and shared diagnostics added; privacy policy matches
+- [x] Release App Bundle builds (`app-release.aab`, 95 MB for all CPU types). It is debug-signed
+  here on purpose: the upload key must be made and kept on the owner's computer
+- [x] 315 automated tests passing (14 new), analyzer clean
+
+### Owner steps still open
+- [ ] Name check, Play developer account, AdMob account (PLAY_STORE.md steps 1–3)
+- [ ] Fill in your publisher ID in `docs/website/app-ads.txt` and host it with the privacy policy
+- [ ] Upload key, `android/key.properties`, `android/admob.properties`; build the signed `.aab`
+  on your computer (steps 4–5)
+- [ ] Physical-device test (checklists above) and Google Play Billing with license testers
+- [ ] Production approval
+
+### Owner device checklist (pre-launch)
+- [ ] The launcher shows the MB logo on your home screen, in the app drawer and with themed icons
+  (Android 13+: long-press home → Wallpaper & style → Themed icons)
+- [ ] Splash and lock screen show the MB logo
+- [ ] Take two receipt photos with the 1.0.0 build: thumbnails and full view work, scanning works
+- [ ] Back up with receipts, restore on the same phone: photos still open
+
