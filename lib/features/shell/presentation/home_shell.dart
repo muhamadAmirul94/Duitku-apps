@@ -1,17 +1,34 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../ads/application/ads_controller.dart';
 
-/// Hosts the bottom navigation and the add-transaction button.
-class HomeShell extends StatelessWidget {
+/// Hosts the bottom navigation and the add-transaction button. Ads (consent,
+/// then AdMob) start here, once the user is past the splash and the lock.
+class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
   @override
+  ConsumerState<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends ConsumerState<HomeShell> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.read(adsProvider.notifier).start();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final navigationShell = widget.navigationShell;
     final l10n = AppLocalizations.of(context);
     // The dashboard has its own add buttons, so the FAB is shown only on the
     // Transactions tab where it does not cover the charts.

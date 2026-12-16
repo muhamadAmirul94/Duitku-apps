@@ -6,6 +6,32 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-16 — Phase 10: Monetisation & Play Store release
+
+### Changed
+- **The app is now called MyBudgetly** (package `com.ownscreative.mybudgetly`), with a new "M"
+  mark. It installs as a new app; move data from a DuitKu test build with Backup & restore.
+- Backup files now end in `.mybudgetly`; DuitKu backups still restore.
+
+### Added
+- **MyBudgetly Premium — pay once, use forever.** One Google Play purchase, no subscription: no
+  ads, unlimited receipt scans, PDF reports and the debt payoff planner. Restore purchase on a new
+  phone. Prices come from Google Play in your currency.
+- Free users get 5 receipt scans a month and can watch a short ad for 3 more, or to export one PDF.
+- Ads from Google AdMob in the free version: one banner at the end of Home and Reports, never on
+  screens where you enter data. Google's consent form where required, and Settings → Ad privacy
+  choices.
+- `docs/PRIVACY_POLICY.md`, `docs/PLAY_STORE.md` (publishing guide) and a Play feature graphic.
+
+### Privacy
+- The app now has internet access, used only by Google AdMob and Google Play Billing (and ML Kit's
+  own usage statistics). Your financial data, receipts and notes still never leave your phone.
+- New permissions: INTERNET, ACCESS_NETWORK_STATE, AD_ID and Android ad services, BILLING; Google
+  libraries also add WAKE_LOCK and FOREGROUND_SERVICE.
+
+### Size
+- The release APK is about 3 MB larger (AdMob and Play Billing).
+
 ## [0.9.0] - 2026-12-16 — Phase 9: Security & backup
 
 ### Added

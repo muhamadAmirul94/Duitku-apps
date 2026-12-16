@@ -9,9 +9,11 @@ import '../../../core/money/money.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../ads/application/ads_controller.dart';
 import '../../backup/application/backup_service.dart';
 import '../../backup/presentation/backup_screen.dart';
 import '../../bills/application/reminder_sync.dart';
+import '../../premium/application/premium_controller.dart';
 import '../../profile/application/profile_controller.dart';
 import '../../profile/presentation/profile_avatar.dart';
 import '../../receipts/application/receipt_providers.dart';
@@ -38,6 +40,8 @@ class SettingsScreen extends ConsumerWidget {
     final receiptUsage = ref.watch(receiptUsageProvider).value;
     final lockOn = ref.watch(appLockProvider.select((s) => s.enabled));
     final lastBackup = ref.watch(lastBackupProvider).value;
+    final premium = ref.watch(isPremiumProvider);
+    final adPrivacy = ref.watch(adsProvider.select((s) => s.privacyOptions)) && !premium;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navSettings)),
@@ -56,6 +60,19 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () => context.push(Routes.profileEdit),
               ),
             ),
+          const SizedBox(height: 12),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              key: const Key('premiumTile'),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              leading: Icon(Icons.workspace_premium_rounded, color: theme.colorScheme.primary, size: 30),
+              title: Text(l10n.premiumTitle, style: theme.textTheme.titleMedium),
+              subtitle: Text(premium ? l10n.premiumTileOwned : l10n.premiumTileFree),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push(Routes.premium),
+            ),
+          ),
           _SectionTitle(l10n.sectionAppearance),
           Card(
             child: Padding(
@@ -218,6 +235,15 @@ class SettingsScreen extends ConsumerWidget {
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push(Routes.receiptStorage),
                 ),
+                if (adPrivacy)
+                  ListTile(
+                    key: const Key('adPrivacyTile'),
+                    leading: const Icon(Icons.privacy_tip_outlined),
+                    title: Text(l10n.adPrivacyChoices),
+                    subtitle: Text(l10n.adPrivacyChoicesSubtitle),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => ref.read(adsProvider.notifier).showPrivacyOptions(),
+                  ),
                 ListTile(
                   leading: Icon(Icons.delete_forever_outlined, color: theme.colorScheme.error),
                   title: Text(l10n.deleteAllData, style: TextStyle(color: theme.colorScheme.error)),

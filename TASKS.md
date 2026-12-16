@@ -381,7 +381,7 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Turn on airplane mode and scan again: it still works
 - [ ] Look over the receipt screens in Bahasa Melayu and dark mode
 
-## Phase 9 — Security & backup (current, 0.9.0)
+## Phase 9 — Security & backup (approved, 0.9.0)
 
 ### App lock
 - [x] Settings → Security → App lock: a 6-digit PIN (simple PINs such as 000000 or 123456 are
@@ -453,4 +453,64 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Try restoring with a wrong password
 - [ ] Look over the security and backup screens in Bahasa Melayu and dark mode
 
-## Phase 10 — Monetisation & Play Store release (awaiting Phase 9 approval)
+## Phase 10 — Monetisation & Play Store release (current, 1.0.0)
+
+### Rename
+- [x] Public name **MyBudgetly**; package `com.ownscreative.mybudgetly` (Android and iOS); Dart
+  package `mybudgetly`; brand mark "M" (launcher icons, splash, notification); backup files
+  `.mybudgetly` (backups made by DuitKu test builds still restore)
+
+### Premium (lifetime, one-time purchase)
+- [x] Settings → MyBudgetly Premium: "Pay once, use forever", what Premium adds, what stays free,
+  the price from Google Play in the user's currency, buy and restore purchase
+- [x] Google Play Billing (`in_app_purchase`), product `mybudgetly_premium_lifetime`; purchases
+  acknowledged; pending payments unlock when Play confirms; refunds remove Premium; the answer is
+  cached in secure storage so Premium works offline. No server (see `docs/SECURITY.md`)
+- [x] Behind a `PremiumStore` interface, ready for an App Store version later
+- [x] Premium features: no ads, unlimited receipt scans (free: 5 a month), PDF reports, payoff
+  planner. Free users see a "Premium" label and an explanation, never a broken button
+
+### Ads (free users)
+- [x] Google AdMob: a labelled banner at the end of Home and Reports only; never on screens where
+  data is entered; nothing for Premium users
+- [x] Google's consent form (UMP) where the law requires it, and "Ad privacy choices" in Settings
+- [x] Rewarded ads only when the user chooses: 3 more scans this month, or one PDF export. The
+  reward is given only if the ad is watched to the end
+- [x] Ad IDs come from `android/admob.properties` (gitignored). Without it, debug builds use
+  Google's test ads and release builds show no ads
+- [x] Full-screen ads, the consent form and the purchase sheet do not trigger the app lock
+
+### Store and policy
+- [x] `docs/PRIVACY_POLICY.md` (English and Malay summary, PDPA)
+- [x] `docs/PLAY_STORE.md`: accounts, AdMob, upload key, App Bundle, listing text in English and
+  Malay, Data safety and app content answers, product setup, license testing, internal → closed
+  (12 testers, 14 days) → production
+- [x] Feature graphic 1024x500 and store icon 512x512 in `assets/branding/`
+- [x] `docs/SECURITY.md` updated for network access, ads and Premium
+
+### Quality
+- [x] 301 automated tests passing (20 new: scan allowance, usage store, Premium purchase / pending /
+  refund / offline / restore, ads start and consent, five widget flows), analyzer clean
+- [x] Visual and accessibility review in light, dark, Malay and 1.3x text size; fixed two
+  overflows (PDF option label, planner button in Malay)
+- [x] Release APK builds: arm64 about 45 MB (was 42 MB)
+
+### Owner steps (need your accounts; see docs/PLAY_STORE.md)
+- [ ] Check the name "MyBudgetly" (Play, App Store, MyIPO)
+- [ ] Play developer account; AdMob account, ad units and GDPR message; `android/admob.properties`
+- [ ] Upload key and `android/key.properties`; build the `.aab`
+- [ ] Host the privacy policy (fill in the contact email)
+- [ ] Create the app, listing, app content and Data safety in Play Console
+- [ ] Payments profile; product `mybudgetly_premium_lifetime` at RM 29.90; license testers
+- [ ] Internal test on your phone: consent form, ads (test device), buy, restore, scan limit,
+  rewarded ad, PDF, app lock
+- [ ] Closed test with 12 testers for 14 days; apply for production; staged rollout
+
+### Owner device checklist (Phase 10 sign-off)
+- [ ] Install the debug APK: Google test ads appear at the end of Home and Reports, labelled "Ad"
+- [ ] Use 5 receipt scans; the 6th offers an ad or Premium; watch the test ad and check 3 scans
+  are added
+- [ ] Export a PDF as a free user through a test ad; CSV export needs nothing
+- [ ] Open the payoff planner as a free user (locked) — Premium can only be bought once the
+  product exists in Play Console
+- [ ] Look over the Premium screens in Bahasa Melayu and dark mode

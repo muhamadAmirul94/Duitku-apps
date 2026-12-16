@@ -14,6 +14,7 @@ import '../features/debts/presentation/debt_detail_screen.dart';
 import '../features/debts/presentation/debt_form_screen.dart';
 import '../features/debts/presentation/debts_screen.dart';
 import '../features/debts/presentation/payoff_planner_screen.dart';
+import '../features/premium/presentation/premium_screen.dart';
 import '../features/receipts/presentation/receipt_storage_screen.dart';
 import '../features/reports/presentation/category_report_screen.dart';
 import '../features/reports/presentation/reports_screen.dart';
@@ -194,6 +195,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => PinSetupScreen(flow: PinFlow.fromName(state.uri.queryParameters['flow'])),
       ),
       GoRoute(path: Routes.backup, parentNavigatorKey: _rootKey, builder: (_, _) => const BackupScreen()),
+      GoRoute(path: Routes.premium, parentNavigatorKey: _rootKey, builder: (_, _) => const PremiumScreen()),
       GoRoute(
         path: Routes.receiptStorage,
         parentNavigatorKey: _rootKey,

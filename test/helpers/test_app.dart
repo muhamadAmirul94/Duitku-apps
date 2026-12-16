@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -6,10 +7,15 @@ import 'package:mybudgetly/core/database/app_database.dart';
 import 'package:mybudgetly/core/database/database_provider.dart';
 import 'package:mybudgetly/core/database/migrations.dart';
 import 'package:mybudgetly/core/security/secure_store.dart';
+import 'package:mybudgetly/features/ads/application/ads_controller.dart';
+import 'package:mybudgetly/features/ads/application/ads_platform.dart';
 import 'package:mybudgetly/features/backup/application/backup_service.dart';
 import 'package:mybudgetly/features/bills/application/reminder_scheduler.dart';
 import 'package:mybudgetly/features/bills/application/reminder_sync.dart';
 import 'package:mybudgetly/features/dashboard/application/dashboard_providers.dart';
+import 'package:mybudgetly/features/premium/application/premium_controller.dart';
+import 'package:mybudgetly/features/premium/data/premium_store.dart';
+import 'package:mybudgetly/features/premium/domain/premium.dart';
 import 'package:mybudgetly/features/receipts/application/receipt_providers.dart';
 import 'package:mybudgetly/features/receipts/domain/receipt_parser.dart';
 import 'package:mybudgetly/features/reports/application/export_delivery.dart';
@@ -117,6 +123,103 @@ class FakeBackupFilePicker implements BackupFilePicker {
 
   @override
   Future<Uint8List?> pick() async => bytes;
+}
+
+/// Google Play as a fake: [owned] is what the store says; [buyOutcome] is
+/// what a purchase ends with (null: the purchase screen could not open).
+class FakePremiumStore implements PremiumStore {
+  FakePremiumStore({this.owned = true, this.available = true, this.buyOutcome = PurchaseOutcome.purchased});
+
+  bool? owned;
+  bool available;
+  PurchaseOutcome? buyOutcome;
+  int purchases = 0;
+  final _events = StreamController<PurchaseOutcome>.broadcast();
+
+  /// Sends a purchase update, as Play does for a pending payment that completes.
+  void emit(PurchaseOutcome outcome) {
+    if (outcome == PurchaseOutcome.purchased) owned = true;
+    _events.add(outcome);
+  }
+
+  @override
+  Stream<PurchaseOutcome> get events => _events.stream;
+
+  @override
+  Future<StoreProduct?> product() async =>
+      available ? const StoreProduct(id: kPremiumProductId, price: 'RM 29.90') : null;
+
+  @override
+  Future<bool> buy(StoreProduct product) async {
+    final outcome = buyOutcome;
+    if (outcome == null) return false;
+    purchases++;
+    scheduleMicrotask(() => emit(outcome));
+    return true;
+  }
+
+  @override
+  Future<bool?> owns() async => available ? owned : null;
+
+  @override
+  Future<void> restore() async {}
+
+  @override
+  void dispose() => _events.close();
+}
+
+/// AdMob as a fake. With no [units] (the default) ads are off, as in a
+/// release build without AdMob IDs.
+class FakeAdsPlatform implements AdsPlatform {
+  FakeAdsPlatform({this.adUnits = const AdUnits(), this.consent = true, this.reward = RewardOutcome.earned});
+
+  AdUnits adUnits;
+  bool consent;
+  RewardOutcome reward;
+  int prepared = 0;
+  int rewardedShown = 0;
+  int bannersLoaded = 0;
+
+  @override
+  Future<AdUnits> units() async => adUnits;
+
+  @override
+  Future<bool> prepare() async {
+    prepared++;
+    return consent;
+  }
+
+  @override
+  Future<bool> privacyOptionsRequired() async => false;
+
+  @override
+  Future<void> showPrivacyOptions() async {}
+
+  @override
+  Future<LoadedBanner?> loadBanner(String unitId, int width) async {
+    bannersLoaded++;
+    return _FakeBanner();
+  }
+
+  @override
+  Future<RewardOutcome> showRewarded(String unitId) async {
+    rewardedShown++;
+    return reward;
+  }
+}
+
+class _FakeBanner implements LoadedBanner {
+  @override
+  Widget get widget => const ColoredBox(key: Key('fakeAdBanner'), color: Color(0xFFCCCCCC));
+
+  @override
+  double get width => 320;
+
+  @override
+  double get height => 50;
+
+  @override
+  void dispose() {}
 }
 
 /// Few PBKDF2 rounds, so tests stay fast. Real hashes use far more.
@@ -232,6 +335,8 @@ Future<void> pumpApp(
   BiometricAuth? biometrics,
   WindowSecurity? window,
   BackupFilePicker? backupPicker,
+  PremiumStore? premiumStore,
+  AdsPlatform? ads,
 }) async {
   await initializeDateFormatting();
   // A typical Android phone: 1080 x 2340 px at 3x = 360 x 780 dp.
@@ -254,6 +359,9 @@ Future<void> pumpApp(
         windowSecurityProvider.overrideWithValue(window ?? FakeWindowSecurity()),
         backupFilePickerProvider.overrideWithValue(backupPicker ?? FakeBackupFilePicker()),
         backupScratchFactoryProvider.overrideWithValue(databaseFactoryFfiNoIsolate),
+        // Feature tests run as Premium unless they pass a free store.
+        premiumStoreProvider.overrideWithValue(premiumStore ?? FakePremiumStore()),
+        adsPlatformProvider.overrideWithValue(ads ?? FakeAdsPlatform()),
         pinIterationsProvider.overrideWithValue(kTestKdfIterations),
         backupIterationsProvider.overrideWithValue(kTestKdfIterations),
         packageInfoProvider.overrideWith(

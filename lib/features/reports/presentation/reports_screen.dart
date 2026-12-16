@@ -8,6 +8,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../ads/presentation/ad_banner.dart';
 import '../../dashboard/application/dashboard_providers.dart';
 import '../../transactions/domain/finance_summary.dart';
 import '../../transactions/domain/transaction_type.dart';
@@ -114,6 +115,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                               ? (t) => setState(() => _categoryType = t)
                               : null,
                         ),
+                        const AdBanner(),
                       ],
                     ),
             ),

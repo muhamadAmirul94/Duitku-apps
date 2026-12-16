@@ -114,7 +114,7 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   deferred to Phase 10. New permissions: USE_BIOMETRIC / USE_FINGERPRINT. The APK grows by about
   6 MB. Threat model: [docs/SECURITY.md](docs/SECURITY.md).*
 
-## Phase 10 — Monetisation & Play Store release
+## Phase 10 — Monetisation & Play Store release ✅ (delivered, awaiting approval)
 - **AdMob:** banner/native ads only in non-intrusive places, never on data entry screens. Adds the
   INTERNET permission. Google UMP consent flow; privacy policy covering PDPA (Malaysia).
 - **Google Play Billing:** MyBudgetly Premium. Pricing approved by the owner on 2026-12-16 (Malaysia,
@@ -130,6 +130,19 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   content rating, target audience, internal → closed → production tracks. New personal developer
   accounts must run a closed test (currently 12 testers for 14 days) before production access.
 - Final accessibility, performance and device-compatibility pass.
+- *Owner decisions on 2026-12-16 replace the plan above:* the app is renamed **MyBudgetly**
+  (package `com.ownscreative.mybudgetly`); **lifetime Premium only** (no monthly or yearly plans),
+  launch RM 29.90, regular RM 49.90, localised prices from Play. Premium = no ads, unlimited
+  receipt scans (free: 5 a month), PDF reports and the payoff planner. Everything else stays free,
+  including CSV export, analytics, savings, ASB / Tabung Haji / EPF, biometrics, encryption and
+  backup. Free users can watch a rewarded ad for 3 more scans or one PDF. No direct Drive backup.
+- *Delivered in 1.0.0:* AdMob banners at the end of Home and Reports, rewarded ads on request,
+  UMP consent and "Ad privacy choices"; Play Billing one-time product with restore, pending
+  payments and refunds; no server (decision and limits in `docs/SECURITY.md`); privacy policy
+  (`docs/PRIVACY_POLICY.md`); publishing guide with listing text, Data safety answers and testing
+  steps (`docs/PLAY_STORE.md`); feature graphic. Accessibility pass: every new screen checked at
+  1.3x text size, in Malay and in dark mode. Play Console, AdMob and the closed test are owner
+  steps that need the owner's accounts.
 
 ---
 

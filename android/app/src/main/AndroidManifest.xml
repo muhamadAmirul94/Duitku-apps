@@ -6,12 +6,12 @@
          reminders survive a restart. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-    <!-- Receipt scanning (Phase 8) uses ML Kit text recognition with the model bundled in the
-         app, so it works with no connection. ML Kit's libraries ask for network access only to
-         send Google usage statistics; MyBudgetly removes those permissions so nothing, including
-         receipt text, can leave the device. Network access is a Phase 10 decision. -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove"/>
+    <!-- Network access (Phase 10) is used only by Google AdMob (ads for free users, with the UMP
+         consent form) and Google Play Billing. Financial data, receipt photos and receipt text
+         never leave the device; see docs/SECURITY.md and docs/PRIVACY_POLICY.md. AdMob also
+         merges com.google.android.gms.permission.AD_ID (declared in the Play Data safety form). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <application
         android:label="MyBudgetly"
         android:name="${applicationName}"
@@ -52,6 +52,18 @@
                 <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
             </intent-filter>
         </receiver>
+        <!-- AdMob. Values come from android/admob.properties (see app/build.gradle.kts). -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}"/>
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"
+            android:value="true"/>
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING"
+            android:value="true"/>
+        <meta-data android:name="mybudgetly.admob.banner" android:value="${admobBannerId}"/>
+        <meta-data android:name="mybudgetly.admob.rewarded" android:value="${admobRewardedId}"/>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

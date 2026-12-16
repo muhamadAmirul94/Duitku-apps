@@ -39,7 +39,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get onb2Body =>
-      'Data anda kekal dalam telefon ini. Tiada pendaftaran, tiada akaun dan tiada internet diperlukan.';
+      'Data anda kekal dalam telefon ini. Tiada pendaftaran, tiada akaun dan boleh digunakan tanpa internet.';
 
   @override
   String get onb3Title => 'Lihat ke mana wang anda pergi';
@@ -291,7 +291,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get privacyNote =>
-      'Semua data anda disimpan hanya dalam peranti ini. MyBudgetly tiada akaun dan tidak menghantar data kewangan anda ke mana-mana.';
+      'Data kewangan anda disimpan hanya pada peranti ini. MyBudgetly tiada akaun dan tidak pernah menghantar rekod, resit atau nota anda ke mana-mana. Versi percuma memaparkan iklan daripada Google AdMob, yang mungkin menggunakan ID pengiklanan peranti anda; Premium membuangnya.';
 
   @override
   String get deleteAllData => 'Padam semua data';
@@ -2582,4 +2582,156 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get dbErrorErase => 'Padam dan mulakan semula';
+
+  @override
+  String get adLabel => 'Iklan';
+
+  @override
+  String get premiumTitle => 'MyBudgetly Premium';
+
+  @override
+  String get premiumBadge => 'Premium';
+
+  @override
+  String get premiumTagline => 'Bayar sekali, guna selamanya';
+
+  @override
+  String get premiumIntro =>
+      'Satu bayaran membuka semua di bawah, untuk selamanya. Tiada langganan dan tiada pembaharuan.';
+
+  @override
+  String get premiumNoAds => 'Tiada iklan';
+
+  @override
+  String get premiumNoAdsBody => 'Iklan dibuang di seluruh aplikasi.';
+
+  @override
+  String get premiumScans => 'Imbasan resit tanpa had';
+
+  @override
+  String premiumScansBody(int count) {
+    return 'Pengguna percuma mendapat $count imbasan sebulan.';
+  }
+
+  @override
+  String get premiumPdf => 'Laporan PDF';
+
+  @override
+  String get premiumPdfBody =>
+      'Laporan PDF profesional untuk dikongsi, dicetak atau disimpan. Eksport CSV kekal percuma.';
+
+  @override
+  String get premiumPlanner => 'Perancang bayar hutang';
+
+  @override
+  String get premiumPlannerBody => 'Pelan snowball dan avalanche dengan tarikh bebas hutang anda.';
+
+  @override
+  String get premiumFreeNote =>
+      'Percuma selamanya: bajet, dompet, bil, hutang, matlamat simpanan, ASB / Tabung Haji / KWSP, laporan, eksport CSV, kunci aplikasi, penyulitan dan sandaran.';
+
+  @override
+  String premiumBuy(String price) {
+    return 'Dapatkan Premium · $price';
+  }
+
+  @override
+  String get premiumOneTime =>
+      'Bayaran sekali melalui Google Play. Boleh dipulihkan pada telefon baharu dengan akaun Google yang sama.';
+
+  @override
+  String get premiumRestore => 'Pulihkan pembelian';
+
+  @override
+  String get premiumOwnedTitle => 'Anda ada Premium';
+
+  @override
+  String get premiumOwnedBody =>
+      'Terima kasih kerana menyokong MyBudgetly. Semua ciri Premium milik anda, untuk selamanya.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Google Play tidak tersedia sekarang. Semak sambungan anda dan cuba lagi.';
+
+  @override
+  String get premiumPending =>
+      'Bayaran anda belum selesai. Premium dibuka sebaik sahaja Google Play mengesahkannya.';
+
+  @override
+  String get premiumThanks => 'Premium dibuka. Terima kasih!';
+
+  @override
+  String get premiumFailed => 'Pembelian tidak berjaya.';
+
+  @override
+  String get premiumRestored => 'Premium dipulihkan';
+
+  @override
+  String get premiumNotFound => 'Tiada pembelian Premium ditemui untuk akaun Google ini.';
+
+  @override
+  String get premiumTileFree => 'Tiada iklan, imbasan tanpa had, laporan PDF';
+
+  @override
+  String get premiumTileOwned => 'Seumur hidup · terima kasih!';
+
+  @override
+  String get getPremium => 'Dapatkan Premium';
+
+  @override
+  String get notNow => 'Bukan sekarang';
+
+  @override
+  String get adPrivacyChoices => 'Pilihan privasi iklan';
+
+  @override
+  String get adPrivacyChoicesSubtitle => 'Ubah cara Google boleh menggunakan data anda untuk iklan';
+
+  @override
+  String get adUnavailable => 'Tiada iklan tersedia sekarang. Semak sambungan anda dan cuba lagi.';
+
+  @override
+  String get adNotFinished => 'Iklan ditutup awal, jadi tiada apa yang dibuka.';
+
+  @override
+  String scansLeft(int left, int total) {
+    return '$left daripada $total imbasan percuma lagi bulan ini';
+  }
+
+  @override
+  String get scanLimitTitle => 'Tiada imbasan percuma lagi bulan ini';
+
+  @override
+  String get scanLimitBody =>
+      'Foto anda telah dilampirkan. Tonton iklan pendek untuk mengimbasnya, atau dapatkan Premium untuk imbasan tanpa had. Anda juga boleh menaip jumlahnya sendiri.';
+
+  @override
+  String watchAdForScans(int count) {
+    return 'Tonton iklan · $count imbasan lagi';
+  }
+
+  @override
+  String scansAdded(int count) {
+    return '$count imbasan ditambah untuk bulan ini';
+  }
+
+  @override
+  String get receiptNotScanned => 'Foto dilampirkan tanpa imbasan';
+
+  @override
+  String get pdfLockedTitle => 'Laporan PDF ialah ciri Premium';
+
+  @override
+  String get pdfLockedBody =>
+      'Dapatkan Premium untuk laporan PDF tanpa had, atau tonton iklan pendek untuk mengeksport yang ini. Eksport CSV sentiasa percuma.';
+
+  @override
+  String get watchAdForPdf => 'Tonton iklan · eksport PDF ini';
+
+  @override
+  String get plannerLockedTitle => 'Perancang bayar hutang ialah ciri Premium';
+
+  @override
+  String get plannerLockedBody =>
+      'Lihat cara terpantas untuk melangsaikan hutang dengan kaedah snowball atau avalanche, berapa banyak yang dijimatkan dengan bayaran tambahan setiap bulan, dan tarikh bebas hutang anda. Menjejak hutang dan bayaran balik kekal percuma.';
 }

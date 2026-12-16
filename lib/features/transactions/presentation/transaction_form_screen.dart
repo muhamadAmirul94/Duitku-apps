@@ -14,6 +14,10 @@ import '../../budgets/domain/budget.dart';
 import '../../budgets/presentation/widgets/budget_summary_card.dart';
 import '../../budgets/presentation/widgets/budget_visuals.dart';
 import '../../categories/application/category_providers.dart';
+import '../../premium/application/premium_controller.dart';
+import '../../dashboard/application/dashboard_providers.dart';
+import '../../premium/domain/premium.dart';
+import '../../premium/presentation/premium_sheets.dart';
 import '../../receipts/application/receipt_providers.dart';
 import '../../receipts/domain/receipt.dart';
 import '../../receipts/presentation/receipt_widgets.dart';
@@ -239,17 +243,31 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
       _receiptActions.discard([name]);
       return;
     }
-    setState(() {
-      _newReceipts.add(name!);
-      _scanning = true;
-    });
+    setState(() => _newReceipts.add(name!));
+    // Free users have a monthly number of scans; the photo is kept either way.
+    final premium = ref.read(isPremiumProvider);
+    if (!premium && await ref.read(usageProvider.notifier).scansLeft() <= 0) {
+      if (!mounted) return;
+      final allowed = await showScanLimitSheet(context, ref);
+      if (!mounted) return;
+      if (!allowed) {
+        messenger.showMessage(l10n.receiptNotScanned);
+        return;
+      }
+    }
+    setState(() => _scanning = true);
     final suggestion = await _receiptActions.scan(name);
     if (!mounted) return;
     setState(() => _scanning = false);
+    // Only a scan that found something uses up a free scan.
+    if (!ref.read(isPremiumProvider) && !suggestion.isEmpty) {
+      await ref.read(usageProvider.notifier).recordScan();
+    }
     if (suggestion.isEmpty) {
       messenger.showMessage(l10n.receiptNotRead);
       return;
     }
+    if (!mounted) return;
     final applied = await showReceiptSuggestionSheet(
       context,
       suggestion,
@@ -461,6 +479,7 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
               ),
             ),
             const SizedBox(height: 16),
+            const _ScansLeft(),
             ReceiptSection(
               thumbs: thumbs,
               canAdd: _receiptCount < kMaxReceiptsPerTransaction,
@@ -478,6 +497,27 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
           padding: EdgeInsets.fromLTRB(20, 8, 20, 12 + MediaQuery.viewInsetsOf(context).bottom),
           child: FilledButton(onPressed: _saving ? null : _save, child: Text(l10n.save)),
         ),
+      ),
+    );
+  }
+}
+
+/// "3 of 5 free scans left this month", for free users.
+class _ScansLeft extends ConsumerWidget {
+  const _ScansLeft();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final usage = ref.watch(usageProvider).value;
+    if (ref.watch(isPremiumProvider) || usage == null) return const SizedBox.shrink();
+    final scans = usage.scans.inMonth(scanMonthOf(ref.watch(clockProvider)()));
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Text(
+        AppLocalizations.of(context).scansLeft(scans.left, scans.limit),
+        key: const Key('scansLeft'),
+        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
       ),
     );
   }

@@ -14,6 +14,17 @@ val keystoreProperties = Properties().apply {
 }
 val hasReleaseKeystore = keystoreProperties.getProperty("storeFile") != null
 
+// AdMob IDs are read from android/admob.properties (gitignored; see docs/PLAY_STORE.md):
+//   appId=ca-app-pub-...~...   bannerId=ca-app-pub-.../...   rewardedId=ca-app-pub-.../...
+// Without it, debug builds use Google's official test IDs and release builds show no ads.
+val admobProperties = Properties().apply {
+    val file = rootProject.file("admob.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+val admobTestAppId = "ca-app-pub-3940256099942544~3347511713"
+val admobTestBannerId = "ca-app-pub-3940256099942544/9214589741"
+val admobTestRewardedId = "ca-app-pub-3940256099942544/5224354917"
+
 android {
     namespace = "com.ownscreative.mybudgetly"
     // flutter_local_notifications (bill reminders) is compiled against API 37.
@@ -28,7 +39,7 @@ android {
     }
 
     defaultConfig {
-        // Temporary package ID. Changing it after the first Play Store upload is not possible.
+        // Final package ID (Phase 10). It can never change after the first Play Store upload.
         applicationId = "com.ownscreative.mybudgetly"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -40,6 +51,9 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["admobAppId"] = admobProperties.getProperty("appId") ?: admobTestAppId
+        manifestPlaceholders["admobBannerId"] = admobProperties.getProperty("bannerId") ?: ""
+        manifestPlaceholders["admobRewardedId"] = admobProperties.getProperty("rewardedId") ?: ""
     }
 
     signingConfigs {
@@ -54,6 +68,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            manifestPlaceholders["admobBannerId"] = admobProperties.getProperty("bannerId") ?: admobTestBannerId
+            manifestPlaceholders["admobRewardedId"] =
+                admobProperties.getProperty("rewardedId") ?: admobTestRewardedId
+        }
         release {
             // Uses the upload key when android/key.properties exists; otherwise the
             // debug key so local release builds still run. Debug-signed builds

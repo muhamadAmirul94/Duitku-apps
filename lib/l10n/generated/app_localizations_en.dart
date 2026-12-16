@@ -37,7 +37,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onb2Title => 'Private and offline';
 
   @override
-  String get onb2Body => 'Your data stays on this phone. No sign-up, no account and no internet needed.';
+  String get onb2Body =>
+      'Your data stays on this phone. No sign-up, no account, and it works without internet.';
 
   @override
   String get onb3Title => 'See where your money goes';
@@ -287,7 +288,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyNote =>
-      'All your data is stored only on this device. MyBudgetly has no account and does not send your financial data anywhere.';
+      'Your financial data is stored only on this device. MyBudgetly has no account and never sends your records, receipts or notes anywhere. The free version shows ads from Google AdMob, which may use your device’s advertising ID; Premium removes them.';
 
   @override
   String get deleteAllData => 'Delete all data';
@@ -2626,4 +2627,154 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dbErrorErase => 'Erase and start again';
+
+  @override
+  String get adLabel => 'Ad';
+
+  @override
+  String get premiumTitle => 'MyBudgetly Premium';
+
+  @override
+  String get premiumBadge => 'Premium';
+
+  @override
+  String get premiumTagline => 'Pay once, use forever';
+
+  @override
+  String get premiumIntro =>
+      'One payment unlocks everything below, for good. No subscription and nothing to renew.';
+
+  @override
+  String get premiumNoAds => 'No ads';
+
+  @override
+  String get premiumNoAdsBody => 'Ads are removed everywhere in the app.';
+
+  @override
+  String get premiumScans => 'Unlimited receipt scans';
+
+  @override
+  String premiumScansBody(int count) {
+    return 'Free users get $count scans a month.';
+  }
+
+  @override
+  String get premiumPdf => 'PDF reports';
+
+  @override
+  String get premiumPdfBody => 'Professional PDF reports to share, print or keep. CSV export stays free.';
+
+  @override
+  String get premiumPlanner => 'Debt payoff planner';
+
+  @override
+  String get premiumPlannerBody => 'Snowball and avalanche plans with your debt-free date.';
+
+  @override
+  String get premiumFreeNote =>
+      'Free forever: budgets, wallets, bills, debts, savings goals, ASB / Tabung Haji / EPF, reports, CSV export, app lock, encryption and backup.';
+
+  @override
+  String premiumBuy(String price) {
+    return 'Get Premium · $price';
+  }
+
+  @override
+  String get premiumOneTime =>
+      'One-time payment through Google Play. Also restores on a new phone with the same Google account.';
+
+  @override
+  String get premiumRestore => 'Restore purchase';
+
+  @override
+  String get premiumOwnedTitle => 'You have Premium';
+
+  @override
+  String get premiumOwnedBody =>
+      'Thank you for supporting MyBudgetly. Every Premium feature is yours, for good.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Google Play is not available right now. Check your connection and try again.';
+
+  @override
+  String get premiumPending => 'Your payment is pending. Premium unlocks as soon as Google Play confirms it.';
+
+  @override
+  String get premiumThanks => 'Premium unlocked. Thank you!';
+
+  @override
+  String get premiumFailed => 'The purchase did not go through.';
+
+  @override
+  String get premiumRestored => 'Premium restored';
+
+  @override
+  String get premiumNotFound => 'No Premium purchase was found for this Google account.';
+
+  @override
+  String get premiumTileFree => 'No ads, unlimited scans, PDF reports';
+
+  @override
+  String get premiumTileOwned => 'Lifetime · thank you!';
+
+  @override
+  String get getPremium => 'Get Premium';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get adPrivacyChoices => 'Ad privacy choices';
+
+  @override
+  String get adPrivacyChoicesSubtitle => 'Change how Google may use your data for ads';
+
+  @override
+  String get adUnavailable => 'No ad is available right now. Check your connection and try again.';
+
+  @override
+  String get adNotFinished => 'The ad was closed early, so nothing was unlocked.';
+
+  @override
+  String scansLeft(int left, int total) {
+    return '$left of $total free scans left this month';
+  }
+
+  @override
+  String get scanLimitTitle => 'No free scans left this month';
+
+  @override
+  String get scanLimitBody =>
+      'Your photo is attached. Watch a short ad to scan it, or get Premium for unlimited scans. You can also type the amount yourself.';
+
+  @override
+  String watchAdForScans(int count) {
+    return 'Watch an ad · $count more scans';
+  }
+
+  @override
+  String scansAdded(int count) {
+    return '$count scans added for this month';
+  }
+
+  @override
+  String get receiptNotScanned => 'Photo attached without scanning';
+
+  @override
+  String get pdfLockedTitle => 'PDF reports are Premium';
+
+  @override
+  String get pdfLockedBody =>
+      'Get Premium for unlimited PDF reports, or watch a short ad to export this one. CSV export is always free.';
+
+  @override
+  String get watchAdForPdf => 'Watch an ad · export this PDF';
+
+  @override
+  String get plannerLockedTitle => 'The payoff planner is Premium';
+
+  @override
+  String get plannerLockedBody =>
+      'See the fastest way to clear your debts with the snowball or avalanche method, what an extra payment each month saves you, and your debt-free date. Tracking debts and repayments stays free.';
 }

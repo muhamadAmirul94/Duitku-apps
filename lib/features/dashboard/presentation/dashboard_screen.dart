@@ -7,6 +7,7 @@ import '../../../app/routes.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../ads/presentation/ad_banner.dart';
 import '../../bills/presentation/widgets/upcoming_bills_card.dart';
 import '../../budgets/presentation/widgets/budget_summary_card.dart';
 import '../../debts/presentation/widgets/debt_summary_card.dart';
@@ -161,6 +162,7 @@ class _DashboardBody extends ConsumerWidget {
             ),
           ),
         ],
+        const AdBanner(),
       ],
     );
   }

@@ -90,7 +90,7 @@ void main() {
     expect(find.text('Enter your current PIN'), findsOneWidget);
     await enterPin(tester, '482915');
     expect(find.text('App lock turned off'), findsOneWidget);
-    expect(store.values, isEmpty);
+    expect(store.values.keys.where((k) => k.startsWith('lock_')), isEmpty);
     expect(window.recentsHidden, isFalse);
   });
 
@@ -124,7 +124,9 @@ void main() {
     expect(find.text('Track every ringgit'), findsOneWidget);
     expect(await db.query('transactions'), isEmpty);
     expect(await db.query('profile'), isEmpty);
-    expect(store.values, isEmpty);
+    expect(store.values.keys.where((k) => k.startsWith('lock_')), isEmpty);
+    // A Premium purchase is not data: it stays after erasing.
+    expect(store.values['premium_v1'], '1');
   });
 
   testWidgets('hide balances on Home and in Wallets; block screenshots', (tester) async {

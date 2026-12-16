@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_theme.dart';
 import '../features/bills/application/reminder_sync.dart';
+import '../features/premium/application/premium_controller.dart';
 import '../features/security/application/app_lock.dart';
 import '../features/security/application/window_security.dart';
 import '../features/security/presentation/lock_screen.dart';
@@ -27,7 +28,11 @@ class _MyBudgetlyAppState extends ConsumerState<MyBudgetlyApp> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(
-      onResume: () => ref.invalidate(reminderSyncProvider),
+      onResume: () {
+        ref.invalidate(reminderSyncProvider);
+        // Picks up purchases completed outside the app (e.g. a pending payment) and refunds.
+        ref.read(premiumProvider.notifier).refresh();
+      },
       // The app lock counts the time spent away from MyBudgetly.
       onHide: () => ref.read(appLockProvider.notifier).appHidden(),
       onShow: () => ref.read(appLockProvider.notifier).appShown(),

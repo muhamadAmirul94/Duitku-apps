@@ -14,12 +14,14 @@ and the backup file signature (`DUITKUBK`).
 - **Never expose financial data or credentials.** Do not add logging of amounts, notes or names;
   do not add analytics, crash reporters or network calls without an approved phase that covers
   them. Never commit keystores, `key.properties`, `.env` files or API keys.
-- Keep the app working offline. The release build currently has **no INTERNET permission**; adding
-  one (AdMob, Phase 10) is a deliberate, documented decision. Phase 4 added only local
-  notifications (POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED); nothing leaves the device. Phase 8's
-  ML Kit merges INTERNET and ACCESS_NETWORK_STATE; `AndroidManifest.xml` removes them with
-  `tools:node="remove"`. Phase 9 added USE_BIOMETRIC / USE_FINGERPRINT (local_auth). Check every
-  new plugin's merged permissions with `aapt2 dump permissions`.
+- Keep the app working offline. Since Phase 10 the app has INTERNET, used **only** by Google AdMob
+  (free users) and Google Play Billing; MyBudgetly's own code makes no network calls and financial
+  data, receipts and notes never leave the device. Any other network use needs an approved phase
+  and an update to `docs/SECURITY.md`, `docs/PRIVACY_POLICY.md` and the Data safety answers in
+  `docs/PLAY_STORE.md`. Phase 4 added local notifications; Phase 9 USE_BIOMETRIC /
+  USE_FINGERPRINT; Phase 10 INTERNET, ACCESS_NETWORK_STATE, AD_ID, ad services and BILLING. Check
+  every new plugin's merged permissions with `aapt2 dump permissions`.
+- Never commit `android/admob.properties` (AdMob IDs) or `android/key.properties`.
 
 ## Commands
 
@@ -31,7 +33,7 @@ flutter test                    # unit + widget tests (SQLite via sqflite_common
 dart format -l 110 lib test     # formatting (line length 110)
 flutter run                     # on a connected device or emulator
 flutter build apk --release     # release APK
-flutter build appbundle         # Play Store bundle (needs android/key.properties)
+flutter build appbundle         # Play Store bundle (needs android/key.properties; see docs/PLAY_STORE.md)
 python3 tool/generate_icons.py  # regenerate launcher icons (needs Pillow)
 ```
 
@@ -62,7 +64,8 @@ Features: `splash`, `onboarding`, `profile`, `shell` (bottom navigation), `dashb
 recurring income, reminders), `debts` (debts, loans, payoff planner), `savings` (goals, ASB / Tabung
 Haji / EPF tracking), `reports` (reports, category drill-down, search, CSV/PDF export), `receipts`
 (receipt photos, on-device OCR, storage), `security` (app lock, PIN, biometrics, window flags),
-`backup` (encrypted backup file and restore), `settings`. The `Category` model lives in
+`backup` (encrypted backup file and restore), `premium` (lifetime purchase, free-tier limits),
+`ads` (AdMob consent, banners, rewarded ads), `settings`. The `Category` model lives in
 `transactions/domain`; category management (repository, providers, screens) lives in `categories`.
 
 ### State management (Riverpod 3)
@@ -187,6 +190,23 @@ screen decides between onboarding, profile setup and home.
   only through the system save dialog or share sheet (`BackupActions`; tests use
   `FakeBackupFilePicker`). No internet: Google Drive is reached through those Android screens.
   The threat model is in `docs/SECURITY.md`; update it when security behaviour changes.
+- **Premium:** one lifetime non-consumable product, `kPremiumProductId` in `premium/domain`.
+  `premiumProvider` (`PremiumController`) asks the store (`PremiumStore`; `PlayPremiumStore` uses
+  `in_app_purchase`) and caches the answer under `premium_v1` in `SecureStore`; it removes Premium
+  only when the store answers "not owned". Gate features with `isPremiumProvider`. Premium-only:
+  receipt scanning beyond `kFreeScansPerMonth`, PDF export, the payoff planner, no ads. Everything
+  else stays free; never lock a feature without the owner's approval. Free users see the feature
+  with a `PremiumBadge` and an explanation, never a dead button. Free-tier counters
+  (`usageProvider`) live in `SecureStore`, not the database. Prices are never hard-coded: show
+  `StoreProduct.price` from the store.
+- **Ads:** `adsProvider` starts AdMob from `HomeShell` for free users only: consent (UMP) first,
+  then the SDK. `AdBanner` goes only at the end of read-only screens (Home, Reports), never where
+  data is entered, and is labelled "Ad". Rewarded ads only when the user taps "Watch an ad"; the
+  reward is given only for `RewardOutcome.earned`. Full-screen ads, the consent form and the
+  purchase sheet run inside `AwayGuard`. Ad unit IDs come from `android/admob.properties` through
+  manifest meta-data and the `com.ownscreative.mybudgetly/ads` channel. Tests: `pumpApp` uses
+  `FakePremiumStore` (Premium by default) and `FakeAdsPlatform` (ads off by default); pass free
+  ones to test the free tier.
 - **Transfers** live in their own table and are never income, expenses or budget spending. Any new
   report or total must keep them out unless it is a per-wallet balance.
 
@@ -216,8 +236,8 @@ including upgrade from the previous version.
 - `compileSdk` is at least 37 and core library desugaring is on (required by
   flutter_local_notifications). The notification icon is `res/drawable/ic_stat_mybudgetly.xml`, kept
   from resource shrinking by `res/raw/keep.xml`.
-- Package ID `com.ownscreative.mybudgetly` (temporary until the first Play upload; it cannot change
-  afterwards). Label `MyBudgetly`. `minSdk` follows Flutter's default (24), `targetSdk` 36.
+- Package ID `com.ownscreative.mybudgetly` (final; it cannot change after the first Play upload).
+  Label `MyBudgetly`. `minSdk` follows Flutter's default (24), `targetSdk` 36.
 - `MainActivity` is a `FlutterFragmentActivity` (local_auth) and every `styles.xml` uses
   `Theme.AppCompat.DayNight.NoActionBar`; `androidx.appcompat` is a direct dependency.
 - `allowBackup="false"` plus `data_extraction_rules.xml` keep financial data out of Android cloud

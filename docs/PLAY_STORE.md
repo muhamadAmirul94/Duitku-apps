@@ -1,0 +1,290 @@
+# Publishing MyBudgetly on Google Play
+
+A step-by-step guide for the owner. Do the steps in order; most can only be done in your own
+Google accounts, so nobody else can do them for you. Things that cost money or cannot be undone are
+marked **⚠**.
+
+Facts used throughout:
+
+| | |
+|---|---|
+| App name | MyBudgetly |
+| Package ID | `com.ownscreative.mybudgetly` **⚠ can never change after the first upload** |
+| Premium product ID | `mybudgetly_premium_lifetime` (one-time, non-consumable) |
+| Prices | Launch RM 29.90, regular RM 49.90 (one-time, no subscription) |
+| Free scans | 5 receipt scans a month; a rewarded ad adds 3 |
+| Store assets | `assets/branding/play_store_icon_512.png`, `assets/branding/play_feature_graphic_1024x500.png`, phone screenshots in `docs/screenshots/` |
+| Privacy policy | `docs/PRIVACY_POLICY.md` (must be hosted at a public URL) |
+
+---
+
+## 1. Check the name ⚠
+
+Before paying for anything, search Google Play and the App Store for "MyBudgetly". Similar names
+exist ("Budgetly" on iOS, "Budgely" on Google Play). An exact clash or a registered trademark can
+get the listing removed. For extra safety, search the trademark register of MyIPO
+(Intellectual Property Corporation of Malaysia).
+
+## 2. Google Play developer account ⚠ (US$25, once)
+
+1. Go to <https://play.google.com/console/signup> with the Google account the studio will keep
+   for good (not a personal Gmail you might lose).
+2. Choose **Organisation** if Owns Creative Studio is a registered business (SSM). This needs a
+   free D-U-N-S number, which takes a few days. Choose **Personal** otherwise.
+3. Pay the fee and complete identity verification (IC or passport, and the address on it).
+4. **Personal accounts:** before you can publish to everyone, Google requires a **closed test with
+   at least 12 testers who stay opted in for 14 days** (step 9). Organisation accounts skip this.
+
+## 3. AdMob account and ad units
+
+1. Sign up at <https://admob.google.com> with the same Google account. Add your payment details
+   (Payments → Settings) so you can be paid; payouts start at US$100.
+2. **Apps → Add app → Android → "No, it's not listed yet"** → name `MyBudgetly`. Copy the **App
+   ID** (`ca-app-pub-…~…`).
+3. In the app, **Ad units → Add**:
+   - **Banner** → name `Home and Reports banner` → copy the ad unit ID (`ca-app-pub-…/…`).
+   - **Rewarded** → name `Extra scans or PDF`, reward `1 unlock` → copy the ID.
+4. **Privacy & messaging → GDPR → Create message** for the app (needed for users in the EEA and
+   UK; MyBudgetly already shows Google's form when required). Publish it. Optionally do the same
+   for "US state regulations".
+5. Create `android/admob.properties` on your computer (it is gitignored; never commit it):
+   ```properties
+   appId=ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX
+   bannerId=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
+   rewardedId=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
+   ```
+   Without this file, **debug** builds show Google's test ads and **release** builds show no ads.
+6. **Never tap your own real ads.** AdMob closes accounts for this. While testing on your own phone,
+   add it under **Settings → Test devices** in AdMob.
+7. After the app is live on Play, go back to AdMob → your app → **App settings → Link to store**.
+   AdMob also asks for an `app-ads.txt` file on your developer website (the website you enter on
+   the Play listing); put the line AdMob gives you at `https://yourwebsite/app-ads.txt`.
+
+## 4. Upload key
+
+The upload key signs every update. **⚠ Back it up (two places) and never lose the passwords.**
+With Play App Signing (the default), Google can reset a lost upload key, but it takes time.
+
+```powershell
+keytool -genkey -v -keystore $env:USERPROFILE\mybudgetly-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+```
+
+Create `android/key.properties` (gitignored):
+
+```properties
+storePassword=...
+keyPassword=...
+keyAlias=upload
+storeFile=C:\\Users\\<you>\\mybudgetly-upload.jks
+```
+
+## 5. Build the App Bundle
+
+1. Raise the build number in `pubspec.yaml` for **every** upload (`version: 1.0.0+10`, then
+   `1.0.1+11`, …). Play rejects a number it has seen before.
+2. Build:
+   ```powershell
+   flutter clean
+   flutter pub get
+   flutter build appbundle --release
+   ```
+   The file is `build\app\outputs\bundle\release\app-release.aab`.
+3. Check the merged permissions match `docs/SECURITY.md`:
+   ```powershell
+   flutter build apk --release
+   & "$env:LOCALAPPDATA\Android\Sdk\build-tools\36.0.0\aapt2.exe" dump permissions build\app\outputs\flutter-apk\app-release.apk
+   ```
+
+## 6. Create the app in Play Console
+
+**Home → Create app**: name `MyBudgetly`, default language **English (United Kingdom)** or
+**Malay**, **App**, **Free** (free with in-app purchases), accept the declarations.
+
+### Main store listing (Grow → Store presence → Main store listing)
+
+Add a Malay translation as well (Translations → Add → Malay).
+
+**Short description (max 80 characters)**
+- EN: `Budget, track spending and clear debt. Private, encrypted and works offline.`
+- BM: `Bajet, jejak perbelanjaan dan langsai hutang. Peribadi, disulitkan, luar talian.`
+
+**Full description (EN)**
+
+```
+MyBudgetly is a personal finance app made for Malaysia. Track every ringgit privately: your data stays on your phone, encrypted, with no sign-up and no account.
+
+TRACK
+• Income and expenses with categories, notes and receipt photos
+• Wallets for cash, bank accounts, e-wallets (Touch 'n Go, GrabPay, Boost, ShopeePay) and credit cards
+• Transfers between wallets that never count as spending
+
+BUDGET
+• Monthly and per-category budgets with alerts at 80% and over
+• Daily spending allowance and carry-over
+
+BILLS AND DEBTS
+• Bills and subscriptions (TNB, Air, Unifi, Astro, rent…) with reminders on your phone
+• PTPTN, car, home and personal loans, credit cards, PayLater and money owed between friends
+
+SAVE
+• Savings goals for an emergency fund, Hari Raya, a wedding, Hajj or a house deposit
+• Track ASB, Tabung Haji, EPF/KWSP, SSPN and PRS balances
+
+REPORTS
+• Reports for any period, cash flow, spending by category and search
+• Export to CSV (free) or PDF (Premium)
+
+PRIVATE AND SECURE
+• Encrypted database, PIN and fingerprint lock, hide balances, block screenshots
+• Password-protected backups you keep anywhere, including Google Drive
+• Works offline; your financial data is never uploaded
+
+24 currencies · Bahasa Melayu and English · Light and dark theme
+
+PREMIUM — PAY ONCE, USE FOREVER
+One payment, no subscription: no ads, unlimited receipt scans, PDF reports and the debt payoff planner (snowball and avalanche). Free users get 5 receipt scans a month.
+```
+
+**Full description (BM)**
+
+```
+MyBudgetly ialah aplikasi kewangan peribadi untuk Malaysia. Jejak setiap ringgit secara peribadi: data anda kekal dalam telefon, disulitkan, tanpa pendaftaran dan tanpa akaun.
+
+JEJAK
+• Pendapatan dan perbelanjaan dengan kategori, nota dan foto resit
+• Dompet untuk tunai, akaun bank, e-dompet (Touch 'n Go, GrabPay, Boost, ShopeePay) dan kad kredit
+• Pindahan antara dompet yang tidak dikira sebagai perbelanjaan
+
+BAJET
+• Bajet bulanan dan mengikut kategori dengan amaran pada 80% dan apabila terlebih
+• Peruntukan belanja harian dan bawa ke hadapan
+
+BIL DAN HUTANG
+• Bil dan langganan (TNB, Air, Unifi, Astro, sewa…) dengan peringatan dalam telefon
+• PTPTN, pinjaman kereta, rumah dan peribadi, kad kredit, PayLater dan hutang antara kawan
+
+SIMPAN
+• Matlamat simpanan untuk dana kecemasan, Hari Raya, perkahwinan, haji atau deposit rumah
+• Jejak baki ASB, Tabung Haji, KWSP, SSPN dan PRS
+
+LAPORAN
+• Laporan untuk sebarang tempoh, aliran tunai, perbelanjaan mengikut kategori dan carian
+• Eksport ke CSV (percuma) atau PDF (Premium)
+
+PERIBADI DAN SELAMAT
+• Pangkalan data disulitkan, kunci PIN dan cap jari, sembunyikan baki, sekat tangkapan skrin
+• Sandaran dilindungi kata laluan yang boleh disimpan di mana-mana, termasuk Google Drive
+• Berfungsi tanpa internet; data kewangan anda tidak pernah dimuat naik
+
+24 mata wang · Bahasa Melayu dan English · Tema cerah dan gelap
+
+PREMIUM — BAYAR SEKALI, GUNA SELAMANYA
+Satu bayaran, tiada langganan: tiada iklan, imbasan resit tanpa had, laporan PDF dan perancang bayar hutang (snowball dan avalanche). Pengguna percuma mendapat 5 imbasan resit sebulan.
+```
+
+**Graphics**
+- App icon: `assets/branding/play_store_icon_512.png`
+- Feature graphic: `assets/branding/play_feature_graphic_1024x500.png`
+- Phone screenshots: 2–8 images. Take them on a real phone with sample data (not your own
+  finances!) or use the images in `docs/screenshots/`. Show Home, Reports, Budgets, Bills, Debts,
+  Savings, the app lock and Premium. Add Malay screenshots to the Malay listing.
+
+**Contact details:** a support email (required) and your website (needed for `app-ads.txt`).
+
+### App content (Policy → App content)
+
+Answer every item; the app cannot be published until all are done.
+
+| Item | Answer |
+|---|---|
+| Privacy policy | The public URL of `docs/PRIVACY_POLICY.md` (see below) |
+| Ads | **Yes, my app contains ads** |
+| App access | All functionality is available without special access (no login) |
+| Content rating | Fill in the IARC questionnaire: category **Utility / Productivity**, no violence, no user-generated content shared with others, no gambling. Expect "Everyone / 3+" |
+| Target audience | **18 and over** (a finance app; avoids the Families policy) |
+| News app | No |
+| Data safety | See the table below |
+| Government app | No |
+| Financial features | Select **"My app doesn't provide any financial features"** only if Play's list has no personal-budgeting option; otherwise choose the personal finance / budgeting item. MyBudgetly gives no loans, does not hold money and does not connect to banks |
+| Health | No |
+| Advertising ID | **Yes**, used for advertising (AdMob) |
+
+**Data safety form** (what Google libraries in the app collect; MyBudgetly itself collects nothing):
+
+| Data type | Collected | Shared | Why | Optional? |
+|---|---|---|---|---|
+| Location → Approximate location (from IP, AdMob) | Yes | Yes | Advertising or marketing, fraud prevention | No (free version) |
+| Device or other IDs (advertising ID, AdMob) | Yes | Yes | Advertising or marketing, analytics, fraud prevention | No (free version) |
+| App activity → App interactions (ad interactions, AdMob) | Yes | Yes | Advertising or marketing, analytics | No |
+| App info and performance → Diagnostics (AdMob, ML Kit) | Yes | No | Analytics | No |
+| Financial info, personal info, photos, messages, files | **No** | No | Stays on the device | |
+
+- Data is encrypted in transit: **Yes** (Google libraries use HTTPS).
+- Users can request deletion: no account data is held; on-device data is deleted with "Delete all
+  data" or by uninstalling. Answer that you provide a way to delete data, and describe this.
+- Purchase history is handled by Google Play itself and does not need to be declared by you.
+
+### Privacy policy URL
+
+The policy must be a public web page. Easy free options:
+- **Google Sites** (<https://sites.google.com>): new site → paste the policy → Publish.
+- **GitHub Pages**: only if the repository (or a separate public one) is public.
+Fill in your contact email in the policy first.
+
+## 7. Payments profile and the Premium product ⚠
+
+1. **Settings → Payments profile**: create or link a merchant account (bank account in Malaysia,
+   tax details). Google takes 15% of the first US$1M each year.
+2. Upload a build first (step 8, internal testing): Play only shows the products page once a build
+   with the BILLING permission has been uploaded.
+3. **Monetize with Play → Products → One-time products → Create**:
+   - Product ID: `mybudgetly_premium_lifetime` **⚠ cannot be changed or reused**
+   - Name: `MyBudgetly Premium (Lifetime)` · Description: `No ads, unlimited receipt scans, PDF reports and the debt payoff planner. Pay once, use forever.`
+   - Purchase option: **Buy**, not consumable.
+   - Price: **MYR 29.90** (launch price). Let Play convert prices for other countries, then review
+     them (round to local prices, e.g. SGD 9.99, USD 6.99). The app always shows Play's price in
+     the user's own currency.
+   - **Activate** the product.
+4. After the launch period (2–3 months), edit the price to **MYR 49.90**. Existing owners are not
+   affected. In-app text never hard-codes a price, so no app update is needed.
+5. **Settings → License testing**: add your Gmail and your testers' Gmails. Their purchases are
+   test purchases and are not charged. Test buying, cancelling, a "slow test card" (pending), and
+   "Restore purchase" after reinstalling.
+
+## 8. Testing tracks
+
+1. **Testing → Internal testing → Create release**: upload the `.aab`, write release notes ("First
+   test build"), roll out. Add yourself as a tester, open the opt-in link on your phone and install
+   from Play. Check: ads appear (use a test device), the consent form, Premium purchase with a
+   license tester, restore, the receipt scan limit, PDF export, app lock and backup/restore.
+2. **Testing → Closed testing** (required for new personal accounts): create a track, add at least
+   **12 testers** (Google Group or email list), share the opt-in link. They must stay opted in for
+   **14 days in a row**. Ask them to really use the app and send feedback; fix issues with new
+   builds (remember the build number).
+3. After 14 days, **Dashboard → Apply for production access** and answer the questions about your
+   test.
+
+## 9. Production release
+
+1. **Production → Create release** → add the latest `.aab` → release notes in English and Malay.
+2. Countries: start with **Malaysia** (and Singapore / Brunei if you like), add more later.
+3. Use a **staged rollout** (e.g. 20%) for the first release, watch **Android vitals** for crashes
+   and ANRs, then increase to 100%.
+4. Review usually takes from a few hours to a few days. Respond quickly to any policy email.
+
+## 10. After launch
+
+- Link the app in AdMob (step 3.7) and publish `app-ads.txt`.
+- Check AdMob → Policy center and Play Console → Policy status weekly.
+- Reply to reviews; ask happy users to rate the app.
+- Every update: raise the build number, build the `.aab`, upload to internal testing first, then
+  production.
+- Keep `android/key.properties`, the `.jks` file and `android/admob.properties` backed up and out
+  of Git.
+
+## iOS (later)
+
+The purchase code uses `in_app_purchase`, which also supports the App Store, and Premium is behind
+a `PremiumStore` interface. An iOS release needs an Apple Developer account (US$99 a year), a Mac
+with Xcode, an App Store Connect product with the same ID, an AdMob iOS app, App Tracking
+Transparency, and SQLCipher / ML Kit checks on iOS. This is a separate project phase.

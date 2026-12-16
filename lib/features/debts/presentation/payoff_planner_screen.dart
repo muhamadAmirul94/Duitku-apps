@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/routes.dart';
 import '../../../core/money/amount_input_formatter.dart';
 import '../../../core/money/money.dart';
 import '../../../core/theme/app_colors.dart';
@@ -8,6 +10,8 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../premium/application/premium_controller.dart';
+import '../../premium/presentation/premium_sheets.dart';
 import '../application/debt_providers.dart';
 import '../domain/debt.dart';
 import '../domain/payoff.dart';
@@ -24,11 +28,55 @@ class PayoffPlannerScreen extends ConsumerWidget {
     final overview = ref.watch(debtOverviewProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.payoffPlanner)),
-      body: overview.when(
-        skipLoadingOnReload: true,
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => ErrorState(onRetry: () => ref.invalidate(debtOverviewProvider)),
-        data: (data) => _Planner(data: data),
+      body: !ref.watch(isPremiumProvider)
+          ? const _PlannerLocked()
+          : overview.when(
+              skipLoadingOnReload: true,
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (_, _) => ErrorState(onRetry: () => ref.invalidate(debtOverviewProvider)),
+              data: (data) => _Planner(data: data),
+            ),
+    );
+  }
+}
+
+/// What the planner does, for free users, with the way to Premium.
+class _PlannerLocked extends StatelessWidget {
+  const _PlannerLocked();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Center(
+      child: SingleChildScrollView(
+        key: const Key('plannerLocked'),
+        padding: const EdgeInsets.all(28),
+        child: Column(
+          children: [
+            Icon(Icons.insights_rounded, size: 56, color: theme.colorScheme.primary),
+            const SizedBox(height: 12),
+            const PremiumBadge(),
+            const SizedBox(height: 12),
+            Text(l10n.plannerLockedTitle, textAlign: TextAlign.center, style: theme.textTheme.titleLarge),
+            const SizedBox(height: 8),
+            Text(
+              l10n.plannerLockedBody,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+                height: 1.45,
+              ),
+            ),
+            const SizedBox(height: 20),
+            FilledButton.icon(
+              key: const Key('plannerGetPremium'),
+              onPressed: () => context.push(Routes.premium),
+              icon: const Icon(Icons.workspace_premium_rounded),
+              label: Text(l10n.getPremium),
+            ),
+          ],
+        ),
       ),
     );
   }

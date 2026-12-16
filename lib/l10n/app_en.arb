@@ -9,7 +9,7 @@
   "onb1Title": "Track every ringgit",
   "onb1Body": "Record income and expenses in seconds and always know where your balance stands.",
   "onb2Title": "Private and offline",
-  "onb2Body": "Your data stays on this phone. No sign-up, no account and no internet needed.",
+  "onb2Body": "Your data stays on this phone. No sign-up, no account, and it works without internet.",
   "onb3Title": "See where your money goes",
   "onb3Body": "Clear, interactive charts show your spending by day and by category.",
   "profileSetupTitle": "Let's get to know you",
@@ -92,7 +92,7 @@
   "sectionGeneral": "General",
   "currency": "Currency",
   "sectionPrivacy": "Privacy & data",
-  "privacyNote": "All your data is stored only on this device. MyBudgetly has no account and does not send your financial data anywhere.",
+  "privacyNote": "Your financial data is stored only on this device. MyBudgetly has no account and never sends your records, receipts or notes anywhere. The free version shows ads from Google AdMob, which may use your device’s advertising ID; Premium removes them.",
   "deleteAllData": "Delete all data",
   "deleteAllDataSubtitle": "Remove your profile, transactions and settings from this device",
   "deleteAllDataTitle": "Delete all data?",
@@ -1482,5 +1482,87 @@
   "dbErrorOtherBody": "Something went wrong while opening your data. Try again; if it keeps happening, restart the phone.",
   "dbErrorHint": "If you have a backup, you can erase and start again, then restore it in Settings → Backup & restore.",
   "dbErrorRetry": "Try again",
-  "dbErrorErase": "Erase and start again"
+  "dbErrorErase": "Erase and start again",
+  "adLabel": "Ad",
+  "premiumTitle": "MyBudgetly Premium",
+  "premiumBadge": "Premium",
+  "premiumTagline": "Pay once, use forever",
+  "premiumIntro": "One payment unlocks everything below, for good. No subscription and nothing to renew.",
+  "premiumNoAds": "No ads",
+  "premiumNoAdsBody": "Ads are removed everywhere in the app.",
+  "premiumScans": "Unlimited receipt scans",
+  "premiumScansBody": "Free users get {count} scans a month.",
+  "@premiumScansBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumPdf": "PDF reports",
+  "premiumPdfBody": "Professional PDF reports to share, print or keep. CSV export stays free.",
+  "premiumPlanner": "Debt payoff planner",
+  "premiumPlannerBody": "Snowball and avalanche plans with your debt-free date.",
+  "premiumFreeNote": "Free forever: budgets, wallets, bills, debts, savings goals, ASB / Tabung Haji / EPF, reports, CSV export, app lock, encryption and backup.",
+  "premiumBuy": "Get Premium · {price}",
+  "@premiumBuy": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumOneTime": "One-time payment through Google Play. Also restores on a new phone with the same Google account.",
+  "premiumRestore": "Restore purchase",
+  "premiumOwnedTitle": "You have Premium",
+  "premiumOwnedBody": "Thank you for supporting MyBudgetly. Every Premium feature is yours, for good.",
+  "premiumStoreUnavailable": "Google Play is not available right now. Check your connection and try again.",
+  "premiumPending": "Your payment is pending. Premium unlocks as soon as Google Play confirms it.",
+  "premiumThanks": "Premium unlocked. Thank you!",
+  "premiumFailed": "The purchase did not go through.",
+  "premiumRestored": "Premium restored",
+  "premiumNotFound": "No Premium purchase was found for this Google account.",
+  "premiumTileFree": "No ads, unlimited scans, PDF reports",
+  "premiumTileOwned": "Lifetime · thank you!",
+  "getPremium": "Get Premium",
+  "notNow": "Not now",
+  "adPrivacyChoices": "Ad privacy choices",
+  "adPrivacyChoicesSubtitle": "Change how Google may use your data for ads",
+  "adUnavailable": "No ad is available right now. Check your connection and try again.",
+  "adNotFinished": "The ad was closed early, so nothing was unlocked.",
+  "scansLeft": "{left} of {total} free scans left this month",
+  "@scansLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "scanLimitTitle": "No free scans left this month",
+  "scanLimitBody": "Your photo is attached. Watch a short ad to scan it, or get Premium for unlimited scans. You can also type the amount yourself.",
+  "watchAdForScans": "Watch an ad · {count} more scans",
+  "@watchAdForScans": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scansAdded": "{count} scans added for this month",
+  "@scansAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "receiptNotScanned": "Photo attached without scanning",
+  "pdfLockedTitle": "PDF reports are Premium",
+  "pdfLockedBody": "Get Premium for unlimited PDF reports, or watch a short ad to export this one. CSV export is always free.",
+  "watchAdForPdf": "Watch an ad · export this PDF",
+  "plannerLockedTitle": "The payoff planner is Premium",
+  "plannerLockedBody": "See the fastest way to clear your debts with the snowball or avalanche method, what an extra payment each month saves you, and your debt-free date. Tracking debts and repayments stays free."
 }

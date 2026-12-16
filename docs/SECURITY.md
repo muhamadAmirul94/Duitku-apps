@@ -1,10 +1,11 @@
 # MyBudgetly security review and threat model
 
-Version 0.9.0 (Phase 9). Update this document whenever security behaviour changes.
+Version 1.0.0 (Phase 10). Update this document whenever security behaviour changes.
 
-MyBudgetly is an offline personal finance app. It has no account, no server and no INTERNET
-permission, so the attack surface is the phone itself, the files the user exports, and the people
-around the user. This review describes what is protected, how, and what is **not** protected.
+MyBudgetly is an offline-first personal finance app. It has no account and no server. Since
+Phase 10 it has the INTERNET permission, used only by Google AdMob (free users) and Google Play
+Billing (Premium); financial data never uses the network. The attack surface is the phone itself,
+the files the user exports, the ad and billing libraries, and the people around the user. This review describes what is protected, how, and what is **not** protected.
 
 ## Assets
 
@@ -97,16 +98,46 @@ around the user. This review describes what is protected, how, and what is **not
   a backup cannot write outside the receipts folder.
 - The user sees when the backup was made and how many transactions it holds before confirming.
 
-### 7. Nothing leaves the device
-- The release APK has no INTERNET permission (ML Kit's is removed in the manifest), verified with
-  `aapt2 dump permissions` on every release. Permissions in 0.9.0: POST_NOTIFICATIONS,
-  RECEIVE_BOOT_COMPLETED, USE_BIOMETRIC, USE_FINGERPRINT, VIBRATE and Android's internal
-  DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION.
-- No analytics, no crash reporting, and no logging of amounts, notes, names or OCR text.
+### 7. Financial data never leaves the device
+- MyBudgetly's own code makes no network calls. Records, notes, names, receipt photos and receipt
+  text are never sent anywhere. No analytics, no crash reporting, and no logging of amounts,
+  notes, names or OCR text.
+- Network access (Phase 10) is used by Google libraries only:
+  - **Google AdMob** (free users only, after Google's consent form where the law requires one):
+    banners at the end of Home and Reports, and rewarded ads the user chooses to watch. AdMob
+    receives the advertising ID, IP address (approximate location) and device/app information,
+    never anything from the database. Ads are never shown on data-entry screens. Premium users
+    never start the SDK from the app; the library is still part of the APK.
+  - **Google Play Billing** for the one Premium purchase.
+  - **Google ML Kit** may send Google anonymous usage and diagnostic statistics (not images or
+    text); recognition itself runs on the phone. Before Phase 10 these permissions were removed;
+    they cannot be removed for ML Kit alone now that the app needs the network.
+- Permissions in 1.0.0 (checked with `aapt2 dump permissions`): INTERNET, ACCESS_NETWORK_STATE,
+  AD_ID and ACCESS_ADSERVICES_AD_ID / _ATTRIBUTION / _TOPICS (AdMob), BILLING, WAKE_LOCK and
+  FOREGROUND_SERVICE (merged by Google libraries; the app starts no foreground service),
+  POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED, USE_BIOMETRIC, USE_FINGERPRINT, VIBRATE and
+  Android's internal DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION.
+- A full-screen ad, the consent form and the Play purchase sheet run inside `AwayGuard`, so the
+  app lock does not lock the user out behind them. An ad link that opens a browser does leave the
+  app, and the lock applies as usual.
 - Backups and exports go only where the user sends them through Android's save dialog or share
   sheet. Google Drive is reached that way; MyBudgetly never signs in to Google.
 
+### 8. Premium entitlement
+- There is no server. Ownership comes from Google Play (`queryPurchases`), checked at start-up
+  and on every return to the app, and cached in Keystore-protected storage so Premium works
+  offline. A refund removes Premium the next time Play answers "not owned"; an offline phone keeps
+  the cached answer. Purchases are acknowledged, so Play does not refund them after 3 days.
+- Free-tier counters (receipt scans, PDF credits from rewarded ads) are in the same secure
+  storage, outside the database, so restoring a backup or erasing data does not reset them.
+
 ## What is not protected (known limitations)
+
+- **Premium can be unlocked on a rooted or modified phone** by editing the cached answer or
+  faking Play's reply. Without a server there is no way to stop this; the cost is a lost sale,
+  never anyone's data. Server-side verification (Play Developer API) can be added later if this
+  becomes a real loss.
+- **Free-tier counters can be reset** by clearing the app's storage (which also erases all data).
 
 - **The encryption key is tied to the phone, not to the PIN.** It protects data on a phone whose
   files are copied (lost phone, forensics without a full exploit). It does not protect against
@@ -157,5 +188,5 @@ Keystore-backed key, conversion of a real 0.8.0 database, FLAG_SECURE and the re
 - Encrypt receipt photos with a key from the secure store.
 - Optional extra passphrase for the database (derived key) for users who accept the risk of
   losing everything if they forget it.
-- Phase 10: a direct Google Drive backup would need INTERNET and Google sign-in; review this
-  document before adding it. AdMob will add INTERNET; the database and backups stay local.
+- A direct Google Drive backup (Google sign-in) was not built; the system save dialog reaches
+  Drive. Review this document before adding any network feature.

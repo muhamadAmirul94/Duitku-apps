@@ -146,7 +146,7 @@ abstract class AppLocalizations {
   /// No description provided for @onb2Body.
   ///
   /// In en, this message translates to:
-  /// **'Your data stays on this phone. No sign-up, no account and no internet needed.'**
+  /// **'Your data stays on this phone. No sign-up, no account, and it works without internet.'**
   String get onb2Body;
 
   /// No description provided for @onb3Title.
@@ -644,7 +644,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyNote.
   ///
   /// In en, this message translates to:
-  /// **'All your data is stored only on this device. MyBudgetly has no account and does not send your financial data anywhere.'**
+  /// **'Your financial data is stored only on this device. MyBudgetly has no account and never sends your records, receipts or notes anywhere. The free version shows ads from Google AdMob, which may use your device’s advertising ID; Premium removes them.'**
   String get privacyNote;
 
   /// No description provided for @deleteAllData.
@@ -4648,6 +4648,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Erase and start again'**
   String get dbErrorErase;
+
+  /// No description provided for @adLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad'**
+  String get adLabel;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'MyBudgetly Premium'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get premiumBadge;
+
+  /// No description provided for @premiumTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay once, use forever'**
+  String get premiumTagline;
+
+  /// No description provided for @premiumIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'One payment unlocks everything below, for good. No subscription and nothing to renew.'**
+  String get premiumIntro;
+
+  /// No description provided for @premiumNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads'**
+  String get premiumNoAds;
+
+  /// No description provided for @premiumNoAdsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ads are removed everywhere in the app.'**
+  String get premiumNoAdsBody;
+
+  /// No description provided for @premiumScans.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited receipt scans'**
+  String get premiumScans;
+
+  /// No description provided for @premiumScansBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Free users get {count} scans a month.'**
+  String premiumScansBody(int count);
+
+  /// No description provided for @premiumPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF reports'**
+  String get premiumPdf;
+
+  /// No description provided for @premiumPdfBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional PDF reports to share, print or keep. CSV export stays free.'**
+  String get premiumPdfBody;
+
+  /// No description provided for @premiumPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt payoff planner'**
+  String get premiumPlanner;
+
+  /// No description provided for @premiumPlannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowball and avalanche plans with your debt-free date.'**
+  String get premiumPlannerBody;
+
+  /// No description provided for @premiumFreeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Free forever: budgets, wallets, bills, debts, savings goals, ASB / Tabung Haji / EPF, reports, CSV export, app lock, encryption and backup.'**
+  String get premiumFreeNote;
+
+  /// No description provided for @premiumBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Premium · {price}'**
+  String premiumBuy(String price);
+
+  /// No description provided for @premiumOneTime.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time payment through Google Play. Also restores on a new phone with the same Google account.'**
+  String get premiumOneTime;
+
+  /// No description provided for @premiumRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchase'**
+  String get premiumRestore;
+
+  /// No description provided for @premiumOwnedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You have Premium'**
+  String get premiumOwnedTitle;
+
+  /// No description provided for @premiumOwnedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for supporting MyBudgetly. Every Premium feature is yours, for good.'**
+  String get premiumOwnedBody;
+
+  /// No description provided for @premiumStoreUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play is not available right now. Check your connection and try again.'**
+  String get premiumStoreUnavailable;
+
+  /// No description provided for @premiumPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment is pending. Premium unlocks as soon as Google Play confirms it.'**
+  String get premiumPending;
+
+  /// No description provided for @premiumThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium unlocked. Thank you!'**
+  String get premiumThanks;
+
+  /// No description provided for @premiumFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase did not go through.'**
+  String get premiumFailed;
+
+  /// No description provided for @premiumRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium restored'**
+  String get premiumRestored;
+
+  /// No description provided for @premiumNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Premium purchase was found for this Google account.'**
+  String get premiumNotFound;
+
+  /// No description provided for @premiumTileFree.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads, unlimited scans, PDF reports'**
+  String get premiumTileFree;
+
+  /// No description provided for @premiumTileOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime · thank you!'**
+  String get premiumTileOwned;
+
+  /// No description provided for @getPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Premium'**
+  String get getPremium;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @adPrivacyChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy choices'**
+  String get adPrivacyChoices;
+
+  /// No description provided for @adPrivacyChoicesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change how Google may use your data for ads'**
+  String get adPrivacyChoicesSubtitle;
+
+  /// No description provided for @adUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No ad is available right now. Check your connection and try again.'**
+  String get adUnavailable;
+
+  /// No description provided for @adNotFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'The ad was closed early, so nothing was unlocked.'**
+  String get adNotFinished;
+
+  /// No description provided for @scansLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {total} free scans left this month'**
+  String scansLeft(int left, int total);
+
+  /// No description provided for @scanLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No free scans left this month'**
+  String get scanLimitTitle;
+
+  /// No description provided for @scanLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo is attached. Watch a short ad to scan it, or get Premium for unlimited scans. You can also type the amount yourself.'**
+  String get scanLimitBody;
+
+  /// No description provided for @watchAdForScans.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad · {count} more scans'**
+  String watchAdForScans(int count);
+
+  /// No description provided for @scansAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} scans added for this month'**
+  String scansAdded(int count);
+
+  /// No description provided for @receiptNotScanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo attached without scanning'**
+  String get receiptNotScanned;
+
+  /// No description provided for @pdfLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF reports are Premium'**
+  String get pdfLockedTitle;
+
+  /// No description provided for @pdfLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Premium for unlimited PDF reports, or watch a short ad to export this one. CSV export is always free.'**
+  String get pdfLockedBody;
+
+  /// No description provided for @watchAdForPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad · export this PDF'**
+  String get watchAdForPdf;
+
+  /// No description provided for @plannerLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The payoff planner is Premium'**
+  String get plannerLockedTitle;
+
+  /// No description provided for @plannerLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See the fastest way to clear your debts with the snowball or avalanche method, what an extra payment each month saves you, and your debt-free date. Tracking debts and repayments stays free.'**
+  String get plannerLockedBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -57,17 +57,32 @@ Built with Flutter by **Owns Creative Studio**.
   <img src="docs/screenshots/p9_backup_light.png" width="200" alt="Making a backup">
   <img src="docs/screenshots/p9_security_bm.png" width="200" alt="Security in Bahasa Melayu">
 </p>
+<p>
+  <img src="docs/screenshots/p10_premium_light.png" width="200" alt="MyBudgetly Premium">
+  <img src="docs/screenshots/p10_pdf_dark.png" width="200" alt="PDF reports are Premium, dark theme">
+  <img src="docs/screenshots/p10_scan_light.png" width="200" alt="Free receipt scans used up">
+  <img src="docs/screenshots/p10_premium_bm.png" width="200" alt="Premium in Bahasa Melayu">
+</p>
 
 | | |
 |---|---|
 | Platform | Android (iOS planned) |
-| Package ID | `com.ownscreative.mybudgetly` (temporary) |
+| Package ID | `com.ownscreative.mybudgetly` (final; cannot change after the first upload) |
 | Currency | MYR (RM) by default; 24 currencies to choose from. Stored as integer hundredths |
 | Languages | Bahasa Melayu, English |
 | Data | Offline-first, encrypted SQLite (SQLCipher) on the device. No account, no server. |
-| Status | Phase 9 (Security & backup), version 0.9.0. See [ROADMAP.md](ROADMAP.md) |
+| Price | Free with ads; Premium is a one-time purchase (launch RM 29.90, then RM 49.90) |
+| Status | Phase 10 (Monetisation & Play Store release), version 1.0.0. See [ROADMAP.md](ROADMAP.md) |
 
 ## Features
+
+**Phase 10: Premium and Play Store**
+- MyBudgetly Premium, pay once and use forever: no ads, unlimited receipt scans, PDF reports and
+  the debt payoff planner. Restore on a new phone
+- Free version: everything else, with a small ad at the end of Home and Reports, 5 receipt scans
+  a month, and short optional ads for extra scans or a PDF
+- Ready for Google Play: see [docs/PLAY_STORE.md](docs/PLAY_STORE.md) and
+  [docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md)
 
 **Phase 9: Security & backup**
 - App lock with a PIN, fingerprint or face, locking automatically when you leave the app
@@ -148,7 +163,8 @@ Built with Flutter by **Owns Creative Studio**.
 
 ## Tech stack
 
-Flutter 3.50 · Dart 3.14 · Riverpod 3 · go_router · sqflite · fl_chart · intl / gen-l10n ·
+Flutter 3.50 · Dart 3.14 · Riverpod 3 · go_router · sqflite / SQLCipher · fl_chart · google_mobile_ads ·
+in_app_purchase · intl / gen-l10n ·
 `material_ui` (Flutter's Material library, now a separate package)
 
 See [CLAUDE.md](CLAUDE.md) for architecture and coding conventions.
@@ -245,7 +261,7 @@ lib/
   l10n/       app_en.arb, app_ms.arb (+ generated code)
 test/         unit, repository and widget tests
 tool/         generate_icons.py (launcher and store icons)
-docs/         screenshots, SECURITY.md (threat model)
+docs/         screenshots, SECURITY.md, PLAY_STORE.md, PRIVACY_POLICY.md
 ```
 
 ## Documentation
@@ -255,6 +271,8 @@ docs/         screenshots, SECURITY.md (threat model)
 - [CHANGELOG.md](CHANGELOG.md): release history
 - [CLAUDE.md](CLAUDE.md): architecture and conventions
 - [docs/SECURITY.md](docs/SECURITY.md): threat model and security review
+- [docs/PLAY_STORE.md](docs/PLAY_STORE.md): how to publish on Google Play
+- [docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md): privacy policy (host it before publishing)
 
 ## Licence
 

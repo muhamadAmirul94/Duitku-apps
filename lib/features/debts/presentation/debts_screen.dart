@@ -7,6 +7,8 @@ import '../../../core/money/money.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../premium/application/premium_controller.dart';
+import '../../premium/presentation/premium_sheets.dart';
 import '../application/debt_providers.dart';
 import '../domain/debt.dart';
 import 'debt_visuals.dart';
@@ -97,13 +99,13 @@ class _DebtsList extends StatelessWidget {
   }
 }
 
-class _SummaryCard extends StatelessWidget {
+class _SummaryCard extends ConsumerWidget {
   const _SummaryCard({required this.data});
 
   final DebtOverview data;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final plan = data.plan;
@@ -191,7 +193,16 @@ class _SummaryCard extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: () => context.push(Routes.payoffPlanner),
                   icon: const Icon(Icons.insights_rounded),
-                  label: Text(l10n.payoffPlanner),
+                  label: ref.watch(isPremiumProvider)
+                      ? Text(l10n.payoffPlanner)
+                      : Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(child: Text(l10n.payoffPlanner, textAlign: TextAlign.center)),
+                            const SizedBox(width: 8),
+                            const PremiumBadge(),
+                          ],
+                        ),
                 ),
               ),
             ],

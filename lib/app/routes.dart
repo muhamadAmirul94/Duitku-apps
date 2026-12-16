@@ -25,6 +25,7 @@ abstract final class Routes {
   static const receiptStorage = '/receipts';
   static const security = '/security';
   static const backup = '/backup';
+  static const premium = '/premium';
 
   /// The PIN screen; `flow` is a `PinFlow` name.
   static String pin(Enum flow) => '/security/pin?flow=${flow.name}';
