@@ -209,20 +209,36 @@ Answer every item; the app cannot be published until all are done.
 | Health | No |
 | Advertising ID | **Yes**, used for advertising (AdMob) |
 
-**Data safety form** (what Google libraries in the app collect; MyBudgetly itself collects nothing):
+**Data safety form** (what Google libraries in the app collect; MyBudgetly itself collects nothing).
+Checked in December 2026 against Google's own disclosure pages for the
+[Mobile Ads SDK](https://developers.google.com/admob/android/privacy/play-data-disclosure),
+the [UMP consent SDK](https://developers.google.com/admob/ump/android/play-data-disclosure) and
+[ML Kit](https://developers.google.com/ml-kit/android-data-disclosure). Open those pages once more
+when you fill in the form: Google updates them with new SDK versions, and you are responsible for
+the answers. Where in doubt, this table declares more, not less.
 
-| Data type | Collected | Shared | Why | Optional? |
-|---|---|---|---|---|
-| Location → Approximate location (from IP, AdMob) | Yes | Yes | Advertising or marketing, fraud prevention | No (free version) |
-| Device or other IDs (advertising ID, AdMob) | Yes | Yes | Advertising or marketing, analytics, fraud prevention | No (free version) |
-| App activity → App interactions (ad interactions, AdMob) | Yes | Yes | Advertising or marketing, analytics | No |
-| App info and performance → Diagnostics (AdMob, ML Kit) | Yes | No | Analytics | No |
-| Financial info, personal info, photos, messages, files | **No** | No | Stays on the device | |
+| Data type | Collected | Shared | Source | Purposes | Optional? |
+|---|---|---|---|---|---|
+| Location → Approximate location (estimated from the IP address) | Yes | Yes | AdMob | Advertising or marketing, Analytics, Fraud prevention, security and compliance | No |
+| Device or other IDs (advertising ID, app set ID) | Yes | Yes | AdMob, UMP | Advertising or marketing, Analytics, Fraud prevention, security and compliance | No |
+| App activity → App interactions (ad views and taps) | Yes | Yes | AdMob | Advertising or marketing, Analytics, Fraud prevention, security and compliance | No |
+| App info and performance → Crash logs | Yes | Yes | AdMob | Analytics, Advertising or marketing, Fraud prevention, security and compliance | No |
+| App info and performance → Diagnostics (launch time, hang rate, energy use; ML Kit: device model, OS, error codes) | Yes | Yes | AdMob, ML Kit | Analytics, Advertising or marketing, Fraud prevention, security and compliance | No |
+| Financial info, personal info, messages, photos and videos, files and docs, contacts, calendar, health, audio, web history | **No** | No | — | Stays on the device (receipt photos are read on the phone; ML Kit never uploads images or text) | |
 
-- Data is encrypted in transit: **Yes** (Google libraries use HTTPS).
-- Users can request deletion: no account data is held; on-device data is deleted with "Delete all
-  data" or by uninstalling. Answer that you provide a way to delete data, and describe this.
-- Purchase history is handled by Google Play itself and does not need to be declared by you.
+- "Optional?" is **No** because free users cannot turn AdMob off (consent changes ad
+  personalisation, not whether the SDK runs). Premium users get no ads, but the form describes the
+  app, not one user.
+- ML Kit sends only diagnostics and is not shared with third parties; it is listed under the same
+  Diagnostics row as AdMob because the form has one row per data type.
+- Is all user data encrypted in transit? **Yes** (AdMob uses TLS, ML Kit HTTPS).
+- Do you provide a way for users to request that their data is deleted? **Yes**: MyBudgetly holds
+  no account or server data; on-device data is deleted with Settings → Delete all data or by
+  uninstalling, and the advertising ID is reset or deleted in Android settings.
+- Purchases: Google Play processes payment and purchase history itself; MyBudgetly receives only
+  "owned / not owned" for the Premium product and stores nothing else, so no Financial info row
+  is needed.
+- Ads: answer **Yes, my app contains ads**. Advertising ID: **Yes**, for Advertising or marketing.
 
 ### Privacy policy URL
 

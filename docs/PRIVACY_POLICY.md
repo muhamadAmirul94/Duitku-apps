@@ -33,7 +33,12 @@ PDF report). To show and measure ads, Google may collect:
 
 - your device's **advertising ID** and other device identifiers;
 - your **IP address**, which can show your approximate location;
-- information about your device and the app, and how you interact with ads.
+- information about your device and the app, and how you interact with ads;
+- diagnostic and crash information about the ad library and the app (for example launch time and
+  errors).
+
+Google uses this for advertising, measurement (analytics) and fraud prevention. It is sent
+encrypted (TLS).
 
 Google does not receive any of your financial data from MyBudgetly. Where the law requires it (for
 example in the EEA and the UK), Google's consent form asks you first, and you can change your choice
