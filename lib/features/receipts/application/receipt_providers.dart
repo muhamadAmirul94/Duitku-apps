@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
@@ -7,7 +8,9 @@ import 'package:image_picker/image_picker.dart';
 import '../../../core/database/database_provider.dart';
 import '../../../core/money/money.dart';
 import '../../../core/security/away_guard.dart';
+import '../../../core/security/secure_store.dart';
 import '../../dashboard/application/dashboard_providers.dart';
+import '../data/receipt_cipher.dart';
 import '../data/receipt_files.dart';
 import '../data/receipt_repository.dart';
 import '../domain/receipt.dart';
@@ -19,8 +22,16 @@ final receiptDirectoryProvider = Provider<Directory>(
   (ref) => throw UnimplementedError('receiptDirectoryProvider must be overridden'),
 );
 
+final receiptCipherProvider = Provider<ReceiptCipher>((ref) => ReceiptCipher(ref.watch(secureStoreProvider)));
+
 final receiptFilesProvider = Provider<ReceiptFiles>(
-  (ref) => ReceiptFiles(ref.watch(receiptDirectoryProvider)),
+  (ref) => ReceiptFiles(ref.watch(receiptDirectoryProvider), ref.watch(receiptCipherProvider)),
+);
+
+/// The decrypted image of one receipt file. A file's content never changes, so this is not
+/// refreshed on writes.
+final receiptBytesProvider = FutureProvider.autoDispose.family<Uint8List, String>(
+  (ref, fileName) => ref.watch(receiptFilesProvider).read(fileName),
 );
 
 final receiptRepositoryProvider = Provider<ReceiptRepository>(
@@ -116,17 +127,22 @@ class ReceiptActions {
     // The camera and photo picker leave the app; do not lock on return.
     final path = await _ref.read(awayGuardProvider).run(() => _ref.read(receiptPickerProvider).pick(source));
     if (path == null) return null;
-    return _files.import(path, move: true);
+    return await _files.import(path, move: true);
   }
 
   /// Reads [fileName] and suggests the total, date and shop. Never throws:
   /// a receipt that cannot be read gives an empty suggestion.
   Future<ReceiptSuggestion> scan(String fileName) async {
+    File? copy;
     try {
-      final lines = await _ref.read(receiptScannerProvider).read(_files.file(fileName).path);
+      // ML Kit reads a file: give it a decrypted copy and delete it straight after.
+      copy = await _files.decryptToScratch(fileName);
+      final lines = await _ref.read(receiptScannerProvider).read(copy.path);
       return ReceiptParser.parse(lines, currency: Money.currency, today: _ref.read(clockProvider)());
     } catch (_) {
       return ReceiptSuggestion.none;
+    } finally {
+      _files.deleteScratch(copy);
     }
   }
 

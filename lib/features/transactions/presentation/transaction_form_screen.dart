@@ -289,7 +289,7 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
 
   void _openReceipt(ReceiptThumb thumb) {
     Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => ReceiptViewerScreen(file: thumb.file)));
+        .push(MaterialPageRoute<void>(builder: (_) => ReceiptViewerScreen(fileName: thumb.fileName)));
   }
 
   void _removeReceipt(ReceiptThumb thumb) {
@@ -308,12 +308,10 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final files = ref.watch(receiptFilesProvider);
     final thumbs = [
       for (final r in _savedReceipts)
-        if (!_removedReceipts.contains(r.id))
-          ReceiptThumb(key: 'saved:${r.id}', file: files.file(r.fileName)),
-      for (final name in _newReceipts) ReceiptThumb(key: 'new:$name', file: files.file(name)),
+        if (!_removedReceipts.contains(r.id)) ReceiptThumb(key: 'saved:${r.id}', fileName: r.fileName),
+      for (final name in _newReceipts) ReceiptThumb(key: 'new:$name', fileName: name),
     ];
     final accent = _type == TransactionType.income ? context.finance.income : context.finance.expense;
     final categories = ref.watch(categoriesProvider(_type));

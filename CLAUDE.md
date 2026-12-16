@@ -156,7 +156,10 @@ screen decides between onboarding, profile setup and home.
   storage permission. PDFs print amounts without symbols ("Amounts in MYR") so the bundled font
   covers every currency. CSV text that starts with `= + - @` is prefixed with `'`.
 - **Receipts:** photo files live in `<app documents>/receipts` (`ReceiptFiles`, overridden by
-  `receiptDirectoryProvider`); the `receipts` table holds `file_name` and `size_bytes` and cascades
+  `receiptDirectoryProvider`), each encrypted by `ReceiptCipher` (AES-256-GCM, key `receipt_key_v1`
+  in `SecureStore`). Never write or read an image file directly: use `ReceiptFiles.write/read`,
+  show images with `ReceiptImage` (decrypts in memory) and give ML Kit only a
+  `decryptToScratch` copy that is deleted in `finally`. Backups carry decrypted images; the `receipts` table holds `file_name` and `size_bytes` and cascades
   with its transaction. Files are written by `ReceiptActions.capture` before the transaction is
   saved; the form calls `ReceiptActions.change` after saving and `discard` when it closes. Unknown
   files are swept at start-up, so a file without a row is never kept. OCR goes through

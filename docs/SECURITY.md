@@ -14,7 +14,8 @@ the files the user exports, the ad and billing libraries, and the people around 
 | Financial data (transactions, wallets, budgets, bills, debts, goals, profile name, settings) | SQLite database in the app's private storage, encrypted with SQLCipher |
 | Database key (random 256 bits) | `flutter_secure_storage`, encrypted with a key held in the Android Keystore |
 | App lock PIN | Only a salted PBKDF2-HMAC-SHA256 hash (120,000 iterations), in the same secure storage |
-| Receipt photos | JPEG/PNG files in the app's private `receipts` folder (not encrypted by MyBudgetly) |
+| Receipt photos | Files in the app's private `receipts` folder, each encrypted with AES-256-GCM under a random 256-bit receipt key |
+| Receipt key | `receipt_key_v1` in the same secure storage as the database key |
 | Backup files | `.mybudgetly` files wherever the user saves or sends them, encrypted with the backup password |
 | Exports (CSV, PDF) | Wherever the user sends them, **not encrypted** (they are meant to be read) |
 
@@ -146,10 +147,18 @@ the files the user exports, the ad and billing libraries, and the people around 
   and a 6-digit PIN is easy to brute-force offline, so this was not done.
 - **The app lock is a screen lock inside the app.** While MyBudgetly runs, the database is open in its
   memory. The lock stops people using the app; it is not a separate encryption layer.
-- **Receipt photos are not encrypted by MyBudgetly.** They are in the app's private storage (other
-  apps cannot read them, they are not in the gallery or Android backup) and the phone's own
-  file-based encryption protects them while the phone is locked, but on a rooted or forensically
-  opened phone they are readable. Encrypting them is a candidate for a later phase.
+- **Receipt photos are encrypted at rest (since 1.0.0)** with AES-256-GCM: `MBRC` magic and
+  version (authenticated), a random 12-byte nonce per file, ciphertext and tag. The key is random,
+  created on first use and kept only in the secure store; a store error is reported, never
+  answered with a new key. Images are decrypted in memory to show them. Text recognition needs a
+  file, so a decrypted copy is written to `receipts/.scan`, read by ML Kit and deleted at once;
+  a copy left by a crash is removed at the next start. While that copy exists (a second or two)
+  it is protected only by Android's app sandbox and file-based encryption. Backups hold the
+  decrypted images inside the password-encrypted backup, so they restore on another phone; a
+  restore encrypts them again under that phone's key. Images saved as plain files by earlier test
+  builds are encrypted at the next start (the plain blocks are deleted normally; see "Deleted
+  plaintext" below). The same limits as the database key apply: malware or root on the unlocked
+  phone can ask the Keystore for the key.
 - **Recent-apps preview on Android 12 and older** still shows the screen unless "Block
   screenshots" is on (`setRecentsScreenshotEnabled` only exists from Android 13).
 - **Backup password strength is up to the user.** A short or common password can be guessed
@@ -166,6 +175,16 @@ the files the user exports, the ad and billing libraries, and the people around 
   all biometric apps do. Class 2 face unlock can be easier to fool (for example by a look-alike or,
   on some phones, a good photo) than a fingerprint; users who worry about this can keep the PIN
   only.
+
+## Checks added in 1.0.0
+
+- Receipt encryption: every import is sealed (no image bytes in the file), new nonce per file,
+  one key, tampering and a different key refused, a key read error never replaced, plain images
+  from earlier builds read and encrypted once, scan copies removed, encrypted size recorded, and
+  backup/restore re-encrypts.
+- Money: parse/format/round-up round trips for all 24 currencies; interest rates keep two
+  decimals in currencies without decimals; wallet balances, monthly and category totals and
+  reports agree to the sen over 400 random entries.
 
 ## Checks done for 0.9.0
 
@@ -185,7 +204,6 @@ Keystore-backed key, conversion of a real 0.8.0 database, FLAG_SECURE and the re
 
 ## Future work
 
-- Encrypt receipt photos with a key from the secure store.
 - Optional extra passphrase for the database (derived key) for users who accept the risk of
   losing everything if they forget it.
 - A direct Google Drive backup (Google sign-in) was not built; the system save dialog reaches

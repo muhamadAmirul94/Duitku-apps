@@ -14,7 +14,7 @@ Personal Data Protection Act 2010 (PDPA) and Google Play's requirements.
 
 Everything you enter in MyBudgetly stays only on your phone: transactions, amounts, notes, wallets,
 budgets, bills, debts, savings goals, ASB / Tabung Haji / EPF balances, your name and receipt
-photos. It is stored in an encrypted database (AES-256). There is no MyBudgetly account and no
+photos. It is stored in an encrypted database (AES-256), and receipt photos are encrypted too. There is no MyBudgetly account and no
 MyBudgetly server; **we never receive, see, sell or share your financial data.**
 
 - **Receipt scanning** reads the photo on your phone with Google ML Kit. The photo and the text
@@ -94,7 +94,8 @@ in the app's release notes.
 ## Ringkasan dalam Bahasa Melayu
 
 - **Data kewangan anda kekal dalam telefon anda.** Kami tidak menerima, melihat, menjual atau
-  berkongsi data kewangan anda. Pangkalan data disulitkan (AES-256). Tiada akaun, tiada pelayan.
+  berkongsi data kewangan anda. Pangkalan data dan foto resit disulitkan (AES-256). Tiada akaun,
+  tiada pelayan.
 - **Imbasan resit** dibuat dalam telefon (Google ML Kit); foto dan teks tidak dimuat naik.
 - **Sandaran dan eksport** hanya dibuat apabila anda minta, dan pergi ke tempat yang anda pilih.
 - **Iklan (versi percuma):** Google AdMob mungkin mengumpul ID pengiklanan, alamat IP (lokasi

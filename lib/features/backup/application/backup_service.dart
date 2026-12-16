@@ -93,7 +93,9 @@ class BackupActions {
       final nameAt = table?.columns.indexOf('file_name') ?? -1;
       for (final row in table?.rows ?? const <List<Object?>>[]) {
         final name = row[nameAt]! as String;
-        if (files.exists(name)) receipts[name] = files.file(name).readAsBytesSync();
+        // Backups hold the images themselves, protected by the backup password, so they
+        // restore on any phone (the receipt key never leaves this one).
+        if (files.exists(name)) receipts[name] = await files.read(name);
       }
     }
     final now = _ref.read(clockProvider)();
@@ -154,8 +156,7 @@ class BackupActions {
     for (final e in backup.receipts.entries) {
       // Names become file names: never let one point outside the folder.
       if (!valid.hasMatch(e.key) || e.key.contains('..')) continue;
-      files.root.createSync(recursive: true);
-      files.file(e.key).writeAsBytesSync(e.value, flush: true);
+      await files.write(e.key, e.value);
     }
     _ref.invalidate(settingsControllerProvider);
     _ref.invalidate(profileControllerProvider);

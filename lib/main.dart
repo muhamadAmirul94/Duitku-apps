@@ -10,7 +10,9 @@ import 'app/database_error_app.dart';
 import 'core/database/app_database.dart';
 import 'core/database/database_provider.dart';
 import 'core/database/encrypted_database.dart';
+import 'core/security/secure_store.dart';
 import 'features/receipts/application/receipt_providers.dart';
+import 'features/receipts/data/receipt_cipher.dart';
 import 'features/receipts/data/receipt_files.dart';
 import 'features/receipts/data/receipt_repository.dart';
 import 'features/security/presentation/security_screen.dart';
@@ -31,11 +33,18 @@ Future<void> _start() async {
   }
   final database = opened.database;
   final receipts = Directory('${(await getApplicationDocumentsDirectory()).path}/receipts');
-  // Remove receipt images left behind by a form that was never saved.
+  final receiptFiles = ReceiptFiles(receipts, ReceiptCipher(const DeviceSecureStore()));
+  // Remove receipt images left behind by a form that was never saved, and scan copies.
   try {
-    ReceiptFiles(receipts).sweep(await ReceiptRepository(database).allFileNames());
+    receiptFiles.sweep(await ReceiptRepository(database).allFileNames());
   } catch (_) {
     // Best effort; the next start tries again.
+  }
+  // Encrypt images saved by a build that stored them as plain files.
+  try {
+    await receiptFiles.encryptLegacy();
+  } catch (_) {
+    // Plain images stay readable; the next start tries again.
   }
 
   runApp(

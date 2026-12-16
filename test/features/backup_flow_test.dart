@@ -4,6 +4,8 @@ import 'dart:typed_data';
 import 'package:mybudgetly/core/database/migrations.dart';
 import 'package:mybudgetly/features/backup/data/backup_repository.dart';
 import 'package:mybudgetly/features/backup/domain/backup_codec.dart';
+import 'package:mybudgetly/features/receipts/data/receipt_cipher.dart';
+import 'package:mybudgetly/features/receipts/data/receipt_files.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -95,7 +97,15 @@ void main() {
     ))!;
 
     final picker = FakeBackupFilePicker(Uint8List.fromList(List.filled(200, 7)));
-    await pumpApp(tester, db, receiptDir: receipts, backupPicker: picker, now: DateTime(2026, 12, 16, 9));
+    final store = MemorySecureStore();
+    await pumpApp(
+      tester,
+      db,
+      receiptDir: receipts,
+      backupPicker: picker,
+      secureStore: store,
+      now: DateTime(2026, 12, 16, 9),
+    );
     await passSplash(tester);
     await openBackup(tester);
 
@@ -126,7 +136,10 @@ void main() {
     expect((await db.query('profile')).single['name'], 'Hafiz');
     final income = await db.query('transactions', where: "type = 'income'");
     expect(income.single['amount_sen'], 999900);
-    expect(File('${receipts.path}/receipt_1_aaaa.jpg').readAsBytesSync(), photo);
+    // Restored images are stored encrypted on this phone, and read back as they were.
+    final restored = File('${receipts.path}/receipt_1_aaaa.jpg').readAsBytesSync();
+    expect(ReceiptCipher.isSealed(restored), isTrue);
+    expect(await ReceiptFiles(receipts, ReceiptCipher(store)).read('receipt_1_aaaa.jpg'), photo);
 
     // Home shows the restored data.
     await tester.tap(find.byTooltip('Back'));

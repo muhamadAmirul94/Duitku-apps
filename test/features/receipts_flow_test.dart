@@ -7,6 +7,7 @@ import 'package:mybudgetly/features/transactions/data/transaction_repository.dar
 import 'package:mybudgetly/features/transactions/domain/money_transaction.dart';
 import 'package:mybudgetly/features/transactions/domain/transaction_type.dart';
 import 'package:mybudgetly/features/transactions/presentation/widgets/transaction_tile.dart';
+import 'package:mybudgetly/features/receipts/data/receipt_cipher.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -93,7 +94,11 @@ void main() {
     final receipt = (await db.query('receipts')).single;
     expect(receipt['transaction_id'], tx['id']);
     expect(files(), [receipt['file_name']]);
-    expect(receipt['size_bytes'], kTinyPng.length);
+    // Stored encrypted: the image plus header, nonce and tag (33 bytes), never the plain image.
+    expect(receipt['size_bytes'], kTinyPng.length + 33);
+    final stored = File('${dir.path}/${receipt['file_name']}').readAsBytesSync();
+    expect(stored.length, receipt['size_bytes']);
+    expect(ReceiptCipher.isSealed(stored), isTrue);
     // The list marks transactions that have a receipt.
     expect(
       find.descendant(of: find.byType(TransactionTile), matching: find.byIcon(Icons.receipt_long_rounded)),

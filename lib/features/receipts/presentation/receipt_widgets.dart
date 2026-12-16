@@ -1,45 +1,51 @@
-import 'dart:io';
-
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/money/money.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../application/receipt_providers.dart';
 import '../domain/receipt.dart';
 import '../domain/receipt_parser.dart';
 
-/// A receipt image, or a placeholder if the file is gone.
-class ReceiptImage extends StatelessWidget {
-  const ReceiptImage({super.key, required this.file, this.fit = BoxFit.cover, this.cacheWidth});
+/// A receipt image (decrypted in memory), or a placeholder while it loads or if the file is
+/// gone.
+class ReceiptImage extends ConsumerWidget {
+  const ReceiptImage({super.key, required this.fileName, this.fit = BoxFit.cover, this.cacheWidth});
 
-  final File file;
+  final String fileName;
   final BoxFit fit;
   final int? cacheWidth;
 
   @override
-  Widget build(BuildContext context) {
-    return Image.file(
-      file,
-      fit: fit,
-      cacheWidth: cacheWidth,
-      errorBuilder: (context, _, _) => ColoredBox(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        child: Center(
-          child: Icon(Icons.broken_image_outlined, color: Theme.of(context).colorScheme.onSurfaceVariant),
-        ),
-      ),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scheme = Theme.of(context).colorScheme;
+    Widget broken(BuildContext context) => ColoredBox(
+      color: scheme.surfaceContainerHighest,
+      child: Center(child: Icon(Icons.broken_image_outlined, color: scheme.onSurfaceVariant)),
     );
+    return switch (ref.watch(receiptBytesProvider(fileName))) {
+      AsyncData(:final value) => Image.memory(
+        value,
+        fit: fit,
+        cacheWidth: cacheWidth,
+        gaplessPlayback: true,
+        errorBuilder: (context, _, _) => broken(context),
+      ),
+      AsyncError() => broken(context),
+      _ => ColoredBox(color: scheme.surfaceContainerHighest),
+    };
   }
 }
 
 /// One thumbnail in the transaction form.
 class ReceiptThumb {
-  const ReceiptThumb({required this.key, required this.file});
+  const ReceiptThumb({required this.key, required this.fileName});
 
   final String key;
-  final File file;
+  final String fileName;
 }
 
 /// The receipts block of the transaction form: thumbnails, plus buttons to
@@ -109,7 +115,7 @@ class ReceiptSection extends StatelessWidget {
                           child: SizedBox(
                             width: 80,
                             height: 104,
-                            child: ReceiptImage(file: t.file, cacheWidth: 240),
+                            child: ReceiptImage(fileName: t.fileName, cacheWidth: 240),
                           ),
                         ),
                       ),
@@ -312,9 +318,9 @@ class _SuggestionSheetState extends State<_SuggestionSheet> {
 
 /// A receipt full screen, with pinch to zoom.
 class ReceiptViewerScreen extends StatelessWidget {
-  const ReceiptViewerScreen({super.key, required this.file});
+  const ReceiptViewerScreen({super.key, required this.fileName});
 
-  final File file;
+  final String fileName;
 
   @override
   Widget build(BuildContext context) {
@@ -333,7 +339,7 @@ class ReceiptViewerScreen extends StatelessWidget {
       body: InteractiveViewer(
         maxScale: 6,
         child: Center(
-          child: ReceiptImage(file: file, fit: BoxFit.contain),
+          child: ReceiptImage(fileName: fileName, fit: BoxFit.contain),
         ),
       ),
     );
