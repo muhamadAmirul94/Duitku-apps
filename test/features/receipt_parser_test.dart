@@ -1,5 +1,5 @@
-import 'package:duitku/core/money/currency.dart';
-import 'package:duitku/features/receipts/domain/receipt_parser.dart';
+import 'package:mybudgetly/core/money/currency.dart';
+import 'package:mybudgetly/features/receipts/domain/receipt_parser.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Lines read in order, without positions.

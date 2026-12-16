@@ -1,4 +1,4 @@
-# DuitKu
+# MyBudgetly
 
 **Premium personal finance for Malaysia.** Track every ringgit, privately and offline.
 Built with Flutter by **Owns Creative Studio**.
@@ -61,7 +61,7 @@ Built with Flutter by **Owns Creative Studio**.
 | | |
 |---|---|
 | Platform | Android (iOS planned) |
-| Package ID | `com.ownscreative.duitku` (temporary) |
+| Package ID | `com.ownscreative.mybudgetly` (temporary) |
 | Currency | MYR (RM) by default; 24 currencies to choose from. Stored as integer hundredths |
 | Languages | Bahasa Melayu, English |
 | Data | Offline-first, encrypted SQLite (SQLCipher) on the device. No account, no server. |
@@ -71,14 +71,14 @@ Built with Flutter by **Owns Creative Studio**.
 
 **Phase 9: Security & backup**
 - App lock with a PIN, fingerprint or face, locking automatically when you leave the app
-- Hide balances with one tap; block screenshots and hide DuitKu in recent apps
+- Hide balances with one tap; block screenshots and hide MyBudgetly in recent apps
 - Your data is encrypted on the phone
 - Password-protected backup file you can keep anywhere (Google Drive too) and restore on a new
   phone. See [docs/SECURITY.md](docs/SECURITY.md)
 
 **Phase 8: Receipt scanning**
 - Photograph a receipt or pick one from the gallery and attach it to a transaction (up to 5)
-- DuitKu reads the receipt on your phone and suggests the total, the date and the shop; you
+- MyBudgetly reads the receipt on your phone and suggests the total, the date and the shop; you
   check them before anything is used. Works offline; photos never leave the phone
 - Photos are kept privately in the app, not in your gallery
 - See how much space receipts use and delete older ones
@@ -94,12 +94,12 @@ Built with Flutter by **Owns Creative Studio**.
 **Phase 6: Savings goals & currencies**
 - Goals for an emergency fund, Hari Raya, a wedding, Hajj / Umrah, a house deposit and more, with
   a target amount and date; see how much to save each month and how much is left this month
-- Add money or take it out; when a goal is kept in a savings wallet, DuitKu can record the
+- Add money or take it out; when a goal is kept in a savings wallet, MyBudgetly can record the
   transfer from your main account for you
 - Track ASB, Tabung Haji, EPF/KWSP, SSPN and PRS balances by hand, with history and the change this
   year. Nothing connects to these schemes
 - 24 currencies (ringgit, Singapore dollar, rupiah, baht, US dollar, euro, pound, yen and more).
-  Changing currency relabels amounts; nothing is converted, because DuitKu stays offline
+  Changing currency relabels amounts; nothing is converted, because MyBudgetly stays offline
 
 **Phase 5: Debt management**
 - PTPTN, car, home and personal loans, credit cards, PayLater (BNPL), family and friends, and
@@ -225,14 +225,14 @@ debug key otherwise (fine for testing, **not** accepted by Google Play).
 
 1. Create an upload keystore (keep it and its passwords safe and backed up; never commit it):
    ```powershell
-   keytool -genkey -v -keystore $env:USERPROFILE\duitku-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+   keytool -genkey -v -keystore $env:USERPROFILE\mybudgetly-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
    ```
 2. Create `android/key.properties` (already gitignored):
    ```properties
    storePassword=<your store password>
    keyPassword=<your key password>
    keyAlias=upload
-   storeFile=C:\\Users\\<you>\\duitku-upload.jks
+   storeFile=C:\\Users\\<you>\\mybudgetly-upload.jks
    ```
 
 ## Project structure

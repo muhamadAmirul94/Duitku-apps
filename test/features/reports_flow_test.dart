@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:duitku/features/transactions/data/transaction_repository.dart';
-import 'package:duitku/features/transactions/domain/money_transaction.dart';
-import 'package:duitku/features/transactions/domain/transaction_type.dart';
-import 'package:duitku/features/wallets/data/wallet_repository.dart';
-import 'package:duitku/features/wallets/domain/wallet.dart';
+import 'package:mybudgetly/features/transactions/data/transaction_repository.dart';
+import 'package:mybudgetly/features/transactions/domain/money_transaction.dart';
+import 'package:mybudgetly/features/transactions/domain/transaction_type.dart';
+import 'package:mybudgetly/features/wallets/data/wallet_repository.dart';
+import 'package:mybudgetly/features/wallets/domain/wallet.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -195,7 +195,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final csv = exports.shared.single;
-    expect(csv.fileName, 'DuitKu_20261201-20261231.csv');
+    expect(csv.fileName, 'MyBudgetly_20261201-20261231.csv');
     expect(csv.mimeType, 'text/csv');
     final text = utf8.decode(csv.bytes.sublist(3));
     expect(text.split('\r\n').where((l) => l.isNotEmpty), hasLength(5));
@@ -219,7 +219,7 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
     await tester.pumpAndSettle();
     final pdf = exports.saved.single;
-    expect(pdf.fileName, 'DuitKu_20261201-20261231.pdf');
+    expect(pdf.fileName, 'MyBudgetly_20261201-20261231.pdf');
     expect(ascii.decode(pdf.bytes.sublist(0, 5)), '%PDF-');
     expect(find.text('File saved'), findsOneWidget);
   });

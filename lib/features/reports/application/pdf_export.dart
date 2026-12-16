@@ -44,7 +44,7 @@ abstract final class PdfExport {
     final bold = pw.Font.ttf(fonts.bold);
     final doc = pw.Document(
       title: l10n.pdfTitle,
-      creator: 'DuitKu',
+      creator: 'MyBudgetly',
       theme: pw.ThemeData.withFont(base: regular, bold: bold),
     );
     String amount(int sen, {bool sign = false}) => Money.format(sen, withSymbol: false, showPlusSign: sign);
@@ -100,7 +100,7 @@ abstract final class PdfExport {
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
                       pw.Text(
-                        'DuitKu',
+                        'MyBudgetly',
                         style: const pw.TextStyle(
                           color: PdfColor.fromInt(0xFF34D399),
                           fontWeight: pw.FontWeight.bold,

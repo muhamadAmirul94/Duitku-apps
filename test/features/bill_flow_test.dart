@@ -1,7 +1,7 @@
-import 'package:duitku/features/bills/data/bill_repository.dart';
-import 'package:duitku/features/bills/domain/bill.dart';
-import 'package:duitku/features/bills/domain/recurrence.dart';
-import 'package:duitku/features/transactions/domain/transaction_type.dart';
+import 'package:mybudgetly/features/bills/data/bill_repository.dart';
+import 'package:mybudgetly/features/bills/domain/bill.dart';
+import 'package:mybudgetly/features/bills/domain/recurrence.dart';
+import 'package:mybudgetly/features/transactions/domain/transaction_type.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -199,7 +199,7 @@ void main() {
     await start(tester);
     await tester.pump();
     expect(reminders.scheduled, hasLength(1));
-    expect(reminders.scheduled.single.body, 'Due tomorrow. Open DuitKu to mark it as paid.');
+    expect(reminders.scheduled.single.body, 'Due tomorrow. Open MyBudgetly to mark it as paid.');
 
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
@@ -211,7 +211,7 @@ void main() {
     await tester.tap(find.text('Bill reminders'));
     await tester.pumpAndSettle();
     expect(reminders.scheduled, hasLength(1));
-    expect(find.textContaining('Notifications are off for DuitKu'), findsOneWidget);
+    expect(find.textContaining('Notifications are off for MyBudgetly'), findsOneWidget);
   });
 
   testWidgets('delete all data removes bills and their reminders', (tester) async {

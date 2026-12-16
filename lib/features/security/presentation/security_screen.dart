@@ -58,7 +58,7 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
     final l10n = AppLocalizations.of(context);
     final ok = await ref
         .read(appLockProvider.notifier)
-        .setBiometrics(on, reason: l10n.fingerprintConfirmReason, title: 'DuitKu', cancel: l10n.cancel);
+        .setBiometrics(on, reason: l10n.fingerprintConfirmReason, title: 'MyBudgetly', cancel: l10n.cancel);
     if (!ok && mounted) ScaffoldMessenger.of(context).showMessage(l10n.fingerprintNotConfirmed);
   }
 

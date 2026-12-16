@@ -1,10 +1,10 @@
 import 'dart:io';
 
-import 'package:duitku/core/database/app_database.dart';
-import 'package:duitku/core/database/default_categories.dart';
-import 'package:duitku/core/database/default_wallets.dart';
-import 'package:duitku/core/database/migrations.dart';
-import 'package:duitku/features/wallets/data/wallet_repository.dart';
+import 'package:mybudgetly/core/database/app_database.dart';
+import 'package:mybudgetly/core/database/default_categories.dart';
+import 'package:mybudgetly/core/database/default_wallets.dart';
+import 'package:mybudgetly/core/database/migrations.dart';
+import 'package:mybudgetly/features/wallets/data/wallet_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

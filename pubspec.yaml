@@ -1,5 +1,5 @@
-name: duitku
-description: "DuitKu - premium personal finance app by Owns Creative Studio."
+name: mybudgetly
+description: "MyBudgetly - premium personal finance app by Owns Creative Studio."
 publish_to: 'none'
 
 # version: <semver>+<build number>. Increase the build number for every Play Store upload.

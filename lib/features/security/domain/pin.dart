@@ -6,7 +6,7 @@ import 'package:cryptography/cryptography.dart';
 /// App lock PINs are always 6 digits.
 const kPinLength = 6;
 
-/// How long after leaving DuitKu the app locks.
+/// How long after leaving MyBudgetly the app locks.
 enum AutoLock {
   immediately(Duration.zero),
   after30Seconds(Duration(seconds: 30)),

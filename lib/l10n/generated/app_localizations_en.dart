@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'DuitKu';
+  String get appName => 'MyBudgetly';
 
   @override
   String get tagline => 'Your money, beautifully organised';
@@ -31,29 +31,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onb1Title => 'Track every ringgit';
 
   @override
-  String get onb1Body =>
-      'Record income and expenses in seconds and always know where your balance stands.';
+  String get onb1Body => 'Record income and expenses in seconds and always know where your balance stands.';
 
   @override
   String get onb2Title => 'Private and offline';
 
   @override
-  String get onb2Body =>
-      'Your data stays on this phone. No sign-up, no account and no internet needed.';
+  String get onb2Body => 'Your data stays on this phone. No sign-up, no account and no internet needed.';
 
   @override
   String get onb3Title => 'See where your money goes';
 
   @override
-  String get onb3Body =>
-      'Clear, interactive charts show your spending by day and by category.';
+  String get onb3Body => 'Clear, interactive charts show your spending by day and by category.';
 
   @override
   String get profileSetupTitle => 'Let\'s get to know you';
 
   @override
-  String get profileSetupSubtitle =>
-      'Your name is only used to greet you. It never leaves this device.';
+  String get profileSetupSubtitle => 'Your name is only used to greet you. It never leaves this device.';
 
   @override
   String get profileNameLabel => 'Your name';
@@ -143,8 +139,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noTransactionsTitle => 'No transactions yet';
 
   @override
-  String get noTransactionsBody =>
-      'Tap + to record your first income or expense.';
+  String get noTransactionsBody => 'Tap + to record your first income or expense.';
 
   @override
   String get noSpendingThisMonth => 'No spending recorded this month.';
@@ -292,14 +287,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyNote =>
-      'All your data is stored only on this device. DuitKu has no account and does not send your financial data anywhere.';
+      'All your data is stored only on this device. MyBudgetly has no account and does not send your financial data anywhere.';
 
   @override
   String get deleteAllData => 'Delete all data';
 
   @override
-  String get deleteAllDataSubtitle =>
-      'Remove your profile, transactions and settings from this device';
+  String get deleteAllDataSubtitle => 'Remove your profile, transactions and settings from this device';
 
   @override
   String get deleteAllDataTitle => 'Delete all data?';
@@ -362,7 +356,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetsEmptyBody =>
-      'Set a monthly limit for all spending or for a category, and DuitKu will track it for you.';
+      'Set a monthly limit for all spending or for a category, and MyBudgetly will track it for you.';
 
   @override
   String get budgetsNoneThisMonth => 'No budgets applied in this month.';
@@ -383,8 +377,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetExists => 'A budget for this already exists.';
 
   @override
-  String get allCategoriesBudgeted =>
-      'Every expense category already has a budget.';
+  String get allCategoriesBudgeted => 'Every expense category already has a budget.';
 
   @override
   String get statusOnTrack => 'On track';
@@ -402,8 +395,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardBudgetCta => 'Set a monthly budget';
 
   @override
-  String get dashboardBudgetCtaBody =>
-      'Stay in control of your spending every month.';
+  String get dashboardBudgetCtaBody => 'Stay in control of your spending every month.';
 
   @override
   String get archivedLabel => 'Archived';
@@ -457,15 +449,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteCategoryTitle => 'Delete this category?';
 
   @override
-  String get deleteCategoryBody =>
-      'Its budget, if any, will also be deleted. This cannot be undone.';
+  String get deleteCategoryBody => 'Its budget, if any, will also be deleted. This cannot be undone.';
 
   @override
   String get reorderHint => 'Drag the handle to reorder.';
 
   @override
-  String get archivedCategoriesHint =>
-      'Hidden when adding transactions. Existing transactions keep them.';
+  String get archivedCategoriesHint => 'Hidden when adding transactions. Existing transactions keep them.';
 
   @override
   String get reorderHandle => 'Reorder';
@@ -584,15 +574,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openingBalanceLabel => 'Starting balance';
 
   @override
-  String get openingBalanceHelp =>
-      'The balance before the first transaction you record in DuitKu.';
+  String get openingBalanceHelp => 'The balance before the first transaction you record in MyBudgetly.';
 
   @override
   String get openingOwedLabel => 'This is money owed';
 
   @override
-  String get openingOwedHelp =>
-      'For credit cards and overdrafts. Stored as a negative balance.';
+  String get openingOwedHelp => 'For credit cards and overdrafts. Stored as a negative balance.';
 
   @override
   String get walletSaved => 'Wallet saved';
@@ -659,8 +647,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteTransferBody => 'Both wallet balances will be updated.';
 
   @override
-  String get transferNeedsTwoWallets =>
-      'Add a second wallet to move money between wallets.';
+  String get transferNeedsTwoWallets => 'Add a second wallet to move money between wallets.';
 
   @override
   String get transferExplainer =>
@@ -739,34 +726,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String everyWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count weeks',
-      one: 'week',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count weeks', one: 'week');
     return 'Every $_temp0';
   }
 
   @override
   String everyMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count months',
-      one: 'month',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count months', one: 'month');
     return 'Every $_temp0';
   }
 
   @override
   String everyYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count years',
-      one: 'year',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count years', one: 'year');
     return 'Every $_temp0';
   }
 
@@ -818,8 +790,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteBillTitle => 'Delete this item?';
 
   @override
-  String get deleteBillBody =>
-      'Payments already recorded stay in your transactions.';
+  String get deleteBillBody => 'Payments already recorded stay in your transactions.';
 
   @override
   String get pauseBill => 'Pause';
@@ -961,19 +932,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billRemindersSetting => 'Bill reminders';
 
   @override
-  String get billRemindersSubtitle =>
-      'Notifications on this device before bills are due';
+  String get billRemindersSubtitle => 'Notifications on this device before bills are due';
 
   @override
   String get notificationsDenied =>
-      'Notifications are off for DuitKu. Turn them on in Android settings to get reminders.';
+      'Notifications are off for MyBudgetly. Turn them on in Android settings to get reminders.';
 
   @override
   String get billRemindersChannel => 'Bill reminders';
 
   @override
-  String get billRemindersChannelDescription =>
-      'Reminders before bills and recurring income are due';
+  String get billRemindersChannelDescription => 'Reminders before bills and recurring income are due';
 
   @override
   String billReminderBody(int days) {
@@ -984,7 +953,7 @@ class AppLocalizationsEn extends AppLocalizations {
       one: 'tomorrow',
       zero: 'today',
     );
-    return 'Due $_temp0. Open DuitKu to mark it as paid.';
+    return 'Due $_temp0. Open MyBudgetly to mark it as paid.';
   }
 
   @override
@@ -1057,8 +1026,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get debtFreeLabel => 'Debt-free by';
 
   @override
-  String get planNotFinished =>
-      'Not paid off within 50 years at these payments';
+  String get planNotFinished => 'Not paid off within 50 years at these payments';
 
   @override
   String get planNotFinishedLong =>
@@ -1170,8 +1138,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Interest is charged on the remaining balance, like credit cards and home loans.';
 
   @override
-  String get debtPlanFlexibleHelp =>
-      'No interest and no fixed schedule, like money borrowed from family.';
+  String get debtPlanFlexibleHelp => 'No interest and no fixed schedule, like money borrowed from family.';
 
   @override
   String get debtPrincipalLabel => 'Amount borrowed';
@@ -1210,8 +1177,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get debtPaymentLabel => 'Monthly payment';
 
   @override
-  String get debtPaymentHelp =>
-      'Optional. Needed for the payoff date and reminders.';
+  String get debtPaymentHelp => 'Optional. Needed for the payoff date and reminders.';
 
   @override
   String instalmentFixed(String amount) {
@@ -1222,8 +1188,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditLimitLabel => 'Credit limit (optional)';
 
   @override
-  String get debtBalanceEditHint =>
-      'To change the amount owed, use Update balance on the debt.';
+  String get debtBalanceEditHint => 'To change the amount owed, use Update balance on the debt.';
 
   @override
   String get followCardWallet => 'Use my credit card wallet';
@@ -1241,8 +1206,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordLentTitle => 'Record the money I lent';
 
   @override
-  String get recordLentHelp =>
-      'Taken out of the wallet below today, under Debts & loans';
+  String get recordLentHelp => 'Taken out of the wallet below today, under Debts & loans';
 
   @override
   String get recordBorrowedTitle => 'Record the money I received';
@@ -1371,8 +1335,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get interestStillToPay => 'Interest still to pay';
 
   @override
-  String get debtNeedsPayment =>
-      'Add a monthly payment to see when it will be paid off.';
+  String get debtNeedsPayment => 'Add a monthly payment to see when it will be paid off.';
 
   @override
   String get paymentBelowInterest =>
@@ -1392,16 +1355,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get debtReminderOn => 'Monthly reminder on';
 
   @override
-  String get debtReminderOnHelp =>
-      'A day before each due date. Manage it in Bills & recurring.';
+  String get debtReminderOnHelp => 'A day before each due date. Manage it in Bills & recurring.';
 
   @override
-  String get debtReminderNeedsDetails =>
-      'Set a monthly payment and due day to get reminders.';
+  String get debtReminderNeedsDetails => 'Set a monthly payment and due day to get reminders.';
 
   @override
-  String get billLinkedToDebt =>
-      'Reminder for a debt: paying it also reduces what you owe.';
+  String get billLinkedToDebt => 'Reminder for a debt: paying it also reduces what you owe.';
 
   @override
   String get paymentPlan => 'Payment plan';
@@ -1429,12 +1389,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String durationYears(int years) {
-    String _temp0 = intl.Intl.pluralLogic(
-      years,
-      locale: localeName,
-      other: '$years years',
-      one: '1 year',
-    );
+    String _temp0 = intl.Intl.pluralLogic(years, locale: localeName, other: '$years years', one: '1 year');
     return '$_temp0';
   }
 
@@ -1454,12 +1409,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get strategySnowball => 'Snowball';
 
   @override
-  String get strategyAvalancheHelp =>
-      'Highest interest rate first. You pay the least interest.';
+  String get strategyAvalancheHelp => 'Highest interest rate first. You pay the least interest.';
 
   @override
-  String get strategySnowballHelp =>
-      'Smallest balance first. Quick wins keep you going.';
+  String get strategySnowballHelp => 'Smallest balance first. Quick wins keep you going.';
 
   @override
   String get plannerExtraLabel => 'Extra each month';
@@ -1501,12 +1454,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plannerEmptyTitle => 'Nothing to plan yet';
 
   @override
-  String get plannerEmptyBody =>
-      'Add the debts you owe to see when you could be debt-free.';
+  String get plannerEmptyBody => 'Add the debts you owe to see when you could be debt-free.';
 
   @override
-  String get plannerNeedsPayments =>
-      'Add a monthly payment to the debts you owe to see your debt-free date.';
+  String get plannerNeedsPayments => 'Add a monthly payment to the debts you owe to see your debt-free date.';
 
   @override
   String get savePlan => 'Save plan';
@@ -1539,7 +1490,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String currencyChangeBody(String before, String after) {
-    return 'Amounts are not converted: $before will show as $after. Use this if your records are already in this currency or you are starting fresh. DuitKu works offline, so it does not fetch exchange rates.';
+    return 'Amounts are not converted: $before will show as $after. Use this if your records are already in this currency or you are starting fresh. MyBudgetly works offline, so it does not fetch exchange rates.';
   }
 
   @override
@@ -1651,8 +1602,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goalsSection => 'Goals';
 
   @override
-  String get noActiveGoals =>
-      'No open goals. Start one for your next big plan.';
+  String get noActiveGoals => 'No open goals. Start one for your next big plan.';
 
   @override
   String get completedGoals => 'Completed';
@@ -1665,7 +1615,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get longTermSavingsNote =>
-      'Balances you type in from your statements. DuitKu does not connect to these schemes, and they are not part of your wallet balance.';
+      'Balances you type in from your statements. MyBudgetly does not connect to these schemes, and they are not part of your wallet balance.';
 
   @override
   String get addSavingsAccount => 'Add';
@@ -1765,8 +1715,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goalAlreadySaved => 'Already saved (optional)';
 
   @override
-  String get goalAlreadySavedHelp =>
-      'Money you have put aside for this already. No wallet balance changes.';
+  String get goalAlreadySavedHelp => 'Money you have put aside for this already. No wallet balance changes.';
 
   @override
   String get goalHasDate => 'Set a target date';
@@ -1790,7 +1739,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalWalletHelp =>
-      'Pick the wallet where you keep this money, and DuitKu can record a transfer each time you add to the goal from another wallet.';
+      'Pick the wallet where you keep this money, and MyBudgetly can record a transfer each time you add to the goal from another wallet.';
 
   @override
   String get goalNoWallet => 'Not set';
@@ -1828,8 +1777,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get goalNotMovedHelp =>
-      'Only the goal changes; wallet balances stay the same.';
+  String get goalNotMovedHelp => 'Only the goal changes; wallet balances stay the same.';
 
   @override
   String get goalMoneyAdded => 'Added to your goal';
@@ -1965,8 +1913,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get balanceHistory => 'Balance history';
 
   @override
-  String get balanceSameDayHelp =>
-      'A balance already recorded on this day is replaced.';
+  String get balanceSameDayHelp => 'A balance already recorded on this day is replaced.';
 
   @override
   String get deleteBalanceRecordTitle => 'Delete this balance?';
@@ -1981,7 +1928,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteSavingsAccountBody =>
-      'Its balance history is deleted from DuitKu. Nothing else changes.';
+      'Its balance history is deleted from MyBudgetly. Nothing else changes.';
 
   @override
   String get savingsAccountDeleted => 'Deleted';
@@ -2167,12 +2114,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportCsv => 'CSV';
 
   @override
-  String get exportPdfHint =>
-      'A printable summary with categories, totals and every transaction.';
+  String get exportPdfHint => 'A printable summary with categories, totals and every transaction.';
 
   @override
-  String get exportCsvHint =>
-      'Every transaction, for Excel, Google Sheets or Numbers.';
+  String get exportCsvHint => 'Every transaction, for Excel, Google Sheets or Numbers.';
 
   @override
   String get exportSave => 'Save';
@@ -2220,7 +2165,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pdfGenerated(String date) {
-    return 'Created with DuitKu on $date';
+    return 'Created with MyBudgetly on $date';
   }
 
   @override
@@ -2247,8 +2192,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchIntroTitle => 'Search your transactions';
 
   @override
-  String get searchIntroBody =>
-      'Type a note, category, wallet or exact amount, or use the filters above.';
+  String get searchIntroBody => 'Type a note, category, wallet or exact amount, or use the filters above.';
 
   @override
   String get searchNoResults => 'No matching transactions';
@@ -2302,12 +2246,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get receiptPrivacyNote =>
-      'Photos and the text read from them stay on this phone.';
+  String get receiptPrivacyNote => 'Photos and the text read from them stay on this phone.';
 
   @override
-  String get receiptPickFailed =>
-      'Couldn\'t open the camera or photos. Please try again.';
+  String get receiptPickFailed => 'Couldn\'t open the camera or photos. Please try again.';
 
   @override
   String get receiptNotRead =>
@@ -2317,8 +2259,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get receiptFoundTitle => 'Found on the receipt';
 
   @override
-  String get receiptFoundBody =>
-      'Check these before using them. Untick anything that is wrong.';
+  String get receiptFoundBody => 'Check these before using them. Untick anything that is wrong.';
 
   @override
   String get receiptMerchantAsNote => 'Shop (as the note)';
@@ -2359,12 +2300,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get receiptDeleteOlder => 'Delete older receipts';
 
   @override
-  String get receiptDeleteOlderHint =>
-      'Keeps the transactions; removes only the photos';
+  String get receiptDeleteOlderHint => 'Keeps the transactions; removes only the photos';
 
   @override
-  String get receiptDeleteOlderTitle =>
-      'Delete receipts of transactions older than';
+  String get receiptDeleteOlderTitle => 'Delete receipts of transactions older than';
 
   @override
   String receiptOlderMonths(int count) {
@@ -2373,12 +2312,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String receiptOlderYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count years',
-      one: '1 year',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count years', one: '1 year');
     return '$_temp0';
   }
 
@@ -2389,8 +2323,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get receiptDeleteAllTitle => 'Delete all receipt photos?';
 
   @override
-  String get receiptDeleteAllBody =>
-      'Your transactions stay. The photos cannot be recovered.';
+  String get receiptDeleteAllBody => 'Your transactions stay. The photos cannot be recovered.';
 
   @override
   String receiptsDeleted(int count) {
@@ -2406,7 +2339,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get receiptStorageNote =>
-      'Receipt photos are kept in DuitKu\'s private storage on this phone. They are not in your gallery, not backed up to the cloud and never uploaded. Text is read on the phone.';
+      'Receipt photos are kept in MyBudgetly\'s private storage on this phone. They are not in your gallery, not backed up to the cloud and never uploaded. Text is read on the phone.';
 
   @override
   String get securityTitle => 'Security';
@@ -2421,7 +2354,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appLock => 'App lock';
 
   @override
-  String get appLockSubtitle => 'Ask for your PIN when DuitKu opens';
+  String get appLockSubtitle => 'Ask for your PIN when MyBudgetly opens';
 
   @override
   String get appLockTurnedOn => 'App lock turned on';
@@ -2463,8 +2396,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hideBalances => 'Hide balances';
 
   @override
-  String get hideBalancesSubtitle =>
-      'Balances on Home and Wallets show as dots until you tap the eye';
+  String get hideBalancesSubtitle => 'Balances on Home and Wallets show as dots until you tap the eye';
 
   @override
   String get showBalances => 'Show balances';
@@ -2473,8 +2405,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get blockScreenshots => 'Block screenshots';
 
   @override
-  String get blockScreenshotsSubtitle =>
-      'No screenshots, screen recording or previews in recent apps';
+  String get blockScreenshotsSubtitle => 'No screenshots, screen recording or previews in recent apps';
 
   @override
   String get sectionEncryption => 'Encryption';
@@ -2494,11 +2425,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This phone\'s secure key storage could not be used, so your data is stored unencrypted. Turn on the app lock and keep backups.';
 
   @override
-  String get fingerprintReason => 'Unlock DuitKu';
+  String get fingerprintReason => 'Unlock MyBudgetly';
 
   @override
-  String get fingerprintConfirmReason =>
-      'Confirm your fingerprint or face to use it for DuitKu';
+  String get fingerprintConfirmReason => 'Confirm your fingerprint or face to use it for MyBudgetly';
 
   @override
   String get fingerprintUsePin => 'Use PIN';
@@ -2533,8 +2463,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pinHint =>
-      'You will need this PIN to open DuitKu. It cannot be recovered if you forget it.';
+  String get pinHint => 'You will need this PIN to open MyBudgetly. It cannot be recovered if you forget it.';
 
   @override
   String get pinDelete => 'Delete';
@@ -2553,7 +2482,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forgotPinBody =>
-      'Your PIN cannot be recovered. The only way back in is to erase all DuitKu data on this phone. If you have a backup, you can restore it afterwards.';
+      'Your PIN cannot be recovered. The only way back in is to erase all MyBudgetly data on this phone. If you have a backup, you can restore it afterwards.';
 
   @override
   String get forgotPinErase => 'Erase all data';
@@ -2563,7 +2492,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupIntro =>
-      'A backup is one file with all your DuitKu data, locked with a password you choose. Keep it somewhere safe, such as your computer or Google Drive.';
+      'A backup is one file with all your MyBudgetly data, locked with a password you choose. Keep it somewhere safe, such as your computer or Google Drive.';
 
   @override
   String backupLast(String date) {
@@ -2581,7 +2510,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupDriveNote =>
-      'DuitKu never uploads anything itself. To keep a backup in Google Drive, choose Drive in the save screen or share the file to Drive.';
+      'MyBudgetly never uploads anything itself. To keep a backup in Google Drive, choose Drive in the save screen or share the file to Drive.';
 
   @override
   String get backupPasswordTitle => 'Protect your backup';
@@ -2600,7 +2529,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupPasswordWarning =>
-      'If you forget this password, the backup cannot be opened. Nobody, including DuitKu, can recover it.';
+      'If you forget this password, the backup cannot be opened. Nobody, including MyBudgetly, can recover it.';
 
   @override
   String get backupShowPassword => 'Show password';
@@ -2624,7 +2553,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupFailed => 'Could not make the backup. Please try again.';
 
   @override
-  String get restoreNotBackup => 'This is not a DuitKu backup file';
+  String get restoreNotBackup => 'This is not a MyBudgetly backup file';
 
   @override
   String get restorePasswordTitle => 'Enter the backup password';
@@ -2636,8 +2565,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreWrongPassword => 'Wrong password, or the file is damaged';
 
   @override
-  String get restoreTooNew =>
-      'This backup was made by a newer DuitKu. Update the app first.';
+  String get restoreTooNew => 'This backup was made by a newer MyBudgetly. Update the app first.';
 
   @override
   String get restoreReading => 'Opening the backup…';
@@ -2664,7 +2592,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreWarning =>
-      'Everything in DuitKu on this phone will be replaced by this backup. Your app lock stays as it is.';
+      'Everything in MyBudgetly on this phone will be replaced by this backup. Your app lock stays as it is.';
 
   @override
   String get restoreConfirm => 'Replace and restore';
@@ -2676,11 +2604,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreDone => 'Backup restored';
 
   @override
-  String get restoreFailed =>
-      'Could not restore this backup. Nothing was changed.';
+  String get restoreFailed => 'Could not restore this backup. Nothing was changed.';
 
   @override
-  String get dbErrorTitle => 'DuitKu can\'t open your data';
+  String get dbErrorTitle => 'MyBudgetly can\'t open your data';
 
   @override
   String get dbErrorKeyBody =>

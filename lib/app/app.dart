@@ -11,14 +11,14 @@ import '../features/settings/domain/app_settings.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'router.dart';
 
-class DuitKuApp extends ConsumerStatefulWidget {
-  const DuitKuApp({super.key});
+class MyBudgetlyApp extends ConsumerStatefulWidget {
+  const MyBudgetlyApp({super.key});
 
   @override
-  ConsumerState<DuitKuApp> createState() => _DuitKuAppState();
+  ConsumerState<MyBudgetlyApp> createState() => _MyBudgetlyAppState();
 }
 
-class _DuitKuAppState extends ConsumerState<DuitKuApp> {
+class _MyBudgetlyAppState extends ConsumerState<MyBudgetlyApp> {
   // Re-plan bill reminders when the app comes back, since the date may have
   // changed while it was in the background.
   late final AppLifecycleListener _lifecycle;
@@ -28,7 +28,7 @@ class _DuitKuAppState extends ConsumerState<DuitKuApp> {
     super.initState();
     _lifecycle = AppLifecycleListener(
       onResume: () => ref.invalidate(reminderSyncProvider),
-      // The app lock counts the time spent away from DuitKu.
+      // The app lock counts the time spent away from MyBudgetly.
       onHide: () => ref.read(appLockProvider.notifier).appHidden(),
       onShow: () => ref.read(appLockProvider.notifier).appShown(),
     );
@@ -51,7 +51,7 @@ class _DuitKuAppState extends ConsumerState<DuitKuApp> {
     final language = settings?.language ?? AppLanguage.fromDeviceLocale(deviceLocale);
 
     return MaterialApp.router(
-      title: 'DuitKu',
+      title: 'MyBudgetly',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),

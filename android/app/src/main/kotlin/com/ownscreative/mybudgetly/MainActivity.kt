@@ -1,4 +1,4 @@
-package com.ownscreative.duitku
+package com.ownscreative.mybudgetly
 
 import android.os.Build
 import android.view.WindowManager
@@ -10,7 +10,7 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterFragmentActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.ownscreative.duitku/window")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.ownscreative.mybudgetly/window")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     // Blocks screenshots and screen recording, and blanks the

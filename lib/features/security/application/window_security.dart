@@ -20,7 +20,7 @@ final windowSecurityProvider = Provider<WindowSecurity>((ref) => const DeviceWin
 class DeviceWindowSecurity implements WindowSecurity {
   const DeviceWindowSecurity();
 
-  static const _channel = MethodChannel('com.ownscreative.duitku/window');
+  static const _channel = MethodChannel('com.ownscreative.mybudgetly/window');
 
   @override
   Future<void> setSecure(bool on) => _channel.invokeMethod<void>('setSecure', on);

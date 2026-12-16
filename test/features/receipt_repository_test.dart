@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import 'package:duitku/features/receipts/data/receipt_files.dart';
-import 'package:duitku/features/receipts/data/receipt_repository.dart';
-import 'package:duitku/features/receipts/domain/receipt.dart';
-import 'package:duitku/features/transactions/data/transaction_repository.dart';
-import 'package:duitku/features/transactions/domain/money_transaction.dart';
-import 'package:duitku/features/transactions/domain/transaction_type.dart';
+import 'package:mybudgetly/features/receipts/data/receipt_files.dart';
+import 'package:mybudgetly/features/receipts/data/receipt_repository.dart';
+import 'package:mybudgetly/features/receipts/domain/receipt.dart';
+import 'package:mybudgetly/features/transactions/data/transaction_repository.dart';
+import 'package:mybudgetly/features/transactions/domain/money_transaction.dart';
+import 'package:mybudgetly/features/transactions/domain/transaction_type.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

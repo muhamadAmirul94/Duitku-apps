@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Marks the times DuitKu sends the user to another screen on purpose (the
+/// Marks the times MyBudgetly sends the user to another screen on purpose (the
 /// camera, the photo picker, the share sheet, the save dialog, the fingerprint
 /// prompt), so the app lock does not lock them out when they come back.
 class AwayGuard {

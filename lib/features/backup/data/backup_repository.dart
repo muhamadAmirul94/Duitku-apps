@@ -58,7 +58,7 @@ class BackupRepository {
   ///
   /// The backup is first loaded into an in-memory database at its own schema
   /// version and upgraded with the normal migrations, so backups from older
-  /// versions of DuitKu restore correctly.
+  /// versions of MyBudgetly restore correctly.
   Future<void> replaceAll(BackupContents backup) async {
     if (backup.schemaVersion > Migrations.latestVersion) throw const BackupTooNew();
     if (backup.schemaVersion < 1) throw const BackupNotRecognised();

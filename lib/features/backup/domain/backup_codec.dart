@@ -38,7 +38,7 @@ class BackupContents {
   int count(String table) => tables[table]?.rows.length ?? 0;
 }
 
-/// The file is not a DuitKu backup, or it is damaged beyond the header.
+/// The file is not a MyBudgetly backup, or it is damaged beyond the header.
 class BackupNotRecognised implements Exception {
   const BackupNotRecognised();
 }
@@ -49,7 +49,7 @@ class BackupWrongPassword implements Exception {
   const BackupWrongPassword();
 }
 
-/// Made by a newer DuitKu, with a database this version does not know.
+/// Made by a newer MyBudgetly, with a database this version does not know.
 class BackupTooNew implements Exception {
   const BackupTooNew();
 }
@@ -66,12 +66,14 @@ class BackupTooNew implements Exception {
 /// `u32 length | gzip(JSON of the tables)` followed by the receipt photos,
 /// each `u16 name length | name | u32 size | bytes`.
 abstract final class BackupCodec {
-  static const _magic = [0x44, 0x55, 0x49, 0x54, 0x4B, 0x55, 0x42, 0x4B]; // DUITKUBK
+  // "DUITKUBK": the app's code name before it became MyBudgetly. Never change it: backups made by
+  // earlier builds must still open.
+  static const _magic = [0x44, 0x55, 0x49, 0x54, 0x4B, 0x55, 0x42, 0x4B];
   static const formatVersion = 1;
   static const defaultIterations = 310000;
   static const _headerLength = 8 + 1 + 4 + 16 + 12;
   static const _tagLength = 16;
-  static const fileExtension = 'duitku';
+  static const fileExtension = 'mybudgetly';
   static const mimeType = 'application/octet-stream';
 
   static bool looksLikeBackup(List<int> bytes) {

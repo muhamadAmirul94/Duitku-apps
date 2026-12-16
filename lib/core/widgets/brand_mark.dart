@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 
-/// The DuitKu logo mark: an emerald tile with a bold "D" and a coin dot.
+/// The MyBudgetly logo mark: an emerald tile with a bold "M" and a coin dot.
 class BrandMark extends StatelessWidget {
   const BrandMark({super.key, this.size = 72});
 
@@ -28,17 +28,17 @@ class BrandMark extends StatelessWidget {
         alignment: Alignment.center,
         children: [
           Text(
-            'D',
+            'M',
             style: TextStyle(
-              fontSize: size * 0.58,
+              fontSize: size * 0.47,
               height: 1,
               fontWeight: FontWeight.w800,
               color: AppColors.navy900,
             ),
           ),
           Positioned(
-            right: size * 0.2,
-            top: size * 0.2,
+            right: size * 0.13,
+            top: size * 0.13,
             child: Container(
               width: size * 0.14,
               height: size * 0.14,

@@ -8,10 +8,10 @@ import 'migrations.dart';
 
 /// Opens and configures the single on-device SQLite database.
 ///
-/// DuitKu is offline-first: every record lives in this file on the device.
+/// MyBudgetly is offline-first: every record lives in this file on the device.
 /// Nothing is sent to a server.
 abstract final class AppDatabase {
-  static const String fileName = 'duitku.db';
+  static const String fileName = 'mybudgetly.db';
 
   /// Opens the encrypted on-device database (SQLCipher, AES-256), converting
   /// an older unencrypted database the first time.

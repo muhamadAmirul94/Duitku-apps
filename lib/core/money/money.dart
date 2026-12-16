@@ -1,6 +1,6 @@
 import 'currency.dart';
 
-/// Money helpers for DuitKu.
+/// Money helpers for MyBudgetly.
 ///
 /// All monetary values are stored and calculated as **integer sen**:
 /// hundredths of the major unit of the chosen [currency] (1 RM = 100 sen).

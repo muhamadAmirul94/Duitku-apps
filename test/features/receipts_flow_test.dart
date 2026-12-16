@@ -1,12 +1,12 @@
 import 'dart:io';
 
-import 'package:duitku/features/receipts/application/receipt_providers.dart';
-import 'package:duitku/features/receipts/domain/receipt_parser.dart';
-import 'package:duitku/features/receipts/presentation/receipt_widgets.dart';
-import 'package:duitku/features/transactions/data/transaction_repository.dart';
-import 'package:duitku/features/transactions/domain/money_transaction.dart';
-import 'package:duitku/features/transactions/domain/transaction_type.dart';
-import 'package:duitku/features/transactions/presentation/widgets/transaction_tile.dart';
+import 'package:mybudgetly/features/receipts/application/receipt_providers.dart';
+import 'package:mybudgetly/features/receipts/domain/receipt_parser.dart';
+import 'package:mybudgetly/features/receipts/presentation/receipt_widgets.dart';
+import 'package:mybudgetly/features/transactions/data/transaction_repository.dart';
+import 'package:mybudgetly/features/transactions/domain/money_transaction.dart';
+import 'package:mybudgetly/features/transactions/domain/transaction_type.dart';
+import 'package:mybudgetly/features/transactions/presentation/widgets/transaction_tile.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';

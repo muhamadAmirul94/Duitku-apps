@@ -1,4 +1,4 @@
-import 'package:duitku/features/debts/domain/payoff.dart';
+import 'package:mybudgetly/features/debts/domain/payoff.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

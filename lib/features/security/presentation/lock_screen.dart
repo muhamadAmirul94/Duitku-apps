@@ -93,7 +93,7 @@ class _LockScreenState extends ConsumerState<LockScreen> {
         .read(appLockProvider.notifier)
         .unlockWithBiometrics(
           reason: l10n.fingerprintReason,
-          title: 'DuitKu',
+          title: 'MyBudgetly',
           cancel: l10n.fingerprintUsePin,
         );
   }

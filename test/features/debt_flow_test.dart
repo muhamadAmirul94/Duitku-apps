@@ -1,7 +1,7 @@
-import 'package:duitku/features/debts/data/debt_repository.dart';
-import 'package:duitku/features/debts/domain/debt.dart';
-import 'package:duitku/features/debts/domain/payoff.dart';
-import 'package:duitku/features/wallets/data/wallet_repository.dart';
+import 'package:mybudgetly/features/debts/data/debt_repository.dart';
+import 'package:mybudgetly/features/debts/domain/debt.dart';
+import 'package:mybudgetly/features/debts/domain/payoff.dart';
+import 'package:mybudgetly/features/wallets/data/wallet_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';

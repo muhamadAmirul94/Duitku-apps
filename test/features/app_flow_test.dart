@@ -1,6 +1,6 @@
-import 'package:duitku/features/transactions/data/transaction_repository.dart';
-import 'package:duitku/features/transactions/domain/money_transaction.dart';
-import 'package:duitku/features/transactions/domain/transaction_type.dart';
+import 'package:mybudgetly/features/transactions/data/transaction_repository.dart';
+import 'package:mybudgetly/features/transactions/domain/money_transaction.dart';
+import 'package:mybudgetly/features/transactions/domain/transaction_type.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -27,7 +27,7 @@ void main() {
 
   testWidgets('first run: splash -> onboarding -> profile setup -> home', (tester) async {
     await pumpApp(tester, db);
-    expect(find.text('DuitKu'), findsOneWidget);
+    expect(find.text('MyBudgetly'), findsOneWidget);
     expect(find.text('by Owns Creative Studio'), findsOneWidget);
 
     await passSplash(tester);

@@ -12,7 +12,8 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
   emulator: no KVM/GPU). Checklist below.
 
 ### Project & architecture
-- [x] Flutter project `duitku`, package `com.ownscreative.duitku`, label "DuitKu"
+- [x] Flutter project `duitku`, package `com.ownscreative.duitku`, label "DuitKu" (renamed to
+  MyBudgetly, `com.ownscreative.mybudgetly`, in Phase 10)
 - [x] Feature-first structure, Riverpod 3, go_router, material_ui (Flutter 3.50 Material package)
 - [x] SQLite foundation, versioned migrations, schema v1, seeded categories
 - [x] Money as integer sen (`Money` helper) with tests
@@ -42,7 +43,7 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
   wrapping, FAB covering chart, Settings row overflow, stale snackbars
 
 ### Owner device checklist (Phase 1 sign-off)
-- [ ] App installs and the launcher shows the DuitKu icon and name
+- [ ] App installs and the launcher shows the MyBudgetly icon and name
 - [ ] Splash → onboarding → profile → dashboard on first launch
 - [ ] Add income and expense; dashboard and charts update; tap bars and donut slices
 - [ ] Edit and delete a transaction
@@ -413,11 +414,11 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 
 ### Backup and restore
 - [x] Settings → Backup & restore: back up everything (optionally with receipt photos) to one
-  `.duitku` file protected by a password of at least 8 characters
+  `.mybudgetly` file protected by a password of at least 8 characters
 - [x] AES-256-GCM with a key from the password (PBKDF2-HMAC-SHA256, 310,000 iterations, random
   salt); the file header is authenticated, so any change to the file is detected
 - [x] Save the file with the system "save as" dialog, or share it (Google Drive, email, another
-  phone). Google Drive is reached through these Android screens; DuitKu itself never connects to
+  phone). Google Drive is reached through these Android screens; MyBudgetly itself never connects to
   the internet. A direct Drive integration is a Phase 10 decision
 - [x] Restore: pick the file, enter the password, see when it was made and what it holds, then
   confirm. Everything on the phone is replaced in one step; a wrong password, a damaged file or a

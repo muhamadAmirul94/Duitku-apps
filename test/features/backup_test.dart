@@ -1,10 +1,10 @@
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:duitku/core/database/app_database.dart';
-import 'package:duitku/core/database/migrations.dart';
-import 'package:duitku/features/backup/data/backup_repository.dart';
-import 'package:duitku/features/backup/domain/backup_codec.dart';
+import 'package:mybudgetly/core/database/app_database.dart';
+import 'package:mybudgetly/core/database/migrations.dart';
+import 'package:mybudgetly/features/backup/data/backup_repository.dart';
+import 'package:mybudgetly/features/backup/domain/backup_codec.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

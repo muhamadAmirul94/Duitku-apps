@@ -1,23 +1,23 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:duitku/app/app.dart';
-import 'package:duitku/core/database/app_database.dart';
-import 'package:duitku/core/database/database_provider.dart';
-import 'package:duitku/core/database/migrations.dart';
-import 'package:duitku/core/security/secure_store.dart';
-import 'package:duitku/features/backup/application/backup_service.dart';
-import 'package:duitku/features/bills/application/reminder_scheduler.dart';
-import 'package:duitku/features/bills/application/reminder_sync.dart';
-import 'package:duitku/features/dashboard/application/dashboard_providers.dart';
-import 'package:duitku/features/receipts/application/receipt_providers.dart';
-import 'package:duitku/features/receipts/domain/receipt_parser.dart';
-import 'package:duitku/features/reports/application/export_delivery.dart';
-import 'package:duitku/features/security/application/app_lock.dart';
-import 'package:duitku/features/security/application/biometrics.dart';
-import 'package:duitku/features/security/application/window_security.dart';
-import 'package:duitku/features/settings/application/settings_controller.dart';
-import 'package:duitku/features/settings/presentation/settings_screen.dart';
+import 'package:mybudgetly/app/app.dart';
+import 'package:mybudgetly/core/database/app_database.dart';
+import 'package:mybudgetly/core/database/database_provider.dart';
+import 'package:mybudgetly/core/database/migrations.dart';
+import 'package:mybudgetly/core/security/secure_store.dart';
+import 'package:mybudgetly/features/backup/application/backup_service.dart';
+import 'package:mybudgetly/features/bills/application/reminder_scheduler.dart';
+import 'package:mybudgetly/features/bills/application/reminder_sync.dart';
+import 'package:mybudgetly/features/dashboard/application/dashboard_providers.dart';
+import 'package:mybudgetly/features/receipts/application/receipt_providers.dart';
+import 'package:mybudgetly/features/receipts/domain/receipt_parser.dart';
+import 'package:mybudgetly/features/reports/application/export_delivery.dart';
+import 'package:mybudgetly/features/security/application/app_lock.dart';
+import 'package:mybudgetly/features/security/application/biometrics.dart';
+import 'package:mybudgetly/features/security/application/window_security.dart';
+import 'package:mybudgetly/features/settings/application/settings_controller.dart';
+import 'package:mybudgetly/features/settings/presentation/settings_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -258,14 +258,14 @@ Future<void> pumpApp(
         backupIterationsProvider.overrideWithValue(kTestKdfIterations),
         packageInfoProvider.overrideWith(
           (ref) => PackageInfo(
-            appName: 'DuitKu',
-            packageName: 'com.ownscreative.duitku',
+            appName: 'MyBudgetly',
+            packageName: 'com.ownscreative.mybudgetly',
             version: '0.1.0',
             buildNumber: '1',
           ),
         ),
       ],
-      child: const DuitKuApp(),
+      child: const MyBudgetlyApp(),
     ),
   );
 }

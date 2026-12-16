@@ -1,7 +1,9 @@
 # CLAUDE.md
 
-Guidance for AI assistants (and humans) working on **DuitKu**, a premium, offline-first
+Guidance for AI assistants (and humans) working on **MyBudgetly**, a premium, offline-first
 personal finance app for Android (iOS later) by **Owns Creative Studio**.
+The app was called **DuitKu** until Phase 10; that code name survives only in the repository name
+and the backup file signature (`DUITKUBK`).
 
 ## Working agreement
 
@@ -40,7 +42,7 @@ Feature-first, layered inside each feature:
 ```
 lib/
   main.dart                 opens SQLite, overrides databaseProvider, runs the app
-  app/                      DuitKuApp (MaterialApp.router), GoRouter config, route paths
+  app/                      MyBudgetlyApp (MaterialApp.router), GoRouter config, route paths
   core/
     database/               AppDatabase (open), Migrations (versioned schema), providers
     money/money.dart        parse/format integer sen (never doubles)
@@ -174,9 +176,9 @@ screen decides between onboarding, profile setup and home.
   `ref.read(awayGuardProvider).run(...)`, or the app locks behind the user. Biometrics use
   `local_auth`, which needs `MainActivity` to be a `FlutterFragmentActivity` and AppCompat themes.
   Screenshot blocking and the recents preview go through `WindowSecurity` (method channel
-  `com.ownscreative.duitku/window`). Hidden balances show `Money.hidden`. Tests: `pumpApp` uses
+  `com.ownscreative.mybudgetly/window`). Hidden balances show `Money.hidden`. Tests: `pumpApp` uses
   `MemorySecureStore`, `FakeBiometricAuth`, `FakeWindowSecurity` and `kTestKdfIterations`.
-- **Backup:** `BackupCodec` (`backup/domain`) is the file format: `DUITKUBK`, version, PBKDF2
+- **Backup:** `BackupCodec` (`backup/domain`) is the file format: `DUITKUBK` (the old code name; never change it), version, PBKDF2
   iterations, salt, nonce, AES-256-GCM ciphertext and tag; the header is the associated data. The
   plaintext is gzip JSON of every table plus optional receipt files. `BackupRepository.replaceAll`
   validates a backup in a scratch database (known tables and columns, foreign keys, migrated to the
@@ -212,10 +214,10 @@ including upgrade from the previous version.
 ## Android
 
 - `compileSdk` is at least 37 and core library desugaring is on (required by
-  flutter_local_notifications). The notification icon is `res/drawable/ic_stat_duitku.xml`, kept
+  flutter_local_notifications). The notification icon is `res/drawable/ic_stat_mybudgetly.xml`, kept
   from resource shrinking by `res/raw/keep.xml`.
-- Package ID `com.ownscreative.duitku` (temporary until the first Play upload; it cannot change
-  afterwards). Label `DuitKu`. `minSdk` follows Flutter's default (24), `targetSdk` 36.
+- Package ID `com.ownscreative.mybudgetly` (temporary until the first Play upload; it cannot change
+  afterwards). Label `MyBudgetly`. `minSdk` follows Flutter's default (24), `targetSdk` 36.
 - `MainActivity` is a `FlutterFragmentActivity` (local_auth) and every `styles.xml` uses
   `Theme.AppCompat.DayNight.NoActionBar`; `androidx.appcompat` is a direct dependency.
 - `allowBackup="false"` plus `data_extraction_rules.xml` keep financial data out of Android cloud

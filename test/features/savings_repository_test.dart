@@ -1,13 +1,13 @@
-import 'package:duitku/core/money/currency.dart';
-import 'package:duitku/core/money/money.dart';
-import 'package:duitku/features/savings/data/goal_repository.dart';
-import 'package:duitku/features/savings/data/savings_account_repository.dart';
-import 'package:duitku/features/savings/domain/goal.dart';
-import 'package:duitku/features/savings/domain/savings_account.dart';
-import 'package:duitku/features/wallets/data/transfer_repository.dart';
-import 'package:duitku/features/wallets/data/wallet_repository.dart';
-import 'package:duitku/features/wallets/domain/transfer.dart';
-import 'package:duitku/features/wallets/domain/wallet.dart';
+import 'package:mybudgetly/core/money/currency.dart';
+import 'package:mybudgetly/core/money/money.dart';
+import 'package:mybudgetly/features/savings/data/goal_repository.dart';
+import 'package:mybudgetly/features/savings/data/savings_account_repository.dart';
+import 'package:mybudgetly/features/savings/domain/goal.dart';
+import 'package:mybudgetly/features/savings/domain/savings_account.dart';
+import 'package:mybudgetly/features/wallets/data/transfer_repository.dart';
+import 'package:mybudgetly/features/wallets/data/wallet_repository.dart';
+import 'package:mybudgetly/features/wallets/domain/transfer.dart';
+import 'package:mybudgetly/features/wallets/domain/wallet.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

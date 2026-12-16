@@ -1,4 +1,4 @@
-"""Generates DuitKu launcher icons from code (no external design files).
+"""Generates MyBudgetly launcher icons from code (no external design files).
 
 Usage:  python3 tool/generate_icons.py      (requires Pillow)
 
@@ -21,6 +21,9 @@ NAVY_700 = (22, 43, 74)
 EMERALD_400 = (52, 211, 153)
 EMERALD_600 = (5, 150, 105)
 WHITE = (255, 255, 255)
+LETTER = "M"
+LETTER_SIZE = 0.5  # of the tile; "M" is wide, so smaller than the old "D" (0.62)
+DOT_INSET = 0.13  # coin dot distance from the top-right corner, clear of the "M"
 
 DENSITIES = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}
 SS = 4  # supersampling factor for smooth edges
@@ -38,7 +41,7 @@ def gradient(size, start, end):
 
 
 def mark(tile, mono=False):
-    """The brand mark: rounded emerald tile, navy 'D' and a white coin dot."""
+    """The brand mark: rounded emerald tile, navy "M" and a white coin dot."""
     s = tile * SS
     mask = Image.new("L", (s, s), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, s - 1, s - 1), radius=int(s * 0.28), fill=255)
@@ -50,13 +53,13 @@ def mark(tile, mono=False):
         out = Image.new("RGBA", (s, s), (0, 0, 0, 0))
         out.paste(gradient(s, EMERALD_400, EMERALD_600), (0, 0), mask)
     draw = ImageDraw.Draw(out)
-    font = ImageFont.truetype(str(FONT), int(s * 0.62))
-    box = draw.textbbox((0, 0), "D", font=font)
+    font = ImageFont.truetype(str(FONT), int(s * LETTER_SIZE))
+    box = draw.textbbox((0, 0), LETTER, font=font)
     w, h = box[2] - box[0], box[3] - box[1]
     pos = ((s - w) / 2 - box[0], (s - h) / 2 - box[1])
-    draw.text(pos, "D", font=font, fill=(0, 0, 0, 0) if mono else NAVY_900 + (255,))
+    draw.text(pos, LETTER, font=font, fill=(0, 0, 0, 0) if mono else NAVY_900 + (255,))
     d = s * 0.14
-    cx, cy = s - s * 0.2 - d, s * 0.2
+    cx, cy = s - s * DOT_INSET - d, s * DOT_INSET
     draw.ellipse((cx, cy, cx + d, cy + d), fill=(0, 0, 0, 0) if mono else WHITE + (255,))
     return out.resize((tile, tile), Image.LANCZOS)
 

@@ -1,13 +1,13 @@
 import 'dart:convert';
 
-import 'package:duitku/core/security/away_guard.dart';
-import 'package:duitku/core/security/secure_store.dart';
-import 'package:duitku/features/dashboard/application/dashboard_providers.dart';
-import 'package:duitku/features/security/application/app_lock.dart';
-import 'package:duitku/features/security/application/biometrics.dart';
-import 'package:duitku/features/security/data/lock_store.dart';
-import 'package:duitku/features/security/domain/lock_config.dart';
-import 'package:duitku/features/security/domain/pin.dart';
+import 'package:mybudgetly/core/security/away_guard.dart';
+import 'package:mybudgetly/core/security/secure_store.dart';
+import 'package:mybudgetly/features/dashboard/application/dashboard_providers.dart';
+import 'package:mybudgetly/features/security/application/app_lock.dart';
+import 'package:mybudgetly/features/security/application/biometrics.dart';
+import 'package:mybudgetly/features/security/data/lock_store.dart';
+import 'package:mybudgetly/features/security/domain/lock_config.dart';
+import 'package:mybudgetly/features/security/domain/pin.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

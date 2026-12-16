@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// DuitKu brand palette: dark navy and emerald green.
+/// MyBudgetly brand palette: dark navy and emerald green.
 abstract final class AppColors {
   // Navy
   static const navy950 = Color(0xFF060E1A);

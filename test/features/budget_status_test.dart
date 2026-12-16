@@ -1,4 +1,4 @@
-import 'package:duitku/features/budgets/domain/budget.dart';
+import 'package:mybudgetly/features/budgets/domain/budget.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Budget budget({int sen = 100000, bool rollover = false, int startYear = 2026, int startMonth = 10}) => Budget(

@@ -34,7 +34,7 @@ Future<void> showExportSheet(
   final locale = Localizations.localeOf(context).toString();
   final messenger = ScaffoldMessenger.of(context);
   final day = DateFormat('yyyyMMdd');
-  final base = 'DuitKu_${day.format(report.range.start)}-${day.format(report.range.lastDay)}';
+  final base = 'MyBudgetly_${day.format(report.range.start)}-${day.format(report.range.lastDay)}';
   try {
     final ExportFile file;
     if (format == ExportFormat.csv) {

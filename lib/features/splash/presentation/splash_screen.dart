@@ -103,7 +103,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
                   child: Column(
                     children: [
                       const Text(
-                        'DuitKu',
+                        'MyBudgetly',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 36,

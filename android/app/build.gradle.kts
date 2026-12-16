@@ -15,7 +15,7 @@ val keystoreProperties = Properties().apply {
 val hasReleaseKeystore = keystoreProperties.getProperty("storeFile") != null
 
 android {
-    namespace = "com.ownscreative.duitku"
+    namespace = "com.ownscreative.mybudgetly"
     // flutter_local_notifications (bill reminders) is compiled against API 37.
     compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
@@ -29,7 +29,7 @@ android {
 
     defaultConfig {
         // Temporary package ID. Changing it after the first Play Store upload is not possible.
-        applicationId = "com.ownscreative.duitku"
+        applicationId = "com.ownscreative.mybudgetly"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

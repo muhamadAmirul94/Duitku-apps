@@ -1,14 +1,14 @@
-import 'package:duitku/features/bills/data/bill_repository.dart';
-import 'package:duitku/features/categories/data/category_repository.dart';
-import 'package:duitku/features/debts/data/debt_repository.dart';
-import 'package:duitku/features/debts/domain/debt.dart';
-import 'package:duitku/features/debts/domain/payoff.dart';
-import 'package:duitku/features/transactions/data/transaction_repository.dart';
-import 'package:duitku/features/transactions/domain/category.dart';
-import 'package:duitku/features/transactions/domain/money_transaction.dart';
-import 'package:duitku/features/transactions/domain/transaction_type.dart';
-import 'package:duitku/features/wallets/data/wallet_repository.dart';
-import 'package:duitku/features/wallets/domain/wallet.dart';
+import 'package:mybudgetly/features/bills/data/bill_repository.dart';
+import 'package:mybudgetly/features/categories/data/category_repository.dart';
+import 'package:mybudgetly/features/debts/data/debt_repository.dart';
+import 'package:mybudgetly/features/debts/domain/debt.dart';
+import 'package:mybudgetly/features/debts/domain/payoff.dart';
+import 'package:mybudgetly/features/transactions/data/transaction_repository.dart';
+import 'package:mybudgetly/features/transactions/domain/category.dart';
+import 'package:mybudgetly/features/transactions/domain/money_transaction.dart';
+import 'package:mybudgetly/features/transactions/domain/transaction_type.dart';
+import 'package:mybudgetly/features/wallets/data/wallet_repository.dart';
+import 'package:mybudgetly/features/wallets/domain/wallet.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

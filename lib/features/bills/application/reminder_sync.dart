@@ -13,7 +13,7 @@ final reminderSchedulerProvider = Provider<ReminderScheduler>((ref) => LocalNoti
 
 /// Keeps scheduled reminders in step with the bills. Re-runs after every
 /// data change, when settings change and when the app returns to the
-/// foreground (see `DuitKuApp`). Returns the number of reminders scheduled.
+/// foreground (see `MyBudgetlyApp`). Returns the number of reminders scheduled.
 final reminderSyncProvider = FutureProvider<int>((ref) async {
   ref.watch(dataRevisionProvider);
   final settings = await ref.watch(settingsControllerProvider.future);

@@ -1,4 +1,4 @@
-# DuitKu Roadmap
+# MyBudgetly Roadmap
 
 Ten phases from foundation to Play Store release. Each phase ends with tests, a working build and
 **owner approval** before the next phase starts. Scope inside a phase can move as we learn, but the
@@ -76,7 +76,7 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   moved from another wallet into the wallet the goal is kept in, recorded as an ordinary transfer
   (so it is never income, spending or budget use). Tracked ASB/TH/EPF balances are typed in by the
   user and never counted in wallet balances. Changing the currency relabels amounts and never
-  converts them: converting needs exchange rates, which need the internet, which DuitKu does not
+  converts them: converting needs exchange rates, which need the internet, which MyBudgetly does not
   use before Phase 10. Per-wallet currencies with exchange rates stay under "Later".*
 
 ## Phase 7 — Analytics & reports ✅
@@ -97,7 +97,7 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
 - *Delivered in 0.8.0. Up to 5 photos per transaction, kept in the app's private storage (not the
   gallery, not in Android backup). Text is read by ML Kit's bundled Latin-script model, so it
   works offline; this adds about 13 MB to the APK. ML Kit's library also asks for INTERNET and
-  ACCESS_NETWORK_STATE (for Google's usage logging); DuitKu removes both from the merged manifest,
+  ACCESS_NETWORK_STATE (for Google's usage logging); MyBudgetly removes both from the merged manifest,
   so the app still cannot reach the network. Suggestions are only applied when the user taps
   "Use selected".*
 
@@ -117,7 +117,7 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
 ## Phase 10 — Monetisation & Play Store release
 - **AdMob:** banner/native ads only in non-intrusive places, never on data entry screens. Adds the
   INTERNET permission. Google UMP consent flow; privacy policy covering PDPA (Malaysia).
-- **Google Play Billing:** DuitKu Premium. Pricing approved by the owner on 2026-12-16 (Malaysia,
+- **Google Play Billing:** MyBudgetly Premium. Pricing approved by the owner on 2026-12-16 (Malaysia,
   Google Play): monthly RM 3.90 (optional), **yearly RM 19.90**, **lifetime RM 49.90** with a launch
   price of RM 29.90 for the first 2-3 months. Free forever: everything delivered in Phases 1-4,
   app lock and basic backup/restore. Premium candidates: no ads, receipt scanning (Phase 8),

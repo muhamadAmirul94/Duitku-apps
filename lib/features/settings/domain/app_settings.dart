@@ -14,7 +14,7 @@ enum AppLanguage {
       values.firstWhere((l) => l.code == code, orElse: () => AppLanguage.malay);
 
   /// Picks English for English-speaking devices and Bahasa Melayu otherwise,
-  /// since DuitKu is built for the Malaysian market.
+  /// since MyBudgetly is built for the Malaysian market.
   static AppLanguage fromDeviceLocale(Locale locale) =>
       locale.languageCode == 'en' ? AppLanguage.english : AppLanguage.malay;
 }

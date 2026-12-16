@@ -1,5 +1,5 @@
-import 'package:duitku/core/money/money.dart';
-import 'package:duitku/features/security/domain/pin.dart';
+import 'package:mybudgetly/core/money/money.dart';
+import 'package:mybudgetly/features/security/domain/pin.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';

@@ -1,5 +1,5 @@
-import 'package:duitku/core/money/currency.dart';
-import 'package:duitku/core/money/money.dart';
+import 'package:mybudgetly/core/money/currency.dart';
+import 'package:mybudgetly/core/money/money.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

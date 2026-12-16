@@ -1,10 +1,10 @@
-import 'package:duitku/core/utils/date_utils.dart';
-import 'package:duitku/features/bills/domain/bill.dart';
-import 'package:duitku/features/bills/domain/recurrence.dart';
-import 'package:duitku/features/bills/domain/reminder_plan.dart';
-import 'package:duitku/features/transactions/domain/category.dart';
-import 'package:duitku/features/transactions/domain/transaction_type.dart';
-import 'package:duitku/features/wallets/domain/wallet.dart';
+import 'package:mybudgetly/core/utils/date_utils.dart';
+import 'package:mybudgetly/features/bills/domain/bill.dart';
+import 'package:mybudgetly/features/bills/domain/recurrence.dart';
+import 'package:mybudgetly/features/bills/domain/reminder_plan.dart';
+import 'package:mybudgetly/features/transactions/domain/category.dart';
+import 'package:mybudgetly/features/transactions/domain/transaction_type.dart';
+import 'package:mybudgetly/features/wallets/domain/wallet.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

@@ -1,9 +1,9 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:duitku/core/database/migrations.dart';
-import 'package:duitku/features/backup/data/backup_repository.dart';
-import 'package:duitku/features/backup/domain/backup_codec.dart';
+import 'package:mybudgetly/core/database/migrations.dart';
+import 'package:mybudgetly/features/backup/data/backup_repository.dart';
+import 'package:mybudgetly/features/backup/domain/backup_codec.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -55,7 +55,7 @@ void main() {
     expect(find.text('Backup saved'), findsOneWidget);
     expect(find.text('Last backup: Dec 16, 2026, 10:30'), findsOneWidget);
     final file = exports.saved.single;
-    expect(file.fileName, 'DuitKu-backup-2026-12-16.duitku');
+    expect(file.fileName, 'MyBudgetly-backup-2026-12-16.mybudgetly');
     expect(file.mimeType, 'application/octet-stream');
 
     final contents = await tester.runAsync(() => BackupCodec.decode(file.bytes, 'kucing-oren-123'));
@@ -101,7 +101,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('restoreBackup')));
     await tester.pumpAndSettle();
-    expect(find.text('This is not a DuitKu backup file'), findsOneWidget);
+    expect(find.text('This is not a MyBudgetly backup file'), findsOneWidget);
 
     picker.bytes = bytes;
     await tester.tap(find.byKey(const Key('restoreBackup')));

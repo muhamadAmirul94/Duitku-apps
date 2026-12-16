@@ -40,7 +40,7 @@ class DeviceBiometricAuth implements BiometricAuth {
         () => _auth.authenticate(
           localizedReason: reason,
           // The PIN is the fallback; the phone's own screen lock is not
-          // accepted, so the DuitKu PIN cannot be bypassed with it.
+          // accepted, so the MyBudgetly PIN cannot be bypassed with it.
           biometricOnly: true,
           authMessages: [AndroidAuthMessages(signInTitle: title, cancelButton: cancel)],
         ),

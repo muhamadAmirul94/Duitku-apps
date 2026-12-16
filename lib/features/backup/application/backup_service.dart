@@ -111,7 +111,7 @@ class BackupActions {
     );
     return ExportFile(
       bytes: bytes,
-      fileName: 'DuitKu-backup-${DateFormat('yyyy-MM-dd').format(now)}.${BackupCodec.fileExtension}',
+      fileName: 'MyBudgetly-backup-${DateFormat('yyyy-MM-dd').format(now)}.${BackupCodec.fileExtension}',
       mimeType: BackupCodec.mimeType,
     );
   }

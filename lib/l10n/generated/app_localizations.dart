@@ -62,8 +62,7 @@ import 'app_localizations_ms.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -83,22 +81,18 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('ms'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ms')];
 
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'DuitKu'**
+  /// **'MyBudgetly'**
   String get appName;
 
   /// No description provided for @tagline.
@@ -650,7 +644,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyNote.
   ///
   /// In en, this message translates to:
-  /// **'All your data is stored only on this device. DuitKu has no account and does not send your financial data anywhere.'**
+  /// **'All your data is stored only on this device. MyBudgetly has no account and does not send your financial data anywhere.'**
   String get privacyNote;
 
   /// No description provided for @deleteAllData.
@@ -782,7 +776,7 @@ abstract class AppLocalizations {
   /// No description provided for @budgetsEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Set a monthly limit for all spending or for a category, and DuitKu will track it for you.'**
+  /// **'Set a monthly limit for all spending or for a category, and MyBudgetly will track it for you.'**
   String get budgetsEmptyBody;
 
   /// No description provided for @budgetsNoneThisMonth.
@@ -1154,7 +1148,7 @@ abstract class AppLocalizations {
   /// No description provided for @openingBalanceHelp.
   ///
   /// In en, this message translates to:
-  /// **'The balance before the first transaction you record in DuitKu.'**
+  /// **'The balance before the first transaction you record in MyBudgetly.'**
   String get openingBalanceHelp;
 
   /// No description provided for @openingOwedLabel.
@@ -1760,7 +1754,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsDenied.
   ///
   /// In en, this message translates to:
-  /// **'Notifications are off for DuitKu. Turn them on in Android settings to get reminders.'**
+  /// **'Notifications are off for MyBudgetly. Turn them on in Android settings to get reminders.'**
   String get notificationsDenied;
 
   /// No description provided for @billRemindersChannel.
@@ -1778,7 +1772,7 @@ abstract class AppLocalizations {
   /// No description provided for @billReminderBody.
   ///
   /// In en, this message translates to:
-  /// **'Due {days, plural, =0{today} =1{tomorrow} other{in {days} days}}. Open DuitKu to mark it as paid.'**
+  /// **'Due {days, plural, =0{today} =1{tomorrow} other{in {days} days}}. Open MyBudgetly to mark it as paid.'**
   String billReminderBody(int days);
 
   /// No description provided for @incomeReminderBody.
@@ -2684,7 +2678,7 @@ abstract class AppLocalizations {
   /// No description provided for @currencyChangeBody.
   ///
   /// In en, this message translates to:
-  /// **'Amounts are not converted: {before} will show as {after}. Use this if your records are already in this currency or you are starting fresh. DuitKu works offline, so it does not fetch exchange rates.'**
+  /// **'Amounts are not converted: {before} will show as {after}. Use this if your records are already in this currency or you are starting fresh. MyBudgetly works offline, so it does not fetch exchange rates.'**
   String currencyChangeBody(String before, String after);
 
   /// No description provided for @currencyChange.
@@ -2924,7 +2918,7 @@ abstract class AppLocalizations {
   /// No description provided for @longTermSavingsNote.
   ///
   /// In en, this message translates to:
-  /// **'Balances you type in from your statements. DuitKu does not connect to these schemes, and they are not part of your wallet balance.'**
+  /// **'Balances you type in from your statements. MyBudgetly does not connect to these schemes, and they are not part of your wallet balance.'**
   String get longTermSavingsNote;
 
   /// No description provided for @addSavingsAccount.
@@ -3128,7 +3122,7 @@ abstract class AppLocalizations {
   /// No description provided for @goalWalletHelp.
   ///
   /// In en, this message translates to:
-  /// **'Pick the wallet where you keep this money, and DuitKu can record a transfer each time you add to the goal from another wallet.'**
+  /// **'Pick the wallet where you keep this money, and MyBudgetly can record a transfer each time you add to the goal from another wallet.'**
   String get goalWalletHelp;
 
   /// No description provided for @goalNoWallet.
@@ -3470,7 +3464,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteSavingsAccountBody.
   ///
   /// In en, this message translates to:
-  /// **'Its balance history is deleted from DuitKu. Nothing else changes.'**
+  /// **'Its balance history is deleted from MyBudgetly. Nothing else changes.'**
   String get deleteSavingsAccountBody;
 
   /// No description provided for @savingsAccountDeleted.
@@ -3866,7 +3860,7 @@ abstract class AppLocalizations {
   /// No description provided for @pdfGenerated.
   ///
   /// In en, this message translates to:
-  /// **'Created with DuitKu on {date}'**
+  /// **'Created with MyBudgetly on {date}'**
   String pdfGenerated(String date);
 
   /// No description provided for @pdfPage.
@@ -4130,7 +4124,7 @@ abstract class AppLocalizations {
   /// No description provided for @receiptStorageNote.
   ///
   /// In en, this message translates to:
-  /// **'Receipt photos are kept in DuitKu\'s private storage on this phone. They are not in your gallery, not backed up to the cloud and never uploaded. Text is read on the phone.'**
+  /// **'Receipt photos are kept in MyBudgetly\'s private storage on this phone. They are not in your gallery, not backed up to the cloud and never uploaded. Text is read on the phone.'**
   String get receiptStorageNote;
 
   /// No description provided for @securityTitle.
@@ -4160,7 +4154,7 @@ abstract class AppLocalizations {
   /// No description provided for @appLockSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Ask for your PIN when DuitKu opens'**
+  /// **'Ask for your PIN when MyBudgetly opens'**
   String get appLockSubtitle;
 
   /// No description provided for @appLockTurnedOn.
@@ -4298,13 +4292,13 @@ abstract class AppLocalizations {
   /// No description provided for @fingerprintReason.
   ///
   /// In en, this message translates to:
-  /// **'Unlock DuitKu'**
+  /// **'Unlock MyBudgetly'**
   String get fingerprintReason;
 
   /// No description provided for @fingerprintConfirmReason.
   ///
   /// In en, this message translates to:
-  /// **'Confirm your fingerprint or face to use it for DuitKu'**
+  /// **'Confirm your fingerprint or face to use it for MyBudgetly'**
   String get fingerprintConfirmReason;
 
   /// No description provided for @fingerprintUsePin.
@@ -4370,7 +4364,7 @@ abstract class AppLocalizations {
   /// No description provided for @pinHint.
   ///
   /// In en, this message translates to:
-  /// **'You will need this PIN to open DuitKu. It cannot be recovered if you forget it.'**
+  /// **'You will need this PIN to open MyBudgetly. It cannot be recovered if you forget it.'**
   String get pinHint;
 
   /// No description provided for @pinDelete.
@@ -4406,7 +4400,7 @@ abstract class AppLocalizations {
   /// No description provided for @forgotPinBody.
   ///
   /// In en, this message translates to:
-  /// **'Your PIN cannot be recovered. The only way back in is to erase all DuitKu data on this phone. If you have a backup, you can restore it afterwards.'**
+  /// **'Your PIN cannot be recovered. The only way back in is to erase all MyBudgetly data on this phone. If you have a backup, you can restore it afterwards.'**
   String get forgotPinBody;
 
   /// No description provided for @forgotPinErase.
@@ -4424,7 +4418,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupIntro.
   ///
   /// In en, this message translates to:
-  /// **'A backup is one file with all your DuitKu data, locked with a password you choose. Keep it somewhere safe, such as your computer or Google Drive.'**
+  /// **'A backup is one file with all your MyBudgetly data, locked with a password you choose. Keep it somewhere safe, such as your computer or Google Drive.'**
   String get backupIntro;
 
   /// No description provided for @backupLast.
@@ -4454,7 +4448,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupDriveNote.
   ///
   /// In en, this message translates to:
-  /// **'DuitKu never uploads anything itself. To keep a backup in Google Drive, choose Drive in the save screen or share the file to Drive.'**
+  /// **'MyBudgetly never uploads anything itself. To keep a backup in Google Drive, choose Drive in the save screen or share the file to Drive.'**
   String get backupDriveNote;
 
   /// No description provided for @backupPasswordTitle.
@@ -4490,7 +4484,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupPasswordWarning.
   ///
   /// In en, this message translates to:
-  /// **'If you forget this password, the backup cannot be opened. Nobody, including DuitKu, can recover it.'**
+  /// **'If you forget this password, the backup cannot be opened. Nobody, including MyBudgetly, can recover it.'**
   String get backupPasswordWarning;
 
   /// No description provided for @backupShowPassword.
@@ -4538,7 +4532,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreNotBackup.
   ///
   /// In en, this message translates to:
-  /// **'This is not a DuitKu backup file'**
+  /// **'This is not a MyBudgetly backup file'**
   String get restoreNotBackup;
 
   /// No description provided for @restorePasswordTitle.
@@ -4562,7 +4556,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreTooNew.
   ///
   /// In en, this message translates to:
-  /// **'This backup was made by a newer DuitKu. Update the app first.'**
+  /// **'This backup was made by a newer MyBudgetly. Update the app first.'**
   String get restoreTooNew;
 
   /// No description provided for @restoreReading.
@@ -4592,7 +4586,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreWarning.
   ///
   /// In en, this message translates to:
-  /// **'Everything in DuitKu on this phone will be replaced by this backup. Your app lock stays as it is.'**
+  /// **'Everything in MyBudgetly on this phone will be replaced by this backup. Your app lock stays as it is.'**
   String get restoreWarning;
 
   /// No description provided for @restoreConfirm.
@@ -4622,7 +4616,7 @@ abstract class AppLocalizations {
   /// No description provided for @dbErrorTitle.
   ///
   /// In en, this message translates to:
-  /// **'DuitKu can\'t open your data'**
+  /// **'MyBudgetly can\'t open your data'**
   String get dbErrorTitle;
 
   /// No description provided for @dbErrorKeyBody.
@@ -4656,8 +4650,7 @@ abstract class AppLocalizations {
   String get dbErrorErase;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -4666,8 +4659,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'ms'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'ms'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

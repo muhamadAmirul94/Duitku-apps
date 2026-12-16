@@ -1,8 +1,8 @@
-# DuitKu security review and threat model
+# MyBudgetly security review and threat model
 
 Version 0.9.0 (Phase 9). Update this document whenever security behaviour changes.
 
-DuitKu is an offline personal finance app. It has no account, no server and no INTERNET
+MyBudgetly is an offline personal finance app. It has no account, no server and no INTERNET
 permission, so the attack surface is the phone itself, the files the user exports, and the people
 around the user. This review describes what is protected, how, and what is **not** protected.
 
@@ -13,13 +13,13 @@ around the user. This review describes what is protected, how, and what is **not
 | Financial data (transactions, wallets, budgets, bills, debts, goals, profile name, settings) | SQLite database in the app's private storage, encrypted with SQLCipher |
 | Database key (random 256 bits) | `flutter_secure_storage`, encrypted with a key held in the Android Keystore |
 | App lock PIN | Only a salted PBKDF2-HMAC-SHA256 hash (120,000 iterations), in the same secure storage |
-| Receipt photos | JPEG/PNG files in the app's private `receipts` folder (not encrypted by DuitKu) |
-| Backup files | `.duitku` files wherever the user saves or sends them, encrypted with the backup password |
+| Receipt photos | JPEG/PNG files in the app's private `receipts` folder (not encrypted by MyBudgetly) |
+| Backup files | `.mybudgetly` files wherever the user saves or sends them, encrypted with the backup password |
 | Exports (CSV, PDF) | Wherever the user sends them, **not encrypted** (they are meant to be read) |
 
 ## Attackers and threats
 
-1. **Someone picks up the unlocked phone** (family member, colleague, thief) and opens DuitKu.
+1. **Someone picks up the unlocked phone** (family member, colleague, thief) and opens MyBudgetly.
 2. **Shoulder surfing**: someone sees balances on screen, in a screenshot, a screen recording or
    the recent-apps preview.
 3. **Lost or stolen phone**: the attacker tries to read the app's files (USB debugging, a backup
@@ -38,7 +38,7 @@ around the user. This review describes what is protected, how, and what is **not
   accepts Class 3 (strong) and Class 2 (weak) biometrics. Face unlock appears only where the phone
   makes it available to apps; many phones' face unlock is Class 1 (convenience) and is offered only
   for the phone's own lock screen. Turning it on requires a successful scan. The phone's own
-  screen-lock PIN is not accepted as a fallback; DuitKu's PIN is.
+  screen-lock PIN is not accepted as a fallback; MyBudgetly's PIN is.
 - The app locks on every cold start and after the chosen time in the background (immediately,
   30 s, 1 min, 5 min). Opening the camera, a picker, the share sheet, a save dialog or the
   fingerprint or face prompt does not count as leaving (`AwayGuard`), so the user is never locked out
@@ -52,7 +52,7 @@ around the user. This review describes what is protected, how, and what is **not
   balance with `RM •••••`.
 - **Block screenshots** sets `FLAG_SECURE`: no screenshots, no screen recording, blank preview in
   recent apps, and the screen is hidden on non-secure displays and casting.
-- With the app lock on, DuitKu also calls `setRecentsScreenshotEnabled(false)` (Android 13+), so
+- With the app lock on, MyBudgetly also calls `setRecentsScreenshotEnabled(false)` (Android 13+), so
   the recent-apps preview is blank even without blocking screenshots.
 - Notifications never contain amounts (Phase 4 rule).
 
@@ -68,11 +68,11 @@ around the user. This review describes what is protected, how, and what is **not
   An interrupted conversion is finished or rolled back on the next start; data is never lost.
 - `allowBackup="false"` and `data_extraction_rules.xml` keep app data out of Google cloud backup
   and device-to-device transfer.
-- If the key is lost while the encrypted database exists, DuitKu shows an explanation and lets the
+- If the key is lost while the encrypted database exists, MyBudgetly shows an explanation and lets the
   user retry or erase; it never wipes data on its own (`resetOnError: false`).
 
 ### 4. PIN guessing
-- After 5 wrong PINs DuitKu makes the user wait 30 s, then 1, 2, 5 and 15 minutes for each further
+- After 5 wrong PINs MyBudgetly makes the user wait 30 s, then 1, 2, 5 and 15 minutes for each further
   failure. The count and the wait are stored in secure storage, so restarting the app does not
   reset them. 10^6 PINs at this rate would take years.
 
@@ -86,7 +86,7 @@ around the user. This review describes what is protected, how, and what is **not
 
 ### 6. Restoring
 - The file is decrypted and authenticated before anything is parsed. A wrong password, a damaged
-  or edited file, an unrelated file and a file from a newer DuitKu are refused without changing
+  or edited file, an unrelated file and a file from a newer MyBudgetly are refused without changing
   anything. Iteration counts outside 1,000–10,000,000 are refused (no denial-of-service through a
   huge count).
 - Data is first loaded into a temporary in-memory database at the backup's schema version. Only
@@ -104,18 +104,18 @@ around the user. This review describes what is protected, how, and what is **not
   DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION.
 - No analytics, no crash reporting, and no logging of amounts, notes, names or OCR text.
 - Backups and exports go only where the user sends them through Android's save dialog or share
-  sheet. Google Drive is reached that way; DuitKu never signs in to Google.
+  sheet. Google Drive is reached that way; MyBudgetly never signs in to Google.
 
 ## What is not protected (known limitations)
 
 - **The encryption key is tied to the phone, not to the PIN.** It protects data on a phone whose
   files are copied (lost phone, forensics without a full exploit). It does not protect against
   malware or a root user running on the unlocked phone, which can ask the Keystore for the key
-  just as DuitKu does. Deriving the key from the PIN would make a forgotten PIN destroy all data
+  just as MyBudgetly does. Deriving the key from the PIN would make a forgotten PIN destroy all data
   and a 6-digit PIN is easy to brute-force offline, so this was not done.
-- **The app lock is a screen lock inside the app.** While DuitKu runs, the database is open in its
+- **The app lock is a screen lock inside the app.** While MyBudgetly runs, the database is open in its
   memory. The lock stops people using the app; it is not a separate encryption layer.
-- **Receipt photos are not encrypted by DuitKu.** They are in the app's private storage (other
+- **Receipt photos are not encrypted by MyBudgetly.** They are in the app's private storage (other
   apps cannot read them, they are not in the gallery or Android backup) and the phone's own
   file-based encryption protects them while the phone is locked, but on a rooted or forensically
   opened phone they are readable. Encrypting them is a candidate for a later phase.
@@ -130,8 +130,8 @@ around the user. This review describes what is protected, how, and what is **not
   history and reports remain visible (they are needed to use the app).
 - **Deleted plaintext** from the 0.8 → 0.9 conversion is deleted normally; flash storage cannot be
   securely overwritten by an app, so remnants may exist until the phone reuses those blocks.
-- A phone without a screen lock gets weaker Keystore protection; DuitKu cannot enforce one.
-- The fingerprint or face check is done by Android; DuitKu trusts the result (`local_auth`), as
+- A phone without a screen lock gets weaker Keystore protection; MyBudgetly cannot enforce one.
+- The fingerprint or face check is done by Android; MyBudgetly trusts the result (`local_auth`), as
   all biometric apps do. Class 2 face unlock can be easier to fool (for example by a look-alike or,
   on some phones, a good photo) than a fingerprint; users who worry about this can keep the PIN
   only.

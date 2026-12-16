@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appName": "DuitKu",
+  "appName": "MyBudgetly",
   "tagline": "Your money, beautifully organised",
   "byStudio": "by Owns Creative Studio",
   "onboardingSkip": "Skip",
@@ -92,7 +92,7 @@
   "sectionGeneral": "General",
   "currency": "Currency",
   "sectionPrivacy": "Privacy & data",
-  "privacyNote": "All your data is stored only on this device. DuitKu has no account and does not send your financial data anywhere.",
+  "privacyNote": "All your data is stored only on this device. MyBudgetly has no account and does not send your financial data anywhere.",
   "deleteAllData": "Delete all data",
   "deleteAllDataSubtitle": "Remove your profile, transactions and settings from this device",
   "deleteAllDataTitle": "Delete all data?",
@@ -114,7 +114,7 @@
   "rolloverTitle": "Carry over to next month",
   "rolloverBody": "Money you don't spend is added to next month's limit. Overspending is taken from it.",
   "budgetsEmptyTitle": "No budgets yet",
-  "budgetsEmptyBody": "Set a monthly limit for all spending or for a category, and DuitKu will track it for you.",
+  "budgetsEmptyBody": "Set a monthly limit for all spending or for a category, and MyBudgetly will track it for you.",
   "budgetsNoneThisMonth": "No budgets applied in this month.",
   "budgetSaved": "Budget saved",
   "budgetDeleted": "Budget deleted",
@@ -258,7 +258,7 @@
   "walletNameRequired": "Please enter a name",
   "walletTypeLabel": "Type",
   "openingBalanceLabel": "Starting balance",
-  "openingBalanceHelp": "The balance before the first transaction you record in DuitKu.",
+  "openingBalanceHelp": "The balance before the first transaction you record in MyBudgetly.",
   "openingOwedLabel": "This is money owed",
   "openingOwedHelp": "For credit cards and overdrafts. Stored as a negative balance.",
   "walletSaved": "Wallet saved",
@@ -457,10 +457,10 @@
   "noPaymentsYet": "No payments recorded yet.",
   "billRemindersSetting": "Bill reminders",
   "billRemindersSubtitle": "Notifications on this device before bills are due",
-  "notificationsDenied": "Notifications are off for DuitKu. Turn them on in Android settings to get reminders.",
+  "notificationsDenied": "Notifications are off for MyBudgetly. Turn them on in Android settings to get reminders.",
   "billRemindersChannel": "Bill reminders",
   "billRemindersChannelDescription": "Reminders before bills and recurring income are due",
-  "billReminderBody": "Due {days, plural, =0{today} =1{tomorrow} other{in {days} days}}. Open DuitKu to mark it as paid.",
+  "billReminderBody": "Due {days, plural, =0{today} =1{tomorrow} other{in {days} days}}. Open MyBudgetly to mark it as paid.",
   "@billReminderBody": {
     "placeholders": {
       "days": {
@@ -829,7 +829,7 @@
       }
     }
   },
-  "currencyChangeBody": "Amounts are not converted: {before} will show as {after}. Use this if your records are already in this currency or you are starting fresh. DuitKu works offline, so it does not fetch exchange rates.",
+  "currencyChangeBody": "Amounts are not converted: {before} will show as {after}. Use this if your records are already in this currency or you are starting fresh. MyBudgetly works offline, so it does not fetch exchange rates.",
   "@currencyChangeBody": {
     "placeholders": {
       "before": {
@@ -886,7 +886,7 @@
   "completedGoals": "Completed",
   "savedForGoals": "Saved for goals",
   "longTermSavings": "Long-term savings",
-  "longTermSavingsNote": "Balances you type in from your statements. DuitKu does not connect to these schemes, and they are not part of your wallet balance.",
+  "longTermSavingsNote": "Balances you type in from your statements. MyBudgetly does not connect to these schemes, and they are not part of your wallet balance.",
   "addSavingsAccount": "Add",
   "goalSavedOf": "{saved} of {target}",
   "@goalSavedOf": {
@@ -975,7 +975,7 @@
     }
   },
   "goalWalletLabel": "Kept in (optional)",
-  "goalWalletHelp": "Pick the wallet where you keep this money, and DuitKu can record a transfer each time you add to the goal from another wallet.",
+  "goalWalletHelp": "Pick the wallet where you keep this money, and MyBudgetly can record a transfer each time you add to the goal from another wallet.",
   "goalNoWallet": "Not set",
   "goalArchivedWallet": "Archived wallet",
   "goalSaved": "Goal saved",
@@ -1084,7 +1084,7 @@
       }
     }
   },
-  "deleteSavingsAccountBody": "Its balance history is deleted from DuitKu. Nothing else changes.",
+  "deleteSavingsAccountBody": "Its balance history is deleted from MyBudgetly. Nothing else changes.",
   "savingsAccountDeleted": "Deleted",
   "savingsAccountSaved": "Saved",
   "navReports": "Reports",
@@ -1250,7 +1250,7 @@
       }
     }
   },
-  "pdfGenerated": "Created with DuitKu on {date}",
+  "pdfGenerated": "Created with MyBudgetly on {date}",
   "@pdfGenerated": {
     "placeholders": {
       "date": {
@@ -1367,12 +1367,12 @@
       }
     }
   },
-  "receiptStorageNote": "Receipt photos are kept in DuitKu's private storage on this phone. They are not in your gallery, not backed up to the cloud and never uploaded. Text is read on the phone.",
+  "receiptStorageNote": "Receipt photos are kept in MyBudgetly's private storage on this phone. They are not in your gallery, not backed up to the cloud and never uploaded. Text is read on the phone.",
   "securityTitle": "Security",
   "securityLockOn": "App lock is on",
   "securityLockOff": "App lock is off",
   "appLock": "App lock",
-  "appLockSubtitle": "Ask for your PIN when DuitKu opens",
+  "appLockSubtitle": "Ask for your PIN when MyBudgetly opens",
   "appLockTurnedOn": "App lock turned on",
   "appLockTurnedOff": "App lock turned off",
   "changePin": "Change PIN",
@@ -1395,8 +1395,8 @@
   "encryptionOnBody": "AES-256 (SQLCipher). The key is kept in Android's secure key storage and never leaves this phone.",
   "encryptionOff": "Encryption is not available on this phone",
   "encryptionOffBody": "This phone's secure key storage could not be used, so your data is stored unencrypted. Turn on the app lock and keep backups.",
-  "fingerprintReason": "Unlock DuitKu",
-  "fingerprintConfirmReason": "Confirm your fingerprint or face to use it for DuitKu",
+  "fingerprintReason": "Unlock MyBudgetly",
+  "fingerprintConfirmReason": "Confirm your fingerprint or face to use it for MyBudgetly",
   "fingerprintUsePin": "Use PIN",
   "fingerprintNotConfirmed": "Fingerprint or face not confirmed",
   "pinCreateTitle": "Create a 6-digit PIN",
@@ -1414,16 +1414,16 @@
       }
     }
   },
-  "pinHint": "You will need this PIN to open DuitKu. It cannot be recovered if you forget it.",
+  "pinHint": "You will need this PIN to open MyBudgetly. It cannot be recovered if you forget it.",
   "pinDelete": "Delete",
   "lockTitle": "Enter your PIN",
   "lockForgot": "Forgot PIN?",
   "lockUseFingerprint": "Use fingerprint or face",
   "forgotPinTitle": "Forgot your PIN?",
-  "forgotPinBody": "Your PIN cannot be recovered. The only way back in is to erase all DuitKu data on this phone. If you have a backup, you can restore it afterwards.",
+  "forgotPinBody": "Your PIN cannot be recovered. The only way back in is to erase all MyBudgetly data on this phone. If you have a backup, you can restore it afterwards.",
   "forgotPinErase": "Erase all data",
   "backupTitle": "Backup & restore",
-  "backupIntro": "A backup is one file with all your DuitKu data, locked with a password you choose. Keep it somewhere safe, such as your computer or Google Drive.",
+  "backupIntro": "A backup is one file with all your MyBudgetly data, locked with a password you choose. Keep it somewhere safe, such as your computer or Google Drive.",
   "backupLast": "Last backup: {date}",
   "@backupLast": {
     "placeholders": {
@@ -1435,13 +1435,13 @@
   "backupNever": "No backup yet",
   "backupNow": "Back up now",
   "backupRestore": "Restore from a backup",
-  "backupDriveNote": "DuitKu never uploads anything itself. To keep a backup in Google Drive, choose Drive in the save screen or share the file to Drive.",
+  "backupDriveNote": "MyBudgetly never uploads anything itself. To keep a backup in Google Drive, choose Drive in the save screen or share the file to Drive.",
   "backupPasswordTitle": "Protect your backup",
   "backupPassword": "Password",
   "backupPasswordAgain": "Enter the password again",
   "backupPasswordShort": "Use at least 8 characters",
   "backupPasswordMismatch": "The passwords do not match",
-  "backupPasswordWarning": "If you forget this password, the backup cannot be opened. Nobody, including DuitKu, can recover it.",
+  "backupPasswordWarning": "If you forget this password, the backup cannot be opened. Nobody, including MyBudgetly, can recover it.",
   "backupShowPassword": "Show password",
   "backupIncludeReceipts": "Include receipt photos",
   "backupSave": "Save backup",
@@ -1449,11 +1449,11 @@
   "backupCreating": "Encrypting your backup…",
   "backupSaved": "Backup saved",
   "backupFailed": "Could not make the backup. Please try again.",
-  "restoreNotBackup": "This is not a DuitKu backup file",
+  "restoreNotBackup": "This is not a MyBudgetly backup file",
   "restorePasswordTitle": "Enter the backup password",
   "restoreOpen": "Open",
   "restoreWrongPassword": "Wrong password, or the file is damaged",
-  "restoreTooNew": "This backup was made by a newer DuitKu. Update the app first.",
+  "restoreTooNew": "This backup was made by a newer MyBudgetly. Update the app first.",
   "restoreReading": "Opening the backup…",
   "restoreConfirmTitle": "Restore this backup?",
   "restoreMadeOn": "Made on {date}",
@@ -1472,12 +1472,12 @@
       }
     }
   },
-  "restoreWarning": "Everything in DuitKu on this phone will be replaced by this backup. Your app lock stays as it is.",
+  "restoreWarning": "Everything in MyBudgetly on this phone will be replaced by this backup. Your app lock stays as it is.",
   "restoreConfirm": "Replace and restore",
   "restoring": "Restoring…",
   "restoreDone": "Backup restored",
   "restoreFailed": "Could not restore this backup. Nothing was changed.",
-  "dbErrorTitle": "DuitKu can't open your data",
+  "dbErrorTitle": "MyBudgetly can't open your data",
   "dbErrorKeyBody": "The key that protects your data on this phone is no longer available, so your data cannot be read. This can happen after some security changes on the phone.",
   "dbErrorOtherBody": "Something went wrong while opening your data. Try again; if it keeps happening, restart the phone.",
   "dbErrorHint": "If you have a backup, you can erase and start again, then restore it in Settings → Backup & restore.",

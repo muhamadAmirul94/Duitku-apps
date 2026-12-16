@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'dart:math';
 
-import 'package:duitku/core/database/app_database.dart';
-import 'package:duitku/core/database/encrypted_database.dart';
+import 'package:mybudgetly/core/database/app_database.dart';
+import 'package:mybudgetly/core/database/encrypted_database.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

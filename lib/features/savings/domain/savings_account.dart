@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Long-term savings the user tracks by hand. DuitKu never connects to these
+/// Long-term savings the user tracks by hand. MyBudgetly never connects to these
 /// schemes; balances are what the user types in from their statement or app.
 enum SavingsAccountKind {
   asb('asb'),

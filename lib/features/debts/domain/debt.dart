@@ -74,7 +74,7 @@ enum DebtPlan {
   static DebtPlan fromDb(String value) => values.firstWhere((p) => p.dbValue == value);
 }
 
-/// A debt or loan. Balances are tracked in DuitKu; nothing connects to a
+/// A debt or loan. Balances are tracked in MyBudgetly; nothing connects to a
 /// bank, and interest is never added to the balance automatically.
 @immutable
 class Debt {

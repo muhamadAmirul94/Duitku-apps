@@ -43,7 +43,7 @@ class LocalNotificationScheduler implements ReminderScheduler {
   Future<void> _init() async {
     if (_initialised) return;
     await _plugin.initialize(
-      settings: const InitializationSettings(android: AndroidInitializationSettings('ic_stat_duitku')),
+      settings: const InitializationSettings(android: AndroidInitializationSettings('ic_stat_mybudgetly')),
     );
     _initialised = true;
   }

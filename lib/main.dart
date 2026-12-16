@@ -45,7 +45,7 @@ Future<void> _start() async {
         databaseEncryptedProvider.overrideWithValue(opened.encrypted),
         receiptDirectoryProvider.overrideWithValue(receipts),
       ],
-      child: const DuitKuApp(),
+      child: const MyBudgetlyApp(),
     ),
   );
 }
