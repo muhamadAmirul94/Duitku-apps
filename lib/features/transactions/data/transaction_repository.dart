@@ -6,6 +6,7 @@ import '../../wallets/domain/wallet.dart';
 import '../domain/category.dart';
 import '../domain/finance_summary.dart';
 import '../domain/money_transaction.dart';
+import '../domain/transaction_query.dart';
 import '../domain/transaction_type.dart';
 
 /// All SQL for categories and transactions. Sums are computed by SQLite on
@@ -110,6 +111,64 @@ class TransactionRepository {
       [debtId, limit],
     );
     return rows.map(_fromRow).toList();
+  }
+
+  /// Transactions matching [q], newest first. Transfers are never included.
+  Future<List<MoneyTransaction>> search(TransactionQuery q) async {
+    final where = <String>[];
+    final args = <Object?>[];
+    if (q.start != null) {
+      where.add('t.occurred_at >= ?');
+      args.add(_ms(q.start!));
+    }
+    if (q.end != null) {
+      where.add('t.occurred_at < ?');
+      args.add(_ms(q.end!));
+    }
+    if (q.walletId != null) {
+      where.add('t.wallet_id = ?');
+      args.add(q.walletId);
+    }
+    if (q.type != null) {
+      where.add('t.type = ?');
+      args.add(q.type!.dbValue);
+    }
+    if (q.categoryId != null) {
+      where.add('t.category_id = ?');
+      args.add(q.categoryId);
+    }
+    if (q.hasText) {
+      final text = q.text.trim();
+      final escaped = text.replaceAll(r'\', r'\\').replaceAll('%', r'\%').replaceAll('_', r'\_');
+      final any = <String>["t.note LIKE ? ESCAPE '\\'"];
+      args.add('%$escaped%');
+      final amount = Money.parseToSen(text);
+      if (amount != null && amount > 0) {
+        any.add('t.amount_sen = ?');
+        args.add(amount);
+      }
+      if (q.textCategoryIds.isNotEmpty) {
+        any.add('t.category_id IN (${List.filled(q.textCategoryIds.length, '?').join(', ')})');
+        args.addAll(q.textCategoryIds);
+      }
+      if (q.textWalletIds.isNotEmpty) {
+        any.add('t.wallet_id IN (${List.filled(q.textWalletIds.length, '?').join(', ')})');
+        args.addAll(q.textWalletIds);
+      }
+      where.add('(${any.join(' OR ')})');
+    }
+    final rows = await _db.rawQuery(
+      '$_select ${where.isEmpty ? '' : 'WHERE ${where.join(' AND ')} '}'
+      'ORDER BY t.occurred_at DESC, t.id DESC${q.limit == null ? '' : ' LIMIT ${q.limit}'}',
+      args,
+    );
+    return rows.map(_fromRow).toList();
+  }
+
+  /// Every category, archived ones included (for search and reports).
+  Future<List<Category>> allCategories() async {
+    final rows = await _db.query('categories', orderBy: 'type, sort_order, id');
+    return rows.map(Category.fromRow).toList();
   }
 
   Future<List<MoneyTransaction>> recent({int limit = 5}) async {

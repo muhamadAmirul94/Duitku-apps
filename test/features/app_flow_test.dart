@@ -83,11 +83,12 @@ void main() {
     await passSplash(tester);
     expect(find.text('Total balance'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Transactions'), findsOneWidget);
+    expect(find.text('History'), findsOneWidget);
+    expect(find.text('Reports'), findsOneWidget);
     expect(find.text('Settings'), findsOneWidget);
     // The add button lives on the Transactions tab, not over the dashboard charts.
     expect(find.byTooltip('Add transaction'), findsNothing);
-    await tester.tap(find.text('Transactions'));
+    await tester.tap(find.text('History'));
     await tester.pumpAndSettle();
     expect(find.byTooltip('Add transaction'), findsOneWidget);
   });
@@ -150,7 +151,7 @@ void main() {
     await pumpApp(tester, db);
     await passSplash(tester);
 
-    await tester.tap(find.text('Transactions'));
+    await tester.tap(find.text('History'));
     await tester.pumpAndSettle();
     expect(find.text('+RM 3,500.00'), findsWidgets);
 

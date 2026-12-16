@@ -4,6 +4,7 @@ import 'package:duitku/core/database/database_provider.dart';
 import 'package:duitku/features/bills/application/reminder_scheduler.dart';
 import 'package:duitku/features/bills/application/reminder_sync.dart';
 import 'package:duitku/features/dashboard/application/dashboard_providers.dart';
+import 'package:duitku/features/reports/application/export_delivery.dart';
 import 'package:duitku/features/settings/application/settings_controller.dart';
 import 'package:duitku/features/settings/presentation/settings_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -35,6 +36,24 @@ class FakeReminderScheduler implements ReminderScheduler {
   }
 }
 
+/// Records exports instead of opening the share sheet or save dialog.
+class FakeExportDelivery implements ExportDelivery {
+  final shared = <ExportFile>[];
+  final saved = <ExportFile>[];
+
+  /// What the save dialog answers: false is the user cancelling.
+  bool saveResult = true;
+
+  @override
+  Future<void> share(ExportFile file) async => shared.add(file);
+
+  @override
+  Future<bool> save(ExportFile file) async {
+    if (saveResult) saved.add(file);
+    return saveResult;
+  }
+}
+
 /// Opens a fresh in-memory database with the real schema and migrations.
 Future<Database> openTestDatabase() async {
   sqfliteFfiInit();
@@ -48,6 +67,7 @@ Future<void> pumpApp(
   Locale deviceLocale = const Locale('en'),
   DateTime? now,
   ReminderScheduler? reminders,
+  ExportDelivery? exports,
 }) async {
   await initializeDateFormatting();
   // A typical Android phone: 1080 x 2340 px at 3x = 360 x 780 dp.
@@ -61,6 +81,7 @@ Future<void> pumpApp(
         deviceLocaleProvider.overrideWithValue(deviceLocale),
         if (now != null) clockProvider.overrideWithValue(() => now),
         reminderSchedulerProvider.overrideWithValue(reminders ?? FakeReminderScheduler()),
+        exportDeliveryProvider.overrideWithValue(exports ?? FakeExportDelivery()),
         packageInfoProvider.overrideWith(
           (ref) => PackageInfo(
             appName: 'DuitKu',

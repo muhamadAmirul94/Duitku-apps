@@ -55,7 +55,7 @@ lib/
 Features: `splash`, `onboarding`, `profile`, `shell` (bottom navigation), `dashboard`,
 `transactions`, `categories`, `budgets`, `wallets` (wallets and transfers), `bills` (bills,
 recurring income, reminders), `debts` (debts, loans, payoff planner), `savings` (goals, ASB / Tabung
-Haji / EPF tracking), `settings`. The `Category` model lives in
+Haji / EPF tracking), `reports` (reports, category drill-down, search, CSV/PDF export), `settings`. The `Category` model lives in
 `transactions/domain`; category management (repository, providers, screens) lives in `categories`.
 
 ### State management (Riverpod 3)
@@ -70,8 +70,8 @@ Haji / EPF tracking), `settings`. The `Category` model lives in
 
 ### Navigation
 
-`go_router` with a `StatefulShellRoute.indexedStack` for the four tabs (Home, Transactions,
-Budget, Settings). Full-screen routes (transaction, budget and category forms, categories list,
+`go_router` with a `StatefulShellRoute.indexedStack` for the five tabs (Home, Transactions
+(labelled "History" in English so five labels fit), Budget, Reports, Settings). Full-screen routes (transaction, budget and category forms, categories list,
 profile edit) use the root navigator. "By id" providers used to load a form are deliberately not
 refreshed on writes, so deleting an item does not flash an error while the form closes. The splash
 screen decides between onboarding, profile setup and home.
@@ -136,6 +136,15 @@ screen decides between onboarding, profile setup and home.
   the start of the month) is pure Dart in `savings/domain/goal.dart`. ASB / Tabung Haji / EPF are
   `savings_accounts` with typed-in `savings_balances` (one per day); they are never wallets and
   never part of any balance or total.
+- **Reports:** `TransactionRepository.search(TransactionQuery)` returns the transactions; all
+  report maths (totals, buckets, cash flow, categories, previous period) is pure Dart in
+  `reports/domain/report.dart`. Built-in category and wallet names are translated, so search
+  matches names in Dart and passes ids to the query. The Reports selection
+  (`reportSelectionProvider`) is app-lifetime state.
+- **Export:** CSV and PDF are built in `reports/application/`; files reach the user only through
+  `exportDeliveryProvider` (share sheet or system save dialog; tests use `FakeExportDelivery`). No
+  storage permission. PDFs print amounts without symbols ("Amounts in MYR") so the bundled font
+  covers every currency. CSV text that starts with `= + - @` is prefixed with `'`.
 - **Transfers** live in their own table and are never income, expenses or budget spending. Any new
   report or total must keep them out unless it is a per-wallet balance.
 

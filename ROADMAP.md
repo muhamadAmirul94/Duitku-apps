@@ -79,11 +79,15 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   converts them: converting needs exchange rates, which need the internet, which DuitKu does not
   use before Phase 10. Per-wallet currencies with exchange rates stay under "Later".*
 
-## Phase 7 — Analytics & reports
+## Phase 7 — Analytics & reports ✅
 - Trends by month and year, income vs expense, category drill-down, cash-flow chart.
 - Custom date ranges and filters (wallet, category, type).
 - Search transactions.
 - Export to CSV and PDF (saved to the device or shared by the user).
+- *Delivered in 0.7.0 as a fifth "Reports" tab. Reports are computed on the device from the same
+  transactions as everywhere else; transfers never count. Exports go only where the user sends
+  them: the Android share sheet or the system "save as" dialog, so no storage permission and no
+  internet are needed. CSV and PDF export are free until the Premium decision in Phase 10.*
 
 ## Phase 8 — Receipt scanning
 - Capture or pick a receipt photo and attach it to a transaction.

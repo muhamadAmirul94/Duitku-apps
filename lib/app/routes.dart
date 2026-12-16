@@ -20,6 +20,10 @@ abstract final class Routes {
   static const savings = '/savings';
   static const newGoal = '/goal/new';
   static const newSavingsAccount = '/savings-account/new';
+  static const reports = '/reports';
+  static const search = '/search';
+
+  static String categoryReport(int id) => '/category-report/$id';
 
   static String editTransaction(int id) => '/transaction/$id';
 

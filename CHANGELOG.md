@@ -6,6 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-16 — Phase 7: Analytics & reports
+
+### Added
+- **Reports tab**: this month, last month, last 3 or 6 months, this year, last year or any custom
+  dates, for all wallets or one, and for income, spending or both.
+- A summary with net, income and spending, how much of your income you kept, average spending a
+  day, the change on the previous period and your largest expense.
+- **Income vs spending** chart by day or by month and a **cash-flow** chart of the running net.
+- Spending and income **by category** with shares; tap a category to see its total, share,
+  average, change and every transaction.
+- **Search** (from History or Reports): notes, category and wallet names, or an exact amount, with
+  type, wallet, category and date filters.
+- **Export** the period as a **PDF report** or a **CSV** spreadsheet, and share it or save it to
+  your phone. Nothing is uploaded; no new permissions.
+
+### Changed
+- The bottom bar has five tabs; the Transactions tab is labelled "History" in English.
+
 ## [0.6.0] - 2026-12-16 — Phase 6: Savings goals & currencies
 
 ### Added

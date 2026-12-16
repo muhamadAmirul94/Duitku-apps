@@ -14,6 +14,9 @@ import '../features/debts/presentation/debt_detail_screen.dart';
 import '../features/debts/presentation/debt_form_screen.dart';
 import '../features/debts/presentation/debts_screen.dart';
 import '../features/debts/presentation/payoff_planner_screen.dart';
+import '../features/reports/presentation/category_report_screen.dart';
+import '../features/reports/presentation/reports_screen.dart';
+import '../features/reports/presentation/search_screen.dart';
 import '../features/savings/presentation/goal_detail_screen.dart';
 import '../features/savings/presentation/goal_form_screen.dart';
 import '../features/savings/presentation/savings_account_detail_screen.dart';
@@ -179,6 +182,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootKey,
         builder: (_, state) => _savingsScreen(state, (id) => SavingsAccountFormScreen(accountId: id)),
       ),
+      GoRoute(path: Routes.search, parentNavigatorKey: _rootKey, builder: (_, _) => const SearchScreen()),
+      GoRoute(
+        path: '/category-report/:id',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) {
+          final id = int.tryParse(state.pathParameters['id'] ?? '');
+          return id == null ? const ReportsScreen() : CategoryReportScreen(categoryId: id);
+        },
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => HomeShell(navigationShell: shell),
         branches: [
@@ -190,6 +202,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [GoRoute(path: Routes.budgets, builder: (_, _) => const BudgetsScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.reports, builder: (_, _) => const ReportsScreen())],
           ),
           StatefulShellBranch(
             routes: [GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen())],

@@ -45,7 +45,18 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navTransactions)),
+      appBar: AppBar(
+        title: Text(l10n.navTransactions),
+        actions: [
+          IconButton(
+            key: const Key('searchButton'),
+            tooltip: l10n.searchTitle,
+            onPressed: () => context.push(Routes.search),
+            icon: const Icon(Icons.search_rounded),
+          ),
+          const SizedBox(width: 4),
+        ],
+      ),
       body: Column(
         children: [
           MonthSwitcher(

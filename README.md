@@ -39,6 +39,12 @@ Built with Flutter by **Owns Creative Studio**.
   <img src="docs/screenshots/p6_asb_light.png" width="200" alt="Tracking an ASB balance">
   <img src="docs/screenshots/p6_currency_light.png" width="200" alt="Choosing a currency">
 </p>
+<p>
+  <img src="docs/screenshots/p7_reports_light.png" width="200" alt="Reports">
+  <img src="docs/screenshots/p7_charts_dark.png" width="200" alt="Report charts, dark theme">
+  <img src="docs/screenshots/p7_category_light.png" width="200" alt="A category drill-down">
+  <img src="docs/screenshots/p7_reports_bm.png" width="200" alt="Reports in Bahasa Melayu">
+</p>
 
 | | |
 |---|---|
@@ -47,9 +53,17 @@ Built with Flutter by **Owns Creative Studio**.
 | Currency | MYR (RM) by default; 24 currencies to choose from. Stored as integer hundredths |
 | Languages | Bahasa Melayu, English |
 | Data | Offline-first SQLite on the device. No account, no server. |
-| Status | Phase 6 (Savings goals & currencies), version 0.6.0. See [ROADMAP.md](ROADMAP.md) |
+| Status | Phase 7 (Analytics & reports), version 0.7.0. See [ROADMAP.md](ROADMAP.md) |
 
 ## Features
+
+**Phase 7: Analytics & reports**
+- A Reports tab for any period (this month, last 6 months, this year, custom dates…), for one
+  wallet or all, income, spending or both
+- Net, income kept, daily average, change on the previous period and your largest expense
+- Income vs spending and cash-flow charts; spending and income by category, with a drill-down
+- Search notes, categories, wallets or exact amounts, with filters
+- Export a PDF report or a CSV spreadsheet; share it or save it to your phone
 
 **Phase 6: Savings goals & currencies**
 - Goals for an emergency fund, Hari Raya, a wedding, Hajj / Umrah, a house deposit and more, with

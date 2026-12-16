@@ -139,7 +139,7 @@ void main() {
     expect(status.spentSen, 0);
 
     // The transfer is listed, and can be filtered by wallet.
-    await tester.tap(find.text('Transactions'));
+    await tester.tap(find.text('History'));
     await tester.pumpAndSettle();
     expect(find.text('Maybank → Cash'), findsOneWidget);
     await tester.tap(find.widgetWithText(ChoiceChip, 'Maybank'));
@@ -161,7 +161,7 @@ void main() {
       ),
     );
     await start(tester);
-    await tester.tap(find.text('Transactions'));
+    await tester.tap(find.text('History'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Cash → Maybank'));
     await tester.pumpAndSettle();

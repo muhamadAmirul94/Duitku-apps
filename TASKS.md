@@ -229,7 +229,7 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Open the payoff planner, try Snowball and Avalanche with an extra amount, save
 - [ ] Look over the debt screens in Bahasa Melayu and dark mode
 
-## Phase 6 — Savings goals & currencies (current, 0.6.0)
+## Phase 6 — Savings goals & currencies (approved 2026-12-16, 0.6.0)
 
 ### Currencies (owner request, 2026-12-16)
 - [x] 24 currencies (`Currency`): MYR, SGD, BND, IDR, THB, PHP, VND, CNY, HKD, TWD, JPY, KRW, INR,
@@ -277,4 +277,53 @@ Status: `[x]` done · `[ ]` to do · `[~]` blocked / needs owner
 - [ ] Settings → Currency: switch to another currency and back; nothing is converted
 - [ ] Look over the savings screens in Bahasa Melayu and dark mode
 
-## Phase 7 — Analytics & reports (awaiting Phase 6 approval)
+## Phase 7 — Analytics & reports (current, 0.7.0)
+
+### Reports tab
+- [x] Fifth tab "Reports" (the Transactions tab is labelled "History" in English so five labels fit
+  a 360 dp phone)
+- [x] Periods: this month, last month, last 3 and 6 months, this year, last year, or any custom
+  range; the choice is kept while the app runs
+- [x] Filters: wallet (archived wallets included) and type (all, income, expense)
+- [x] Summary: net, income and spending, share of income kept, average spending a day (days so far
+  in the current period), change against the previous period of the same length, largest expense
+- [x] Income vs spending bar chart (by day up to 31 days, otherwise by month) and a cash-flow line
+  of the running net; tap for exact amounts
+- [x] Spending and income by category with shares; tap a category for its drill-down: total, share
+  of the period, count and average, change on the previous period, chart and transactions
+- [x] All maths in pure Dart and integer sen (`reports/domain/report.dart`); transfers never count
+
+### Search
+- [x] Search from History (and Reports): notes (case-insensitive, `%` and `_` literal), category
+  and wallet names as shown in the app language, or an exact amount
+- [x] Filters: income / expense, wallet, category (archived included) and dates; result count and
+  totals; newest 300 shown with a note to narrow the search
+
+### Export
+- [x] CSV of the period's transactions: date, time, type, category, wallet, signed plain amount,
+  currency code, note; UTF-8 with BOM, quoted text, formula-like text neutralised, headers in the
+  app language
+- [x] PDF report (A4, the app's own font): summary, categories, by day or month, every transaction;
+  amounts without symbols and "Amounts in MYR" in the header so every currency prints
+- [x] Share through the Android share sheet or save with the system "save as" dialog. No storage
+  permission and no network; shared copies are kept in the app's private cache and replaced on the
+  next export
+
+### Quality
+- [x] 214 automated tests passing (19 new: report maths, search SQL, CSV/PDF, five widget flows
+  including Bahasa Melayu), analyzer clean
+- [x] Visual review (light, dark, BM) and PDF review; fixed the wrapped tab label, chart axis
+  labels and the export button text
+- [x] Release APK builds; no new permissions
+
+### Owner device checklist (Phase 7 sign-off)
+- [ ] Upgrade over the Phase 6 build; everything is unchanged
+- [ ] Open Reports: check this month's totals against your own records
+- [ ] Try Last 6 months, This year and a custom range; filter by a wallet and by Expense
+- [ ] Tap a category to see its transactions
+- [ ] Search History for a note, a category name and an exact amount
+- [ ] Export a PDF and share it (e.g. to WhatsApp or email); export a CSV and save it to Downloads,
+  then open it in Excel or Google Sheets
+- [ ] Look over Reports in Bahasa Melayu and dark mode
+
+## Phase 8 — Receipt scanning (awaiting Phase 7 approval)

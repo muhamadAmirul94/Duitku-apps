@@ -62,8 +62,7 @@ import 'app_localizations_ms.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -83,17 +81,13 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('ms'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ms')];
 
   /// No description provided for @appName.
   ///
@@ -3484,10 +3478,471 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved'**
   String get savingsAccountSaved;
+
+  /// No description provided for @navReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get navReports;
+
+  /// No description provided for @reportLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get reportLastMonth;
+
+  /// No description provided for @reportLast3Months.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 3 months'**
+  String get reportLast3Months;
+
+  /// No description provided for @reportLast6Months.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 6 months'**
+  String get reportLast6Months;
+
+  /// No description provided for @reportThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get reportThisYear;
+
+  /// No description provided for @reportLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year'**
+  String get reportLastYear;
+
+  /// No description provided for @reportCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get reportCustom;
+
+  /// No description provided for @reportAllTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get reportAllTypes;
+
+  /// No description provided for @reportEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions in this period'**
+  String get reportEmptyTitle;
+
+  /// No description provided for @reportEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another period or filter.'**
+  String get reportEmptyBody;
+
+  /// No description provided for @reportNetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Net (income − spending)'**
+  String get reportNetLabel;
+
+  /// No description provided for @reportTotalSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Total spent'**
+  String get reportTotalSpent;
+
+  /// No description provided for @reportKeptPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'You kept {percent}% of your income'**
+  String reportKeptPercent(int percent);
+
+  /// No description provided for @reportOverspentPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'You spent {percent}% more than you earned'**
+  String reportOverspentPercent(int percent);
+
+  /// No description provided for @reportDailyAverageValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} spent a day on average'**
+  String reportDailyAverageValue(String amount);
+
+  /// No description provided for @reportSpendingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending up {percent}% on the previous period'**
+  String reportSpendingUp(int percent);
+
+  /// No description provided for @reportSpendingDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending down {percent}% on the previous period'**
+  String reportSpendingDown(int percent);
+
+  /// No description provided for @reportSpendingSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending the same as the previous period'**
+  String get reportSpendingSame;
+
+  /// No description provided for @reportLargestExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest expense: {amount} on {category}'**
+  String reportLargestExpense(String amount, String category);
+
+  /// No description provided for @reportIncomeVsExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Income vs spending'**
+  String get reportIncomeVsExpense;
+
+  /// No description provided for @reportCashFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash flow'**
+  String get reportCashFlow;
+
+  /// No description provided for @reportCashFlowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Running total of income minus spending'**
+  String get reportCashFlowHint;
+
+  /// No description provided for @reportByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'By category'**
+  String get reportByCategory;
+
+  /// No description provided for @reportNoSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending in this period'**
+  String get reportNoSpending;
+
+  /// No description provided for @reportNoIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'No income in this period'**
+  String get reportNoIncome;
+
+  /// No description provided for @reportTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get reportTransactions;
+
+  /// No description provided for @reportShareOfSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of your spending in this period'**
+  String reportShareOfSpending(int percent);
+
+  /// No description provided for @reportShareOfIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of your income in this period'**
+  String reportShareOfIncome(int percent);
+
+  /// No description provided for @reportCountAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction, {average}} other{{count} transactions, {average} each on average}}'**
+  String reportCountAverage(int count, String average);
+
+  /// No description provided for @reportChangeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Up {percent}% on the previous period'**
+  String reportChangeUp(int percent);
+
+  /// No description provided for @reportChangeDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Down {percent}% on the previous period'**
+  String reportChangeDown(int percent);
+
+  /// No description provided for @reportChangeSame.
+  ///
+  /// In en, this message translates to:
+  /// **'The same as the previous period'**
+  String get reportChangeSame;
+
+  /// No description provided for @reportIncomeByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Income by category'**
+  String get reportIncomeByCategory;
+
+  /// No description provided for @reportByDay.
+  ///
+  /// In en, this message translates to:
+  /// **'By day'**
+  String get reportByDay;
+
+  /// No description provided for @reportByMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'By month'**
+  String get reportByMonth;
+
+  /// No description provided for @reportMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get reportMonth;
+
+  /// No description provided for @reportShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get reportShare;
+
+  /// No description provided for @reportTransactionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get reportTransactionsCount;
+
+  /// No description provided for @reportSavingsRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Income kept'**
+  String get reportSavingsRate;
+
+  /// No description provided for @reportDailyAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average spending a day'**
+  String get reportDailyAverage;
+
+  /// No description provided for @reportPreviousSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending in the previous period'**
+  String get reportPreviousSpending;
+
+  /// No description provided for @reportSpendingChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change in spending'**
+  String get reportSpendingChange;
+
+  /// No description provided for @reportNoTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions.'**
+  String get reportNoTransactions;
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get exportTitle;
+
+  /// No description provided for @exportSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{period} · {count, plural, =1{1 transaction} other{{count} transactions}}'**
+  String exportSummary(String period, int count);
+
+  /// No description provided for @exportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF report'**
+  String get exportPdf;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV'**
+  String get exportCsv;
+
+  /// No description provided for @exportPdfHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A printable summary with categories, totals and every transaction.'**
+  String get exportPdfHint;
+
+  /// No description provided for @exportCsvHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every transaction, for Excel, Google Sheets or Numbers.'**
+  String get exportCsvHint;
+
+  /// No description provided for @exportSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get exportSave;
+
+  /// No description provided for @exportShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get exportShare;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'File saved'**
+  String get exportSaved;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the file. Please try again.'**
+  String get exportFailed;
+
+  /// No description provided for @exportColDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get exportColDate;
+
+  /// No description provided for @exportColTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get exportColTime;
+
+  /// No description provided for @exportColType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get exportColType;
+
+  /// No description provided for @exportColCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get exportColCategory;
+
+  /// No description provided for @exportColWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get exportColWallet;
+
+  /// No description provided for @exportColAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get exportColAmount;
+
+  /// No description provided for @exportColCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get exportColCurrency;
+
+  /// No description provided for @exportColNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get exportColNote;
+
+  /// No description provided for @pdfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial report'**
+  String get pdfTitle;
+
+  /// No description provided for @pdfAmountsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts in {code}'**
+  String pdfAmountsIn(String code);
+
+  /// No description provided for @pdfGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created with DuitKu on {date}'**
+  String pdfGenerated(String date);
+
+  /// No description provided for @pdfPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {pages}'**
+  String pdfPage(int page, int pages);
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchTitle;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search transactions'**
+  String get searchHint;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get searchClear;
+
+  /// No description provided for @searchAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get searchAllCategories;
+
+  /// No description provided for @searchAnyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Any time'**
+  String get searchAnyTime;
+
+  /// No description provided for @searchIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your transactions'**
+  String get searchIntroTitle;
+
+  /// No description provided for @searchIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a note, category, wallet or exact amount, or use the filters above.'**
+  String get searchIntroBody;
+
+  /// No description provided for @searchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching transactions'**
+  String get searchNoResults;
+
+  /// No description provided for @searchNoResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other words or fewer filters.'**
+  String get searchNoResultsBody;
+
+  /// No description provided for @searchResultCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 result} other{{count} results}}'**
+  String searchResultCount(int count);
+
+  /// No description provided for @searchLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the newest {count}. Add a filter to narrow the results.'**
+  String searchLimited(int count);
+
+  /// No description provided for @navHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get navHistory;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -3496,8 +3951,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'ms'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'ms'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

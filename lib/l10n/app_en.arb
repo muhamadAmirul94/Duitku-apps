@@ -1086,5 +1086,213 @@
   },
   "deleteSavingsAccountBody": "Its balance history is deleted from DuitKu. Nothing else changes.",
   "savingsAccountDeleted": "Deleted",
-  "savingsAccountSaved": "Saved"
+  "savingsAccountSaved": "Saved",
+  "navReports": "Reports",
+  "reportLastMonth": "Last month",
+  "reportLast3Months": "Last 3 months",
+  "reportLast6Months": "Last 6 months",
+  "reportThisYear": "This year",
+  "reportLastYear": "Last year",
+  "reportCustom": "Custom",
+  "reportAllTypes": "All",
+  "reportEmptyTitle": "No transactions in this period",
+  "reportEmptyBody": "Try another period or filter.",
+  "reportNetLabel": "Net (income − spending)",
+  "reportTotalSpent": "Total spent",
+  "reportKeptPercent": "You kept {percent}% of your income",
+  "@reportKeptPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportOverspentPercent": "You spent {percent}% more than you earned",
+  "@reportOverspentPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportDailyAverageValue": "{amount} spent a day on average",
+  "@reportDailyAverageValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportSpendingUp": "Spending up {percent}% on the previous period",
+  "@reportSpendingUp": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportSpendingDown": "Spending down {percent}% on the previous period",
+  "@reportSpendingDown": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportSpendingSame": "Spending the same as the previous period",
+  "reportLargestExpense": "Largest expense: {amount} on {category}",
+  "@reportLargestExpense": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "reportIncomeVsExpense": "Income vs spending",
+  "reportCashFlow": "Cash flow",
+  "reportCashFlowHint": "Running total of income minus spending",
+  "reportByCategory": "By category",
+  "reportNoSpending": "No spending in this period",
+  "reportNoIncome": "No income in this period",
+  "reportTransactions": "Transactions",
+  "reportShareOfSpending": "{percent}% of your spending in this period",
+  "@reportShareOfSpending": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportShareOfIncome": "{percent}% of your income in this period",
+  "@reportShareOfIncome": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportCountAverage": "{count, plural, =1{1 transaction, {average}} other{{count} transactions, {average} each on average}}",
+  "@reportCountAverage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "average": {
+        "type": "String"
+      }
+    }
+  },
+  "reportChangeUp": "Up {percent}% on the previous period",
+  "@reportChangeUp": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportChangeDown": "Down {percent}% on the previous period",
+  "@reportChangeDown": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportChangeSame": "The same as the previous period",
+  "reportIncomeByCategory": "Income by category",
+  "reportByDay": "By day",
+  "reportByMonth": "By month",
+  "reportMonth": "Month",
+  "reportShare": "Share",
+  "reportTransactionsCount": "Transactions",
+  "reportSavingsRate": "Income kept",
+  "reportDailyAverage": "Average spending a day",
+  "reportPreviousSpending": "Spending in the previous period",
+  "reportSpendingChange": "Change in spending",
+  "reportNoTransactions": "No transactions.",
+  "exportTitle": "Export",
+  "exportSummary": "{period} · {count, plural, =1{1 transaction} other{{count} transactions}}",
+  "@exportSummary": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportPdf": "PDF report",
+  "exportCsv": "CSV",
+  "exportPdfHint": "A printable summary with categories, totals and every transaction.",
+  "exportCsvHint": "Every transaction, for Excel, Google Sheets or Numbers.",
+  "exportSave": "Save",
+  "exportShare": "Share",
+  "exportSaved": "File saved",
+  "exportFailed": "Couldn't create the file. Please try again.",
+  "exportColDate": "Date",
+  "exportColTime": "Time",
+  "exportColType": "Type",
+  "exportColCategory": "Category",
+  "exportColWallet": "Wallet",
+  "exportColAmount": "Amount",
+  "exportColCurrency": "Currency",
+  "exportColNote": "Note",
+  "pdfTitle": "Financial report",
+  "pdfAmountsIn": "Amounts in {code}",
+  "@pdfAmountsIn": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfGenerated": "Created with DuitKu on {date}",
+  "@pdfGenerated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfPage": "Page {page} of {pages}",
+  "@pdfPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "searchTitle": "Search",
+  "searchHint": "Search transactions",
+  "searchClear": "Clear",
+  "searchAllCategories": "All categories",
+  "searchAnyTime": "Any time",
+  "searchIntroTitle": "Search your transactions",
+  "searchIntroBody": "Type a note, category, wallet or exact amount, or use the filters above.",
+  "searchNoResults": "No matching transactions",
+  "searchNoResultsBody": "Try other words or fewer filters.",
+  "searchResultCount": "{count, plural, =1{1 result} other{{count} results}}",
+  "@searchResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchLimited": "Showing the newest {count}. Add a filter to narrow the results.",
+  "@searchLimited": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "navHistory": "History"
 }
