@@ -13,6 +13,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   `docs/WEBSITE.md`.
 
 ### Changed
+- Debug builds always show Google's test ads, even when `android/admob.properties` holds the
+  production IDs; release builds use the production IDs. The build rejects malformed AdMob IDs.
+- The website is live at https://ownscreative.github.io/ with the AdMob publisher ID in
+  `app-ads.txt`.
 - `docs/PRIVACY_POLICY.md` has the support email and mentions the US state privacy message; the
   full policy is the website page. `docs/website/app-ads.txt` moved to `website/app-ads.txt`.
 

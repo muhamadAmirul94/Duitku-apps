@@ -14,8 +14,9 @@ Facts used throughout:
 | Prices | Launch RM 29.90, regular RM 49.90 (one-time, no subscription) |
 | Free scans | 5 receipt scans a month; a rewarded ad adds 3 |
 | Store assets | `assets/branding/play_store_icon_512.png`, `assets/branding/play_feature_graphic_1024x500.png`, phone screenshots in `docs/screenshots/` |
-| Website | `website/` (GitHub Pages; see `docs/WEBSITE.md`), e.g. `https://ownscreative.github.io` |
-| Privacy policy | `https://<site>/privacy/` (source: `tool/build_website.py`; summary in `docs/PRIVACY_POLICY.md`) |
+| Website | <https://ownscreative.github.io/> (source `website/`; see `docs/WEBSITE.md`) |
+| AdMob publisher ID | `pub-4612375913568153` (public; in `app-ads.txt`) |
+| Privacy policy | <https://ownscreative.github.io/privacy/> (source: `tool/build_website.py`; summary in `docs/PRIVACY_POLICY.md`) |
 | Support email | ownscreativestudio@gmail.com |
 
 ---
@@ -56,7 +57,15 @@ get the listing removed. For extra safety, search the trademark register of MyIP
    bannerId=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
    rewardedId=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
    ```
-   Without this file, **debug** builds show Google's test ads and **release** builds show no ads.
+   - **Debug builds always show Google's test ads**, even with this file, so testing on your own
+     phone never touches real ads.
+   - **Release (and profile) builds use these production IDs.** Without the file they start no ads.
+   - The build checks the format: an ID with a typo, a unit ID without the App ID, or IDs from two
+     different AdMob accounts stop the build with a message naming the line. Google's test IDs in
+     this file only print a warning.
+   - Check a release build used your IDs: `aapt2 dump xmltree --file AndroidManifest.xml
+     build/app/outputs/flutter-apk/app-arm64-v8a-release.apk | grep ca-app-pub` should list your
+     App, banner and rewarded IDs (publisher `4612375913568153`), never `3940256099942544`.
 6. **Never tap your own real ads.** AdMob closes accounts for this. While testing on your own phone,
    add it under **Settings → Test devices** in AdMob.
 7. After the app is live on Play, go back to AdMob → your app → **App settings → Link to store**.
@@ -203,7 +212,7 @@ Satu bayaran, tiada langganan: tiada iklan, imbasan resit tanpa had, laporan PDF
   Savings, the app lock and Premium. Add Malay screenshots to the Malay listing.
 
 **Contact details:** support email `ownscreativestudio@gmail.com` (required) and the website
-`https://<site>` (needed for `app-ads.txt`).
+`https://ownscreative.github.io` (needed for `app-ads.txt`).
 
 ### App content (Policy → App content)
 
@@ -211,7 +220,7 @@ Answer every item; the app cannot be published until all are done.
 
 | Item | Answer |
 |---|---|
-| Privacy policy | `https://<site>/privacy/` (see below) |
+| Privacy policy | `https://ownscreative.github.io/privacy/` |
 | Ads | **Yes, my app contains ads** |
 | App access | All functionality is available without special access (no login) |
 | Content rating | Fill in the IARC questionnaire: category **Utility / Productivity**, no violence, no user-generated content shared with others, no gambling. Expect "Everyone / 3+" |
@@ -256,7 +265,7 @@ the answers. Where in doubt, this table declares more, not less.
 
 ### Privacy policy URL
 
-Use the website's policy page, `https://<site>/privacy/` (English, with Bahasa Melayu at
+Use the website's policy page, `https://ownscreative.github.io/privacy/` (English, with Bahasa Melayu at
 `/ms/privacy/`). It is public, needs no login, and is the same page the AdMob privacy messages link
 to. Publishing steps: `docs/WEBSITE.md`.
 

@@ -213,7 +213,8 @@ screen decides between onboarding, profile setup and home.
   then the SDK. `AdBanner` goes only at the end of read-only screens (Home, Reports), never where
   data is entered, and is labelled "Ad". Rewarded ads only when the user taps "Watch an ad"; the
   reward is given only for `RewardOutcome.earned`. Full-screen ads, the consent form and the
-  purchase sheet run inside `AwayGuard`. Ad unit IDs come from `android/admob.properties` through
+  purchase sheet run inside `AwayGuard`. Debug builds always use Google's test IDs (set in
+  `android/app/build.gradle.kts`); release builds use the production IDs from `android/admob.properties` through
   manifest meta-data and the `com.ownscreative.mybudgetly/ads` channel. Tests: `pumpApp` uses
   `FakePremiumStore` (Premium by default) and `FakeAdsPlatform` (ads off by default); pass free
   ones to test the free tier.

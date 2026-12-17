@@ -583,12 +583,23 @@ Owner's request after Phase 10. No app code changed; nothing is published automa
   regulation messages, Play Console fields
 
 ### Owner steps
-- [ ] Create the public repository `<name>.github.io` (e.g. organisation `ownscreative`), upload
-  the contents of `website/`, turn on Pages (`docs/WEBSITE.md`)
-- [ ] Put the publisher ID in `website/app-ads.txt`; create `android/admob.properties` with the
-  App ID, banner and rewarded unit IDs on your computer (never commit it)
-- [ ] Publish the AdMob European regulations and US state regulations messages with the privacy
-  policy URL
+- [x] Public repository `ownscreative/ownscreative.github.io`; site live at
+  https://ownscreative.github.io/ (privacy, terms, support, app-ads.txt)
+- [x] Publisher ID `pub-4612375913568153` in `app-ads.txt` (live and in `website/app-ads.txt`)
+- [x] AdMob European regulations and US state regulations messages published
+- [ ] Create `android/admob.properties` with the production App ID, banner and rewarded unit IDs
+  on your computer (never commit it); build the signed release and check the IDs
+  (PLAY_STORE.md step 3.5)
+- [ ] Add the empty `.nojekyll` file to the public repository (the browser upload skipped it)
 - [ ] Play Console: website, email, privacy policy URL, Data safety; after launch link the app in
   AdMob and check app-ads.txt shows "Verified"
+
+### AdMob production configuration
+- [x] Debug builds always use Google's test IDs, even when `android/admob.properties` exists (before,
+  the file switched debug builds to real ads); release and profile builds use the production IDs
+- [x] The build checks `admob.properties`: malformed IDs, unit IDs without the App ID, or IDs from
+  different AdMob accounts fail the build; Google's test IDs in it only warn
+- [x] Checked with sample IDs: the debug APK's manifest has only test IDs, the release APK's has
+  the production ones; a malformed App ID stops the build
+- [ ] Owner: put the real IDs in `android/admob.properties` and build the signed `.aab`
 

@@ -16,7 +16,9 @@ val hasReleaseKeystore = keystoreProperties.getProperty("storeFile") != null
 
 // AdMob IDs are read from android/admob.properties (gitignored; see docs/PLAY_STORE.md):
 //   appId=ca-app-pub-...~...   bannerId=ca-app-pub-.../...   rewardedId=ca-app-pub-.../...
-// Without it, debug builds use Google's official test IDs and release builds show no ads.
+// Debug builds ALWAYS use Google's official test IDs, even when the file exists, so testing on your
+// own phone can never click or show real ads. Release (and profile) builds use the production IDs
+// from the file; without it they start no ads at all.
 val admobProperties = Properties().apply {
     val file = rootProject.file("admob.properties")
     if (file.exists()) file.inputStream().use { load(it) }
@@ -24,6 +26,37 @@ val admobProperties = Properties().apply {
 val admobTestAppId = "ca-app-pub-3940256099942544~3347511713"
 val admobTestBannerId = "ca-app-pub-3940256099942544/9214589741"
 val admobTestRewardedId = "ca-app-pub-3940256099942544/5224354917"
+
+// Production IDs, checked so a typo fails the build instead of silently showing no ads.
+val admobAppId: String? = admobProperties.getProperty("appId")?.trim()?.ifEmpty { null }
+val admobBannerId: String? = admobProperties.getProperty("bannerId")?.trim()?.ifEmpty { null }
+val admobRewardedId: String? = admobProperties.getProperty("rewardedId")?.trim()?.ifEmpty { null }
+run {
+    val appIdPattern = Regex("""ca-app-pub-(\d{16})~\d{10}""")
+    val unitPattern = Regex("""ca-app-pub-(\d{16})/\d{10}""")
+    val publishers = mutableSetOf<String>()
+    admobAppId?.let {
+        val m = appIdPattern.matchEntire(it)
+            ?: throw GradleException("admob.properties: appId must look like ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX")
+        publishers += m.groupValues[1]
+    }
+    listOf("bannerId" to admobBannerId, "rewardedId" to admobRewardedId).forEach { (key, value) ->
+        value?.let {
+            val m = unitPattern.matchEntire(it)
+                ?: throw GradleException("admob.properties: $key must look like ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX")
+            publishers += m.groupValues[1]
+        }
+    }
+    if (admobAppId == null && (admobBannerId != null || admobRewardedId != null)) {
+        throw GradleException("admob.properties: ad unit IDs need the appId too")
+    }
+    if (publishers.size > 1) {
+        throw GradleException("admob.properties: appId, bannerId and rewardedId belong to different AdMob accounts")
+    }
+    if ("3940256099942544" in publishers) {
+        logger.warn("admob.properties holds Google's TEST IDs: release builds will show test ads only.")
+    }
+}
 
 android {
     namespace = "com.ownscreative.mybudgetly"
@@ -51,9 +84,11 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        manifestPlaceholders["admobAppId"] = admobProperties.getProperty("appId") ?: admobTestAppId
-        manifestPlaceholders["admobBannerId"] = admobProperties.getProperty("bannerId") ?: ""
-        manifestPlaceholders["admobRewardedId"] = admobProperties.getProperty("rewardedId") ?: ""
+        // Production IDs (release, profile). Without an app ID the SDK still needs a valid one in the
+        // manifest, so the test app ID is used and the empty unit IDs keep ads switched off.
+        manifestPlaceholders["admobAppId"] = admobAppId ?: admobTestAppId
+        manifestPlaceholders["admobBannerId"] = admobBannerId ?: ""
+        manifestPlaceholders["admobRewardedId"] = admobRewardedId ?: ""
     }
 
     signingConfigs {
@@ -69,9 +104,10 @@ android {
 
     buildTypes {
         debug {
-            manifestPlaceholders["admobBannerId"] = admobProperties.getProperty("bannerId") ?: admobTestBannerId
-            manifestPlaceholders["admobRewardedId"] =
-                admobProperties.getProperty("rewardedId") ?: admobTestRewardedId
+            // Development builds: Google's test ads only, whatever admob.properties says.
+            manifestPlaceholders["admobAppId"] = admobTestAppId
+            manifestPlaceholders["admobBannerId"] = admobTestBannerId
+            manifestPlaceholders["admobRewardedId"] = admobTestRewardedId
         }
         release {
             // Uses the upload key when android/key.properties exists; otherwise the
