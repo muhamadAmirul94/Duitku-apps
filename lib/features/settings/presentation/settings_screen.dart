@@ -13,6 +13,7 @@ import '../../ads/application/ads_controller.dart';
 import '../../backup/application/backup_service.dart';
 import '../../backup/presentation/backup_screen.dart';
 import '../../bills/application/reminder_sync.dart';
+import '../../insights/application/insight_providers.dart';
 import '../../premium/application/premium_controller.dart';
 import '../../profile/application/profile_controller.dart';
 import '../../profile/presentation/profile_avatar.dart';
@@ -43,6 +44,7 @@ class SettingsScreen extends ConsumerWidget {
     final lastBackup = ref.watch(lastBackupProvider).value;
     final premium = ref.watch(isPremiumProvider);
     final adPrivacy = ref.watch(adsProvider.select((s) => s.privacyOptions)) && !premium;
+    final insightsOn = ref.watch(insightPrefsProvider).value?.enabled ?? true;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navSettings)),
@@ -122,6 +124,19 @@ class SettingsScreen extends ConsumerWidget {
             clipBehavior: Clip.antiAlias,
             child: Column(
               children: [
+                ListTile(
+                  key: const Key('settingsInsights'),
+                  leading: const Icon(Icons.lightbulb_outline_rounded),
+                  title: Text(l10n.insightsSetting),
+                  subtitle: Text(l10n.insightsSettingHelp),
+                  trailing: Switch(
+                    key: const Key('insightsSwitch'),
+                    value: insightsOn,
+                    onChanged: (v) => ref.read(insightActionsProvider).setEnabled(v),
+                  ),
+                  onTap: () => context.push(Routes.insights),
+                ),
+                const Divider(),
                 ListTile(
                   leading: const Icon(Icons.event_repeat_outlined),
                   title: Text(l10n.billsTitle),

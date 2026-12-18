@@ -6142,6 +6142,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free forever: budgets, wallets, bills, debts, savings goals, long-term savings, reports, CSV export, app lock, encryption and backup.'**
   String get premiumFreeNoteUniversal;
+
+  /// No description provided for @insightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get insightsTitle;
+
+  /// No description provided for @insightsSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart insights'**
+  String get insightsSetting;
+
+  /// No description provided for @insightsSettingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips worked out on this phone from your own records'**
+  String get insightsSettingHelp;
+
+  /// No description provided for @insightsPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out on this phone from your own records. Nothing is sent anywhere, and nothing changes unless you tap a button.'**
+  String get insightsPrivacyNote;
+
+  /// No description provided for @insightsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to point out'**
+  String get insightsEmptyTitle;
+
+  /// No description provided for @insightsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights appear as your records build up: unusual spending, repeating payments and budget ideas.'**
+  String get insightsEmptyBody;
+
+  /// No description provided for @insightsOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights are off'**
+  String get insightsOffTitle;
+
+  /// No description provided for @insightsTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get insightsTurnOn;
+
+  /// No description provided for @insightsRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show dismissed insights'**
+  String get insightsRestore;
+
+  /// No description provided for @insightsRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed insights are back'**
+  String get insightsRestored;
+
+  /// No description provided for @insightDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get insightDismiss;
+
+  /// No description provided for @insightDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Insight dismissed'**
+  String get insightDismissed;
+
+  /// No description provided for @insightUnusualAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending is higher than usual'**
+  String get insightUnusualAllTitle;
+
+  /// No description provided for @insightUnusualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More on {category} than usual'**
+  String insightUnusualTitle(String category);
+
+  /// No description provided for @insightUnusualBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} so far this month. By this day you usually spend about {usual} ({percent}% more).'**
+  String insightUnusualBody(String spent, String usual, int percent);
+
+  /// No description provided for @insightRecurringTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} looks like a monthly payment'**
+  String insightRecurringTitle(String name);
+
+  /// No description provided for @insightRecurringBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} in {months} of the last 6 months, usually around day {day}. Add it as a bill to get reminders.'**
+  String insightRecurringBody(String amount, int months, int day);
+
+  /// No description provided for @insightMissedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} isn\'t recorded this month'**
+  String insightMissedTitle(String name);
+
+  /// No description provided for @insightMissedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You usually pay {amount} around day {day}. If you\'ve paid, record it; to be reminded from now on, add it as a bill.'**
+  String insightMissedBody(String amount, int day);
+
+  /// No description provided for @insightBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a budget for {category}?'**
+  String insightBudgetTitle(String category);
+
+  /// No description provided for @insightBudgetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You spent about {average} a month on it over the last 3 months. A budget of {suggested} would match that.'**
+  String insightBudgetBody(String average, String suggested);
+
+  /// No description provided for @insightAddAsBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Add as bill'**
+  String get insightAddAsBill;
+
+  /// No description provided for @insightRecordPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment'**
+  String get insightRecordPayment;
+
+  /// No description provided for @insightSetBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Set budget'**
+  String get insightSetBudget;
+
+  /// No description provided for @insightSeeDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'See details'**
+  String get insightSeeDetails;
+
+  /// No description provided for @insightAddBillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name} as a bill?'**
+  String insightAddBillTitle(String name);
+
+  /// No description provided for @insightAddBillBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A monthly bill of {amount}, next due {date}, with a reminder the day before. Nothing is paid automatically.'**
+  String insightAddBillBody(String amount, String date);
+
+  /// No description provided for @insightBillAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added to bills'**
+  String insightBillAdded(String name);
+
+  /// No description provided for @insightBudgetConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget for {category}'**
+  String insightBudgetConfirmTitle(String category);
+
+  /// No description provided for @insightBudgetConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A monthly budget of {amount} from this month. You can change it any time in Budget.'**
+  String insightBudgetConfirmBody(String amount);
+
+  /// No description provided for @insightBudgetAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget set'**
+  String get insightBudgetAdded;
+
+  /// No description provided for @insightsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'See all ({count})'**
+  String insightsMore(int count);
 }
 
 class _AppLocalizationsDelegate

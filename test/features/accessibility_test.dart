@@ -38,6 +38,7 @@ void main() {
     Routes.security,
     Routes.backup,
     Routes.premium,
+    Routes.insights,
     Routes.profileEdit,
   ];
 

@@ -743,3 +743,34 @@ Owner's launch-polish request (first called Phase 11). No new major features, no
 - [ ] Islamic options on: Hajj / Umrah goal offered; off: hidden for new goals, old ones still shown
 - [ ] Switch language EN ↔ BM: country, currency, Premium and data unchanged
 - [ ] Fresh install: first-run setup shows Country (optional); picking a country fills its currency
+
+## Phase 13 — Smart financial assistant (1.3.0)
+
+### Engine (pure Dart, integer sen, `insights/domain/insights.dart`)
+- [x] Unusual spending: same day of the budget month vs the last 3 months, per category and overall
+- [x] Repeating payments (same note, amount and category in 3 of the last 6 months, still going,
+  not a bill or bill payment)
+- [x] Looks missed: not recorded this month, 3 days past the usual day
+- [x] Budget suggestions for categories spent on every month without a budget, tidy amounts
+- [x] Debt repayments and transfers never counted
+
+### App
+- [x] Home Insights card (top 2) and Insights screen with the privacy note
+- [x] Add as bill and Set budget, each after a confirmation dialog
+- [x] Dismiss (by month where it applies), show dismissed again, Settings → Smart insights switch
+- [x] Tests: engine rules and edge cases, bill and budget creation, dismiss / restore / off
+
+### Release
+- [x] Version 1.3.0+14; docs, website and store text updated
+- [x] Analyzer clean; full test suite passes
+- [x] Release APK with test ads
+
+### Owner device checklist (1.3.0) — needs a physical phone
+- [ ] With a few months of records, Home shows an Insights card (or nothing if there is nothing to say)
+- [ ] A subscription recorded with the same note and amount 3 months in a row is suggested as a bill;
+  "Add as bill" asks first and the bill appears in Bills with a reminder
+- [ ] Skip recording it one month: after its usual day + 3 it shows as "isn't recorded this month"
+- [ ] "Set budget" asks first and the budget appears in the Budget tab
+- [ ] Dismiss an insight; Insights → "Show dismissed insights" brings it back
+- [ ] Settings → Smart insights off: the Home card disappears; on: it comes back
+- [ ] Flight mode on: insights still work

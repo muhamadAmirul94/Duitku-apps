@@ -23,6 +23,8 @@ MyBudgetly server; **we never receive, see, sell or share your financial data.**
 - **Backups and exports** (CSV, PDF, backup files) are created only when you ask, and go only where
   you send them (for example Google Drive, email or your phone's storage). Backup files are
   protected with a password you choose; CSV and PDF files are not encrypted.
+- **Insights** (unusual spending, repeating payments, budget ideas) are worked out on your phone
+  from your own records. No AI service or server is involved, and you can turn them off.
 - **Your country** is used only on your phone, to choose local options and number and date
   formats. It is never sent anywhere.
 - **Android cloud backup is turned off** for the app's data.
@@ -107,6 +109,7 @@ in the app's release notes.
 - **Data kewangan anda kekal dalam telefon anda.** Kami tidak menerima, melihat, menjual atau
   berkongsi data kewangan anda. Pangkalan data dan foto resit disulitkan (AES-256). Tiada akaun,
   tiada pelayan.
+- **Cerapan** dikira dalam telefon daripada rekod anda sendiri; tiada perkhidmatan AI atau pelayan.
 - **Negara anda** digunakan hanya dalam telefon untuk pilihan dan format tempatan; ia tidak dihantar.
 - **Imbasan resit** dibuat dalam telefon (Google ML Kit); foto dan teks tidak dimuat naik.
 - **Sandaran dan eksport** hanya dibuat apabila anda minta, dan pergi ke tempat yang anda pilih.

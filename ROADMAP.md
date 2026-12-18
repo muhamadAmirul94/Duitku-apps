@@ -200,7 +200,7 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   recommendations, comparison, simulations and reports. No subscriptions.
 - *Built in 1.1.0 (database version 8); approved by the owner on 2026-12-18.*
 
-## Phase 12 — Global localization & country personalization (1.2.0, built — awaiting approval)
+## Phase 12 — Global localization & country personalization (1.2.0, ✅ approved)
 - ✅ Optional country (first run and Settings), Global by default for new installs; Malaysia
   inferred for existing ringgit users. Country, language and currency stay independent.
 - ✅ Number formats (automatic by country or chosen), symbol position, country date formats.
@@ -212,11 +212,12 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
 - Later: more app languages (e.g. Bahasa Indonesia, Simplified Chinese, Tamil) and localized
   store listings, each as its own approved change.
 
-## Phase 13 — Smart financial assistant (planned)
-- On-device insights: unusual spending, subscriptions found in history, budget suggestions from
-  past months, reminders of bills that look missed.
-- Rules-based and on-device first; any cloud AI would need its own approved phase, explicit opt-in
-  and privacy-document updates. Financial data never leaves the device by default.
+## Phase 13 — Smart financial assistant (1.3.0, built — awaiting approval)
+- ✅ On-device, rules-based insights: unusual spending by the same day of the budget month,
+  repeating payments that are not bills yet, payments that look missed, budget suggestions.
+- ✅ Actions only after confirmation (add as bill, set budget); dismiss, restore and turn off.
+- No cloud AI. Any cloud AI would need its own approved phase, explicit opt-in and
+  privacy-document updates. Financial data never leaves the device.
 
 ## Phase 14 — Financial forecast & health score (planned)
 - Cash-flow forecast from income, bills, debts and recurring spending (pure Dart, integer sen).

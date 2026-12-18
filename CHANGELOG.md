@@ -6,6 +6,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-18 — Smart financial assistant
+
+### Added
+- Insights, worked out on the phone from your own records (nothing is sent anywhere, no AI
+  service): a card on Home and a full Insights screen.
+  - Unusual spending: a category, or all spending, well above what you usually spend by the same
+    day of the budget month (compared with the last 3 months; only once there are records for
+    all of them, and not in the first days of a month).
+  - Repeating payments: the same note and amount in at least 3 of the last 6 months that is not
+    a bill yet, with "Add as bill" (a monthly bill with a reminder the day before).
+  - Payments that look missed: a repeating payment not recorded this month a few days after its
+    usual day, with "Record payment" or "Add as bill" (due on the missed day, so it shows as
+    overdue with a Pay button).
+  - Budget ideas: categories spent on in each of the last 3 months without a budget, with a tidy
+    suggested amount and "Set budget".
+- Every action asks first; nothing is paid, moved or changed by itself. Insights can be dismissed,
+  dismissed ones brought back, and the whole feature turned off in Settings → Smart insights.
+  Debt repayments and transfers are never counted as spending.
+
 ## [1.2.0] - 2026-12-18 — Global localization & country personalization
 
 ### Added

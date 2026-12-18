@@ -3599,4 +3599,131 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get premiumFreeNoteUniversal =>
       'Free forever: budgets, wallets, bills, debts, savings goals, long-term savings, reports, CSV export, app lock, encryption and backup.';
+
+  @override
+  String get insightsTitle => 'Insights';
+
+  @override
+  String get insightsSetting => 'Smart insights';
+
+  @override
+  String get insightsSettingHelp =>
+      'Tips worked out on this phone from your own records';
+
+  @override
+  String get insightsPrivacyNote =>
+      'Worked out on this phone from your own records. Nothing is sent anywhere, and nothing changes unless you tap a button.';
+
+  @override
+  String get insightsEmptyTitle => 'Nothing to point out';
+
+  @override
+  String get insightsEmptyBody =>
+      'Insights appear as your records build up: unusual spending, repeating payments and budget ideas.';
+
+  @override
+  String get insightsOffTitle => 'Insights are off';
+
+  @override
+  String get insightsTurnOn => 'Turn on';
+
+  @override
+  String get insightsRestore => 'Show dismissed insights';
+
+  @override
+  String get insightsRestored => 'Dismissed insights are back';
+
+  @override
+  String get insightDismiss => 'Dismiss';
+
+  @override
+  String get insightDismissed => 'Insight dismissed';
+
+  @override
+  String get insightUnusualAllTitle => 'Spending is higher than usual';
+
+  @override
+  String insightUnusualTitle(String category) {
+    return 'More on $category than usual';
+  }
+
+  @override
+  String insightUnusualBody(String spent, String usual, int percent) {
+    return '$spent so far this month. By this day you usually spend about $usual ($percent% more).';
+  }
+
+  @override
+  String insightRecurringTitle(String name) {
+    return '$name looks like a monthly payment';
+  }
+
+  @override
+  String insightRecurringBody(String amount, int months, int day) {
+    return '$amount in $months of the last 6 months, usually around day $day. Add it as a bill to get reminders.';
+  }
+
+  @override
+  String insightMissedTitle(String name) {
+    return '$name isn\'t recorded this month';
+  }
+
+  @override
+  String insightMissedBody(String amount, int day) {
+    return 'You usually pay $amount around day $day. If you\'ve paid, record it; to be reminded from now on, add it as a bill.';
+  }
+
+  @override
+  String insightBudgetTitle(String category) {
+    return 'Set a budget for $category?';
+  }
+
+  @override
+  String insightBudgetBody(String average, String suggested) {
+    return 'You spent about $average a month on it over the last 3 months. A budget of $suggested would match that.';
+  }
+
+  @override
+  String get insightAddAsBill => 'Add as bill';
+
+  @override
+  String get insightRecordPayment => 'Record payment';
+
+  @override
+  String get insightSetBudget => 'Set budget';
+
+  @override
+  String get insightSeeDetails => 'See details';
+
+  @override
+  String insightAddBillTitle(String name) {
+    return 'Add $name as a bill?';
+  }
+
+  @override
+  String insightAddBillBody(String amount, String date) {
+    return 'A monthly bill of $amount, next due $date, with a reminder the day before. Nothing is paid automatically.';
+  }
+
+  @override
+  String insightBillAdded(String name) {
+    return '$name added to bills';
+  }
+
+  @override
+  String insightBudgetConfirmTitle(String category) {
+    return 'Budget for $category';
+  }
+
+  @override
+  String insightBudgetConfirmBody(String amount) {
+    return 'A monthly budget of $amount from this month. You can change it any time in Budget.';
+  }
+
+  @override
+  String get insightBudgetAdded => 'Budget set';
+
+  @override
+  String insightsMore(int count) {
+    return 'See all ($count)';
+  }
 }

@@ -3528,4 +3528,132 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get premiumFreeNoteUniversal =>
       'Percuma selamanya: bajet, dompet, bil, hutang, matlamat simpanan, simpanan jangka panjang, laporan, eksport CSV, kunci aplikasi, penyulitan dan sandaran.';
+
+  @override
+  String get insightsTitle => 'Cerapan';
+
+  @override
+  String get insightsSetting => 'Cerapan pintar';
+
+  @override
+  String get insightsSettingHelp =>
+      'Tip yang dikira dalam telefon ini daripada rekod anda sendiri';
+
+  @override
+  String get insightsPrivacyNote =>
+      'Dikira dalam telefon ini daripada rekod anda sendiri. Tiada apa yang dihantar ke mana-mana, dan tiada yang berubah melainkan anda menekan butang.';
+
+  @override
+  String get insightsEmptyTitle => 'Tiada apa untuk diperhatikan';
+
+  @override
+  String get insightsEmptyBody =>
+      'Cerapan muncul apabila rekod anda bertambah: perbelanjaan luar biasa, bayaran berulang dan cadangan bajet.';
+
+  @override
+  String get insightsOffTitle => 'Cerapan dimatikan';
+
+  @override
+  String get insightsTurnOn => 'Hidupkan';
+
+  @override
+  String get insightsRestore => 'Tunjuk cerapan yang ditutup';
+
+  @override
+  String get insightsRestored => 'Cerapan yang ditutup dipaparkan semula';
+
+  @override
+  String get insightDismiss => 'Tutup';
+
+  @override
+  String get insightDismissed => 'Cerapan ditutup';
+
+  @override
+  String get insightUnusualAllTitle =>
+      'Perbelanjaan lebih tinggi daripada biasa';
+
+  @override
+  String insightUnusualTitle(String category) {
+    return 'Lebih banyak untuk $category daripada biasa';
+  }
+
+  @override
+  String insightUnusualBody(String spent, String usual, int percent) {
+    return '$spent setakat ini bulan ini. Pada hari ini anda biasanya berbelanja kira-kira $usual ($percent% lebih).';
+  }
+
+  @override
+  String insightRecurringTitle(String name) {
+    return '$name nampak seperti bayaran bulanan';
+  }
+
+  @override
+  String insightRecurringBody(String amount, int months, int day) {
+    return '$amount dalam $months daripada 6 bulan lepas, biasanya sekitar hari $day. Tambah sebagai bil untuk mendapat peringatan.';
+  }
+
+  @override
+  String insightMissedTitle(String name) {
+    return '$name belum direkod bulan ini';
+  }
+
+  @override
+  String insightMissedBody(String amount, int day) {
+    return 'Anda biasanya membayar $amount sekitar hari $day. Jika sudah dibayar, rekodkan; untuk diingatkan selepas ini, tambah sebagai bil.';
+  }
+
+  @override
+  String insightBudgetTitle(String category) {
+    return 'Tetapkan bajet untuk $category?';
+  }
+
+  @override
+  String insightBudgetBody(String average, String suggested) {
+    return 'Anda berbelanja kira-kira $average sebulan untuknya dalam 3 bulan lepas. Bajet $suggested sepadan dengannya.';
+  }
+
+  @override
+  String get insightAddAsBill => 'Tambah sebagai bil';
+
+  @override
+  String get insightRecordPayment => 'Rekod bayaran';
+
+  @override
+  String get insightSetBudget => 'Tetapkan bajet';
+
+  @override
+  String get insightSeeDetails => 'Lihat butiran';
+
+  @override
+  String insightAddBillTitle(String name) {
+    return 'Tambah $name sebagai bil?';
+  }
+
+  @override
+  String insightAddBillBody(String amount, String date) {
+    return 'Bil bulanan $amount, tarikh akhir seterusnya $date, dengan peringatan sehari sebelum. Tiada yang dibayar secara automatik.';
+  }
+
+  @override
+  String insightBillAdded(String name) {
+    return '$name ditambah ke bil';
+  }
+
+  @override
+  String insightBudgetConfirmTitle(String category) {
+    return 'Bajet untuk $category';
+  }
+
+  @override
+  String insightBudgetConfirmBody(String amount) {
+    return 'Bajet bulanan $amount mulai bulan ini. Anda boleh mengubahnya bila-bila masa di Bajet.';
+  }
+
+  @override
+  String get insightBudgetAdded => 'Bajet ditetapkan';
+
+  @override
+  String insightsMore(int count) {
+    return 'Lihat semua ($count)';
+  }
 }

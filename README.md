@@ -73,9 +73,14 @@ Built with Flutter by **Owns Creative Studio**.
 | Languages | Bahasa Melayu, English |
 | Data | Offline-first, encrypted SQLite (SQLCipher) on the device. No account, no server. |
 | Price | Free with ads; Premium is a one-time purchase (launch RM 29.90, then RM 49.90) |
-| Status | Version 1.2.0 (Phase 12, global localization & country personalization) built, awaiting approval. See [ROADMAP.md](ROADMAP.md) |
+| Status | Version 1.3.0 (Phase 13, smart financial assistant) built, awaiting approval. See [ROADMAP.md](ROADMAP.md) |
 
 ## Features
+
+**Phase 13: Smart financial assistant**
+- Insights worked out on your phone: unusual spending, repeating payments that could be bills,
+  payments that look missed, and budget ideas from your last 3 months
+- One tap (after confirming) to add a bill or set a budget; dismiss or turn insights off anytime
 
 **Phase 12: Global localization & country personalization**
 - Optional country (29 countries or Global) in setup and Settings; language, currency and country

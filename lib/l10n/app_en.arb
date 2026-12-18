@@ -2049,5 +2049,156 @@
   "trackLongTermSavingsUniversal": "Track retirement, investment or deposit balances",
   "debtPlanInstalmentHelpUniversal": "Fixed monthly instalments with flat-rate interest, like hire purchase, personal loans, student loans or PayLater. Use 0% if interest-free.",
   "accountNameHintUniversal": "e.g. Pension, Index fund",
-  "premiumFreeNoteUniversal": "Free forever: budgets, wallets, bills, debts, savings goals, long-term savings, reports, CSV export, app lock, encryption and backup."
+  "premiumFreeNoteUniversal": "Free forever: budgets, wallets, bills, debts, savings goals, long-term savings, reports, CSV export, app lock, encryption and backup.",
+  "insightsTitle": "Insights",
+  "insightsSetting": "Smart insights",
+  "insightsSettingHelp": "Tips worked out on this phone from your own records",
+  "insightsPrivacyNote": "Worked out on this phone from your own records. Nothing is sent anywhere, and nothing changes unless you tap a button.",
+  "insightsEmptyTitle": "Nothing to point out",
+  "insightsEmptyBody": "Insights appear as your records build up: unusual spending, repeating payments and budget ideas.",
+  "insightsOffTitle": "Insights are off",
+  "insightsTurnOn": "Turn on",
+  "insightsRestore": "Show dismissed insights",
+  "insightsRestored": "Dismissed insights are back",
+  "insightDismiss": "Dismiss",
+  "insightDismissed": "Insight dismissed",
+  "insightUnusualAllTitle": "Spending is higher than usual",
+  "insightUnusualTitle": "More on {category} than usual",
+  "@insightUnusualTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "insightUnusualBody": "{spent} so far this month. By this day you usually spend about {usual} ({percent}% more).",
+  "@insightUnusualBody": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "insightRecurringTitle": "{name} looks like a monthly payment",
+  "@insightRecurringTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "insightRecurringBody": "{amount} in {months} of the last 6 months, usually around day {day}. Add it as a bill to get reminders.",
+  "@insightRecurringBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "months": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "insightMissedTitle": "{name} isn't recorded this month",
+  "@insightMissedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "insightMissedBody": "You usually pay {amount} around day {day}. If you've paid, record it; to be reminded from now on, add it as a bill.",
+  "@insightMissedBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "insightBudgetTitle": "Set a budget for {category}?",
+  "@insightBudgetTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "insightBudgetBody": "You spent about {average} a month on it over the last 3 months. A budget of {suggested} would match that.",
+  "@insightBudgetBody": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "suggested": {
+        "type": "String"
+      }
+    }
+  },
+  "insightAddAsBill": "Add as bill",
+  "insightRecordPayment": "Record payment",
+  "insightSetBudget": "Set budget",
+  "insightSeeDetails": "See details",
+  "insightAddBillTitle": "Add {name} as a bill?",
+  "@insightAddBillTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "insightAddBillBody": "A monthly bill of {amount}, next due {date}, with a reminder the day before. Nothing is paid automatically.",
+  "@insightAddBillBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "insightBillAdded": "{name} added to bills",
+  "@insightBillAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "insightBudgetConfirmTitle": "Budget for {category}",
+  "@insightBudgetConfirmTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "insightBudgetConfirmBody": "A monthly budget of {amount} from this month. You can change it any time in Budget.",
+  "@insightBudgetConfirmBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "insightBudgetAdded": "Budget set",
+  "insightsMore": "See all ({count})",
+  "@insightsMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

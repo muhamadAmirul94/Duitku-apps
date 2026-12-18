@@ -72,7 +72,7 @@ recurring income, reminders), `debts` (debts, loans, payoff planner), `savings` 
 Haji / EPF tracking), `reports` (reports, category drill-down, search, CSV/PDF export), `receipts`
 (receipt photos, on-device OCR, storage), `security` (app lock, PIN, biometrics, window flags),
 `backup` (encrypted backup file and restore), `premium` (lifetime purchase, free-tier limits),
-`ads` (AdMob consent, banners, rewarded ads), `settings`. The `Category` model lives in
+`ads` (AdMob consent, banners, rewarded ads), `insights` (on-device tips), `settings`. The `Category` model lives in
 `transactions/domain`; category management (repository, providers, screens) lives in `categories`.
 
 ### State management (Riverpod 3)
@@ -255,6 +255,12 @@ screen decides between onboarding, profile setup and home.
   testing, and check the IDs with `aapt2 dump xmltree --file AndroidManifest.xml <apk> | grep ca-app-pub`. Tests: `pumpApp` uses
   `FakePremiumStore` (Premium by default) and `FakeAdsPlatform` (ads off by default); pass free
   ones to test the free tier.
+- **Insights (1.3.0):** `InsightEngine` (`insights/domain/insights.dart`) is pure Dart and
+  deterministic: unusual spending (same day of the budget month vs the last 3), repeating payments
+  (same note + amount + category in 3 of 6 months, not a bill), missed payments, budget
+  suggestions. Debt repayments and transfers are never spending. Actions (add as bill, set
+  budget) run only after a confirmation dialog; nothing is paid or changed by itself. Preferences
+  (on/off, dismissed ids) are JSON under `insights_v1` in `settings`. No network, no cloud AI.
 - **Transfers** live in their own table and are never income, expenses or budget spending. Any new
   report or total must keep them out unless it is a per-wallet balance.
 
