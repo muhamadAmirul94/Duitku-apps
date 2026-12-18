@@ -16,19 +16,23 @@ import '../domain/debt.dart';
 
 /// Records a repayment of [status]'s debt, or a repayment received for money
 /// lent. Shows the outcome in a snackbar.
-Future<void> showPayDebtSheet(BuildContext context, DebtStatus status) async {
+///
+/// [amountSen] pre-fills the amount (e.g. a recommended payment); otherwise the
+/// usual payment, or what is left if that is less.
+Future<void> showPayDebtSheet(BuildContext context, DebtStatus status, {int? amountSen}) async {
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (_) => _PayDebtSheet(status: status),
+    builder: (_) => _PayDebtSheet(status: status, amountSen: amountSen),
   );
 }
 
 class _PayDebtSheet extends ConsumerStatefulWidget {
-  const _PayDebtSheet({required this.status});
+  const _PayDebtSheet({required this.status, this.amountSen});
 
   final DebtStatus status;
+  final int? amountSen;
 
   @override
   ConsumerState<_PayDebtSheet> createState() => _PayDebtSheetState();
@@ -46,6 +50,8 @@ class _PayDebtSheetState extends ConsumerState<_PayDebtSheet> {
   int get _owed => widget.status.outstandingSen;
 
   String _suggested() {
+    final given = widget.amountSen;
+    if (given != null && given > 0) return Money.toInputText(given);
     final payment = widget.status.debt.paymentSen;
     final owed = widget.status.outstandingSen;
     final sen = payment == null ? owed : (widget.status.debt.followsCard || payment < owed ? payment : owed);

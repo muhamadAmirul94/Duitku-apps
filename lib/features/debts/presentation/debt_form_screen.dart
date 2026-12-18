@@ -8,10 +8,13 @@ import '../../../core/money/amount_input_formatter.dart';
 import '../../../core/money/money.dart';
 import '../../../core/money/rate.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/date_field.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../bills/domain/recurrence.dart';
 import '../../categories/application/category_providers.dart';
+import '../../dashboard/application/dashboard_providers.dart';
 import '../../transactions/domain/category.dart';
 import '../../transactions/presentation/category_visuals.dart';
 import '../../wallets/application/wallet_providers.dart';
@@ -22,6 +25,31 @@ import '../application/debt_providers.dart';
 import '../domain/debt.dart';
 import '../domain/payoff.dart';
 import 'debt_visuals.dart';
+
+/// How often a debt is paid, as offered in the form.
+enum PaymentFrequencyChoice {
+  monthly(Frequency.monthly, 1),
+  fortnightly(Frequency.weekly, 2),
+  weekly(Frequency.weekly, 1),
+  quarterly(Frequency.monthly, 3),
+  yearly(Frequency.yearly, 1);
+
+  const PaymentFrequencyChoice(this.frequency, this.interval);
+
+  final Frequency frequency;
+  final int interval;
+
+  static PaymentFrequencyChoice of(Frequency f, int interval) =>
+      values.firstWhere((c) => c.frequency == f && c.interval == interval, orElse: () => monthly);
+
+  String label(AppLocalizations l10n) => switch (this) {
+    monthly => l10n.frequencyMonthlyDebt,
+    fortnightly => l10n.frequencyFortnightly,
+    weekly => l10n.frequencyWeeklyDebt,
+    quarterly => l10n.frequencyQuarterly,
+    yearly => l10n.frequencyYearlyDebt,
+  };
+}
 
 /// Add a debt (or money lent), or edit one when [debtId] is set.
 class DebtFormScreen extends ConsumerWidget {
@@ -86,6 +114,15 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
     text: widget.existing?.creditLimitSen == null ? '' : Money.toInputText(widget.existing!.creditLimitSen!),
   );
   late int? _dueDay = widget.existing?.dueDay;
+  late final TextEditingController _creditor = TextEditingController(text: widget.existing?.creditor ?? '');
+  late final TextEditingController _typeLabel = TextEditingController(text: widget.existing?.typeLabel ?? '');
+  late final TextEditingController _note = TextEditingController(text: widget.existing?.note ?? '');
+  final _original = TextEditingController();
+  late PaymentFrequencyChoice _frequency = widget.existing == null
+      ? PaymentFrequencyChoice.monthly
+      : PaymentFrequencyChoice.of(widget.existing!.frequency, widget.existing!.interval);
+  late DateTime? _firstDue = widget.existing?.firstDue;
+  late bool _extraAllowed = widget.existing?.extraAllowed ?? true;
   late Category? _category = widget.existing?.category;
   late Wallet? _wallet = widget.existing?.wallet;
   Wallet? _cardWallet;
@@ -118,7 +155,20 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
 
   @override
   void dispose() {
-    for (final c in [_name, _principal, _term, _paid, _balance, _rate, _payment, _limit]) {
+    for (final c in [
+      _name,
+      _principal,
+      _term,
+      _paid,
+      _balance,
+      _rate,
+      _payment,
+      _limit,
+      _creditor,
+      _typeLabel,
+      _note,
+      _original,
+    ]) {
       c.dispose();
     }
     _scroll.dispose();
@@ -200,6 +250,14 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
       dueDay: _isLent ? null : _dueDay,
       cardWalletId: _followCard ? _cardWallet?.id : null,
       creditLimitSen: _kind == DebtKind.creditCard && _limit.text.trim().isNotEmpty ? _sen(_limit) : null,
+      originalSen: _original.text.trim().isEmpty ? null : _sen(_original),
+      creditor: _isLent ? null : _creditor.text,
+      typeLabel: _kind == DebtKind.other ? _typeLabel.text : null,
+      note: _note.text,
+      frequency: _monthlyOnly ? Frequency.monthly : _frequency.frequency,
+      interval: _monthlyOnly ? 1 : _frequency.interval,
+      firstDue: _byDay ? null : (_firstDue ?? _defaultFirstDue),
+      extraAllowed: _extraAllowed,
     );
     final record = _canRecord && (_record ?? _recordDefault)
         ? LoanRecord(walletId: wallet.id, occurredAt: DateTime.now())
@@ -223,6 +281,17 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
       setState(() => _saving = false);
       messenger.showMessage(l10n.saveFailed);
     }
+  }
+
+  /// Instalment loans are paid monthly; money lent has no schedule.
+  bool get _monthlyOnly => _isLent || _plan == DebtPlan.instalment;
+
+  /// Due every month on a day of the month (the due-day field), not from a first date.
+  bool get _byDay => _monthlyOnly || _frequency == PaymentFrequencyChoice.monthly;
+
+  DateTime get _defaultFirstDue {
+    final now = ref.read(clockProvider)();
+    return DateTime(now.year, now.month, now.day + 7);
   }
 
   String? _requiredAmount(String? v, AppLocalizations l10n) {
@@ -307,6 +376,30 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
 
     final preview = _plan == DebtPlan.instalment && d == null ? _instalmentPreview : null;
 
+    Widget originalField() => Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: TextFormField(
+        key: const Key('debtOriginalField'),
+        controller: _original,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: [AmountInputFormatter()],
+        style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()]),
+        decoration: InputDecoration(
+          labelText: l10n.debtOriginalLabel,
+          helperText: l10n.debtOriginalHelp,
+          helperMaxLines: 2,
+          prefixText: '${Money.symbol} ',
+        ),
+        validator: (v) {
+          if (v == null || v.trim().isEmpty) return null;
+          final sen = Money.parseToSen(v);
+          final balance = _sen(_balance);
+          if (sen == null || sen <= 0) return l10n.amountInvalid;
+          return balance != null && sen < balance ? l10n.debtOriginalTooSmall : null;
+        },
+      ),
+    );
+
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: Form(
@@ -360,6 +453,28 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
               ),
               validator: (v) => (v == null || v.trim().isEmpty) ? l10n.debtNameRequired : null,
             ),
+            if (_kind == DebtKind.other)
+              TextFormField(
+                key: const Key('debtTypeLabelField'),
+                controller: _typeLabel,
+                maxLength: Debt.maxTypeLabelLength,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: InputDecoration(
+                  labelText: l10n.debtTypeLabelLabel,
+                  hintText: l10n.debtTypeLabelHint,
+                ),
+              ),
+            if (!_isLent)
+              TextFormField(
+                key: const Key('debtCreditorField'),
+                controller: _creditor,
+                maxLength: Debt.maxCreditorLength,
+                textCapitalization: TextCapitalization.words,
+                decoration: InputDecoration(
+                  labelText: l10n.debtCreditorLabel,
+                  hintText: l10n.debtCreditorHint,
+                ),
+              ),
             if (d == null && _kind == DebtKind.creditCard && !_isLent && freeCards.isNotEmpty) ...[
               SwitchListTile(
                 key: const Key('followCardSwitch'),
@@ -456,6 +571,7 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
                     controller: _balance,
                     labelText: l10n.debtBalanceLabel,
                   ),
+                  originalField(),
                   rateField(l10n.debtRateLabel),
                 ],
                 DebtPlan.flexible => [
@@ -464,6 +580,7 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
                     controller: _balance,
                     labelText: _isLent ? l10n.debtLentAmountLabel : l10n.debtBalanceLabel,
                   ),
+                  if (!_isLent) originalField(),
                 ],
               },
             if (_followCard || (d != null && d.plan == DebtPlan.reducing)) rateField(l10n.debtRateLabel),
@@ -490,9 +607,36 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
                 labelText: l10n.creditLimitLabel,
                 optional: true,
               ),
-            if (!_isLent)
+            if (!_monthlyOnly && !_followsCard)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: DropdownButtonFormField<PaymentFrequencyChoice>(
+                  key: const Key('debtFrequencyField'),
+                  isExpanded: true,
+                  initialValue: _frequency,
+                  style: theme.textTheme.bodyLarge,
+                  decoration: InputDecoration(labelText: l10n.debtFrequencyLabel),
+                  items: [
+                    for (final c in PaymentFrequencyChoice.values)
+                      DropdownMenuItem(value: c, child: Text(c.label(l10n))),
+                  ],
+                  onChanged: (v) => setState(() => _frequency = v ?? PaymentFrequencyChoice.monthly),
+                ),
+              ),
+            if (!_isLent && !_byDay) ...[
+              Text(l10n.debtFirstDueLabel, style: theme.textTheme.bodySmall),
+              const SizedBox(height: 6),
+              DateField(
+                key: const Key('debtFirstDueField'),
+                value: _firstDue ?? _defaultFirstDue,
+                allowFuture: true,
+                onChanged: (v) => setState(() => _firstDue = v),
+              ),
+            ],
+            if (!_isLent && _byDay)
               DropdownButtonFormField<int?>(
                 key: const Key('debtDueDayField'),
+                isExpanded: true,
                 initialValue: _dueDay,
                 style: theme.textTheme.bodyLarge,
                 decoration: InputDecoration(labelText: l10n.dueDayLabel),
@@ -510,6 +654,15 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
                   l10n.debtBalanceEditHint,
                   style: theme.textTheme.bodySmall?.copyWith(color: context.finance.subtleText),
                 ),
+              ),
+            if (!_isLent)
+              SwitchListTile(
+                key: const Key('extraAllowedSwitch'),
+                contentPadding: const EdgeInsets.only(top: 12),
+                value: _extraAllowed,
+                title: Text(l10n.debtExtraAllowedTitle),
+                subtitle: Text(l10n.debtExtraAllowedHelp),
+                onChanged: (v) => setState(() => _extraAllowed = v),
               ),
             if (_canRecord)
               SwitchListTile(
@@ -578,6 +731,19 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
                   style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
                 ),
               ),
+            const SizedBox(height: 20),
+            TextFormField(
+              key: const Key('debtNoteField'),
+              controller: _note,
+              maxLength: Debt.maxNoteLength,
+              minLines: 1,
+              maxLines: 4,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(
+                labelText: l10n.debtNoteLabel,
+                prefixIcon: const Icon(Icons.notes_rounded),
+              ),
+            ),
             if (_followCard && _cardWallet != null)
               Padding(
                 padding: const EdgeInsets.only(top: 16),

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/money/money.dart';
+import '../../bills/domain/recurrence.dart';
 import 'debt.dart';
 
 /// Flat-rate loan arithmetic as used for Malaysian hire purchase and
@@ -46,7 +47,10 @@ enum PayoffStrategy {
   snowball('snowball'),
 
   /// Highest interest rate first: least interest paid.
-  avalanche('avalanche');
+  avalanche('avalanche'),
+
+  /// The user's own order.
+  manual('manual');
 
   const PayoffStrategy(this.dbValue);
 
@@ -65,20 +69,30 @@ class PlanDebt {
     required this.paymentSen,
     this.rateBp = 0,
     this.startOffset = 0,
-  });
+    int? sortRateBp,
+    this.extraAllowed = true,
+    this.priority,
+  }) : sortRateBp = sortRateBp ?? rateBp;
 
   /// The debt's simulation input, or null if it cannot be planned: money
   /// owed to the user, nothing left to pay, or no monthly payment set.
   static PlanDebt? fromStatus(DebtStatus status) {
     final debt = status.debt;
-    final payment = debt.paymentSen;
-    if (debt.isLent || status.outstandingSen <= 0 || payment == null || payment <= 0) return null;
+    // Weekly, quarterly and yearly payments are planned as their monthly equivalent.
+    final payment = debt.monthlyPaymentSen;
+    if (debt.isLent || debt.isArchived || status.outstandingSen <= 0 || payment == null || payment <= 0) {
+      return null;
+    }
     return PlanDebt(
       id: debt.id,
       balanceSen: status.outstandingSen,
       paymentSen: payment,
       rateBp: debt.accruesInterest ? debt.rateBp : 0,
-      startOffset: status.paidThisMonth ? 1 : 0,
+      // Flat-rate interest is already in the balance, but its rate still ranks the debt.
+      sortRateBp: debt.plan == DebtPlan.flexible ? 0 : debt.rateBp,
+      startOffset: status.paidThisMonth && debt.frequency == Frequency.monthly && debt.interval == 1 ? 1 : 0,
+      extraAllowed: debt.extraAllowed,
+      priority: debt.priority,
     );
   }
 
@@ -94,6 +108,15 @@ class PlanDebt {
 
   /// 1 when this month's payment has already been made.
   final int startOffset;
+
+  /// Rate used to rank debts for the avalanche strategy.
+  final int sortRateBp;
+
+  /// False when only the minimum may be paid (early-settlement penalty).
+  final bool extraAllowed;
+
+  /// Place in the manual order (0 first).
+  final int? priority;
 }
 
 /// One month of a single debt's projected repayment.
@@ -122,6 +145,7 @@ class PayoffResult {
     required this.totalPaidSen,
     required this.payoffIndex,
     required this.rows,
+    this.balances = const [],
   });
 
   /// False when some debt is not repaid within [PayoffPlanner.maxMonths]
@@ -138,6 +162,18 @@ class PayoffResult {
 
   /// Month-by-month rows, when requested for a single debt.
   final List<ScheduleRow> rows;
+
+  /// Total still owed after each month (index 0 = after the start month).
+  final List<int> balances;
+
+  /// The first month index by which at least [percent]% of [startSen] is repaid, or null.
+  int? milestone(int startSen, int percent) {
+    if (startSen <= 0) return null;
+    for (var i = 0; i < balances.length; i++) {
+      if ((startSen - balances[i]) * 100 >= startSen * percent) return i;
+    }
+    return null;
+  }
 }
 
 /// Simulates repaying debts month by month, in integer sen.
@@ -158,8 +194,13 @@ abstract final class PayoffPlanner {
     final sorted = [...debts];
     sorted.sort((a, b) {
       if (strategy == PayoffStrategy.avalanche) {
-        final byRate = b.rateBp.compareTo(a.rateBp);
+        final byRate = b.sortRateBp.compareTo(a.sortRateBp);
         if (byRate != 0) return byRate;
+      }
+      if (strategy == PayoffStrategy.manual) {
+        final pa = a.priority ?? 1 << 30;
+        final pb = b.priority ?? 1 << 30;
+        if (pa != pb) return pa.compareTo(pb);
       }
       final byBalance = a.balanceSen.compareTo(b.balanceSen);
       return byBalance != 0 ? byBalance : a.id.compareTo(b.id);
@@ -178,6 +219,7 @@ abstract final class PayoffPlanner {
     final balance = [for (final d in ordered) d.balanceSen];
     final payoff = <int, int>{};
     final rows = <ScheduleRow>[];
+    final balances = <int>[];
     var interestTotal = 0;
     var paidTotal = 0;
 
@@ -199,7 +241,9 @@ abstract final class PayoffPlanner {
         balance[i] += interest;
         interestNow[i] = interest;
         interestTotal += interest;
-        if (balance[i] > _runaway) return _result(false, month + 1, interestTotal, paidTotal, payoff, rows);
+        if (balance[i] > _runaway) {
+          return _result(false, month + 1, interestTotal, paidTotal, payoff, rows, balances);
+        }
       }
       // Minimum payments.
       for (var i = 0; i < ordered.length; i++) {
@@ -210,10 +254,11 @@ abstract final class PayoffPlanner {
         paidNow[i] += pay;
         budget -= pay;
       }
-      // Extra and rolled-over payments, in strategy order.
+      // Extra and rolled-over payments, in strategy order, never to a debt that only takes its
+      // minimum.
       if (rollover) {
         for (var i = 0; i < ordered.length && budget > 0; i++) {
-          if (balance[i] <= 0) continue;
+          if (balance[i] <= 0 || !ordered[i].extraAllowed) continue;
           final pay = budget < balance[i] ? budget : balance[i];
           balance[i] -= pay;
           paidNow[i] += pay;
@@ -225,6 +270,7 @@ abstract final class PayoffPlanner {
         final id = ordered[i].id;
         if (balance[i] <= 0 && !payoff.containsKey(id)) payoff[id] = month;
       }
+      balances.add(balance.fold(0, (a, b) => a + (b > 0 ? b : 0)));
       if (recordRows && ordered.length == 1) {
         rows.add(
           ScheduleRow(
@@ -239,7 +285,15 @@ abstract final class PayoffPlanner {
 
     final finished = payoff.length == ordered.length;
     final last = payoff.values.fold(-1, (a, b) => a > b ? a : b);
-    return _result(finished, finished ? last + 1 : maxMonths, interestTotal, paidTotal, payoff, rows);
+    return _result(
+      finished,
+      finished ? last + 1 : maxMonths,
+      interestTotal,
+      paidTotal,
+      payoff,
+      rows,
+      balances,
+    );
   }
 
   static PayoffResult _result(
@@ -249,6 +303,7 @@ abstract final class PayoffPlanner {
     int paid,
     Map<int, int> payoff,
     List<ScheduleRow> rows,
+    List<int> balances,
   ) => PayoffResult(
     finished: finished,
     months: months,
@@ -259,6 +314,7 @@ abstract final class PayoffPlanner {
         if (e.value >= 0) e.key: e.value,
     },
     rows: rows,
+    balances: balances,
   );
 
   /// Projection for one debt at its own monthly payment, or null when it
@@ -267,5 +323,52 @@ abstract final class PayoffPlanner {
     final plan = PlanDebt.fromStatus(status);
     if (plan == null) return null;
     return simulate([plan], rollover: false, recordRows: true);
+  }
+}
+
+/// The strategies side by side, for the same debts and extra amount.
+@immutable
+class PlanComparison {
+  const PlanComparison({
+    required this.snowball,
+    required this.avalanche,
+    required this.manual,
+    required this.minimumOnly,
+  });
+
+  factory PlanComparison.of(List<PlanDebt> debts, int extraSen) => PlanComparison(
+    snowball: PayoffPlanner.simulate(debts, strategy: PayoffStrategy.snowball, extraSen: extraSen),
+    avalanche: PayoffPlanner.simulate(debts, strategy: PayoffStrategy.avalanche, extraSen: extraSen),
+    manual: PayoffPlanner.simulate(debts, strategy: PayoffStrategy.manual, extraSen: extraSen),
+    minimumOnly: PayoffPlanner.simulate(debts, rollover: false),
+  );
+
+  final PayoffResult snowball;
+  final PayoffResult avalanche;
+  final PayoffResult manual;
+
+  /// Each debt at its own minimum, nothing extra and nothing rolled over.
+  final PayoffResult minimumOnly;
+
+  PayoffResult of(PayoffStrategy strategy) => switch (strategy) {
+    PayoffStrategy.snowball => snowball,
+    PayoffStrategy.avalanche => avalanche,
+    PayoffStrategy.manual => manual,
+  };
+
+  /// Interest [strategy] saves compared with paying only the minimums (never negative), or null
+  /// when either plan does not finish.
+  int? interestSaved(PayoffStrategy strategy) {
+    final plan = of(strategy);
+    if (!plan.finished || !minimumOnly.finished) return null;
+    final saved = minimumOnly.totalInterestSen - plan.totalInterestSen;
+    return saved < 0 ? 0 : saved;
+  }
+
+  /// Extra interest snowball costs compared with avalanche (never negative), or null.
+  int? snowballExtraInterest() {
+    if (!snowball.finished || !avalanche.finished) return null;
+    final d = snowball.totalInterestSen - avalanche.totalInterestSen;
+    return d < 0 ? 0 : d;
   }
 }

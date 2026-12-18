@@ -1,4 +1,5 @@
 import 'package:mybudgetly/features/bills/data/bill_repository.dart';
+import 'package:mybudgetly/features/bills/domain/recurrence.dart';
 import 'package:mybudgetly/features/categories/data/category_repository.dart';
 import 'package:mybudgetly/features/debts/data/debt_repository.dart';
 import 'package:mybudgetly/features/debts/domain/debt.dart';
@@ -414,4 +415,178 @@ void main() {
     await debts.savePlanSettings(PayoffStrategy.snowball, 25000);
     expect(await debts.planSettings(), (PayoffStrategy.snowball, 25000));
   });
+
+  group('Phase 11 details', () {
+    DebtDraft business({
+      Frequency frequency = Frequency.monthly,
+      int interval = 1,
+      DateTime? firstDue,
+      int? dueDay = 5,
+      int? original,
+      bool extraAllowed = true,
+      DebtKind kind = DebtKind.business,
+      String? typeLabel,
+    }) => DebtDraft(
+      direction: DebtDirection.borrowed,
+      kind: kind,
+      name: 'Stock loan',
+      plan: DebtPlan.reducing,
+      categoryId: debtOut.id,
+      walletId: kCashWalletId,
+      balanceSen: 1000000,
+      originalSen: original,
+      rateBp: 800,
+      paymentSen: 100000,
+      dueDay: dueDay,
+      creditor: '  Bank Rakyat ',
+      typeLabel: typeLabel,
+      note: 'Shop renovation',
+      frequency: frequency,
+      interval: interval,
+      firstDue: firstDue,
+      extraAllowed: extraAllowed,
+    );
+
+    test('creditor, note, original amount and the extra-payment flag are saved', () async {
+      final id = await debts.create(business(original: 1500000, extraAllowed: false));
+      final d = (await status(id)).debt;
+      expect(d.kind, DebtKind.business);
+      expect(d.creditor, 'Bank Rakyat');
+      expect(d.note, 'Shop renovation');
+      expect(d.originalSen, 1500000);
+      expect(d.extraAllowed, isFalse);
+      expect((await status(id)).repaidSen, 500000);
+      // The type label is only kept for "Other".
+      expect(d.typeLabel, isNull);
+      final other = await debts.create(business(kind: DebtKind.other, typeLabel: 'Tax instalment'));
+      expect((await status(other)).debt.typeLabel, 'Tax instalment');
+    });
+
+    test('an original amount below the balance, or a missing first date, is refused', () async {
+      expect(() => debts.create(business(original: 999999)), throwsArgumentError);
+      expect(() => debts.create(business(frequency: Frequency.weekly, interval: 2)), throwsArgumentError);
+      expect(
+        () => debts.create(
+          DebtDraft(
+            direction: DebtDirection.borrowed,
+            kind: DebtKind.car,
+            name: 'Car',
+            plan: DebtPlan.instalment,
+            categoryId: debtOut.id,
+            walletId: kCashWalletId,
+            principalSen: 100000,
+            termMonths: 12,
+            frequency: Frequency.weekly,
+            firstDue: DateTime(2027, 1, 1),
+          ),
+        ),
+        throwsArgumentError,
+      );
+    });
+
+    test('a fortnightly debt: monthly commitment and due dates follow its schedule', () async {
+      final id = await debts.create(
+        business(frequency: Frequency.weekly, interval: 2, firstDue: DateTime(2027, 2, 26), dueDay: null),
+      );
+      final s = await status(id);
+      expect(s.debt.monthlyPaymentSen, 216667);
+      // 26 Feb was missed (tracking started before it); next is 12 March.
+      expect(s.due!.overdueSince, DateTime(2027, 2, 26));
+      expect(s.due!.nextDue, DateTime(2027, 3, 12));
+      expect(s.state, DebtState.overdue);
+      await debts.pay(id, amountSen: 100000, walletId: kCashWalletId, paidAt: DateTime(2027, 3, 1));
+      final after = await status(id);
+      expect(after.due!.isOverdue, isFalse);
+      expect(after.state, DebtState.active);
+      expect(after.outstandingSen, 900000);
+      // One payment, one transaction: the repayment is never counted twice.
+      expect(await db.query('transactions', where: 'debt_id = ?', whereArgs: [id]), hasLength(1));
+    });
+
+    test('a quarterly due date keeps the day of the first date as the due day', () async {
+      final id = await debts.create(
+        business(frequency: Frequency.monthly, interval: 3, firstDue: DateTime(2027, 4, 20)),
+      );
+      final d = (await status(id)).debt;
+      expect(d.dueDay, 20);
+      expect(d.monthlyPaymentSen, 33334);
+      expect((await status(id)).due!.nextDue, DateTime(2027, 4, 20));
+    });
+
+    test('edits change the schedule and details', () async {
+      final id = await debts.create(business());
+      await debts.update(
+        id,
+        business(
+          frequency: Frequency.yearly,
+          firstDue: DateTime(2027, 12, 1),
+        ).copyForTest(creditor: 'Agrobank'),
+      );
+      final d = (await status(id)).debt;
+      expect(d.frequency, Frequency.yearly);
+      expect(d.firstDue, DateTime(2027, 12, 1));
+      expect(d.creditor, 'Agrobank');
+    });
+
+    test('archiving hides the due state, pauses reminders and can be undone', () async {
+      final id = await debts.create(business());
+      final bill = await debts.createReminder(id, now: now);
+      await debts.setArchived(id, true);
+      final s = await status(id);
+      expect(s.state, DebtState.archived);
+      expect(s.due, isNull);
+      expect(s.isOpen, isFalse);
+      expect((await db.query('bills', where: 'id = ?', whereArgs: [bill])).single['is_active'], 0);
+      await debts.setArchived(id, false);
+      expect((await status(id)).state, isNot(DebtState.archived));
+      // Archived debts keep their payments.
+      expect(await db.query('debts'), hasLength(1));
+    });
+
+    test('settled debts are not due', () async {
+      final id = await debts.create(flexible(payment: 10000, dueDay: 1));
+      await debts.pay(id, amountSen: 50000, walletId: kCashWalletId, paidAt: now);
+      final s = await status(id);
+      expect(s.state, DebtState.settled);
+      expect(s.due, isNull);
+    });
+
+    test('manual priorities and the extra-payment flag', () async {
+      final a = await debts.create(business());
+      final b = await debts.create(business());
+      await debts.setPriorities([b, a]);
+      expect((await status(a)).debt.priority, 1);
+      expect((await status(b)).debt.priority, 0);
+      await debts.setPriorities([a]);
+      expect((await status(b)).debt.priority, isNull);
+      await debts.setExtraAllowed(a, false);
+      expect((await status(a)).debt.extraAllowed, isFalse);
+    });
+
+    test('remaining instalments round up', () async {
+      final id = await debts.create(flexible(sen: 25000, payment: 10000));
+      expect((await status(id)).remainingInstalments, 3);
+    });
+  });
+}
+
+extension on DebtDraft {
+  DebtDraft copyForTest({String? creditor}) => DebtDraft(
+    direction: direction,
+    kind: kind,
+    name: name,
+    plan: plan,
+    categoryId: categoryId,
+    walletId: walletId,
+    balanceSen: balanceSen,
+    rateBp: rateBp,
+    paymentSen: paymentSen,
+    dueDay: dueDay,
+    creditor: creditor ?? this.creditor,
+    note: note,
+    frequency: frequency,
+    interval: interval,
+    firstDue: firstDue,
+    extraAllowed: extraAllowed,
+  );
 }

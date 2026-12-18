@@ -136,6 +136,15 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 const Divider(),
                 ListTile(
+                  key: const Key('settingsDebtReminders'),
+                  leading: const Icon(Icons.notification_important_outlined),
+                  title: Text(l10n.debtReminderSettings),
+                  subtitle: Text(l10n.debtReminderSettingsHelp),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push(Routes.debtReminders),
+                ),
+                const Divider(),
+                ListTile(
                   leading: const Icon(Icons.handshake_outlined),
                   title: Text(l10n.debtsTitle),
                   subtitle: Text(l10n.debtsSubtitle),

@@ -84,8 +84,9 @@ void main() {
     expect(find.text('New debt'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('debtNameField')), 'Proton Saga');
-    await scrollTo(tester, find.byKey(const Key('debtPaidField')));
+    await scrollTo(tester, find.byKey(const Key('debtPrincipalField')));
     await tester.enterText(find.byKey(const Key('debtPrincipalField')), '35000');
+    await scrollTo(tester, find.byKey(const Key('debtPaidField')));
     await tester.enterText(find.byKey(const Key('debtRateField')), '3.3');
     await tester.enterText(find.byKey(const Key('debtTermField')), '84');
     await tester.enterText(find.byKey(const Key('debtPaidField')), '26');
@@ -179,15 +180,16 @@ void main() {
     final id = await addDebt(name: 'Abang', payment: 20000, dueDay: 28);
     await start(tester);
     await openDebts(tester);
-    await tester.tap(find.text('Abang'));
+    // Listed under "Due in the next 14 days" and "You owe".
+    await tester.tap(find.text('Abang').last);
     await tester.pumpAndSettle();
     await scrollAndTap(tester, find.byKey(const Key('addDebtReminder')));
-    expect(find.text('Monthly reminder added to Bills & recurring'), findsOneWidget);
+    expect(find.text('Added to Bills & recurring'), findsOneWidget);
     expect(reminders.permissionRequests, 1);
     final bills = await db.query('bills', where: 'debt_id = ?', whereArgs: [id]);
     expect(bills.single['amount_sen'], 20000);
     expect(bills.single['remind_days'], 1);
-    expect(find.text('Monthly reminder on'), findsOneWidget);
+    expect(find.text('In Bills & recurring'), findsOneWidget);
   });
 
   testWidgets('payoff planner shows the debt-free date and saves the plan', (tester) async {
@@ -204,16 +206,20 @@ void main() {
     await start(tester);
     await openDebts(tester);
     expect(find.byKey(const Key('debtFreeBy')), findsOneWidget);
-    await tester.tap(find.text('Payoff planner'));
+    await tester.tap(find.text('Debt freedom planner'));
     await tester.pumpAndSettle();
+    await scrollTo(tester, find.byKey(const Key('plannerDebtFree')));
     expect(find.byKey(const Key('plannerDebtFree')), findsOneWidget);
-    expect(find.textContaining('Tiada bayaran'), findsOneWidget);
 
+    await scrollTo(tester, find.byKey(const Key('plannerExtraField')), delta: -200);
     await tester.enterText(find.byKey(const Key('plannerExtraField')), '200');
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('plannerSavings')), findsOneWidget);
     await tester.tap(find.text('Snowball'));
     await tester.pumpAndSettle();
+    await scrollTo(tester, find.byKey(const Key('plannerSavings')));
+    expect(find.byKey(const Key('plannerSavings')), findsOneWidget);
+    await scrollTo(tester, find.textContaining('Not included'));
+    expect(find.textContaining('Tiada bayaran'), findsOneWidget);
     await tester.tap(find.text('Save plan'));
     await tester.pumpAndSettle();
     expect(find.text('Plan saved'), findsOneWidget);

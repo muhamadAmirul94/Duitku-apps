@@ -7,6 +7,7 @@ import 'package:mybudgetly/features/budgets/data/budget_repository.dart';
 import 'package:mybudgetly/features/budgets/domain/budget.dart';
 import 'package:mybudgetly/features/debts/data/debt_repository.dart';
 import 'package:mybudgetly/features/debts/domain/debt.dart';
+import 'package:mybudgetly/features/debts/domain/payoff.dart';
 import 'package:mybudgetly/features/savings/data/goal_repository.dart';
 import 'package:mybudgetly/features/savings/domain/goal.dart';
 import 'package:mybudgetly/features/transactions/data/transaction_repository.dart';
@@ -195,4 +196,49 @@ Future<void> seedDemo(Database db, {String lang = 'en', String theme = 'light'})
       dueDay: 25,
     ),
   );
+  final personal = await d.create(
+    DebtDraft(
+      direction: DebtDirection.borrowed,
+      kind: DebtKind.personal,
+      name: lang == 'ms' ? 'Pinjaman peribadi' : 'Personal loan',
+      creditor: 'Bank Rakyat',
+      plan: DebtPlan.reducing,
+      categoryId: cat(exp, 'debt_out'),
+      walletId: maybank,
+      balanceSen: 1200000,
+      originalSen: 2000000,
+      rateBp: 650,
+      paymentSen: 45000,
+      dueDay: 10,
+    ),
+  );
+  final bnpl = await d.create(
+    DebtDraft(
+      direction: DebtDirection.borrowed,
+      kind: DebtKind.bnpl,
+      name: 'Atome',
+      plan: DebtPlan.flexible,
+      categoryId: cat(exp, 'debt_out'),
+      walletId: maybank,
+      balanceSen: 60000,
+      paymentSen: 20000,
+      dueDay: 20,
+    ),
+  );
+  // Tracking dates fixed to the demo calendar: the personal loan missed 10 December.
+  await db.update('debts', {
+    'balance_at': DateTime(2026, 12, 8).millisecondsSinceEpoch,
+    'created_at': DateTime(2026, 12, 8).millisecondsSinceEpoch,
+  });
+  for (final id in [personal, bnpl]) {
+    await db.update(
+      'debts',
+      {'balance_at': DateTime(2026, 11, 15).millisecondsSinceEpoch},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+  // November's Atome payment, so only the personal loan is overdue.
+  await d.pay(bnpl, amountSen: 20000, walletId: maybank, paidAt: DateTime(2026, 11, 20, 12));
+  await d.savePlanSettings(PayoffStrategy.avalanche, 30000);
 }

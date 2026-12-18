@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/routes.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../ads/application/ads_controller.dart';
+import '../../bills/application/reminder_sync.dart';
 
 /// Hosts the bottom navigation and the add-transaction button. Ads (consent,
 /// then AdMob) start here, once the user is past the splash and the lock.
@@ -17,13 +20,44 @@ class HomeShell extends ConsumerStatefulWidget {
   ConsumerState<HomeShell> createState() => _HomeShellState();
 }
 
+/// Screens a notification may open. Anything else in a payload is ignored.
+bool isNotificationRoute(String route) =>
+    route == Routes.bills ||
+    route == Routes.debts ||
+    route == Routes.payoffPlanner ||
+    RegExp(r'^/debt/\d+$').hasMatch(route);
+
 class _HomeShellState extends ConsumerState<HomeShell> {
+  StreamSubscription<String>? _taps;
+
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.read(adsProvider.notifier).start();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      unawaited(ref.read(adsProvider.notifier).start());
+      // A notification tap opens its screen. The app lock covers everything until the user
+      // unlocks, so the screen is only seen after authentication.
+      final scheduler = ref.read(reminderSchedulerProvider);
+      _taps = scheduler.taps.listen(_open);
+      try {
+        final launch = await scheduler.takeLaunchRoute();
+        if (launch != null) _open(launch);
+      } catch (_) {
+        // No notification support: nothing to open.
+      }
     });
+  }
+
+  void _open(String route) {
+    if (!mounted || !isNotificationRoute(route)) return;
+    GoRouter.of(context).push(route);
+  }
+
+  @override
+  void dispose() {
+    _taps?.cancel();
+    super.dispose();
   }
 
   @override

@@ -12,6 +12,8 @@ import '../../../core/widgets/feedback.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../bills/application/reminder_sync.dart';
+import '../../bills/presentation/bill_visuals.dart';
+import '../../bills/domain/recurrence.dart';
 import '../../dashboard/application/dashboard_providers.dart';
 import '../../settings/application/settings_controller.dart';
 import '../../transactions/presentation/widgets/transaction_tile.dart';
@@ -22,6 +24,7 @@ import '../domain/debt.dart';
 import '../domain/payoff.dart';
 import 'debt_visuals.dart';
 import 'pay_debt_sheet.dart';
+import 'widgets/debt_due_card.dart';
 
 /// One debt: what is left, its terms, the payment plan and history.
 class DebtDetailScreen extends ConsumerWidget {
@@ -96,6 +99,27 @@ class _DebtDetail extends ConsumerWidget {
     }
   }
 
+  Future<void> _setArchived(BuildContext context, WidgetRef ref, bool archived) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(debtActionsProvider).setArchived(debt.id, archived);
+      messenger.showMessage(archived ? l10n.debtArchived : l10n.debtRestored);
+    } catch (_) {
+      messenger.showMessage(l10n.saveFailed);
+    }
+  }
+
+  Future<void> _setExtraAllowed(BuildContext context, WidgetRef ref, bool allowed) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(debtActionsProvider).setExtraAllowed(debt.id, allowed);
+    } catch (_) {
+      messenger.showMessage(l10n.saveFailed);
+    }
+  }
+
   Future<void> _addReminder(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
@@ -122,8 +146,10 @@ class _DebtDetail extends ConsumerWidget {
     final theme = Theme.of(context);
     final today = ref.watch(clockProvider)();
     final projection = PayoffPlanner.forDebt(status);
-    final canPay = debt.followsCard || !status.isSettled;
-    final eligibleForReminder = !debt.isLent && !debt.followsCard && !status.isSettled;
+    final archived = debt.isArchived;
+    final canPay = !archived && (debt.followsCard || !status.isSettled);
+    final eligibleForReminder = !archived && !debt.isLent && !debt.followsCard && !status.isSettled;
+    final due = status.due;
 
     return Scaffold(
       appBar: AppBar(
@@ -138,10 +164,16 @@ class _DebtDetail extends ConsumerWidget {
             onSelected: (v) => switch (v) {
               'balance' => _updateBalance(context, ref),
               'delete' => _delete(context, ref),
+              'archive' => _setArchived(context, ref, true),
+              'restore' => _setArchived(context, ref, false),
               _ => null,
             },
             itemBuilder: (context) => [
               if (!debt.followsCard) PopupMenuItem(value: 'balance', child: Text(l10n.updateBalance)),
+              PopupMenuItem(
+                value: archived ? 'restore' : 'archive',
+                child: Text(archived ? l10n.unarchive : l10n.archive),
+              ),
               PopupMenuItem(
                 value: 'delete',
                 child: Text(l10n.delete, style: TextStyle(color: theme.colorScheme.error)),
@@ -153,7 +185,19 @@ class _DebtDetail extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
+          if (archived) ...[
+            Card(
+              color: theme.colorScheme.surfaceContainerHighest,
+              child: ListTile(
+                leading: const Icon(Icons.archive_outlined),
+                title: Text(l10n.debtArchivedBanner),
+                subtitle: Text(l10n.debtArchivedBannerHelp),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           _HeroCard(status: status),
+          if (due != null && !debt.isLent) ...[const SizedBox(height: 16), DebtDueCard(status: status)],
           if (canPay) ...[
             const SizedBox(height: 16),
             FilledButton.icon(
@@ -190,6 +234,31 @@ class _DebtDetail extends ConsumerWidget {
                 l10n.debtReminderNeedsDetails,
                 style: theme.textTheme.bodySmall?.copyWith(color: context.finance.subtleText),
               ),
+            const SizedBox(height: 8),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
+                key: const Key('debtReminderSettingsTile'),
+                leading: Icon(Icons.tune_rounded, color: theme.colorScheme.primary),
+                title: Text(l10n.debtReminderSettings),
+                subtitle: Text(l10n.debtReminderSettingsHelp),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.push(Routes.debtReminders),
+              ),
+            ),
+          ],
+          if (!debt.isLent && !archived && !status.isSettled) ...[
+            const SizedBox(height: 8),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: SwitchListTile(
+                key: const Key('detailExtraAllowedSwitch'),
+                value: debt.extraAllowed,
+                title: Text(l10n.debtExtraAllowedTitle),
+                subtitle: Text(l10n.debtExtraAllowedHelp),
+                onChanged: (v) => _setExtraAllowed(context, ref, v),
+              ),
+            ),
           ],
           if (projection != null && projection.rows.isNotEmpty)
             _Schedule(status: status, projection: projection, startMonth: AppDates.monthOf(today)),
@@ -233,18 +302,16 @@ class _HeroCard extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    debt.followsCard
-                        ? l10n.followsWallet(debt.cardWallet!.label(l10n))
-                        : debt.kind.label(l10n),
+                    [
+                      debt.followsCard
+                          ? l10n.followsWallet(debt.cardWallet!.label(l10n))
+                          : debt.kindLabel(l10n),
+                      if (debt.creditor != null) debt.creditor!,
+                    ].join(' · '),
                     style: theme.textTheme.bodyMedium?.copyWith(color: context.finance.subtleText),
                   ),
                 ),
-                if (status.isSettled)
-                  Chip(
-                    label: Text(l10n.debtSettled),
-                    avatar: Icon(Icons.check_circle_rounded, color: context.finance.income, size: 18),
-                    visualDensity: VisualDensity.compact,
-                  ),
+                if (status.state != DebtState.active) DebtStateChip(state: status.state),
               ],
             ),
             const SizedBox(height: 16),
@@ -321,7 +388,12 @@ class _Facts extends StatelessWidget {
 
     final facts = <(String, String)>[
       if (!debt.isLent) (l10n.debtPaymentLabel, payment == null ? l10n.notSet : Money.format(payment)),
-      if (debt.dueDay != null) (l10n.factDue, l10n.dueDayEveryMonth(debt.dueDay!)),
+      if (debt.frequency == Frequency.monthly && debt.interval == 1 && debt.dueDay != null)
+        (l10n.factDue, l10n.dueDayEveryMonth(debt.dueDay!))
+      else if (debt.schedule != null && !debt.isLent)
+        (l10n.debtFrequencyLabel, frequencyLabel(l10n, debt.frequency, debt.interval)),
+      if (status.remainingInstalments != null && status.outstandingSen > 0 && !debt.isLent)
+        (l10n.remainingInstalments, '${status.remainingInstalments}'),
       if (!debt.isLent) (l10n.interestLabel, debt.interestLabel(l10n)),
       if (debt.plan == DebtPlan.instalment && debt.termMonths != null && debt.principalSen != null) ...[
         (l10n.debtPrincipalLabel, Money.format(debt.principalSen!)),
@@ -334,6 +406,7 @@ class _Facts extends StatelessWidget {
       ],
     ];
 
+    final userNote = debt.note;
     String? note;
     if (!debt.isLent && status.outstandingSen > 0) {
       if (p == null) {
@@ -343,7 +416,7 @@ class _Facts extends StatelessWidget {
       }
     }
 
-    if (facts.isEmpty && note == null) return const SizedBox.shrink();
+    if (facts.isEmpty && note == null && userNote == null) return const SizedBox.shrink();
     return Card(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(18, 10, 18, 10),
@@ -370,6 +443,24 @@ class _Facts extends StatelessWidget {
                         value,
                         textAlign: TextAlign.end,
                         style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            if (userNote != null)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.notes_rounded, size: 18, color: context.finance.subtleText),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        userNote,
+                        key: const Key('debtNoteText'),
+                        style: theme.textTheme.bodyMedium,
                       ),
                     ),
                   ],

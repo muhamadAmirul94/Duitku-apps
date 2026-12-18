@@ -9,7 +9,7 @@ import 'package:sqflite/sqflite.dart';
 abstract final class Migrations {
   static int get latestVersion => _steps.length;
 
-  static final List<Future<void> Function(Transaction txn)> _steps = [_v1, _v2, _v3, _v4, _v5, _v6, _v7];
+  static final List<Future<void> Function(Transaction txn)> _steps = [_v1, _v2, _v3, _v4, _v5, _v6, _v7, _v8];
 
   /// Applies every migration after [from] up to and including [to].
   static Future<void> run(Database db, {required int from, required int to}) {
@@ -348,5 +348,86 @@ abstract final class Migrations {
         created_at     INTEGER NOT NULL
       )''');
     await txn.execute('CREATE INDEX idx_receipts_transaction ON receipts (transaction_id)');
+  }
+
+  /// Phase 11 debts: business debts, creditor, notes, payment frequency, first due date, whether
+  /// extra payments are allowed, manual priority and archiving.
+  ///
+  /// SQLite cannot change a CHECK constraint, so the table is rebuilt. Dropping `debts` with
+  /// foreign keys on would clear `debt_id` on transactions and bills (ON DELETE SET NULL), so the
+  /// links are saved first and written back afterwards.
+  static Future<void> _v8(Transaction txn) async {
+    await txn.execute(
+      'CREATE TEMP TABLE v8_tx_links AS SELECT id, debt_id FROM transactions WHERE debt_id IS NOT NULL',
+    );
+    await txn.execute(
+      'CREATE TEMP TABLE v8_bill_links AS SELECT id, debt_id FROM bills WHERE debt_id IS NOT NULL',
+    );
+    await txn.execute('''
+      CREATE TABLE debts_v8 (
+        id               INTEGER PRIMARY KEY AUTOINCREMENT,
+        direction        TEXT    NOT NULL CHECK (direction IN ('borrowed', 'lent')),
+        kind             TEXT    NOT NULL CHECK (kind IN ('ptptn', 'car', 'home', 'personal',
+                                 'credit_card', 'bnpl', 'person', 'business', 'other')),
+        name             TEXT    NOT NULL CHECK (length(trim(name)) > 0),
+        plan             TEXT    NOT NULL CHECK (plan IN ('instalment', 'reducing', 'flexible')),
+        balance_sen      INTEGER CHECK (balance_sen IS NULL OR balance_sen >= 0),
+        original_sen     INTEGER CHECK (original_sen IS NULL OR original_sen > 0),
+        balance_at       INTEGER NOT NULL,
+        balance_after_id INTEGER NOT NULL DEFAULT 0,
+        rate_bp          INTEGER NOT NULL DEFAULT 0 CHECK (rate_bp BETWEEN 0 AND 10000),
+        principal_sen    INTEGER CHECK (principal_sen IS NULL OR principal_sen > 0),
+        term_months      INTEGER CHECK (term_months IS NULL OR term_months BETWEEN 1 AND 600),
+        payment_sen      INTEGER CHECK (payment_sen IS NULL OR payment_sen > 0),
+        due_day          INTEGER CHECK (due_day IS NULL OR due_day BETWEEN 1 AND 31),
+        category_id      INTEGER NOT NULL REFERENCES categories (id),
+        wallet_id        INTEGER NOT NULL REFERENCES wallets (id),
+        card_wallet_id   INTEGER UNIQUE REFERENCES wallets (id),
+        credit_limit_sen INTEGER CHECK (credit_limit_sen IS NULL OR credit_limit_sen > 0),
+        creditor         TEXT    CHECK (creditor IS NULL OR length(creditor) BETWEEN 1 AND 60),
+        type_label       TEXT    CHECK (type_label IS NULL OR length(type_label) BETWEEN 1 AND 30),
+        note             TEXT    CHECK (note IS NULL OR length(note) <= 500),
+        frequency        TEXT    NOT NULL DEFAULT 'monthly' CHECK (frequency IN ('weekly', 'monthly', 'yearly')),
+        interval_count   INTEGER NOT NULL DEFAULT 1 CHECK (interval_count BETWEEN 1 AND 12),
+        first_due        INTEGER CHECK (first_due IS NULL OR first_due BETWEEN 19000101 AND 29991231),
+        extra_allowed    INTEGER NOT NULL DEFAULT 1 CHECK (extra_allowed IN (0, 1)),
+        priority         INTEGER CHECK (priority IS NULL OR priority >= 0),
+        is_archived      INTEGER NOT NULL DEFAULT 0 CHECK (is_archived IN (0, 1)),
+        created_at       INTEGER NOT NULL,
+        updated_at       INTEGER NOT NULL,
+        CHECK ((card_wallet_id IS NULL) = (balance_sen IS NOT NULL)),
+        CHECK ((balance_sen IS NULL) = (original_sen IS NULL))
+      )''');
+    const columns =
+        'id, direction, kind, name, plan, balance_sen, original_sen, balance_at, balance_after_id, '
+        'rate_bp, principal_sen, term_months, payment_sen, due_day, category_id, wallet_id, '
+        'card_wallet_id, credit_limit_sen, created_at, updated_at';
+    await txn.execute('INSERT INTO debts_v8 ($columns) SELECT $columns FROM debts');
+    // Keep the id counter, so ids of deleted debts are never handed out again.
+    final seq = await txn.rawQuery("SELECT seq FROM sqlite_sequence WHERE name = 'debts'");
+    await txn.execute('DROP TABLE debts');
+    await txn.execute('ALTER TABLE debts_v8 RENAME TO debts');
+    if (seq.isNotEmpty) {
+      final old = seq.first['seq']! as int;
+      await txn.rawUpdate("UPDATE sqlite_sequence SET seq = MAX(seq, ?) WHERE name = 'debts'", [old]);
+      await txn.rawInsert(
+        "INSERT INTO sqlite_sequence (name, seq) SELECT 'debts', ? "
+        "WHERE NOT EXISTS (SELECT 1 FROM sqlite_sequence WHERE name = 'debts')",
+        [old],
+      );
+    }
+    await txn.execute(
+      'UPDATE transactions SET debt_id = (SELECT l.debt_id FROM v8_tx_links l WHERE l.id = transactions.id) '
+      'WHERE id IN (SELECT id FROM v8_tx_links)',
+    );
+    await txn.execute(
+      'UPDATE bills SET debt_id = (SELECT l.debt_id FROM v8_bill_links l WHERE l.id = bills.id) '
+      'WHERE id IN (SELECT id FROM v8_bill_links)',
+    );
+    await txn.execute('DROP TABLE v8_tx_links');
+    await txn.execute('DROP TABLE v8_bill_links');
+    if ((await txn.rawQuery('PRAGMA foreign_key_check')).isNotEmpty) {
+      throw StateError('v8: foreign keys broken after rebuilding debts');
+    }
   }
 }

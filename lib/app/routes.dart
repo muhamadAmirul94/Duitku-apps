@@ -17,6 +17,7 @@ abstract final class Routes {
   static const bills = '/bills';
   static const debts = '/debts';
   static const payoffPlanner = '/debts/planner';
+  static const debtReminders = '/debts/reminders';
   static const savings = '/savings';
   static const newGoal = '/goal/new';
   static const newSavingsAccount = '/savings-account/new';

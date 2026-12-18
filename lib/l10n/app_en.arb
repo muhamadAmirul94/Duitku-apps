@@ -462,8 +462,8 @@
   "billRemindersSetting": "Bill reminders",
   "billRemindersSubtitle": "Notifications on this device before bills are due",
   "notificationsDenied": "Notifications are off for MyBudgetly. Turn them on in Android settings to get reminders.",
-  "billRemindersChannel": "Bill reminders",
-  "billRemindersChannelDescription": "Reminders before bills and recurring income are due",
+  "billRemindersChannel": "Reminders",
+  "billRemindersChannelDescription": "Reminders for bills, recurring income and debt payments",
   "billReminderBody": "Due {days, plural, =0{today} =1{tomorrow} other{in {days} days}}. Open MyBudgetly to mark it as paid.",
   "@billReminderBody": {
     "placeholders": {
@@ -552,7 +552,7 @@
   "dueDayNone": "Not set",
   "notSet": "Not set",
   "debtKindLabel": "Type",
-  "debtKindPtptn": "PTPTN",
+  "debtKindPtptn": "Student loan / PTPTN",
   "debtKindCar": "Car loan",
   "debtKindHome": "Home loan",
   "debtKindPersonal": "Personal loan",
@@ -719,11 +719,11 @@
   "debtNeedsPayment": "Add a monthly payment to see when it will be paid off.",
   "paymentBelowInterest": "This payment does not cover the interest, so the debt is not paid off. Pay more each month.",
   "interestNotAddedNote": "Interest is not added to the balance automatically. Update the balance from your statement now and then.",
-  "debtRemindMe": "Remind me each month",
-  "debtReminderAdded": "Monthly reminder added to Bills & recurring",
-  "debtReminderOn": "Monthly reminder on",
-  "debtReminderOnHelp": "A day before each due date. Manage it in Bills & recurring.",
-  "debtReminderNeedsDetails": "Set a monthly payment and due day to get reminders.",
+  "debtRemindMe": "Add to Bills & recurring",
+  "debtReminderAdded": "Added to Bills & recurring",
+  "debtReminderOn": "In Bills & recurring",
+  "debtReminderOnHelp": "You can pay it from Bills too. Reminders follow your debt reminder settings.",
+  "debtReminderNeedsDetails": "Set a monthly payment and due day to add it to Bills & recurring.",
   "billLinkedToDebt": "Reminder for a debt: paying it also reduces what you owe.",
   "paymentPlan": "Payment plan",
   "balanceAfter": "{amount} left",
@@ -772,8 +772,8 @@
   "plannerIntro": "Pay the monthly payment on every debt, then put anything extra, and every payment freed by a debt you finish, on one debt at a time.",
   "strategyAvalanche": "Avalanche",
   "strategySnowball": "Snowball",
-  "strategyAvalancheHelp": "Highest interest rate first. You pay the least interest.",
-  "strategySnowballHelp": "Smallest balance first. Quick wins keep you going.",
+  "strategyAvalancheHelp": "Highest interest rate first. Usually the least interest overall.",
+  "strategySnowballHelp": "Smallest balance first. Each debt you clear frees its payment for the next, and quick wins keep you going.",
   "plannerExtraLabel": "Extra each month",
   "plannerExtraHelp": "On top of {amount} in monthly payments",
   "@plannerExtraHelp": {
@@ -1567,6 +1567,346 @@
   "pdfLockedTitle": "PDF reports are Premium",
   "pdfLockedBody": "Get Premium for unlimited PDF reports, or watch a short ad to export this one. CSV export is always free.",
   "watchAdForPdf": "Watch an ad · export this PDF",
-  "plannerLockedTitle": "The payoff planner is Premium",
-  "plannerLockedBody": "See the fastest way to clear your debts with the snowball or avalanche method, what an extra payment each month saves you, and your debt-free date. Tracking debts and repayments stays free."
+  "plannerLockedTitle": "The debt freedom planner is Premium",
+  "plannerLockedBody": "Get a monthly recommendation, compare snowball, avalanche and your own order, see interest savings, milestones, what-if results and a repayment calendar. Tracking debts, recording payments and due-date reminders stay free.",
+  "debtKindBusiness": "Business debt",
+  "debtReminderTitle": "Debt payment reminder",
+  "debtDueBody": "Payment due {days, plural, =0{today} =1{tomorrow} other{in {days} days}}. Record it in MyBudgetly once paid.",
+  "@debtDueBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "debtOverdueBody": "A payment looks overdue. Record it if you have already paid.",
+  "debtWeeklyTitle": "Weekly debt check-in",
+  "debtWeeklyBody": "See your progress and what is due this week.",
+  "debtMonthlyTitle": "Your repayment plan for this month",
+  "debtMonthlyBody": "Open MyBudgetly to see this month's recommendation.",
+  "debtSalaryTitle": "Payday",
+  "debtSalaryBody": "Set aside this month's debt payments first.",
+  "debtTargetTitle": "New focus debt",
+  "debtTargetBody": "Your plan has moved on to the next debt. Open MyBudgetly to see it.",
+  "debtTargetBodyNamed": "Next up: {name}.",
+  "@debtTargetBodyNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "debtSettledTitle": "Debt settled! 🎉",
+  "debtSettledBody": "One of your debts is fully paid. Well done!",
+  "debtSettledBodyNamed": "{name} is fully paid. Well done!",
+  "@debtSettledBodyNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "frequencyMonthlyDebt": "Every month",
+  "frequencyFortnightly": "Every 2 weeks",
+  "frequencyWeeklyDebt": "Every week",
+  "frequencyQuarterly": "Every 3 months",
+  "frequencyYearlyDebt": "Every year",
+  "debtFrequencyLabel": "Payment frequency",
+  "debtFirstDueLabel": "Next payment due",
+  "debtTypeLabelLabel": "Type of debt",
+  "debtTypeLabelHint": "e.g. Tax instalment",
+  "debtCreditorLabel": "Creditor (optional)",
+  "debtCreditorHint": "Bank, lender or person",
+  "debtOriginalLabel": "Original amount (optional)",
+  "debtOriginalHelp": "What you first borrowed, if more than you owe now. Used for progress.",
+  "debtOriginalTooSmall": "Must be at least the amount owed now",
+  "debtExtraAllowedTitle": "Allow extra payments",
+  "debtExtraAllowedHelp": "Turn off for loans with early settlement penalties. The planner then pays only the minimum.",
+  "debtNoteLabel": "Notes (optional)",
+  "debtStateActive": "Active",
+  "debtStateDueToday": "Due today",
+  "debtStateOverdue": "Overdue",
+  "debtStateArchived": "Archived",
+  "debtArchived": "Debt archived",
+  "debtRestored": "Debt restored",
+  "debtArchivedBanner": "This debt is archived",
+  "debtArchivedBannerHelp": "It is left out of totals, plans and reminders. Its payments stay in your history.",
+  "remainingInstalments": "Payments left",
+  "debtOverdueSince": "Payment overdue since {date}",
+  "@debtOverdueSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debtOverdueAmount": "{amount} still due ({count, plural, =1{1 payment} other{{count} payments}})",
+  "@debtOverdueAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "debtOverdueCount": "{count, plural, =1{1 payment missed} other{{count} payments missed}}",
+  "@debtOverdueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "debtNextPayment": "Next payment",
+  "debtReminderSettings": "Debt reminders",
+  "debtReminderSettingsHelp": "Choose when you are reminded before and after due dates.",
+  "archive": "Archive",
+  "unarchive": "Restore from archive",
+  "turnOn": "Turn on",
+  "daysBeforeChoice": "{days, plural, =1{1 day before} other{{days} days before}}",
+  "@daysBeforeChoice": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "debtReminderPremiumNote": "Included with Premium.",
+  "debtRemindersAllOff": "Reminders are turned off for the whole app.",
+  "debtRemindersDueHeader": "Due dates",
+  "debtRemindersBefore": "Remind me before a payment is due",
+  "debtRemindersOnDueDay": "On the due date",
+  "debtRemindersOverdue": "If a payment is missed",
+  "debtRemindersOverdueHelp": "1, 3 and 7 days after a due date, until a payment is recorded.",
+  "debtRemindersProgressHeader": "Progress",
+  "debtRemindersWeekly": "Weekly progress summary",
+  "debtRemindersWeeklyHelp": "A weekly nudge to check how far you have come.",
+  "debtRemindersWeekday": "Day of the week",
+  "debtRemindersMonthly": "Monthly repayment plan",
+  "debtRemindersMonthlyHelp": "On the 1st: your recommendation for the month is ready.",
+  "debtRemindersTarget": "New target debt",
+  "debtRemindersTargetHelp": "When your strategy moves on to the next debt.",
+  "debtRemindersSettled": "Settlement celebration",
+  "debtRemindersSettledHelp": "When a debt is fully paid.",
+  "debtRemindersSalaryHeader": "Salary day",
+  "debtRemindersSalary": "Salary-day reminder",
+  "debtRemindersSalaryHelp": "A reminder to set aside your debt payments when you are paid.",
+  "debtRemindersSalaryDay": "Salary arrives on",
+  "debtRemindersTimeHeader": "Time and privacy",
+  "debtRemindersHour": "Reminder time",
+  "debtRemindersShowNames": "Show debt names in notifications",
+  "debtRemindersShowNamesHelp": "Off by default, because notifications can appear on the lock screen. Amounts are never shown.",
+  "debtRemindersFooter": "Reminders stop for settled and archived debts. MyBudgetly never pays anything for you: record each payment yourself after paying.",
+  "debtsOverdue": "Overdue payments",
+  "debtsUpcoming": "Due in the next {days} days",
+  "@debtsUpcoming": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "debtsArchived": "Archived ({count})",
+  "@debtsArchived": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordDebtPaymentShort": "Record",
+  "debtProgressLine": "{percent}% repaid · {paid} of {original}",
+  "@debtProgressLine": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "paid": {
+        "type": "String"
+      },
+      "original": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFreeByEstimate": "Debt-free by {month} (estimate)",
+  "@debtFreeByEstimate": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFreedomPlanner": "Debt freedom planner",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "strategyManual": "My order",
+  "strategyManualHelp": "Your own order. Move the debts below to choose which one gets extra money first.",
+  "strategySnowballNote": "The debt snowball was popularised by Dave Ramsey. MyBudgetly is not affiliated with or endorsed by him.",
+  "plannerStrategyTitle": "Strategy",
+  "plannerOrderManualHelp": "Drag, or use the arrows. Saved straight away.",
+  "plannerExtraAllowedTitle": "Extra payments",
+  "plannerExtraAllowedHelp": "Turn off a debt that charges a penalty for paying early. It keeps getting its minimum.",
+  "extraAllowedOn": "Can get extra money",
+  "extraAllowedOff": "Minimum only",
+  "comparisonTitle": "Compare strategies",
+  "comparisonSubtitle": "With {amount} extra each month",
+  "@comparisonSubtitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "comparisonLine": "Debt-free {month} · interest {amount}",
+  "@comparisonLine": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "comparisonLeastInterest": "Least interest",
+  "comparisonMinimumOnly": "Minimum payments only",
+  "comparisonSame": "Snowball and avalanche cost the same interest for your debts.",
+  "comparisonSnowballCost": "Snowball costs about {amount} more interest than avalanche, in exchange for quicker wins.",
+  "@comparisonSnowballCost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineTitle": "Repayment timeline (estimate)",
+  "timelineYourPlan": "Your plan",
+  "timelineSemantics": "Chart: total owed falls from {amount} to zero by {month}",
+  "@timelineSemantics": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesTitle": "Milestones (estimate)",
+  "milestonePercent": "{percent}% repaid",
+  "@milestonePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "milestoneDebtFree": "Debt-free",
+  "whatIfTitle": "What if?",
+  "whatIfQuestion": "What if you paid more each month?",
+  "whatIfResult": "With {amount} more each month: debt-free {month}, interest {interest}",
+  "@whatIfResult": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "interest": {
+        "type": "String"
+      }
+    }
+  },
+  "whatIfSaves": "{time} sooner and {amount} less interest than your plan",
+  "@whatIfSaves": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarTitle": "Repayment calendar",
+  "calendarEmpty": "No due dates in the next three months. Add a due date to a debt to see it here.",
+  "assumptionsTitle": "How these estimates work",
+  "assumptionEstimates": "Dates and interest are estimates from what you entered, not figures from your lender.",
+  "assumptionInterest": "Interest rates stay as entered, and no new borrowing or fees are added.",
+  "assumptionPayments": "Every payment is made in full and on time each month. Weekly and yearly payments are counted as their monthly equivalent.",
+  "assumptionExcluded": "Debts set to minimum only never get extra money, and money lent to others is not included.",
+  "recommendationTitle": "This month's recommendation",
+  "recommendationSubtitle": "From your saved plan ({strategy}) and your wallets",
+  "@recommendationSubtitle": {
+    "placeholders": {
+      "strategy": {
+        "type": "String"
+      }
+    }
+  },
+  "recommendationShortfall": "Your wallets are {amount} short of the debt payments and bills due in the next {days} days. Pay at least the minimums first; no extra payment is suggested.",
+  "@recommendationShortfall": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "recommendationRequired": "Pay at least",
+  "recommendationNothingDue": "Nothing due in the next {days} days.",
+  "@recommendationNothingDue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "recommendationExtra": "Extra payment",
+  "recommendationExtraDetail": "{amount} extra, after its minimum",
+  "@recommendationExtraDetail": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recommendationNoBudget": "Set an extra amount below to see where it should go.",
+  "recommendationAllExcluded": "Every debt is set to minimum payments only.",
+  "recommendationShortNoExtra": "No extra this month: keep up the minimums first.",
+  "recommendationNoRoom": "After the payments and bills due, nothing is left over for an extra payment.",
+  "recommendationTarget": "Current target: {name}",
+  "@recommendationTarget": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recommendationFunds": "In your wallets: {available} · Other bills in the next 30 days: {bills}",
+  "@recommendationFunds": {
+    "placeholders": {
+      "available": {
+        "type": "String"
+      },
+      "bills": {
+        "type": "String"
+      }
+    }
+  },
+  "recommendationNeverPays": "MyBudgetly never pays anything for you. Record a payment after you make it with your bank.",
+  "debtRepaidSoFar": "{amount} repaid so far",
+  "@debtRepaidSoFar": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -62,8 +62,7 @@ import 'app_localizations_ms.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -83,17 +81,13 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('ms'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ms')];
 
   /// No description provided for @appName.
   ///
@@ -1772,13 +1766,13 @@ abstract class AppLocalizations {
   /// No description provided for @billRemindersChannel.
   ///
   /// In en, this message translates to:
-  /// **'Bill reminders'**
+  /// **'Reminders'**
   String get billRemindersChannel;
 
   /// No description provided for @billRemindersChannelDescription.
   ///
   /// In en, this message translates to:
-  /// **'Reminders before bills and recurring income are due'**
+  /// **'Reminders for bills, recurring income and debt payments'**
   String get billRemindersChannelDescription;
 
   /// No description provided for @billReminderBody.
@@ -1976,7 +1970,7 @@ abstract class AppLocalizations {
   /// No description provided for @debtKindPtptn.
   ///
   /// In en, this message translates to:
-  /// **'PTPTN'**
+  /// **'Student loan / PTPTN'**
   String get debtKindPtptn;
 
   /// No description provided for @debtKindCar.
@@ -2462,31 +2456,31 @@ abstract class AppLocalizations {
   /// No description provided for @debtRemindMe.
   ///
   /// In en, this message translates to:
-  /// **'Remind me each month'**
+  /// **'Add to Bills & recurring'**
   String get debtRemindMe;
 
   /// No description provided for @debtReminderAdded.
   ///
   /// In en, this message translates to:
-  /// **'Monthly reminder added to Bills & recurring'**
+  /// **'Added to Bills & recurring'**
   String get debtReminderAdded;
 
   /// No description provided for @debtReminderOn.
   ///
   /// In en, this message translates to:
-  /// **'Monthly reminder on'**
+  /// **'In Bills & recurring'**
   String get debtReminderOn;
 
   /// No description provided for @debtReminderOnHelp.
   ///
   /// In en, this message translates to:
-  /// **'A day before each due date. Manage it in Bills & recurring.'**
+  /// **'You can pay it from Bills too. Reminders follow your debt reminder settings.'**
   String get debtReminderOnHelp;
 
   /// No description provided for @debtReminderNeedsDetails.
   ///
   /// In en, this message translates to:
-  /// **'Set a monthly payment and due day to get reminders.'**
+  /// **'Set a monthly payment and due day to add it to Bills & recurring.'**
   String get debtReminderNeedsDetails;
 
   /// No description provided for @billLinkedToDebt.
@@ -2552,13 +2546,13 @@ abstract class AppLocalizations {
   /// No description provided for @strategyAvalancheHelp.
   ///
   /// In en, this message translates to:
-  /// **'Highest interest rate first. You pay the least interest.'**
+  /// **'Highest interest rate first. Usually the least interest overall.'**
   String get strategyAvalancheHelp;
 
   /// No description provided for @strategySnowballHelp.
   ///
   /// In en, this message translates to:
-  /// **'Smallest balance first. Quick wins keep you going.'**
+  /// **'Smallest balance first. Each debt you clear frees its payment for the next, and quick wins keep you going.'**
   String get strategySnowballHelp;
 
   /// No description provided for @plannerExtraLabel.
@@ -4916,18 +4910,827 @@ abstract class AppLocalizations {
   /// No description provided for @plannerLockedTitle.
   ///
   /// In en, this message translates to:
-  /// **'The payoff planner is Premium'**
+  /// **'The debt freedom planner is Premium'**
   String get plannerLockedTitle;
 
   /// No description provided for @plannerLockedBody.
   ///
   /// In en, this message translates to:
-  /// **'See the fastest way to clear your debts with the snowball or avalanche method, what an extra payment each month saves you, and your debt-free date. Tracking debts and repayments stays free.'**
+  /// **'Get a monthly recommendation, compare snowball, avalanche and your own order, see interest savings, milestones, what-if results and a repayment calendar. Tracking debts, recording payments and due-date reminders stay free.'**
   String get plannerLockedBody;
+
+  /// No description provided for @debtKindBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business debt'**
+  String get debtKindBusiness;
+
+  /// No description provided for @debtReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt payment reminder'**
+  String get debtReminderTitle;
+
+  /// No description provided for @debtDueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment due {days, plural, =0{today} =1{tomorrow} other{in {days} days}}. Record it in MyBudgetly once paid.'**
+  String debtDueBody(int days);
+
+  /// No description provided for @debtOverdueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A payment looks overdue. Record it if you have already paid.'**
+  String get debtOverdueBody;
+
+  /// No description provided for @debtWeeklyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly debt check-in'**
+  String get debtWeeklyTitle;
+
+  /// No description provided for @debtWeeklyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See your progress and what is due this week.'**
+  String get debtWeeklyBody;
+
+  /// No description provided for @debtMonthlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your repayment plan for this month'**
+  String get debtMonthlyTitle;
+
+  /// No description provided for @debtMonthlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open MyBudgetly to see this month\'s recommendation.'**
+  String get debtMonthlyBody;
+
+  /// No description provided for @debtSalaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payday'**
+  String get debtSalaryTitle;
+
+  /// No description provided for @debtSalaryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside this month\'s debt payments first.'**
+  String get debtSalaryBody;
+
+  /// No description provided for @debtTargetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New focus debt'**
+  String get debtTargetTitle;
+
+  /// No description provided for @debtTargetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan has moved on to the next debt. Open MyBudgetly to see it.'**
+  String get debtTargetBody;
+
+  /// No description provided for @debtTargetBodyNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Next up: {name}.'**
+  String debtTargetBodyNamed(String name);
+
+  /// No description provided for @debtSettledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt settled! 🎉'**
+  String get debtSettledTitle;
+
+  /// No description provided for @debtSettledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One of your debts is fully paid. Well done!'**
+  String get debtSettledBody;
+
+  /// No description provided for @debtSettledBodyNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is fully paid. Well done!'**
+  String debtSettledBodyNamed(String name);
+
+  /// No description provided for @frequencyMonthlyDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get frequencyMonthlyDebt;
+
+  /// No description provided for @frequencyFortnightly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2 weeks'**
+  String get frequencyFortnightly;
+
+  /// No description provided for @frequencyWeeklyDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get frequencyWeeklyDebt;
+
+  /// No description provided for @frequencyQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 3 months'**
+  String get frequencyQuarterly;
+
+  /// No description provided for @frequencyYearlyDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get frequencyYearlyDebt;
+
+  /// No description provided for @debtFrequencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment frequency'**
+  String get debtFrequencyLabel;
+
+  /// No description provided for @debtFirstDueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next payment due'**
+  String get debtFirstDueLabel;
+
+  /// No description provided for @debtTypeLabelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type of debt'**
+  String get debtTypeLabelLabel;
+
+  /// No description provided for @debtTypeLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Tax instalment'**
+  String get debtTypeLabelHint;
+
+  /// No description provided for @debtCreditorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Creditor (optional)'**
+  String get debtCreditorLabel;
+
+  /// No description provided for @debtCreditorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank, lender or person'**
+  String get debtCreditorHint;
+
+  /// No description provided for @debtOriginalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Original amount (optional)'**
+  String get debtOriginalLabel;
+
+  /// No description provided for @debtOriginalHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'What you first borrowed, if more than you owe now. Used for progress.'**
+  String get debtOriginalHelp;
+
+  /// No description provided for @debtOriginalTooSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be at least the amount owed now'**
+  String get debtOriginalTooSmall;
+
+  /// No description provided for @debtExtraAllowedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow extra payments'**
+  String get debtExtraAllowedTitle;
+
+  /// No description provided for @debtExtraAllowedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off for loans with early settlement penalties. The planner then pays only the minimum.'**
+  String get debtExtraAllowedHelp;
+
+  /// No description provided for @debtNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get debtNoteLabel;
+
+  /// No description provided for @debtStateActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get debtStateActive;
+
+  /// No description provided for @debtStateDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get debtStateDueToday;
+
+  /// No description provided for @debtStateOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get debtStateOverdue;
+
+  /// No description provided for @debtStateArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get debtStateArchived;
+
+  /// No description provided for @debtArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt archived'**
+  String get debtArchived;
+
+  /// No description provided for @debtRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt restored'**
+  String get debtRestored;
+
+  /// No description provided for @debtArchivedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'This debt is archived'**
+  String get debtArchivedBanner;
+
+  /// No description provided for @debtArchivedBannerHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'It is left out of totals, plans and reminders. Its payments stay in your history.'**
+  String get debtArchivedBannerHelp;
+
+  /// No description provided for @remainingInstalments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments left'**
+  String get remainingInstalments;
+
+  /// No description provided for @debtOverdueSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment overdue since {date}'**
+  String debtOverdueSince(String date);
+
+  /// No description provided for @debtOverdueAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} still due ({count, plural, =1{1 payment} other{{count} payments}})'**
+  String debtOverdueAmount(String amount, int count);
+
+  /// No description provided for @debtOverdueCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment missed} other{{count} payments missed}}'**
+  String debtOverdueCount(int count);
+
+  /// No description provided for @debtNextPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Next payment'**
+  String get debtNextPayment;
+
+  /// No description provided for @debtReminderSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt reminders'**
+  String get debtReminderSettings;
+
+  /// No description provided for @debtReminderSettingsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose when you are reminded before and after due dates.'**
+  String get debtReminderSettingsHelp;
+
+  /// No description provided for @archive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get archive;
+
+  /// No description provided for @unarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from archive'**
+  String get unarchive;
+
+  /// No description provided for @turnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get turnOn;
+
+  /// No description provided for @daysBeforeChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day before} other{{days} days before}}'**
+  String daysBeforeChoice(int days);
+
+  /// No description provided for @debtReminderPremiumNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Included with Premium.'**
+  String get debtReminderPremiumNote;
+
+  /// No description provided for @debtRemindersAllOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are turned off for the whole app.'**
+  String get debtRemindersAllOff;
+
+  /// No description provided for @debtRemindersDueHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Due dates'**
+  String get debtRemindersDueHeader;
+
+  /// No description provided for @debtRemindersBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me before a payment is due'**
+  String get debtRemindersBefore;
+
+  /// No description provided for @debtRemindersOnDueDay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the due date'**
+  String get debtRemindersOnDueDay;
+
+  /// No description provided for @debtRemindersOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'If a payment is missed'**
+  String get debtRemindersOverdue;
+
+  /// No description provided for @debtRemindersOverdueHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'1, 3 and 7 days after a due date, until a payment is recorded.'**
+  String get debtRemindersOverdueHelp;
+
+  /// No description provided for @debtRemindersProgressHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get debtRemindersProgressHeader;
+
+  /// No description provided for @debtRemindersWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly progress summary'**
+  String get debtRemindersWeekly;
+
+  /// No description provided for @debtRemindersWeeklyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A weekly nudge to check how far you have come.'**
+  String get debtRemindersWeeklyHelp;
+
+  /// No description provided for @debtRemindersWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the week'**
+  String get debtRemindersWeekday;
+
+  /// No description provided for @debtRemindersMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly repayment plan'**
+  String get debtRemindersMonthly;
+
+  /// No description provided for @debtRemindersMonthlyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'On the 1st: your recommendation for the month is ready.'**
+  String get debtRemindersMonthlyHelp;
+
+  /// No description provided for @debtRemindersTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'New target debt'**
+  String get debtRemindersTarget;
+
+  /// No description provided for @debtRemindersTargetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'When your strategy moves on to the next debt.'**
+  String get debtRemindersTargetHelp;
+
+  /// No description provided for @debtRemindersSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settlement celebration'**
+  String get debtRemindersSettled;
+
+  /// No description provided for @debtRemindersSettledHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'When a debt is fully paid.'**
+  String get debtRemindersSettledHelp;
+
+  /// No description provided for @debtRemindersSalaryHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary day'**
+  String get debtRemindersSalaryHeader;
+
+  /// No description provided for @debtRemindersSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary-day reminder'**
+  String get debtRemindersSalary;
+
+  /// No description provided for @debtRemindersSalaryHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder to set aside your debt payments when you are paid.'**
+  String get debtRemindersSalaryHelp;
+
+  /// No description provided for @debtRemindersSalaryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary arrives on'**
+  String get debtRemindersSalaryDay;
+
+  /// No description provided for @debtRemindersTimeHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Time and privacy'**
+  String get debtRemindersTimeHeader;
+
+  /// No description provided for @debtRemindersHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get debtRemindersHour;
+
+  /// No description provided for @debtRemindersShowNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Show debt names in notifications'**
+  String get debtRemindersShowNames;
+
+  /// No description provided for @debtRemindersShowNamesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default, because notifications can appear on the lock screen. Amounts are never shown.'**
+  String get debtRemindersShowNamesHelp;
+
+  /// No description provided for @debtRemindersFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders stop for settled and archived debts. MyBudgetly never pays anything for you: record each payment yourself after paying.'**
+  String get debtRemindersFooter;
+
+  /// No description provided for @debtsOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue payments'**
+  String get debtsOverdue;
+
+  /// No description provided for @debtsUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Due in the next {days} days'**
+  String debtsUpcoming(int days);
+
+  /// No description provided for @debtsArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived ({count})'**
+  String debtsArchived(int count);
+
+  /// No description provided for @recordDebtPaymentShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get recordDebtPaymentShort;
+
+  /// No description provided for @debtProgressLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% repaid · {paid} of {original}'**
+  String debtProgressLine(int percent, String paid, String original);
+
+  /// No description provided for @debtFreeByEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt-free by {month} (estimate)'**
+  String debtFreeByEstimate(String month);
+
+  /// No description provided for @debtFreedomPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt freedom planner'**
+  String get debtFreedomPlanner;
+
+  /// No description provided for @moveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get moveUp;
+
+  /// No description provided for @moveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get moveDown;
+
+  /// No description provided for @strategyManual.
+  ///
+  /// In en, this message translates to:
+  /// **'My order'**
+  String get strategyManual;
+
+  /// No description provided for @strategyManualHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own order. Move the debts below to choose which one gets extra money first.'**
+  String get strategyManualHelp;
+
+  /// No description provided for @strategySnowballNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The debt snowball was popularised by Dave Ramsey. MyBudgetly is not affiliated with or endorsed by him.'**
+  String get strategySnowballNote;
+
+  /// No description provided for @plannerStrategyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategy'**
+  String get plannerStrategyTitle;
+
+  /// No description provided for @plannerOrderManualHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag, or use the arrows. Saved straight away.'**
+  String get plannerOrderManualHelp;
+
+  /// No description provided for @plannerExtraAllowedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra payments'**
+  String get plannerExtraAllowedTitle;
+
+  /// No description provided for @plannerExtraAllowedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off a debt that charges a penalty for paying early. It keeps getting its minimum.'**
+  String get plannerExtraAllowedHelp;
+
+  /// No description provided for @extraAllowedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Can get extra money'**
+  String get extraAllowedOn;
+
+  /// No description provided for @extraAllowedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum only'**
+  String get extraAllowedOff;
+
+  /// No description provided for @comparisonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare strategies'**
+  String get comparisonTitle;
+
+  /// No description provided for @comparisonSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'With {amount} extra each month'**
+  String comparisonSubtitle(String amount);
+
+  /// No description provided for @comparisonLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt-free {month} · interest {amount}'**
+  String comparisonLine(String month, String amount);
+
+  /// No description provided for @comparisonLeastInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Least interest'**
+  String get comparisonLeastInterest;
+
+  /// No description provided for @comparisonMinimumOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum payments only'**
+  String get comparisonMinimumOnly;
+
+  /// No description provided for @comparisonSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowball and avalanche cost the same interest for your debts.'**
+  String get comparisonSame;
+
+  /// No description provided for @comparisonSnowballCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowball costs about {amount} more interest than avalanche, in exchange for quicker wins.'**
+  String comparisonSnowballCost(String amount);
+
+  /// No description provided for @timelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repayment timeline (estimate)'**
+  String get timelineTitle;
+
+  /// No description provided for @timelineYourPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get timelineYourPlan;
+
+  /// No description provided for @timelineSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart: total owed falls from {amount} to zero by {month}'**
+  String timelineSemantics(String amount, String month);
+
+  /// No description provided for @milestonesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones (estimate)'**
+  String get milestonesTitle;
+
+  /// No description provided for @milestonePercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% repaid'**
+  String milestonePercent(int percent);
+
+  /// No description provided for @milestoneDebtFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt-free'**
+  String get milestoneDebtFree;
+
+  /// No description provided for @whatIfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What if?'**
+  String get whatIfTitle;
+
+  /// No description provided for @whatIfQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What if you paid more each month?'**
+  String get whatIfQuestion;
+
+  /// No description provided for @whatIfResult.
+  ///
+  /// In en, this message translates to:
+  /// **'With {amount} more each month: debt-free {month}, interest {interest}'**
+  String whatIfResult(String amount, String month, String interest);
+
+  /// No description provided for @whatIfSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} sooner and {amount} less interest than your plan'**
+  String whatIfSaves(String time, String amount);
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repayment calendar'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No due dates in the next three months. Add a due date to a debt to see it here.'**
+  String get calendarEmpty;
+
+  /// No description provided for @assumptionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How these estimates work'**
+  String get assumptionsTitle;
+
+  /// No description provided for @assumptionEstimates.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates and interest are estimates from what you entered, not figures from your lender.'**
+  String get assumptionEstimates;
+
+  /// No description provided for @assumptionInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest rates stay as entered, and no new borrowing or fees are added.'**
+  String get assumptionInterest;
+
+  /// No description provided for @assumptionPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Every payment is made in full and on time each month. Weekly and yearly payments are counted as their monthly equivalent.'**
+  String get assumptionPayments;
+
+  /// No description provided for @assumptionExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts set to minimum only never get extra money, and money lent to others is not included.'**
+  String get assumptionExcluded;
+
+  /// No description provided for @recommendationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s recommendation'**
+  String get recommendationTitle;
+
+  /// No description provided for @recommendationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From your saved plan ({strategy}) and your wallets'**
+  String recommendationSubtitle(String strategy);
+
+  /// No description provided for @recommendationShortfall.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wallets are {amount} short of the debt payments and bills due in the next {days} days. Pay at least the minimums first; no extra payment is suggested.'**
+  String recommendationShortfall(String amount, int days);
+
+  /// No description provided for @recommendationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay at least'**
+  String get recommendationRequired;
+
+  /// No description provided for @recommendationNothingDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due in the next {days} days.'**
+  String recommendationNothingDue(int days);
+
+  /// No description provided for @recommendationExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra payment'**
+  String get recommendationExtra;
+
+  /// No description provided for @recommendationExtraDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} extra, after its minimum'**
+  String recommendationExtraDetail(String amount);
+
+  /// No description provided for @recommendationNoBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Set an extra amount below to see where it should go.'**
+  String get recommendationNoBudget;
+
+  /// No description provided for @recommendationAllExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Every debt is set to minimum payments only.'**
+  String get recommendationAllExcluded;
+
+  /// No description provided for @recommendationShortNoExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'No extra this month: keep up the minimums first.'**
+  String get recommendationShortNoExtra;
+
+  /// No description provided for @recommendationNoRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'After the payments and bills due, nothing is left over for an extra payment.'**
+  String get recommendationNoRoom;
+
+  /// No description provided for @recommendationTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Current target: {name}'**
+  String recommendationTarget(String name);
+
+  /// No description provided for @recommendationFunds.
+  ///
+  /// In en, this message translates to:
+  /// **'In your wallets: {available} · Other bills in the next 30 days: {bills}'**
+  String recommendationFunds(String available, String bills);
+
+  /// No description provided for @recommendationNeverPays.
+  ///
+  /// In en, this message translates to:
+  /// **'MyBudgetly never pays anything for you. Record a payment after you make it with your bank.'**
+  String get recommendationNeverPays;
+
+  /// No description provided for @debtRepaidSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} repaid so far'**
+  String debtRepaidSoFar(String amount);
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -4936,8 +5739,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'ms'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'ms'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

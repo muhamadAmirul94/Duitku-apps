@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/money/rate.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../domain/debt.dart';
@@ -15,6 +16,7 @@ extension DebtKindVisuals on DebtKind {
     DebtKind.creditCard => Icons.credit_card_rounded,
     DebtKind.bnpl => Icons.shopping_bag_rounded,
     DebtKind.person => Icons.people_alt_rounded,
+    DebtKind.business => Icons.storefront_rounded,
     DebtKind.other => Icons.receipt_long_rounded,
   };
 
@@ -26,6 +28,7 @@ extension DebtKindVisuals on DebtKind {
     DebtKind.creditCard => const Color(0xFFF43F5E),
     DebtKind.bnpl => const Color(0xFFF97316),
     DebtKind.person => const Color(0xFF10B981),
+    DebtKind.business => const Color(0xFF8B5CF6),
     DebtKind.other => const Color(0xFF64748B),
   };
 
@@ -37,6 +40,7 @@ extension DebtKindVisuals on DebtKind {
     DebtKind.creditCard => l10n.debtKindCard,
     DebtKind.bnpl => l10n.debtKindBnpl,
     DebtKind.person => l10n.debtKindPerson,
+    DebtKind.business => l10n.debtKindBusiness,
     DebtKind.other => l10n.debtKindOther,
   };
 }
@@ -53,6 +57,10 @@ extension DebtPlanVisuals on DebtPlan {
 String formatRate(int bp) => Rate.format(bp);
 
 extension DebtVisuals on Debt {
+  /// The kind's name, or the user's own type name for "Other".
+  String kindLabel(AppLocalizations l10n) =>
+      kind == DebtKind.other && typeLabel != null ? typeLabel! : kind.label(l10n);
+
   String interestLabel(AppLocalizations l10n) {
     if (rateBp == 0 || plan == DebtPlan.flexible) return l10n.interestFree;
     return plan == DebtPlan.instalment
@@ -100,3 +108,64 @@ class DebtAvatar extends StatelessWidget {
     );
   }
 }
+
+extension DebtStateVisuals on DebtState {
+  String label(AppLocalizations l10n) => switch (this) {
+    DebtState.active => l10n.debtStateActive,
+    DebtState.dueToday => l10n.debtStateDueToday,
+    DebtState.overdue => l10n.debtStateOverdue,
+    DebtState.settled => l10n.debtSettled,
+    DebtState.archived => l10n.debtStateArchived,
+  };
+
+  IconData get icon => switch (this) {
+    DebtState.active => Icons.timelapse_rounded,
+    DebtState.dueToday => Icons.today_rounded,
+    DebtState.overdue => Icons.error_outline_rounded,
+    DebtState.settled => Icons.check_circle_rounded,
+    DebtState.archived => Icons.archive_outlined,
+  };
+
+  Color color(BuildContext context) => switch (this) {
+    DebtState.active => Theme.of(context).colorScheme.primary,
+    DebtState.dueToday => context.finance.warning,
+    DebtState.overdue => context.finance.expense,
+    DebtState.settled => context.finance.income,
+    DebtState.archived => context.finance.subtleText,
+  };
+}
+
+/// A small label for a debt's state (overdue, due today, settled, archived).
+class DebtStateChip extends StatelessWidget {
+  const DebtStateChip({super.key, required this.state});
+
+  final DebtState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = state.color(context);
+    return Chip(
+      key: Key('debtState_${state.name}'),
+      label: Text(state.label(AppLocalizations.of(context))),
+      avatar: Icon(state.icon, color: color, size: 18),
+      visualDensity: VisualDensity.compact,
+    );
+  }
+}
+
+/// "Due today", "Due tomorrow", "Due in 5 days" or a date.
+String dueWhenLabel(BuildContext context, DueState due) {
+  if (due.daysUntilNext > 14) return shortDate(context, due.nextDue);
+  return dueWhenLabelL10n(AppLocalizations.of(context), due);
+}
+
+/// "Due today", "Due tomorrow" or "Due in 5 days" (any number of days).
+String dueWhenLabelL10n(AppLocalizations l10n, DueState due) => switch (due.daysUntilNext) {
+  0 => l10n.dueToday,
+  1 => l10n.dueTomorrow,
+  final days => l10n.dueInDays(days),
+};
+
+/// A date in the app language, e.g. "16 Dec 2026".
+String shortDate(BuildContext context, DateTime date) =>
+    DateFormat.yMMMd(Localizations.localeOf(context).toString()).format(date);

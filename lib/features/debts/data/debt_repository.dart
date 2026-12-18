@@ -12,6 +12,7 @@ import '../../wallets/data/transfer_repository.dart';
 import '../../wallets/domain/transfer.dart';
 import '../../wallets/domain/wallet.dart';
 import '../domain/debt.dart';
+import '../domain/debt_reminders.dart';
 import '../domain/payoff.dart';
 
 /// Thrown when a repayment is larger than the amount still owed.
@@ -104,7 +105,47 @@ class DebtRepository {
       AppDates.endOfMonth(month).millisecondsSinceEpoch,
       ?id,
     ]);
-    return [for (final r in rows) _statusFromRow(r, now)];
+    final payments = await _repaymentsSince(db, rows, now);
+    return [for (final r in rows) _statusFromRow(r, now, payments[r['id']! as int] ?? const [])];
+  }
+
+  /// Repayments of every debt in [rows] in the due-tracking window, in two queries.
+  static Future<Map<int, List<RepaymentEvent>>> _repaymentsSince(
+    DatabaseExecutor db,
+    List<Map<String, Object?>> rows,
+    DateTime now,
+  ) async {
+    final result = <int, List<RepaymentEvent>>{};
+    if (rows.isEmpty) return result;
+    // A little more than the lookback, so the period before the first due date checked is covered.
+    final since = DateTime(
+      now.year,
+      now.month,
+      now.day - DueTracker.lookbackDays - 400,
+    ).millisecondsSinceEpoch;
+    final tx = await db.rawQuery(
+      '''SELECT t.debt_id AS debt_id, t.occurred_at AS at, t.amount_sen AS amount
+         FROM transactions t JOIN debts d ON d.id = t.debt_id
+         WHERE t.occurred_at >= ? AND t.type = $_repaymentType AND d.card_wallet_id IS NULL''',
+      [since],
+    );
+    for (final r in tx) {
+      (result[r['debt_id']! as int] ??= []).add(
+        RepaymentEvent(DateTime.fromMillisecondsSinceEpoch(r['at']! as int), r['amount']! as int),
+      );
+    }
+    final cards = await db.rawQuery(
+      '''SELECT d.id AS debt_id, x.occurred_at AS at, x.amount_sen AS amount
+         FROM transfers x JOIN debts d ON d.card_wallet_id = x.to_wallet_id
+         WHERE x.occurred_at >= ?''',
+      [since],
+    );
+    for (final r in cards) {
+      (result[r['debt_id']! as int] ??= []).add(
+        RepaymentEvent(DateTime.fromMillisecondsSinceEpoch(r['at']! as int), r['amount']! as int),
+      );
+    }
+    return result;
   }
 
   // ------------------------------------------------------------------ writes
@@ -182,12 +223,45 @@ class DebtRepository {
         'credit_limit_sen': draft.kind == DebtKind.creditCard
             ? _optionalAmount(draft.creditLimitSen, 'creditLimitSen')
             : null,
+        ..._detailColumns(draft, debt.plan),
         'updated_at': DateTime.now().millisecondsSinceEpoch,
       },
       where: 'id = ?',
       whereArgs: [id],
     );
   }
+
+  /// Archives a debt (hidden from lists, plans and reminders; its history stays) or brings it
+  /// back. Archiving pauses its reminder bills.
+  Future<void> setArchived(int id, bool archived) => _db.transaction((txn) async {
+    final n = await txn.update(
+      'debts',
+      {'is_archived': archived ? 1 : 0, 'updated_at': DateTime.now().millisecondsSinceEpoch},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+    if (n == 0) throw StateError('Debt $id not found');
+    if (archived) await _pauseReminders(txn, id);
+  });
+
+  /// Whether the planner may put extra money towards a debt (false for early-settlement penalties).
+  Future<void> setExtraAllowed(int id, bool allowed) async {
+    final n = await _db.update(
+      'debts',
+      {'extra_allowed': allowed ? 1 : 0, 'updated_at': DateTime.now().millisecondsSinceEpoch},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+    if (n == 0) throw StateError('Debt $id not found');
+  }
+
+  /// Saves the manual payoff order: [ids] first to last. Other debts lose their place.
+  Future<void> setPriorities(List<int> ids) => _db.transaction((txn) async {
+    await txn.update('debts', {'priority': null});
+    for (var i = 0; i < ids.length; i++) {
+      await txn.update('debts', {'priority': i}, where: 'id = ?', whereArgs: [ids[i]]);
+    }
+  });
 
   /// Sets what is owed now, for example from a statement that includes
   /// interest. Repayments recorded before now no longer reduce it.
@@ -332,6 +406,38 @@ class DebtRepository {
     await batch.commit(noResult: true);
   }
 
+  static const _kReminders = 'debt_reminders_v1';
+  static const _kLastTarget = 'debt_last_target';
+  static const _kSettledSeen = 'debt_settled_seen';
+
+  /// The user's debt notification choices.
+  Future<DebtReminderSettings> reminderSettings() async =>
+      DebtReminderSettings.fromJson(await _setting(_kReminders));
+
+  Future<void> saveReminderSettings(DebtReminderSettings settings) => _put(_kReminders, settings.toJson());
+
+  /// The plan's focus debt when notifications were last planned (for "new focus debt").
+  Future<int?> lastTarget() async => int.tryParse(await _setting(_kLastTarget) ?? '');
+
+  Future<void> saveLastTarget(int? id) => _put(_kLastTarget, id?.toString() ?? '');
+
+  /// Settled debts already celebrated; null before the first check.
+  Future<Set<int>?> settledSeen() async {
+    final raw = await _setting(_kSettledSeen);
+    if (raw == null) return null;
+    return {for (final part in raw.split(',')) ?int.tryParse(part)};
+  }
+
+  Future<void> saveSettledSeen(Set<int> ids) => _put(_kSettledSeen, (ids.toList()..sort()).join(','));
+
+  Future<String?> _setting(String key) async {
+    final rows = await _db.query('settings', columns: ['value'], where: 'key = ?', whereArgs: [key]);
+    return rows.isEmpty ? null : rows.first['value'] as String?;
+  }
+
+  Future<void> _put(String key, String value) =>
+      _db.insert('settings', {'key': key, 'value': value}, conflictAlgorithm: ConflictAlgorithm.replace);
+
   // ------------------------------------------------- shared with bill payments
 
   /// Throws [DebtOverpaymentException] if [amountSen] is more than what is
@@ -429,11 +535,13 @@ class DebtRepository {
           );
           payment = FlatLoan.instalment(principalSen: principal, rateBp: rate, months: term);
         case DebtPlan.reducing:
-          balance = original = _requiredAmount(d.balanceSen, 'balanceSen');
+          balance = _requiredAmount(d.balanceSen, 'balanceSen');
+          original = _original(d.originalSen, balance);
           rate = _validRate(d.rateBp);
           payment = _optionalAmount(d.paymentSen, 'paymentSen');
         case DebtPlan.flexible:
-          balance = original = _requiredAmount(d.balanceSen, 'balanceSen');
+          balance = _requiredAmount(d.balanceSen, 'balanceSen');
+          original = _original(d.originalSen, balance);
           payment = lent ? null : _optionalAmount(d.paymentSen, 'paymentSen');
       }
     }
@@ -455,7 +563,48 @@ class DebtRepository {
       'credit_limit_sen': d.kind == DebtKind.creditCard
           ? _optionalAmount(d.creditLimitSen, 'creditLimitSen')
           : null,
+      ..._detailColumns(d, d.plan),
     };
+  }
+
+  static int _original(int? original, int balance) {
+    if (original == null) return balance;
+    if (original < balance || original > Money.maxSen) {
+      throw ArgumentError.value(original, 'originalSen', 'must be at least the balance');
+    }
+    return original;
+  }
+
+  /// Creditor, type label, note, schedule and the extra-payment flag, validated.
+  static Map<String, Object?> _detailColumns(DebtDraft d, DebtPlan plan) {
+    final lent = d.direction == DebtDirection.lent;
+    final monthlyByDay = d.frequency == Frequency.monthly && d.interval == 1;
+    if (d.interval < 1 || d.interval > 12) throw ArgumentError.value(d.interval, 'interval', 'must be 1-12');
+    if (plan == DebtPlan.instalment && !monthlyByDay) {
+      throw ArgumentError('Instalment loans are paid monthly');
+    }
+    final first = lent || monthlyByDay ? null : d.firstDue;
+    if (!lent && !monthlyByDay && first == null) throw ArgumentError('A first due date is needed');
+    return {
+      'creditor': _optionalText(d.creditor, Debt.maxCreditorLength, 'creditor'),
+      'type_label': d.kind == DebtKind.other
+          ? _optionalText(d.typeLabel, Debt.maxTypeLabelLength, 'typeLabel')
+          : null,
+      'note': _optionalText(d.note, Debt.maxNoteLength, 'note'),
+      'frequency': lent ? Frequency.monthly.dbValue : d.frequency.dbValue,
+      'interval_count': lent ? 1 : d.interval,
+      'first_due': first == null ? null : AppDates.dateKey(first),
+      // A schedule with a first date keeps its own day; the due day follows it for monthly ones.
+      if (first != null && d.frequency == Frequency.monthly) 'due_day': first.day,
+      'extra_allowed': d.extraAllowed ? 1 : 0,
+    };
+  }
+
+  static String? _optionalText(String? raw, int max, String name) {
+    final text = raw?.trim();
+    if (text == null || text.isEmpty) return null;
+    if (text.length > max) throw ArgumentError.value(raw, name, 'must be at most $max characters');
+    return text;
   }
 
   static void _checkKind(DebtDraft d) {
@@ -516,7 +665,7 @@ class DebtRepository {
     'is_archived': r['${p}_is_archived'],
   });
 
-  static DebtStatus _statusFromRow(Map<String, Object?> r, DateTime now) {
+  static DebtStatus _statusFromRow(Map<String, Object?> r, DateTime now, List<RepaymentEvent> repayments) {
     final debt = Debt(
       id: r['id']! as int,
       direction: DebtDirection.fromDb(r['direction']! as String),
@@ -544,6 +693,15 @@ class DebtRepository {
       wallet: _wallet(r, 'w'),
       cardWallet: r['cw_id'] == null ? null : _wallet(r, 'cw'),
       creditLimitSen: r['credit_limit_sen'] as int?,
+      creditor: r['creditor'] as String?,
+      typeLabel: r['type_label'] as String?,
+      note: r['note'] as String?,
+      frequency: Frequency.fromDb(r['frequency'] as String? ?? 'monthly'),
+      interval: r['interval_count'] as int? ?? 1,
+      firstDue: r['first_due'] == null ? null : AppDates.fromDateKey(r['first_due']! as int),
+      extraAllowed: (r['extra_allowed'] as int? ?? 1) == 1,
+      priority: r['priority'] as int?,
+      isArchived: (r['is_archived'] as int? ?? 0) == 1,
     );
     final outstanding = r['outstanding'] as int? ?? 0;
     // A balance entered this month after the due day already reflects this
@@ -555,11 +713,27 @@ class DebtRepository {
         day != null &&
         AppDates.monthOf(debt.balanceAt) == month &&
         debt.balanceAt.day >= _dueIn(month, day).day;
+    final owed = outstanding < 0 ? 0 : outstanding;
+    final schedule = debt.schedule;
+    final due = schedule == null || debt.isArchived
+        ? null
+        : DueTracker.evaluate(
+            schedule: schedule,
+            requiredSen: debt.paymentSen,
+            outstandingSen: owed,
+            // A card's balance is never "set": its history starts when it was added.
+            trackedFrom: debt.followsCard
+                ? DateTime.fromMillisecondsSinceEpoch(r['created_at']! as int)
+                : debt.balanceAt,
+            repayments: repayments,
+            today: now,
+          );
     return DebtStatus(
       debt: debt,
-      outstandingSen: outstanding < 0 ? 0 : outstanding,
+      outstandingSen: owed,
       paidThisMonth: r['paid_this_month'] == 1 || coveredByBalance,
       reminderBillId: r['reminder_bill_id'] as int?,
+      due: due,
     );
   }
 }

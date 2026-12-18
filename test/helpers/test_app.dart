@@ -48,10 +48,28 @@ class FakeReminderScheduler implements ReminderScheduler {
     scheduled = reminders;
   }
 
+  /// Notifications shown at once (celebrations, new focus debt).
+  final shown = <ScheduledReminder>[];
+  final tapController = StreamController<String>.broadcast();
+  String? launchRoute;
+
+  @override
+  Future<void> showNow(ScheduledReminder reminder, ReminderChannel channel) async => shown.add(reminder);
+
   @override
   Future<bool> requestPermission() async {
     permissionRequests++;
     return allow;
+  }
+
+  @override
+  Stream<String> get taps => tapController.stream;
+
+  @override
+  Future<String?> takeLaunchRoute() async {
+    final route = launchRoute;
+    launchRoute = null;
+    return route;
   }
 }
 
@@ -425,5 +443,13 @@ Future<void> scrollAndTap(WidgetTester tester, Finder finder, {double delta = 20
 /// Scrolls the first scrollable on screen until [finder] is visible.
 Future<void> scrollTo(WidgetTester tester, Finder finder, {double delta = 200}) async {
   await tester.scrollUntilVisible(finder, delta, scrollable: find.byType(Scrollable).first);
+  await tester.pumpAndSettle();
+}
+
+/// Bumps the data revision (as a write does) and waits for reminders to be planned again.
+Future<void> bumpData(WidgetTester tester) async {
+  final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
+  container.read(dataRevisionProvider.notifier).bump();
+  await container.read(reminderSyncProvider.future);
   await tester.pumpAndSettle();
 }

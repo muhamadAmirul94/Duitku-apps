@@ -776,4 +776,124 @@ void main() {
     expect(await latest.query('receipts'), isEmpty);
     expect((await latest.rawQuery('PRAGMA foreign_key_check')), isEmpty);
   });
+
+  test('upgrades from v7 to v8: debts rebuilt, links and ids kept, new columns defaulted', () async {
+    sqfliteFfiInit();
+    final dir = await Directory.systemTemp.createTemp('duitku_migration_v8');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = '${dir.path}/upgrade.db';
+
+    final v7 = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate, version: 7);
+    final debtOut = (await v7.query('categories', where: "system_key = 'debt_out'")).single['id'];
+    Map<String, Object?> debtRow(String name, {int? dueDay}) => {
+      'direction': 'borrowed',
+      'kind': 'car',
+      'name': name,
+      'plan': 'reducing',
+      'balance_sen': 500000,
+      'original_sen': 800000,
+      'balance_at': 1000,
+      'balance_after_id': 0,
+      'rate_bp': 350,
+      'payment_sen': 45000,
+      'due_day': dueDay,
+      'category_id': debtOut,
+      'wallet_id': kCashWalletId,
+      'created_at': 0,
+      'updated_at': 0,
+    };
+    final car = await v7.insert('debts', debtRow('Car', dueDay: 7));
+    final gone = await v7.insert('debts', debtRow('Gone'));
+    await v7.delete('debts', where: 'id = ?', whereArgs: [gone]);
+    final txId = await v7.insert('transactions', {
+      'type': 'expense',
+      'amount_sen': 45000,
+      'category_id': debtOut,
+      'wallet_id': kCashWalletId,
+      'debt_id': car,
+      'occurred_at': 2000,
+      'created_at': 0,
+      'updated_at': 0,
+    });
+    final billId = await v7.insert('bills', {
+      'type': 'expense',
+      'name': 'Car',
+      'amount_sen': 45000,
+      'category_id': debtOut,
+      'wallet_id': kCashWalletId,
+      'frequency': 'monthly',
+      'start_date': 20270107,
+      'debt_id': car,
+      'created_at': 0,
+      'updated_at': 0,
+    });
+    await v7.close();
+
+    final latest = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate);
+    addTearDown(latest.close);
+    expect(await latest.getVersion(), Migrations.latestVersion);
+    final row = (await latest.query('debts')).single;
+    expect(row['id'], car);
+    expect(row['name'], 'Car');
+    expect(row['balance_sen'], 500000);
+    expect(row['original_sen'], 800000);
+    expect(row['due_day'], 7);
+    expect(row['frequency'], 'monthly');
+    expect(row['interval_count'], 1);
+    expect(row['extra_allowed'], 1);
+    expect(row['is_archived'], 0);
+    expect(row['creditor'], isNull);
+    expect(row['first_due'], isNull);
+    // ON DELETE SET NULL did not wipe the links while the table was rebuilt.
+    expect((await latest.query('transactions', where: 'id = ?', whereArgs: [txId])).single['debt_id'], car);
+    expect((await latest.query('bills', where: 'id = ?', whereArgs: [billId])).single['debt_id'], car);
+    expect(await latest.rawQuery('PRAGMA foreign_key_check'), isEmpty);
+    // The id counter survived: a new debt never reuses the deleted one's id.
+    final next = await latest.insert('debts', {...debtRow('New'), 'kind': 'business'});
+    expect(next, greaterThan(gone));
+    // Deleting a debt still clears links (the rebuilt table keeps the foreign keys working).
+    await latest.delete('debts', where: 'id = ?', whereArgs: [car]);
+    expect(
+      (await latest.query('transactions', where: 'id = ?', whereArgs: [txId])).single['debt_id'],
+      isNull,
+    );
+  });
+
+  group('v8 debt columns', () {
+    test('constraints', () async {
+      final debtOut = (await db.query('categories', where: "system_key = 'debt_out'")).single['id'];
+      Map<String, Object?> row([Map<String, Object?> extra = const {}]) => {
+        'direction': 'borrowed',
+        'kind': 'business',
+        'name': 'Stock loan',
+        'plan': 'flexible',
+        'balance_sen': 1000,
+        'original_sen': 1000,
+        'balance_at': 0,
+        'category_id': debtOut,
+        'wallet_id': kCashWalletId,
+        'created_at': 0,
+        'updated_at': 0,
+        ...extra,
+      };
+      await db.insert(
+        'debts',
+        row({'creditor': 'Bank Rakyat', 'first_due': 20270115, 'frequency': 'weekly'}),
+      );
+      for (final bad in [
+        {'frequency': 'daily'},
+        {'interval_count': 0},
+        {'interval_count': 13},
+        {'first_due': 123},
+        {'extra_allowed': 2},
+        {'is_archived': 5},
+        {'priority': -1},
+        {'creditor': ''},
+        {'type_label': 'x' * 31},
+        {'note': 'x' * 501},
+      ]) {
+        expect(() => db.insert('debts', row(bad)), throwsA(isA<DatabaseException>()), reason: '$bad');
+      }
+    });
+  });
 }

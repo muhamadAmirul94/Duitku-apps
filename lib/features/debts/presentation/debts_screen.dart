@@ -12,6 +12,7 @@ import '../../premium/presentation/premium_sheets.dart';
 import '../application/debt_providers.dart';
 import '../domain/debt.dart';
 import 'debt_visuals.dart';
+import 'pay_debt_sheet.dart';
 import 'widgets/debt_tile.dart';
 
 /// Debts the user owes, money owed to them, and settled debts.
@@ -27,6 +28,12 @@ class DebtsScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.debtsTitle),
         actions: [
+          IconButton(
+            key: const Key('debtRemindersButton'),
+            tooltip: l10n.debtReminderSettings,
+            onPressed: () => context.push(Routes.debtReminders),
+            icon: const Icon(Icons.notifications_outlined),
+          ),
           IconButton(
             tooltip: l10n.addDebt,
             onPressed: () => context.push(Routes.newDebt()),
@@ -83,9 +90,18 @@ class _DebtsList extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
       children: [
         _SummaryCard(data: data),
+        if (data.overdue.isNotEmpty)
+          _DueSection(key: const Key('overdueSection'), title: l10n.debtsOverdue, items: data.overdue),
+        if (data.upcoming.isNotEmpty)
+          _DueSection(
+            key: const Key('upcomingSection'),
+            title: l10n.debtsUpcoming(DebtOverview.upcomingDays),
+            items: data.upcoming,
+          ),
         if (data.owing.isNotEmpty) _Section(title: l10n.debtsYouOwe, items: data.owing),
         if (data.owedToMe.isNotEmpty) _Section(title: l10n.debtsOwedToYou, items: data.owedToMe),
         if (data.settled.isNotEmpty) _Section(title: l10n.debtsSettled, items: data.settled),
+        if (data.archived.isNotEmpty) _ArchivedSection(items: data.archived),
         const SizedBox(height: 12),
         Center(
           child: TextButton.icon(
@@ -156,6 +172,35 @@ class _SummaryCard extends ConsumerWidget {
                 ),
               ],
             ),
+            if (data.totalOriginalSen > 0 && data.totalOwedSen > 0) ...[
+              const SizedBox(height: 16),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: LinearProgressIndicator(
+                  key: const Key('debtProgressBar'),
+                  value: data.progressPercent / 100,
+                  minHeight: 8,
+                  backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.debtProgressLine(
+                  data.progressPercent,
+                  Money.format(data.totalRepaidSen),
+                  Money.format(data.totalOriginalSen),
+                ),
+                key: const Key('debtProgressText'),
+                style: theme.textTheme.bodySmall?.copyWith(color: context.finance.subtleText),
+              ),
+            ],
+            if (data.monthlyPaymentsSen > 0 && plan == null) ...[
+              const SizedBox(height: 8),
+              Text(
+                l10n.monthlyPaymentsTotal(Money.format(data.monthlyPaymentsSen)),
+                style: theme.textTheme.bodySmall?.copyWith(color: context.finance.subtleText),
+              ),
+            ],
             if (plan != null) ...[
               const Divider(height: 28),
               Row(
@@ -169,7 +214,7 @@ class _SummaryCard extends ConsumerWidget {
                   Expanded(
                     child: Text(
                       plan.finished
-                          ? l10n.debtFreeBy(monthLabel(context, data.monthAt(plan.months - 1)))
+                          ? l10n.debtFreeByEstimate(monthLabel(context, data.monthAt(plan.months - 1)))
                           : l10n.planNotFinished,
                       key: const Key('debtFreeBy'),
                       style: theme.textTheme.titleSmall,
@@ -194,11 +239,11 @@ class _SummaryCard extends ConsumerWidget {
                   onPressed: () => context.push(Routes.payoffPlanner),
                   icon: const Icon(Icons.insights_rounded),
                   label: ref.watch(isPremiumProvider)
-                      ? Text(l10n.payoffPlanner)
+                      ? Text(l10n.debtFreedomPlanner)
                       : Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Flexible(child: Text(l10n.payoffPlanner, textAlign: TextAlign.center)),
+                            Flexible(child: Text(l10n.debtFreedomPlanner, textAlign: TextAlign.center)),
                             const SizedBox(width: 8),
                             const PremiumBadge(),
                           ],
@@ -242,6 +287,133 @@ class _Section extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Overdue or upcoming payments, each with a button to record it.
+class _DueSection extends StatelessWidget {
+  const _DueSection({super.key, required this.title, required this.items});
+
+  final String title;
+  final List<DebtStatus> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(6, 20, 6, 8),
+          child: Text(title, style: theme.textTheme.titleSmall?.copyWith(color: context.finance.subtleText)),
+        ),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            child: Column(
+              children: [
+                for (final s in items)
+                  _DueRow(status: s, key: Key('dueRow_${s.debt.id}'), payLabel: l10n.recordDebtPaymentShort),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _DueRow extends StatelessWidget {
+  const _DueRow({super.key, required this.status, required this.payLabel});
+
+  final DebtStatus status;
+  final String payLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final due = status.due!;
+    final overdue = due.isOverdue;
+    final amount = overdue ? due.overdueSen : due.nextAmountSen;
+    final when = overdue
+        ? l10n.debtOverdueSince(shortDate(context, due.overdueSince!))
+        : dueWhenLabel(context, due);
+    return InkWell(
+      onTap: () => context.push(Routes.debt(status.debt.id)),
+      borderRadius: BorderRadius.circular(16),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+        child: Row(
+          children: [
+            DebtAvatar(kind: status.debt.kind, size: 40),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    status.debt.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    [when, if (amount != null && amount > 0) Money.format(amount)].join(' · '),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: overdue ? context.finance.expense : context.finance.subtleText,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            TextButton(
+              key: Key('duePay_${status.debt.id}'),
+              onPressed: () => showPayDebtSheet(
+                context,
+                status,
+                amountSen: amount != null && amount > 0 && amount <= status.outstandingSen ? amount : null,
+              ),
+              child: Text(payLabel),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Archived debts, folded away.
+class _ArchivedSection extends StatelessWidget {
+  const _ArchivedSection({required this.items});
+
+  final List<DebtStatus> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: ExpansionTile(
+          key: const Key('archivedDebts'),
+          shape: const Border(),
+          leading: const Icon(Icons.archive_outlined),
+          title: Text(l10n.debtsArchived(items.length), style: theme.textTheme.titleSmall),
+          childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+          children: [
+            for (final s in items) DebtTile(status: s, onTap: () => context.push(Routes.debt(s.debt.id))),
+          ],
+        ),
+      ),
     );
   }
 }

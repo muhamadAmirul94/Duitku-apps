@@ -12,6 +12,7 @@ import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/debts/domain/debt.dart';
 import '../features/debts/presentation/debt_detail_screen.dart';
 import '../features/debts/presentation/debt_form_screen.dart';
+import '../features/debts/presentation/debt_reminder_settings_screen.dart';
 import '../features/debts/presentation/debts_screen.dart';
 import '../features/debts/presentation/payoff_planner_screen.dart';
 import '../features/premium/presentation/premium_screen.dart';
@@ -140,6 +141,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.payoffPlanner,
         parentNavigatorKey: _rootKey,
         builder: (_, _) => const PayoffPlannerScreen(),
+      ),
+      GoRoute(
+        path: Routes.debtReminders,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const DebtReminderSettingsScreen(),
       ),
       GoRoute(
         path: '/debt/new',

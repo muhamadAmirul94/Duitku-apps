@@ -4,6 +4,8 @@ import '../../../../core/money/money.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/debt.dart';
+import '../../../bills/domain/recurrence.dart';
+import '../../../bills/presentation/bill_visuals.dart';
 import '../debt_visuals.dart';
 
 /// A debt in a list: what is left and how far it has been repaid.
@@ -15,12 +17,19 @@ class DebtTile extends StatelessWidget {
 
   String _subtitle(AppLocalizations l10n) {
     final debt = status.debt;
+    if (debt.isArchived) return l10n.debtStateArchived;
     if (status.isSettled) return l10n.debtSettled;
+    final due = status.due;
+    if (due != null && due.isOverdue) return l10n.debtStateOverdue;
     final payment = debt.paymentSen;
-    if (debt.isLent || payment == null) return debt.kind.label(l10n);
-    final perMonth = l10n.perMonth(Money.format(payment));
+    if (debt.isLent || payment == null) return debt.kindLabel(l10n);
+    final monthly = debt.frequency == Frequency.monthly && debt.interval == 1;
+    final amount = monthly
+        ? l10n.perMonth(Money.format(payment))
+        : '${Money.format(payment)} · ${frequencyLabel(l10n, debt.frequency, debt.interval)}';
+    if (due != null && due.daysUntilNext <= 14) return '$amount · ${dueWhenLabelL10n(l10n, due)}';
     final day = debt.dueDay;
-    return day == null ? perMonth : '$perMonth · ${l10n.dueDayShort(day)}';
+    return day == null || !monthly ? amount : '$amount · ${l10n.dueDayShort(day)}';
   }
 
   @override
