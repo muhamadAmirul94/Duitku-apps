@@ -28,6 +28,8 @@ abstract final class Routes {
   static const backup = '/backup';
   static const premium = '/premium';
   static const insights = '/insights';
+  static const forecast = '/forecast';
+  static const health = '/health';
 
   /// The PIN screen; `flow` is a `PinFlow` name.
   static String pin(Enum flow) => '/security/pin?flow=${flow.name}';

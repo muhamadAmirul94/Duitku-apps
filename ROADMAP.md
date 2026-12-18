@@ -212,17 +212,21 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
 - Later: more app languages (e.g. Bahasa Indonesia, Simplified Chinese, Tamil) and localized
   store listings, each as its own approved change.
 
-## Phase 13 — Smart financial assistant (1.3.0, built — awaiting approval)
+## Phase 13 — Smart financial assistant (1.3.0, ✅ approved)
 - ✅ On-device, rules-based insights: unusual spending by the same day of the budget month,
   repeating payments that are not bills yet, payments that look missed, budget suggestions.
 - ✅ Actions only after confirmation (add as bill, set budget); dismiss, restore and turn off.
 - No cloud AI. Any cloud AI would need its own approved phase, explicit opt-in and
   privacy-document updates. Financial data never leaves the device.
 
-## Phase 14 — Financial forecast & health score (planned)
-- Cash-flow forecast from income, bills, debts and recurring spending (pure Dart, integer sen).
-- A transparent health score (savings rate, debt ratio, emergency fund months, budget adherence)
-  with plain explanations and no judgement.
+## Phase 14 — Financial forecast & health score (1.4.0, built — awaiting approval)
+- ✅ Cash-flow forecast for 30 / 60 / 90 days from spendable wallets, bills, repeating income,
+  scheduled debt payments (overdue ones today) and everyday spending and income averaged over the
+  last 90 days (pure Dart, integer sen), with a warning when the balance may go below zero.
+- ✅ A transparent 0–100 health score: savings rate, debt payments vs income, emergency fund
+  months and budgets kept (25 points each, scaled to the parts that can be measured), each with
+  what was measured and how it is scored. Neutral wording; labelled not financial advice.
+- ✅ Home Outlook card, Forecast and Health score screens. Free for everyone.
 
 ## Phase 15 — Net worth & asset management (planned)
 - Assets (property, vehicles, investments, gold) and liabilities with typed-in values and history.

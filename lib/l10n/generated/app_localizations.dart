@@ -6334,6 +6334,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See all ({count})'**
   String insightsMore(int count);
+
+  /// No description provided for @outlookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Outlook'**
+  String get outlookTitle;
+
+  /// No description provided for @outlookForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast'**
+  String get outlookForecast;
+
+  /// No description provided for @outlookHealthNeedsData.
+  ///
+  /// In en, this message translates to:
+  /// **'Health score after one full month of records'**
+  String get outlookHealthNeedsData;
+
+  /// No description provided for @forecastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash-flow forecast'**
+  String get forecastTitle;
+
+  /// No description provided for @forecastDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String forecastDays(int days);
+
+  /// No description provided for @forecastToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Spendable today'**
+  String get forecastToday;
+
+  /// No description provided for @forecastExpectedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected in {days} days'**
+  String forecastExpectedIn(int days);
+
+  /// No description provided for @forecastLowest.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest {amount} on {date}'**
+  String forecastLowest(String amount, String date);
+
+  /// No description provided for @forecastBelowZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Your balance may go below zero around {date}. Check the payments due before then.'**
+  String forecastBelowZero(String date);
+
+  /// No description provided for @forecastStaysAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'Your balance is expected to stay above zero for the next {days} days.'**
+  String forecastStaysAbove(int days);
+
+  /// No description provided for @forecastChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected balance for the next {days} days, from {start} to {end}'**
+  String forecastChartLabel(int days, String start, String end);
+
+  /// No description provided for @forecastScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get forecastScheduled;
+
+  /// No description provided for @forecastScheduledEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No bills, repeating income or debt payments in this period.'**
+  String get forecastScheduledEmpty;
+
+  /// No description provided for @forecastScheduledTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'In {income} · Out {spending}'**
+  String forecastScheduledTotals(String income, String spending);
+
+  /// No description provided for @forecastOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue, counted today'**
+  String get forecastOverdue;
+
+  /// No description provided for @forecastEveryday.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday spending and income'**
+  String get forecastEveryday;
+
+  /// No description provided for @forecastDailySpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending per day'**
+  String get forecastDailySpend;
+
+  /// No description provided for @forecastDailyIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Other income per day'**
+  String get forecastDailyIncome;
+
+  /// No description provided for @forecastBaselineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Average of your last {days} days, not counting bills, debt repayments, transfers or credit-card spending.'**
+  String forecastBaselineNote(int days);
+
+  /// No description provided for @forecastNoBaseline.
+  ///
+  /// In en, this message translates to:
+  /// **'There are fewer than 14 days of records, so everyday spending is not included yet.'**
+  String get forecastNoBaseline;
+
+  /// No description provided for @forecastHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How this is worked out'**
+  String get forecastHowTitle;
+
+  /// No description provided for @forecastHowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It starts from today\'s balance of your cash, bank and e-wallet wallets (not credit cards or archived wallets). It adds the bills, repeating income and debt payments due in the period, with overdue ones counted today, and spreads your usual everyday spending and other income evenly over the days. It is an estimate: nothing is paid or moved for you.'**
+  String get forecastHowBody;
+
+  /// No description provided for @healthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial health score'**
+  String get healthTitle;
+
+  /// No description provided for @healthScoreShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Health score'**
+  String get healthScoreShort;
+
+  /// No description provided for @healthScoreOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} / 100'**
+  String healthScoreOf(int score);
+
+  /// No description provided for @healthBandStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get healthBandStrong;
+
+  /// No description provided for @healthBandSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady'**
+  String get healthBandSteady;
+
+  /// No description provided for @healthBandBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Building'**
+  String get healthBandBuilding;
+
+  /// No description provided for @healthBandAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get healthBandAttention;
+
+  /// No description provided for @healthBasedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on your last {months, plural, =1{complete month} other{{months} complete months}} of records. It describes your records, not you.'**
+  String healthBasedOn(int months);
+
+  /// No description provided for @healthNotEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'The score needs at least one complete month of records, and two parts that can be measured.'**
+  String get healthNotEnough;
+
+  /// No description provided for @healthPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{points}/{max}'**
+  String healthPoints(int points, int max);
+
+  /// No description provided for @healthUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not measured'**
+  String get healthUnavailable;
+
+  /// No description provided for @healthSavingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings rate'**
+  String get healthSavingsTitle;
+
+  /// No description provided for @healthSavingsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} of income kept'**
+  String healthSavingsValue(String percent);
+
+  /// No description provided for @healthSavingsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Income minus spending, as a share of income, averaged over the months. 20% or more scores in full.'**
+  String get healthSavingsHelp;
+
+  /// No description provided for @healthSavingsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No income was recorded in these months.'**
+  String get healthSavingsUnavailable;
+
+  /// No description provided for @healthDebtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt payments'**
+  String get healthDebtTitle;
+
+  /// No description provided for @healthDebtValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} of monthly income'**
+  String healthDebtValue(String percent);
+
+  /// No description provided for @healthDebtNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No debt payments to make'**
+  String get healthDebtNone;
+
+  /// No description provided for @healthDebtHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your monthly debt payments compared with your monthly income. 10% or less scores in full; 50% or more scores nothing.'**
+  String get healthDebtHelp;
+
+  /// No description provided for @healthDebtUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'There are debt payments but no income in these months, so this is not measured.'**
+  String get healthDebtUnavailable;
+
+  /// No description provided for @healthEmergencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency fund'**
+  String get healthEmergencyTitle;
+
+  /// No description provided for @healthEmergencyValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{months} months of spending'**
+  String healthEmergencyValue(String months);
+
+  /// No description provided for @healthEmergencyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s cash, bank and e-wallet balance, in months of your average spending. 6 months or more scores in full. Savings accounts you track separately are not counted.'**
+  String get healthEmergencyHelp;
+
+  /// No description provided for @healthEmergencyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending was recorded in these months.'**
+  String get healthEmergencyUnavailable;
+
+  /// No description provided for @healthBudgetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets kept'**
+  String get healthBudgetsTitle;
+
+  /// No description provided for @healthBudgetsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} of budgets within their limit'**
+  String healthBudgetsValue(String percent);
+
+  /// No description provided for @healthBudgetsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Each budget counts once for each month. A budget scores when spending stayed within its limit, carry-over included.'**
+  String get healthBudgetsHelp;
+
+  /// No description provided for @healthBudgetsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No budgets in these months. Set one to include this part.'**
+  String get healthBudgetsUnavailable;
+
+  /// No description provided for @healthScaledNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each part is worth 25 points. Parts that cannot be measured are left out and the score is scaled to the rest.'**
+  String get healthScaledNote;
+
+  /// No description provided for @healthDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'A guide to your own records, worked out on this phone. Not financial advice.'**
+  String get healthDisclaimer;
 }
 
 class _AppLocalizationsDelegate

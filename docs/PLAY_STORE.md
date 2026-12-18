@@ -173,6 +173,8 @@ SAVE
 
 SMART INSIGHTS
 • Unusual spending, repeating payments that could be bills, missed payments and budget ideas — worked out on your phone, never uploaded
+• Cash-flow forecast for 30, 60 or 90 days with a warning before your balance may go below zero
+• A financial health score that explains every part in plain words
 
 REPORTS
 • Reports for any period, cash flow, spending by category and search
@@ -214,6 +216,8 @@ SIMPAN
 
 CERAPAN PINTAR
 • Perbelanjaan luar biasa, bayaran berulang yang boleh dijadikan bil, bayaran terlepas dan cadangan bajet — dikira dalam telefon, tidak dimuat naik
+• Ramalan aliran tunai 30, 60 atau 90 hari dengan amaran sebelum baki anda mungkin jatuh bawah sifar
+• Skor kesihatan kewangan yang menerangkan setiap bahagian dengan jelas
 
 LAPORAN
 • Laporan untuk sebarang tempoh, aliran tunai, perbelanjaan mengikut kategori dan carian

@@ -774,3 +774,35 @@ Owner's launch-polish request (first called Phase 11). No new major features, no
 - [ ] Dismiss an insight; Insights → "Show dismissed insights" brings it back
 - [ ] Settings → Smart insights off: the Home card disappears; on: it comes back
 - [ ] Flight mode on: insights still work
+
+## Phase 14 — Financial forecast & health score (1.4.0)
+
+### Engine (pure Dart, integer sen, `forecast/domain/`)
+- [x] Forecast: spendable wallets today + bills, repeating income and scheduled debt payments
+  (overdue ones today, capped at what is owed, debts with a reminder bill counted once) + everyday
+  income − spending averaged over the last 90 days (min 14 days), for 90 days
+- [x] Lowest point, first day below zero, scheduled in / out per horizon
+- [x] Health score: savings rate, debt payments vs income, emergency fund months, budgets kept;
+  25 points each, scaled to the measurable parts (at least 2); half-recorded first month skipped
+
+### App
+- [x] Home Outlook card (30-day balance, sparkline, warning or lowest point, health score)
+- [x] Forecast screen (30 / 60 / 90 days, chart, scheduled list, everyday averages, how it works)
+- [x] Health score screen (ring, each part with value, points and explanation, not-advice note)
+- [x] Hidden balances respected; accessibility test covers both screens
+- [x] Tests: health maths and limits, forecast against a real database, both screens
+
+### Release
+- [x] Version 1.4.0+15; docs, website and store text updated
+- [x] Analyzer clean; full test suite passes
+- [x] Release APK with test ads
+
+### Owner device checklist (1.4.0) — needs a physical phone
+- [ ] Home shows an Outlook card with the balance expected in 30 days and the health score
+- [ ] Add a large bill due in 2 weeks that you cannot cover: the card warns the balance may go
+  below zero around that date; delete it and the warning goes
+- [ ] Forecast: 30 / 60 / 90 days switch the chart, the totals and the scheduled list
+- [ ] An overdue bill shows "Overdue, counted today"
+- [ ] Health score: each part shows what was measured; a part with no data says "Not measured"
+- [ ] Settings → Hide balances: amounts on the card and Forecast show as hidden, the chart is hidden
+- [ ] Flight mode on: forecast and score still work

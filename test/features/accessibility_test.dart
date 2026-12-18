@@ -39,6 +39,8 @@ void main() {
     Routes.backup,
     Routes.premium,
     Routes.insights,
+    Routes.forecast,
+    Routes.health,
     Routes.profileEdit,
   ];
 

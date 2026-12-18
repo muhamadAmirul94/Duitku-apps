@@ -2200,5 +2200,177 @@
         "type": "int"
       }
     }
-  }
+  },
+  "outlookTitle": "Outlook",
+  "outlookForecast": "Forecast",
+  "outlookHealthNeedsData": "Health score after one full month of records",
+  "forecastTitle": "Cash-flow forecast",
+  "forecastDays": "{days} days",
+  "@forecastDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "forecastToday": "Spendable today",
+  "forecastExpectedIn": "Expected in {days} days",
+  "@forecastExpectedIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "forecastLowest": "Lowest {amount} on {date}",
+  "@forecastLowest": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastBelowZero": "Your balance may go below zero around {date}. Check the payments due before then.",
+  "@forecastBelowZero": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastStaysAbove": "Your balance is expected to stay above zero for the next {days} days.",
+  "@forecastStaysAbove": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "forecastChartLabel": "Expected balance for the next {days} days, from {start} to {end}",
+  "@forecastChartLabel": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastScheduled": "Scheduled",
+  "forecastScheduledEmpty": "No bills, repeating income or debt payments in this period.",
+  "forecastScheduledTotals": "In {income} · Out {spending}",
+  "@forecastScheduledTotals": {
+    "placeholders": {
+      "income": {
+        "type": "String"
+      },
+      "spending": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastOverdue": "Overdue, counted today",
+  "forecastEveryday": "Everyday spending and income",
+  "forecastDailySpend": "Spending per day",
+  "forecastDailyIncome": "Other income per day",
+  "forecastBaselineNote": "Average of your last {days} days, not counting bills, debt repayments, transfers or credit-card spending.",
+  "@forecastBaselineNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "forecastNoBaseline": "There are fewer than 14 days of records, so everyday spending is not included yet.",
+  "forecastHowTitle": "How this is worked out",
+  "forecastHowBody": "It starts from today's balance of your cash, bank and e-wallet wallets (not credit cards or archived wallets). It adds the bills, repeating income and debt payments due in the period, with overdue ones counted today, and spreads your usual everyday spending and other income evenly over the days. It is an estimate: nothing is paid or moved for you.",
+  "healthTitle": "Financial health score",
+  "healthScoreShort": "Health score",
+  "healthScoreOf": "{score} / 100",
+  "@healthScoreOf": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "healthBandStrong": "Strong",
+  "healthBandSteady": "Steady",
+  "healthBandBuilding": "Building",
+  "healthBandAttention": "Needs attention",
+  "healthBasedOn": "Based on your last {months, plural, =1{complete month} other{{months} complete months}} of records. It describes your records, not you.",
+  "@healthBasedOn": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "healthNotEnough": "The score needs at least one complete month of records, and two parts that can be measured.",
+  "healthPoints": "{points}/{max}",
+  "@healthPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "healthUnavailable": "Not measured",
+  "healthSavingsTitle": "Savings rate",
+  "healthSavingsValue": "{percent} of income kept",
+  "@healthSavingsValue": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "healthSavingsHelp": "Income minus spending, as a share of income, averaged over the months. 20% or more scores in full.",
+  "healthSavingsUnavailable": "No income was recorded in these months.",
+  "healthDebtTitle": "Debt payments",
+  "healthDebtValue": "{percent} of monthly income",
+  "@healthDebtValue": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "healthDebtNone": "No debt payments to make",
+  "healthDebtHelp": "Your monthly debt payments compared with your monthly income. 10% or less scores in full; 50% or more scores nothing.",
+  "healthDebtUnavailable": "There are debt payments but no income in these months, so this is not measured.",
+  "healthEmergencyTitle": "Emergency fund",
+  "healthEmergencyValue": "{months} months of spending",
+  "@healthEmergencyValue": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "healthEmergencyHelp": "Today's cash, bank and e-wallet balance, in months of your average spending. 6 months or more scores in full. Savings accounts you track separately are not counted.",
+  "healthEmergencyUnavailable": "No spending was recorded in these months.",
+  "healthBudgetsTitle": "Budgets kept",
+  "healthBudgetsValue": "{percent} of budgets within their limit",
+  "@healthBudgetsValue": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "healthBudgetsHelp": "Each budget counts once for each month. A budget scores when spending stayed within its limit, carry-over included.",
+  "healthBudgetsUnavailable": "No budgets in these months. Set one to include this part.",
+  "healthScaledNote": "Each part is worth 25 points. Parts that cannot be measured are left out and the score is scaled to the rest.",
+  "healthDisclaimer": "A guide to your own records, worked out on this phone. Not financial advice."
 }

@@ -72,7 +72,8 @@ recurring income, reminders), `debts` (debts, loans, payoff planner), `savings` 
 Haji / EPF tracking), `reports` (reports, category drill-down, search, CSV/PDF export), `receipts`
 (receipt photos, on-device OCR, storage), `security` (app lock, PIN, biometrics, window flags),
 `backup` (encrypted backup file and restore), `premium` (lifetime purchase, free-tier limits),
-`ads` (AdMob consent, banners, rewarded ads), `insights` (on-device tips), `settings`. The `Category` model lives in
+`ads` (AdMob consent, banners, rewarded ads), `insights` (on-device tips), `forecast` (cash-flow
+forecast, health score), `settings`. The `Category` model lives in
 `transactions/domain`; category management (repository, providers, screens) lives in `categories`.
 
 ### State management (Riverpod 3)
@@ -261,6 +262,14 @@ screen decides between onboarding, profile setup and home.
   suggestions. Debt repayments and transfers are never spending. Actions (add as bill, set
   budget) run only after a confirmation dialog; nothing is paid or changed by itself. Preferences
   (on/off, dismissed ids) are JSON under `insights_v1` in `settings`. No network, no cloud AI.
+- **Forecast & health (1.4.0):** `ForecastEngine` / `HealthEngine` (`forecast/domain/`) are pure
+  Dart in integer sen. The forecast starts from active non-credit-card wallets, adds bill and
+  repeating-income occurrences (`Recurrence`), debt payments from `PaymentSchedule` / `DueState`
+  (skipped when the debt has a reminder bill; capped at outstanding) and spreads everyday income
+  and spending (no bill payments, debt repayments, `debt_in`/`debt_out` or credit-card wallets)
+  over the last 90 days. The health score uses complete budget months (a first month recorded
+  more than 7 days late is skipped); parts that cannot be measured are left out, never guessed.
+  Wording stays neutral; estimates are labelled. Nothing is stored.
 - **Transfers** live in their own table and are never income, expenses or budget spending. Any new
   report or total must keep them out unless it is a per-wallet balance.
 

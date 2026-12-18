@@ -16,6 +16,8 @@ import '../features/debts/presentation/debt_form_screen.dart';
 import '../features/debts/presentation/debt_reminder_settings_screen.dart';
 import '../features/debts/presentation/debts_screen.dart';
 import '../features/debts/presentation/payoff_planner_screen.dart';
+import '../features/forecast/presentation/forecast_screen.dart';
+import '../features/forecast/presentation/health_screen.dart';
 import '../features/insights/presentation/insights_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/premium/presentation/premium_screen.dart';
@@ -169,6 +171,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: Routes.savings, parentNavigatorKey: _rootKey, builder: (_, _) => const SavingsScreen()),
       GoRoute(path: Routes.insights, parentNavigatorKey: _rootKey, builder: (_, _) => const InsightsScreen()),
+      GoRoute(path: Routes.forecast, parentNavigatorKey: _rootKey, builder: (_, _) => const ForecastScreen()),
+      GoRoute(path: Routes.health, parentNavigatorKey: _rootKey, builder: (_, _) => const HealthScreen()),
       GoRoute(path: Routes.newGoal, parentNavigatorKey: _rootKey, builder: (_, _) => const GoalFormScreen()),
       GoRoute(
         path: '/goal/:id',

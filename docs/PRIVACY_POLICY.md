@@ -25,6 +25,8 @@ MyBudgetly server; **we never receive, see, sell or share your financial data.**
   protected with a password you choose; CSV and PDF files are not encrypted.
 - **Insights** (unusual spending, repeating payments, budget ideas) are worked out on your phone
   from your own records. No AI service or server is involved, and you can turn them off.
+- **The cash-flow forecast and health score** are worked out on your phone from your own records
+  and are never sent anywhere.
 - **Your country** is used only on your phone, to choose local options and number and date
   formats. It is never sent anywhere.
 - **Android cloud backup is turned off** for the app's data.

@@ -3726,4 +3726,211 @@ class AppLocalizationsEn extends AppLocalizations {
   String insightsMore(int count) {
     return 'See all ($count)';
   }
+
+  @override
+  String get outlookTitle => 'Outlook';
+
+  @override
+  String get outlookForecast => 'Forecast';
+
+  @override
+  String get outlookHealthNeedsData =>
+      'Health score after one full month of records';
+
+  @override
+  String get forecastTitle => 'Cash-flow forecast';
+
+  @override
+  String forecastDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get forecastToday => 'Spendable today';
+
+  @override
+  String forecastExpectedIn(int days) {
+    return 'Expected in $days days';
+  }
+
+  @override
+  String forecastLowest(String amount, String date) {
+    return 'Lowest $amount on $date';
+  }
+
+  @override
+  String forecastBelowZero(String date) {
+    return 'Your balance may go below zero around $date. Check the payments due before then.';
+  }
+
+  @override
+  String forecastStaysAbove(int days) {
+    return 'Your balance is expected to stay above zero for the next $days days.';
+  }
+
+  @override
+  String forecastChartLabel(int days, String start, String end) {
+    return 'Expected balance for the next $days days, from $start to $end';
+  }
+
+  @override
+  String get forecastScheduled => 'Scheduled';
+
+  @override
+  String get forecastScheduledEmpty =>
+      'No bills, repeating income or debt payments in this period.';
+
+  @override
+  String forecastScheduledTotals(String income, String spending) {
+    return 'In $income · Out $spending';
+  }
+
+  @override
+  String get forecastOverdue => 'Overdue, counted today';
+
+  @override
+  String get forecastEveryday => 'Everyday spending and income';
+
+  @override
+  String get forecastDailySpend => 'Spending per day';
+
+  @override
+  String get forecastDailyIncome => 'Other income per day';
+
+  @override
+  String forecastBaselineNote(int days) {
+    return 'Average of your last $days days, not counting bills, debt repayments, transfers or credit-card spending.';
+  }
+
+  @override
+  String get forecastNoBaseline =>
+      'There are fewer than 14 days of records, so everyday spending is not included yet.';
+
+  @override
+  String get forecastHowTitle => 'How this is worked out';
+
+  @override
+  String get forecastHowBody =>
+      'It starts from today\'s balance of your cash, bank and e-wallet wallets (not credit cards or archived wallets). It adds the bills, repeating income and debt payments due in the period, with overdue ones counted today, and spreads your usual everyday spending and other income evenly over the days. It is an estimate: nothing is paid or moved for you.';
+
+  @override
+  String get healthTitle => 'Financial health score';
+
+  @override
+  String get healthScoreShort => 'Health score';
+
+  @override
+  String healthScoreOf(int score) {
+    return '$score / 100';
+  }
+
+  @override
+  String get healthBandStrong => 'Strong';
+
+  @override
+  String get healthBandSteady => 'Steady';
+
+  @override
+  String get healthBandBuilding => 'Building';
+
+  @override
+  String get healthBandAttention => 'Needs attention';
+
+  @override
+  String healthBasedOn(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months complete months',
+      one: 'complete month',
+    );
+    return 'Based on your last $_temp0 of records. It describes your records, not you.';
+  }
+
+  @override
+  String get healthNotEnough =>
+      'The score needs at least one complete month of records, and two parts that can be measured.';
+
+  @override
+  String healthPoints(int points, int max) {
+    return '$points/$max';
+  }
+
+  @override
+  String get healthUnavailable => 'Not measured';
+
+  @override
+  String get healthSavingsTitle => 'Savings rate';
+
+  @override
+  String healthSavingsValue(String percent) {
+    return '$percent of income kept';
+  }
+
+  @override
+  String get healthSavingsHelp =>
+      'Income minus spending, as a share of income, averaged over the months. 20% or more scores in full.';
+
+  @override
+  String get healthSavingsUnavailable =>
+      'No income was recorded in these months.';
+
+  @override
+  String get healthDebtTitle => 'Debt payments';
+
+  @override
+  String healthDebtValue(String percent) {
+    return '$percent of monthly income';
+  }
+
+  @override
+  String get healthDebtNone => 'No debt payments to make';
+
+  @override
+  String get healthDebtHelp =>
+      'Your monthly debt payments compared with your monthly income. 10% or less scores in full; 50% or more scores nothing.';
+
+  @override
+  String get healthDebtUnavailable =>
+      'There are debt payments but no income in these months, so this is not measured.';
+
+  @override
+  String get healthEmergencyTitle => 'Emergency fund';
+
+  @override
+  String healthEmergencyValue(String months) {
+    return '$months months of spending';
+  }
+
+  @override
+  String get healthEmergencyHelp =>
+      'Today\'s cash, bank and e-wallet balance, in months of your average spending. 6 months or more scores in full. Savings accounts you track separately are not counted.';
+
+  @override
+  String get healthEmergencyUnavailable =>
+      'No spending was recorded in these months.';
+
+  @override
+  String get healthBudgetsTitle => 'Budgets kept';
+
+  @override
+  String healthBudgetsValue(String percent) {
+    return '$percent of budgets within their limit';
+  }
+
+  @override
+  String get healthBudgetsHelp =>
+      'Each budget counts once for each month. A budget scores when spending stayed within its limit, carry-over included.';
+
+  @override
+  String get healthBudgetsUnavailable =>
+      'No budgets in these months. Set one to include this part.';
+
+  @override
+  String get healthScaledNote =>
+      'Each part is worth 25 points. Parts that cannot be measured are left out and the score is scaled to the rest.';
+
+  @override
+  String get healthDisclaimer =>
+      'A guide to your own records, worked out on this phone. Not financial advice.';
 }

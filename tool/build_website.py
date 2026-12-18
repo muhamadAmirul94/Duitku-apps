@@ -689,6 +689,7 @@ def premium(lang, rel):
          "Matlamat simpanan, simpanan jangka panjang (ASB / Tabung Haji / KWSP di Malaysia)", Y, Y),
         ("Reports, charts and search" if en else "Laporan, carta dan carian", Y, Y),
         ("Smart insights, worked out on your phone" if en else "Cerapan pintar, dikira dalam telefon anda", Y, Y),
+        ("Cash-flow forecast and health score" if en else "Ramalan aliran tunai dan skor kesihatan", Y, Y),
         ("CSV export" if en else "Eksport CSV", Y, Y),
         ("Receipt photos" if en else "Foto resit", Y, Y),
         ("App lock, encryption and encrypted backup" if en else "Kunci aplikasi, penyulitan dan sandaran disulitkan",
@@ -905,8 +906,8 @@ Program Policies, and, where they apply to you, the EU and UK GDPR and US state 
 wallets, budgets, bills, debts, savings goals, long-term savings balances (such as ASB, Tabung Haji or EPF),
 your name, your settings (including the country and number format you choose) and receipt photos. Your country is
 used only on your phone, to choose local options and formats; it is never sent anywhere. Insights (unusual
-spending, repeating payments, budget ideas) are worked out on your phone from your own records; no AI service or
-server is involved.</p>
+spending, repeating payments, budget ideas), the cash-flow forecast and the health score are worked out on your
+phone from your own records; no AI service or server is involved.</p>
 <ul>
 <li>It is kept in an <strong>encrypted database</strong> (SQLCipher, AES-256). Receipt photos are encrypted
 separately (AES-256-GCM). The keys are random and are protected by Android’s secure key storage (Keystore).</li>
@@ -1073,8 +1074,8 @@ Amerika Syarikat.</p>"""),
 catatan, dompet, bajet, bil, hutang, matlamat simpanan, baki simpanan jangka panjang (seperti ASB, Tabung Haji
 atau KWSP), nama anda, tetapan (termasuk negara dan format nombor yang anda pilih) dan foto resit. Negara anda
 digunakan hanya dalam telefon anda, untuk memilih pilihan dan format tempatan; ia tidak pernah dihantar ke
-mana-mana. Cerapan (perbelanjaan luar biasa, bayaran berulang, cadangan bajet) dikira dalam telefon anda daripada
-rekod anda sendiri; tiada perkhidmatan AI atau pelayan terlibat.</p>
+mana-mana. Cerapan (perbelanjaan luar biasa, bayaran berulang, cadangan bajet), ramalan aliran tunai dan skor
+kesihatan dikira dalam telefon anda daripada rekod anda sendiri; tiada perkhidmatan AI atau pelayan terlibat.</p>
 <ul>
 <li>Ia disimpan dalam <strong>pangkalan data yang disulitkan</strong> (SQLCipher, AES-256). Foto resit
 disulitkan secara berasingan (AES-256-GCM). Kunci adalah rawak dan dilindungi oleh storan kunci selamat Android

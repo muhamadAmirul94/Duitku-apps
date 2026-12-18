@@ -12,6 +12,7 @@ import '../../ads/presentation/ad_banner.dart';
 import '../../bills/presentation/widgets/upcoming_bills_card.dart';
 import '../../budgets/presentation/widgets/budget_summary_card.dart';
 import '../../debts/presentation/widgets/debt_summary_card.dart';
+import '../../forecast/presentation/outlook_card.dart';
 import '../../insights/presentation/insights_card.dart';
 import '../../profile/application/profile_controller.dart';
 import '../../profile/presentation/profile_avatar.dart';
@@ -117,6 +118,7 @@ class _DashboardBody extends ConsumerWidget {
         const _Entrance(index: 2, child: UpcomingBillsCard()),
         const SizedBox(height: 16),
         const _Entrance(index: 2, child: InsightsCard()),
+        const _Entrance(index: 2, child: OutlookCard()),
         // These add their own spacing below, and nothing when they have nothing to show.
         const _Entrance(index: 2, child: DebtSummaryCard()),
         const _Entrance(index: 2, child: SavingsSummaryCard()),

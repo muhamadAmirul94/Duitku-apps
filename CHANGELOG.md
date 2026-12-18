@@ -6,6 +6,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-18 — Financial forecast & health score
+
+### Added
+- Cash-flow forecast (Home → Outlook → Forecast): the expected balance of your cash, bank and
+  e-wallet wallets for the next 30, 60 or 90 days, with a chart, the lowest point and a warning
+  if it may go below zero. It adds the bills, repeating income and debt payments due in the
+  period (overdue ones counted today, a debt never more than is owed, a debt with a reminder bill
+  counted once) and spreads your everyday spending and other income from the last 90 days evenly
+  over the days. Credit-card spending, bill payments, debt repayments and transfers are kept out
+  of the everyday average. Less than 14 days of records leaves everyday spending out, and says so.
+- Financial health score (0–100) from the last 3 complete budget months: savings rate (20%+ in
+  full), debt payments compared with income (10% or less in full, 50%+ nothing; no debts in
+  full), emergency fund in months of spending (6+ in full; savings accounts tracked separately
+  are not counted) and budgets kept. Each part is worth 25 points, shows what was measured and
+  how it is scored, and is left out (the score scaled to the rest) when it cannot be measured. A
+  half-recorded first month is not used. Neutral wording; not financial advice.
+- Everything is worked out on the phone in integer minor units; nothing is paid, moved or sent.
+  Hidden balances stay hidden on the new card and screens.
+
 ## [1.3.0] - 2026-12-18 — Smart financial assistant
 
 ### Added

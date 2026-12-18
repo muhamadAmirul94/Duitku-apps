@@ -73,9 +73,15 @@ Built with Flutter by **Owns Creative Studio**.
 | Languages | Bahasa Melayu, English |
 | Data | Offline-first, encrypted SQLite (SQLCipher) on the device. No account, no server. |
 | Price | Free with ads; Premium is a one-time purchase (launch RM 29.90, then RM 49.90) |
-| Status | Version 1.3.0 (Phase 13, smart financial assistant) built, awaiting approval. See [ROADMAP.md](ROADMAP.md) |
+| Status | Version 1.4.0 (Phase 14, financial forecast & health score) built, awaiting approval. See [ROADMAP.md](ROADMAP.md) |
 
 ## Features
+
+**Phase 14: Financial forecast & health score**
+- Expected balance for the next 30, 60 or 90 days from your bills, income, debt payments and usual
+  spending, with a warning if it may go below zero
+- A 0–100 health score (savings rate, debt payments, emergency fund, budgets kept) with every part
+  explained in plain words
 
 **Phase 13: Smart financial assistant**
 - Insights worked out on your phone: unusual spending, repeating payments that could be bills,

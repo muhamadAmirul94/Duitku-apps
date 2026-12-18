@@ -3656,4 +3656,210 @@ class AppLocalizationsMs extends AppLocalizations {
   String insightsMore(int count) {
     return 'Lihat semua ($count)';
   }
+
+  @override
+  String get outlookTitle => 'Tinjauan';
+
+  @override
+  String get outlookForecast => 'Ramalan';
+
+  @override
+  String get outlookHealthNeedsData =>
+      'Skor kesihatan selepas sebulan penuh rekod';
+
+  @override
+  String get forecastTitle => 'Ramalan aliran tunai';
+
+  @override
+  String forecastDays(int days) {
+    return '$days hari';
+  }
+
+  @override
+  String get forecastToday => 'Boleh dibelanja hari ini';
+
+  @override
+  String forecastExpectedIn(int days) {
+    return 'Dijangka dalam $days hari';
+  }
+
+  @override
+  String forecastLowest(String amount, String date) {
+    return 'Paling rendah $amount pada $date';
+  }
+
+  @override
+  String forecastBelowZero(String date) {
+    return 'Baki anda mungkin jatuh bawah sifar sekitar $date. Semak bayaran yang perlu dibuat sebelum itu.';
+  }
+
+  @override
+  String forecastStaysAbove(int days) {
+    return 'Baki anda dijangka kekal melebihi sifar untuk $days hari akan datang.';
+  }
+
+  @override
+  String forecastChartLabel(int days, String start, String end) {
+    return 'Baki dijangka untuk $days hari akan datang, dari $start hingga $end';
+  }
+
+  @override
+  String get forecastScheduled => 'Berjadual';
+
+  @override
+  String get forecastScheduledEmpty =>
+      'Tiada bil, pendapatan berulang atau bayaran hutang dalam tempoh ini.';
+
+  @override
+  String forecastScheduledTotals(String income, String spending) {
+    return 'Masuk $income · Keluar $spending';
+  }
+
+  @override
+  String get forecastOverdue => 'Tertunggak, dikira hari ini';
+
+  @override
+  String get forecastEveryday => 'Perbelanjaan dan pendapatan harian';
+
+  @override
+  String get forecastDailySpend => 'Perbelanjaan sehari';
+
+  @override
+  String get forecastDailyIncome => 'Pendapatan lain sehari';
+
+  @override
+  String forecastBaselineNote(int days) {
+    return 'Purata $days hari terakhir anda, tidak termasuk bil, bayaran balik hutang, pindahan atau perbelanjaan kad kredit.';
+  }
+
+  @override
+  String get forecastNoBaseline =>
+      'Rekod kurang daripada 14 hari, jadi perbelanjaan harian belum dimasukkan.';
+
+  @override
+  String get forecastHowTitle => 'Cara ia dikira';
+
+  @override
+  String get forecastHowBody =>
+      'Ia bermula daripada baki hari ini bagi dompet tunai, bank dan e-dompet anda (bukan kad kredit atau dompet yang diarkibkan). Ia menambah bil, pendapatan berulang dan bayaran hutang yang perlu dibuat dalam tempoh itu, dengan yang tertunggak dikira hari ini, dan menyebarkan perbelanjaan harian serta pendapatan lain anda secara sama rata. Ini anggaran: tiada apa-apa dibayar atau dipindahkan untuk anda.';
+
+  @override
+  String get healthTitle => 'Skor kesihatan kewangan';
+
+  @override
+  String get healthScoreShort => 'Skor kesihatan';
+
+  @override
+  String healthScoreOf(int score) {
+    return '$score / 100';
+  }
+
+  @override
+  String get healthBandStrong => 'Kukuh';
+
+  @override
+  String get healthBandSteady => 'Stabil';
+
+  @override
+  String get healthBandBuilding => 'Sedang dibina';
+
+  @override
+  String get healthBandAttention => 'Perlu perhatian';
+
+  @override
+  String healthBasedOn(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months bulan lengkap',
+    );
+    return 'Berdasarkan $_temp0 terakhir rekod anda. Ia menggambarkan rekod anda, bukan diri anda.';
+  }
+
+  @override
+  String get healthNotEnough =>
+      'Skor ini memerlukan sekurang-kurangnya sebulan lengkap rekod, dan dua bahagian yang boleh diukur.';
+
+  @override
+  String healthPoints(int points, int max) {
+    return '$points/$max';
+  }
+
+  @override
+  String get healthUnavailable => 'Tidak diukur';
+
+  @override
+  String get healthSavingsTitle => 'Kadar simpanan';
+
+  @override
+  String healthSavingsValue(String percent) {
+    return '$percent daripada pendapatan disimpan';
+  }
+
+  @override
+  String get healthSavingsHelp =>
+      'Pendapatan tolak perbelanjaan, sebagai bahagian pendapatan, dipuratakan bagi bulan-bulan itu. 20% atau lebih mendapat markah penuh.';
+
+  @override
+  String get healthSavingsUnavailable =>
+      'Tiada pendapatan direkodkan dalam bulan-bulan ini.';
+
+  @override
+  String get healthDebtTitle => 'Bayaran hutang';
+
+  @override
+  String healthDebtValue(String percent) {
+    return '$percent daripada pendapatan bulanan';
+  }
+
+  @override
+  String get healthDebtNone => 'Tiada bayaran hutang';
+
+  @override
+  String get healthDebtHelp =>
+      'Bayaran hutang bulanan berbanding pendapatan bulanan anda. 10% atau kurang mendapat markah penuh; 50% atau lebih tiada markah.';
+
+  @override
+  String get healthDebtUnavailable =>
+      'Ada bayaran hutang tetapi tiada pendapatan dalam bulan-bulan ini, jadi ia tidak diukur.';
+
+  @override
+  String get healthEmergencyTitle => 'Dana kecemasan';
+
+  @override
+  String healthEmergencyValue(String months) {
+    return '$months bulan perbelanjaan';
+  }
+
+  @override
+  String get healthEmergencyHelp =>
+      'Baki tunai, bank dan e-dompet hari ini, dalam bulan perbelanjaan purata anda. 6 bulan atau lebih mendapat markah penuh. Akaun simpanan yang dijejak berasingan tidak dikira.';
+
+  @override
+  String get healthEmergencyUnavailable =>
+      'Tiada perbelanjaan direkodkan dalam bulan-bulan ini.';
+
+  @override
+  String get healthBudgetsTitle => 'Bajet dipatuhi';
+
+  @override
+  String healthBudgetsValue(String percent) {
+    return '$percent bajet dalam had';
+  }
+
+  @override
+  String get healthBudgetsHelp =>
+      'Setiap bajet dikira sekali bagi setiap bulan. Bajet mendapat markah apabila perbelanjaan kekal dalam hadnya, termasuk baki dibawa.';
+
+  @override
+  String get healthBudgetsUnavailable =>
+      'Tiada bajet dalam bulan-bulan ini. Tetapkan satu untuk memasukkan bahagian ini.';
+
+  @override
+  String get healthScaledNote =>
+      'Setiap bahagian bernilai 25 mata. Bahagian yang tidak dapat diukur diketepikan dan skor diskalakan kepada yang selebihnya.';
+
+  @override
+  String get healthDisclaimer =>
+      'Panduan kepada rekod anda sendiri, dikira dalam telefon ini. Bukan nasihat kewangan.';
 }
