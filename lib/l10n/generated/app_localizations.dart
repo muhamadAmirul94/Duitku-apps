@@ -62,7 +62,8 @@ import 'app_localizations_ms.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -81,13 +83,17 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    ...GlobalMaterialLocalizations.delegates,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ms')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ms'),
+  ];
 
   /// No description provided for @appName.
   ///
@@ -5746,9 +5752,400 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{amount} repaid in the last six months'**
   String repaidByMonthTotal(String amount);
+
+  /// Country choice for users outside the listed countries
+  ///
+  /// In en, this message translates to:
+  /// **'Global / other'**
+  String get countryGlobal;
+
+  /// No description provided for @countryMY.
+  ///
+  /// In en, this message translates to:
+  /// **'Malaysia'**
+  String get countryMY;
+
+  /// No description provided for @countrySG.
+  ///
+  /// In en, this message translates to:
+  /// **'Singapore'**
+  String get countrySG;
+
+  /// No description provided for @countryBN.
+  ///
+  /// In en, this message translates to:
+  /// **'Brunei'**
+  String get countryBN;
+
+  /// No description provided for @countryID.
+  ///
+  /// In en, this message translates to:
+  /// **'Indonesia'**
+  String get countryID;
+
+  /// No description provided for @countryTH.
+  ///
+  /// In en, this message translates to:
+  /// **'Thailand'**
+  String get countryTH;
+
+  /// No description provided for @countryPH.
+  ///
+  /// In en, this message translates to:
+  /// **'Philippines'**
+  String get countryPH;
+
+  /// No description provided for @countryVN.
+  ///
+  /// In en, this message translates to:
+  /// **'Vietnam'**
+  String get countryVN;
+
+  /// No description provided for @countryCN.
+  ///
+  /// In en, this message translates to:
+  /// **'China'**
+  String get countryCN;
+
+  /// No description provided for @countryHK.
+  ///
+  /// In en, this message translates to:
+  /// **'Hong Kong'**
+  String get countryHK;
+
+  /// No description provided for @countryTW.
+  ///
+  /// In en, this message translates to:
+  /// **'Taiwan'**
+  String get countryTW;
+
+  /// No description provided for @countryJP.
+  ///
+  /// In en, this message translates to:
+  /// **'Japan'**
+  String get countryJP;
+
+  /// No description provided for @countryKR.
+  ///
+  /// In en, this message translates to:
+  /// **'South Korea'**
+  String get countryKR;
+
+  /// No description provided for @countryIN.
+  ///
+  /// In en, this message translates to:
+  /// **'India'**
+  String get countryIN;
+
+  /// No description provided for @countryPK.
+  ///
+  /// In en, this message translates to:
+  /// **'Pakistan'**
+  String get countryPK;
+
+  /// No description provided for @countryBD.
+  ///
+  /// In en, this message translates to:
+  /// **'Bangladesh'**
+  String get countryBD;
+
+  /// No description provided for @countrySA.
+  ///
+  /// In en, this message translates to:
+  /// **'Saudi Arabia'**
+  String get countrySA;
+
+  /// No description provided for @countryAE.
+  ///
+  /// In en, this message translates to:
+  /// **'United Arab Emirates'**
+  String get countryAE;
+
+  /// No description provided for @countryUS.
+  ///
+  /// In en, this message translates to:
+  /// **'United States'**
+  String get countryUS;
+
+  /// No description provided for @countryGB.
+  ///
+  /// In en, this message translates to:
+  /// **'United Kingdom'**
+  String get countryGB;
+
+  /// No description provided for @countryIE.
+  ///
+  /// In en, this message translates to:
+  /// **'Ireland'**
+  String get countryIE;
+
+  /// No description provided for @countryDE.
+  ///
+  /// In en, this message translates to:
+  /// **'Germany'**
+  String get countryDE;
+
+  /// No description provided for @countryFR.
+  ///
+  /// In en, this message translates to:
+  /// **'France'**
+  String get countryFR;
+
+  /// No description provided for @countryNL.
+  ///
+  /// In en, this message translates to:
+  /// **'Netherlands'**
+  String get countryNL;
+
+  /// No description provided for @countryES.
+  ///
+  /// In en, this message translates to:
+  /// **'Spain'**
+  String get countryES;
+
+  /// No description provided for @countryIT.
+  ///
+  /// In en, this message translates to:
+  /// **'Italy'**
+  String get countryIT;
+
+  /// No description provided for @countryAU.
+  ///
+  /// In en, this message translates to:
+  /// **'Australia'**
+  String get countryAU;
+
+  /// No description provided for @countryNZ.
+  ///
+  /// In en, this message translates to:
+  /// **'New Zealand'**
+  String get countryNZ;
+
+  /// No description provided for @countryCA.
+  ///
+  /// In en, this message translates to:
+  /// **'Canada'**
+  String get countryCA;
+
+  /// No description provided for @countryCH.
+  ///
+  /// In en, this message translates to:
+  /// **'Switzerland'**
+  String get countryCH;
+
+  /// A range of two dates
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String dateRange(String start, String end);
+
+  /// No description provided for @sectionRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Region & format'**
+  String get sectionRegion;
+
+  /// No description provided for @countrySetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get countrySetting;
+
+  /// No description provided for @countrySettingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes which local options are offered and how dates and numbers look. Your language, currency and amounts stay the same.'**
+  String get countrySettingHelp;
+
+  /// No description provided for @countryPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your country'**
+  String get countryPickerTitle;
+
+  /// No description provided for @countrySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search countries'**
+  String get countrySearchHint;
+
+  /// No description provided for @countryGlobalHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Universal options only'**
+  String get countryGlobalHelp;
+
+  /// No description provided for @countryChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Country set to {country}'**
+  String countryChanged(String country);
+
+  /// No description provided for @countrySuggestCurrencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {currency} too?'**
+  String countrySuggestCurrencyTitle(String currency);
+
+  /// No description provided for @countrySuggestCurrencyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your amounts are shown in {current}. Switching relabels them in {currency}; nothing is converted.'**
+  String countrySuggestCurrencyBody(String current, String currency);
+
+  /// No description provided for @keepCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep {currency}'**
+  String keepCurrency(String currency);
+
+  /// No description provided for @useCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {currency}'**
+  String useCurrency(String currency);
+
+  /// No description provided for @numberFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Number format'**
+  String get numberFormat;
+
+  /// No description provided for @numberFormatAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get numberFormatAuto;
+
+  /// No description provided for @numberFormatAutoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows your country: {example}'**
+  String numberFormatAutoHelp(String example);
+
+  /// No description provided for @numberFormatIndian.
+  ///
+  /// In en, this message translates to:
+  /// **'Lakh grouping'**
+  String get numberFormatIndian;
+
+  /// No description provided for @budgetStartDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget month starts on'**
+  String get budgetStartDay;
+
+  /// No description provided for @budgetStartDayFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'The 1st (calendar month)'**
+  String get budgetStartDayFirst;
+
+  /// No description provided for @budgetStartDayValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of each month'**
+  String budgetStartDayValue(int day);
+
+  /// No description provided for @budgetStartDayHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on a fixed day? Start your budget month on payday. Budgets, carry-over and Home\'s monthly totals follow it; history and reports stay in calendar months.'**
+  String get budgetStartDayHelp;
+
+  /// No description provided for @islamicOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic options'**
+  String get islamicOptions;
+
+  /// No description provided for @islamicOptionsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers Hajj / Umrah savings goals. Off by default; goals you already have always stay.'**
+  String get islamicOptionsHelp;
+
+  /// No description provided for @accountKindRetirement.
+  ///
+  /// In en, this message translates to:
+  /// **'Retirement'**
+  String get accountKindRetirement;
+
+  /// No description provided for @accountKindInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment'**
+  String get accountKindInvestment;
+
+  /// No description provided for @accountKindFixedDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed deposit'**
+  String get accountKindFixedDeposit;
+
+  /// No description provided for @accountKindEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education savings'**
+  String get accountKindEducation;
+
+  /// No description provided for @debtKindStudentLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Student loan'**
+  String get debtKindStudentLoan;
+
+  /// No description provided for @goalKindFestive.
+  ///
+  /// In en, this message translates to:
+  /// **'Festive season'**
+  String get goalKindFestive;
+
+  /// No description provided for @profileCountryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Country (optional)'**
+  String get profileCountryLabel;
+
+  /// No description provided for @savingsSubtitleUniversal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals and long-term savings'**
+  String get savingsSubtitleUniversal;
+
+  /// No description provided for @noSavingsBodyUniversal.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a goal like an emergency fund or a holiday, and see how much to put aside each month.'**
+  String get noSavingsBodyUniversal;
+
+  /// No description provided for @trackLongTermSavingsUniversal.
+  ///
+  /// In en, this message translates to:
+  /// **'Track retirement, investment or deposit balances'**
+  String get trackLongTermSavingsUniversal;
+
+  /// No description provided for @debtPlanInstalmentHelpUniversal.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed monthly instalments with flat-rate interest, like hire purchase, personal loans, student loans or PayLater. Use 0% if interest-free.'**
+  String get debtPlanInstalmentHelpUniversal;
+
+  /// No description provided for @accountNameHintUniversal.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Pension, Index fund'**
+  String get accountNameHintUniversal;
+
+  /// No description provided for @premiumFreeNoteUniversal.
+  ///
+  /// In en, this message translates to:
+  /// **'Free forever: budgets, wallets, bills, debts, savings goals, long-term savings, reports, CSV export, app lock, encryption and backup.'**
+  String get premiumFreeNoteUniversal;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -5757,7 +6154,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'ms'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'ms'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

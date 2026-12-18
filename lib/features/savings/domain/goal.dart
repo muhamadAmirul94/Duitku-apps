@@ -20,6 +20,13 @@ enum GoalKind {
   final String dbValue;
 
   static GoalKind fromDb(String value) => values.firstWhere((k) => k.dbValue == value, orElse: () => other);
+
+  /// The kinds to offer: Hajj / Umrah only with Islamic options on, plus [keep] (an existing goal's
+  /// kind) so editing never hides what the user already has.
+  static List<GoalKind> offered({required bool islamic, GoalKind? keep}) => [
+    for (final k in values)
+      if (k != hajj || islamic || k == keep) k,
+  ];
 }
 
 /// Something the user is saving for.

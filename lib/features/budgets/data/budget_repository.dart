@@ -1,6 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 
 import '../../../core/money/money.dart';
+import '../../../core/utils/budget_cycle.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../transactions/domain/category.dart';
 import '../domain/budget.dart';
@@ -71,8 +72,8 @@ class BudgetRepository {
 
   Future<void> delete(int id) => _db.delete('budgets', where: 'id = ?', whereArgs: [id]);
 
-  /// Status of every budget that applies to [month].
-  Future<List<BudgetStatus>> statuses(MonthKey month) async {
+  /// Status of every budget that applies to [month], a budget month of [cycle].
+  Future<List<BudgetStatus>> statuses(MonthKey month, {BudgetCycle cycle = BudgetCycle.calendar}) async {
     final budgets = (await all()).where((b) => b.appliesTo(month)).toList();
     if (budgets.isEmpty) return const [];
 
@@ -81,7 +82,7 @@ class BudgetRepository {
     for (final b in budgets) {
       if (b.rollover && BudgetMonths.encode(b.startMonth) < BudgetMonths.encode(from)) from = b.startMonth;
     }
-    final spent = await _monthlyExpenses(from, month);
+    final spent = await _monthlyExpenses(from, month, cycle);
 
     return [
       for (final b in budgets)
@@ -89,30 +90,29 @@ class BudgetRepository {
           b,
           month,
           b.isOverall ? spent.total : (spent.byCategory[b.category!.id] ?? const {}),
+          cycle: cycle,
         ),
     ];
   }
 
-  /// Expense totals per month (encoded) for the whole range, overall and per
-  /// category. Months are bucketed in Dart using local time.
+  /// Expense totals per budget month (encoded) for the whole range, overall and
+  /// per category. Months are bucketed in Dart using local time.
   Future<({Map<int, int> total, Map<int, Map<int, int>> byCategory})> _monthlyExpenses(
     MonthKey from,
     MonthKey to,
+    BudgetCycle cycle,
   ) async {
     final rows = await _db.query(
       'transactions',
       columns: ['category_id', 'amount_sen', 'occurred_at'],
       where: "type = 'expense' AND occurred_at >= ? AND occurred_at < ?",
-      whereArgs: [
-        AppDates.startOfMonth(from).millisecondsSinceEpoch,
-        AppDates.endOfMonth(to).millisecondsSinceEpoch,
-      ],
+      whereArgs: [cycle.start(from).millisecondsSinceEpoch, cycle.end(to).millisecondsSinceEpoch],
     );
     final total = <int, int>{};
     final byCategory = <int, Map<int, int>>{};
     for (final r in rows) {
       final month = BudgetMonths.encode(
-        AppDates.monthOf(DateTime.fromMillisecondsSinceEpoch(r['occurred_at'] as int)),
+        cycle.monthOf(DateTime.fromMillisecondsSinceEpoch(r['occurred_at'] as int)),
       );
       final sen = r['amount_sen'] as int;
       total[month] = (total[month] ?? 0) + sen;

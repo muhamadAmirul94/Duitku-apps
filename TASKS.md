@@ -702,3 +702,44 @@ Owner's launch-polish request (first called Phase 11). No new major features, no
 - [ ] Pay off a small debt: a "Debt settled" notification appears once
 - [ ] Free user (uninstall Premium on a test account or use a fresh install): planner shows Premium,
   basic reminders still arrive
+
+## Phase 12 — Global localization & country personalization (1.2.0)
+
+### Region
+- [x] Optional country: first-run setup and Settings → Region & format, searchable, Global first
+- [x] Country, language and currency independent; the country's currency only offered (Settings)
+  or pre-filled at first run; nothing ever converted
+- [x] DB v9: universal savings types; Malaysia inferred for existing ringgit installs; Islamic
+  options kept on for existing Hajj goals; Global stored as an empty value so it is never inferred again
+
+### Formats
+- [x] Number styles (standard, 1.234,56, 1 234,56, 1'234.56, lakh) — automatic by country or chosen
+- [x] Symbol after the amount for the country's own currency where usual (euro, dong)
+- [x] Dates follow the country where intl has data; English falls back to day-first
+- [x] Budget month start day 1–28: budgets, carry-over, daily allowance, Home totals
+
+### Templates
+- [x] Malaysian savings schemes only with the Malaysia template; universal types for everyone
+- [x] "PTPTN", "Hari Raya" and Malaysian examples only where they apply; existing records always shown
+- [x] Islamic options (off by default): Hajj / Umrah goals
+
+### Translation
+- [x] docs/TRANSLATING.md; languages listed from `AppLanguage`
+- [x] Test: every ARB file has every key, no extras, no empty values, every placeholder
+
+### Release
+- [x] Version 1.2.0+13; docs, website and store text updated
+- [x] Analyzer clean; full test suite passes
+- [x] Release APK with test ads
+
+### Owner device checklist (1.2.0) — needs a physical phone
+- [ ] Install over 1.1.0: Settings → Region & format shows Malaysia; ASB / Tabung Haji / EPF still listed
+- [ ] Change country to Germany, keep ringgit: amounts read "RM 1.234,56"; data unchanged
+- [ ] Change country to France and accept the euro: amounts read "1 234,56 €"
+- [ ] Number format → lakh grouping: large amounts read 12,34,567.89
+- [ ] Budget month starts on day 25: the Budget tab shows "25 Nov – 24 Dec" style dates; the
+  daily allowance counts days to the 24th
+- [ ] Global country: savings types are universal, "Festive season" replaces "Hari Raya"
+- [ ] Islamic options on: Hajj / Umrah goal offered; off: hidden for new goals, old ones still shown
+- [ ] Switch language EN ↔ BM: country, currency, Premium and data unchanged
+- [ ] Fresh install: first-run setup shows Country (optional); picking a country fills its currency

@@ -1,4 +1,5 @@
 import 'currency.dart';
+import 'number_style.dart';
 
 /// Money helpers for MyBudgetly.
 ///
@@ -10,6 +11,20 @@ abstract final class Money {
   /// The app's currency, applied from settings when they load or change
   /// (`SettingsController`). Defaults to ringgit.
   static Currency currency = Currency.myr;
+
+  /// Separators and grouping for display, from the country or the user's choice
+  /// (`SettingsController`). Input fields always take plain digits with `.` or `,` as the decimal mark.
+  static NumberStyle style = NumberStyle.standard;
+
+  /// Writes the symbol after the amount ("1.234,56 €"), as in the country whose currency this is.
+  static bool symbolAfter = false;
+
+  /// Back to ringgit and the standard style (for tests).
+  static void reset() {
+    currency = Currency.myr;
+    style = NumberStyle.standard;
+    symbolAfter = false;
+  }
 
   /// Largest amount accepted for a single entry, e.g. RM 999,999,999.99.
   static int get maxSen => currency.maxSen;
@@ -55,7 +70,7 @@ abstract final class Money {
     return sen;
   }
 
-  /// Formats [sen] as `RM 1,234.56` (or `Rp 1,234`, `€1,234.56`).
+  /// Formats [sen] as `RM 1,234.56` (or `Rp 1.234`, `1.234,56 €`, `₹12,34,567.00`), in [style].
   ///
   /// With [showPlusSign], positive values are prefixed with `+`.
   /// Negative values are always shown as `-RM 12.00`. Currencies without
@@ -66,9 +81,9 @@ abstract final class Money {
     final String body;
     if (currency.hasDecimals) {
       final fraction = (abs % 100).toString().padLeft(2, '0');
-      body = '${groupThousands(abs ~/ 100)}.$fraction';
+      body = '${style.groupDigits(abs ~/ 100)}${style.decimal}$fraction';
     } else {
-      body = groupThousands((abs + 50) ~/ 100);
+      body = style.groupDigits((abs + 50) ~/ 100);
     }
     final withCurrency = withSymbol ? _withSymbol(body) : body;
     final isZero = currency.hasDecimals ? abs == 0 : (abs + 50) ~/ 100 == 0;
@@ -102,22 +117,18 @@ abstract final class Money {
     return fraction == 0 ? '$whole' : '$whole.${fraction.toString().padLeft(2, '0')}';
   }
 
-  static String groupThousands(int value) {
-    final digits = value.toString();
-    final buffer = StringBuffer();
-    for (var i = 0; i < digits.length; i++) {
-      if (i > 0 && (digits.length - i) % 3 == 0) buffer.write(',');
-      buffer.write(digits[i]);
-    }
-    return buffer.toString();
-  }
+  /// [value] with the current [style]'s thousands separators.
+  static String groupThousands(int value) => style.groupDigits(value);
 
-  static String _withSymbol(String body) => currency.spaced ? '$symbol $body' : '$symbol$body';
+  static String _withSymbol(String body) {
+    if (symbolAfter) return '$body\u00A0$symbol';
+    return currency.spaced ? '$symbol $body' : '$symbol$body';
+  }
 
   // Integer-only one-decimal formatting (truncates, never rounds up).
   static String _oneDecimal(int value, int unit) {
     final whole = value ~/ unit;
     final tenth = (value % unit) * 10 ~/ unit;
-    return tenth == 0 ? '$whole' : '$whole.$tenth';
+    return tenth == 0 ? '$whole' : '$whole${style.decimal}$tenth';
   }
 }

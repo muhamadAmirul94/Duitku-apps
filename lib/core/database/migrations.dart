@@ -9,7 +9,17 @@ import 'package:sqflite/sqflite.dart';
 abstract final class Migrations {
   static int get latestVersion => _steps.length;
 
-  static final List<Future<void> Function(Transaction txn)> _steps = [_v1, _v2, _v3, _v4, _v5, _v6, _v7, _v8];
+  static final List<Future<void> Function(Transaction txn)> _steps = [
+    _v1,
+    _v2,
+    _v3,
+    _v4,
+    _v5,
+    _v6,
+    _v7,
+    _v8,
+    _v9,
+  ];
 
   /// Applies every migration after [from] up to and including [to].
   static Future<void> run(Database db, {required int from, required int to}) {
@@ -428,6 +438,85 @@ abstract final class Migrations {
     await txn.execute('DROP TABLE v8_bill_links');
     if ((await txn.rawQuery('PRAGMA foreign_key_check')).isNotEmpty) {
       throw StateError('v8: foreign keys broken after rebuilding debts');
+    }
+  }
+
+  /// Phase 12: universal savings account kinds (retirement, investment, fixed deposit, education)
+  /// next to the Malaysian schemes, and region settings for existing installs.
+  ///
+  /// `savings_accounts` is rebuilt for its CHECK; `savings_balances` (which cascades from it) is
+  /// copied aside and rebuilt too, so no balance is lost. Existing installs that use ringgit get
+  /// country Malaysia, so their ASB / Tabung Haji / EPF options stay; anyone who already has a
+  /// Hajj goal keeps that goal type offered (Islamic options on). Nothing else changes.
+  static Future<void> _v9(Transaction txn) async {
+    Future<int?> seq(String table) async {
+      final r = await txn.rawQuery('SELECT seq FROM sqlite_sequence WHERE name = ?', [table]);
+      return r.isEmpty ? null : r.first['seq']! as int;
+    }
+
+    Future<void> restoreSeq(String table, int? value) async {
+      if (value == null) return;
+      await txn.rawUpdate('UPDATE sqlite_sequence SET seq = MAX(seq, ?) WHERE name = ?', [value, table]);
+      await txn.rawInsert(
+        'INSERT INTO sqlite_sequence (name, seq) SELECT ?, ? '
+        'WHERE NOT EXISTS (SELECT 1 FROM sqlite_sequence WHERE name = ?)',
+        [table, value, table],
+      );
+    }
+
+    final accountSeq = await seq('savings_accounts');
+    final balanceSeq = await seq('savings_balances');
+    await txn.execute('CREATE TEMP TABLE v9_balances AS SELECT * FROM savings_balances');
+    await txn.execute('''
+      CREATE TABLE savings_accounts_v9 (
+        id         INTEGER PRIMARY KEY AUTOINCREMENT,
+        kind       TEXT    NOT NULL CHECK (kind IN ('asb', 'tabung_haji', 'epf', 'sspn', 'prs', 'retirement',
+                                                    'investment', 'fixed_deposit', 'education', 'other')),
+        name       TEXT    CHECK (name IS NULL OR length(trim(name)) BETWEEN 1 AND 40),
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL,
+        CHECK (kind <> 'other' OR name IS NOT NULL)
+      )''');
+    await txn.execute(
+      'INSERT INTO savings_accounts_v9 (id, kind, name, created_at, updated_at) '
+      'SELECT id, kind, name, created_at, updated_at FROM savings_accounts',
+    );
+    await txn.execute('DROP TABLE savings_balances');
+    await txn.execute('DROP TABLE savings_accounts');
+    await txn.execute('ALTER TABLE savings_accounts_v9 RENAME TO savings_accounts');
+    await txn.execute('''
+      CREATE TABLE savings_balances (
+        id          INTEGER PRIMARY KEY AUTOINCREMENT,
+        account_id  INTEGER NOT NULL REFERENCES savings_accounts (id) ON DELETE CASCADE,
+        balance_sen INTEGER NOT NULL CHECK (balance_sen >= 0),
+        recorded_on INTEGER NOT NULL CHECK (recorded_on BETWEEN 19000101 AND 99991231),
+        created_at  INTEGER NOT NULL,
+        UNIQUE (account_id, recorded_on)
+      )''');
+    await txn.execute(
+      'INSERT INTO savings_balances (id, account_id, balance_sen, recorded_on, created_at) '
+      'SELECT id, account_id, balance_sen, recorded_on, created_at FROM v9_balances',
+    );
+    await txn.execute('DROP TABLE v9_balances');
+    await restoreSeq('savings_accounts', accountSeq);
+    await restoreSeq('savings_balances', balanceSeq);
+
+    Future<String?> setting(String key) async {
+      final r = await txn.query('settings', where: 'key = ?', whereArgs: [key]);
+      return r.isEmpty ? null : r.first['value'] as String?;
+    }
+
+    if (await setting('country') == null &&
+        await setting('onboarding_complete') == 'true' &&
+        (await setting('currency') ?? 'MYR') == 'MYR') {
+      await txn.insert('settings', {'key': 'country', 'value': 'MY'});
+    }
+    final hajj = await txn.rawQuery("SELECT 1 FROM goals WHERE kind = 'hajj' LIMIT 1");
+    if (hajj.isNotEmpty && await setting('islamic_options') == null) {
+      await txn.insert('settings', {'key': 'islamic_options', 'value': 'true'});
+    }
+    if ((await txn.rawQuery('PRAGMA foreign_key_check')).isNotEmpty) {
+      throw StateError('v9: foreign keys broken after rebuilding savings accounts');
     }
   }
 }

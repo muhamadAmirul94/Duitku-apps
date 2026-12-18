@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes.dart';
 import '../../../core/money/money.dart';
+import '../../../core/region/country.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/state_views.dart';
@@ -44,7 +45,7 @@ class SavingsScreen extends ConsumerWidget {
                   child: EmptyState(
                     icon: Icons.savings_outlined,
                     title: l10n.noSavingsTitle,
-                    message: l10n.noSavingsBody,
+                    message: Region.hariRaya ? l10n.noSavingsBody : l10n.noSavingsBodyUniversal,
                     action: Column(
                       children: [
                         FilledButton.icon(
@@ -56,7 +57,11 @@ class SavingsScreen extends ConsumerWidget {
                         const SizedBox(height: 8),
                         TextButton(
                           onPressed: () => context.push(Routes.newSavingsAccount),
-                          child: Text(l10n.trackLongTermSavings),
+                          child: Text(
+                            Region.isMalaysia
+                                ? l10n.trackLongTermSavings
+                                : l10n.trackLongTermSavingsUniversal,
+                          ),
                         ),
                       ],
                     ),
@@ -124,7 +129,7 @@ class _SavingsList extends StatelessWidget {
             clipBehavior: Clip.antiAlias,
             child: ListTile(
               leading: const Icon(Icons.account_balance_rounded),
-              title: Text(l10n.trackLongTermSavings),
+              title: Text(Region.isMalaysia ? l10n.trackLongTermSavings : l10n.trackLongTermSavingsUniversal),
               subtitle: Text(l10n.longTermSavingsNote),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => context.push(Routes.newSavingsAccount),

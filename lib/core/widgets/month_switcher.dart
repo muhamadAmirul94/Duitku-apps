@@ -2,13 +2,23 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../utils/budget_cycle.dart';
 import '../utils/date_utils.dart';
 
 /// Previous / next month header shared by the transactions and budget tabs.
 class MonthSwitcher extends StatelessWidget {
-  const MonthSwitcher({super.key, required this.month, required this.canGoNext, required this.onChanged});
+  const MonthSwitcher({
+    super.key,
+    required this.month,
+    required this.canGoNext,
+    required this.onChanged,
+    this.cycle = BudgetCycle.calendar,
+  });
 
   final MonthKey month;
+
+  /// When the budget month does not start on the 1st, its dates are shown under the name.
+  final BudgetCycle cycle;
   final bool canGoNext;
   final ValueChanged<MonthKey> onChanged;
 
@@ -28,11 +38,26 @@ class MonthSwitcher extends StatelessWidget {
           Expanded(
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 200),
-              child: Text(
-                DateFormat.yMMMM(locale).format(AppDates.startOfMonth(month)),
+              child: Column(
                 key: ValueKey(month),
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    DateFormat.yMMMM(locale).format(AppDates.startOfMonth(month)),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  if (!cycle.isCalendar)
+                    Text(
+                      l10n.dateRange(
+                        DateFormat.MMMd(locale).format(cycle.start(month)),
+                        DateFormat.MMMd(locale).format(cycle.end(month).subtract(const Duration(hours: 12))),
+                      ),
+                      key: const Key('budgetCycleRange'),
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                ],
               ),
             ),
           ),

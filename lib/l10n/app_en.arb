@@ -1918,5 +1918,136 @@
         "type": "String"
       }
     }
-  }
+  },
+  "countryGlobal": "Global / other",
+  "@countryGlobal": {
+    "description": "Country choice for users outside the listed countries"
+  },
+  "countryMY": "Malaysia",
+  "countrySG": "Singapore",
+  "countryBN": "Brunei",
+  "countryID": "Indonesia",
+  "countryTH": "Thailand",
+  "countryPH": "Philippines",
+  "countryVN": "Vietnam",
+  "countryCN": "China",
+  "countryHK": "Hong Kong",
+  "countryTW": "Taiwan",
+  "countryJP": "Japan",
+  "countryKR": "South Korea",
+  "countryIN": "India",
+  "countryPK": "Pakistan",
+  "countryBD": "Bangladesh",
+  "countrySA": "Saudi Arabia",
+  "countryAE": "United Arab Emirates",
+  "countryUS": "United States",
+  "countryGB": "United Kingdom",
+  "countryIE": "Ireland",
+  "countryDE": "Germany",
+  "countryFR": "France",
+  "countryNL": "Netherlands",
+  "countryES": "Spain",
+  "countryIT": "Italy",
+  "countryAU": "Australia",
+  "countryNZ": "New Zealand",
+  "countryCA": "Canada",
+  "countryCH": "Switzerland",
+  "dateRange": "{start} – {end}",
+  "@dateRange": {
+    "description": "A range of two dates",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionRegion": "Region & format",
+  "countrySetting": "Country",
+  "countrySettingHelp": "Changes which local options are offered and how dates and numbers look. Your language, currency and amounts stay the same.",
+  "countryPickerTitle": "Choose your country",
+  "countrySearchHint": "Search countries",
+  "countryGlobalHelp": "Universal options only",
+  "countryChanged": "Country set to {country}",
+  "@countryChanged": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySuggestCurrencyTitle": "Use {currency} too?",
+  "@countrySuggestCurrencyTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySuggestCurrencyBody": "Your amounts are shown in {current}. Switching relabels them in {currency}; nothing is converted.",
+  "@countrySuggestCurrencyBody": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "keepCurrency": "Keep {currency}",
+  "@keepCurrency": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "useCurrency": "Use {currency}",
+  "@useCurrency": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "numberFormat": "Number format",
+  "numberFormatAuto": "Automatic",
+  "numberFormatAutoHelp": "Follows your country: {example}",
+  "@numberFormatAutoHelp": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "numberFormatIndian": "Lakh grouping",
+  "budgetStartDay": "Budget month starts on",
+  "budgetStartDayFirst": "The 1st (calendar month)",
+  "budgetStartDayValue": "Day {day} of each month",
+  "@budgetStartDayValue": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetStartDayHelp": "Paid on a fixed day? Start your budget month on payday. Budgets, carry-over and Home's monthly totals follow it; history and reports stay in calendar months.",
+  "islamicOptions": "Islamic options",
+  "islamicOptionsHelp": "Offers Hajj / Umrah savings goals. Off by default; goals you already have always stay.",
+  "accountKindRetirement": "Retirement",
+  "accountKindInvestment": "Investment",
+  "accountKindFixedDeposit": "Fixed deposit",
+  "accountKindEducation": "Education savings",
+  "debtKindStudentLoan": "Student loan",
+  "goalKindFestive": "Festive season",
+  "profileCountryLabel": "Country (optional)",
+  "savingsSubtitleUniversal": "Goals and long-term savings",
+  "noSavingsBodyUniversal": "Set a goal like an emergency fund or a holiday, and see how much to put aside each month.",
+  "trackLongTermSavingsUniversal": "Track retirement, investment or deposit balances",
+  "debtPlanInstalmentHelpUniversal": "Fixed monthly instalments with flat-rate interest, like hire purchase, personal loans, student loans or PayLater. Use 0% if interest-free.",
+  "accountNameHintUniversal": "e.g. Pension, Index fund",
+  "premiumFreeNoteUniversal": "Free forever: budgets, wallets, bills, debts, savings goals, long-term savings, reports, CSV export, app lock, encryption and backup."
 }

@@ -22,6 +22,8 @@ void main() {
     db = await openTestDatabase();
     await db.insert('settings', {'key': 'onboarding_complete', 'value': 'true'});
     await db.insert('settings', {'key': 'language', 'value': 'en'});
+    // ASB, Tabung Haji and EPF are offered with the Malaysia template.
+    await db.insert('settings', {'key': 'country', 'value': 'MY'});
     await db.insert('profile', {
       'id': 1,
       'name': 'Aisyah',
@@ -283,6 +285,7 @@ void main() {
   testWidgets('the currency can be chosen during first-run setup', (tester) async {
     await db.delete('profile');
     await start(tester);
+    await scrollTo(tester, find.byKey(const Key('setupCurrencyTile')));
     expect(find.text('Malaysian Ringgit (RM)'), findsOneWidget);
     await tester.tap(find.byKey(const Key('setupCurrencyTile')));
     await tester.pumpAndSettle();
@@ -290,7 +293,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(r'Singapore Dollar (S$)'), findsOneWidget);
     await tester.enterText(find.byType(TextFormField), 'Wei Ling');
-    await tester.tap(find.text('Continue'));
+    await scrollAndTap(tester, find.text('Continue'));
     await tester.pumpAndSettle();
     expect(find.text('SGD'), findsOneWidget);
     expect(find.text(r'S$0.00'), findsWidgets);

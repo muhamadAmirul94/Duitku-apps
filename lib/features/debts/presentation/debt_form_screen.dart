@@ -7,6 +7,7 @@ import '../../../app/routes.dart';
 import '../../../core/money/amount_input_formatter.dart';
 import '../../../core/money/money.dart';
 import '../../../core/money/rate.dart';
+import '../../../core/region/country.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/date_field.dart';
 import '../../../core/widgets/feedback.dart';
@@ -511,7 +512,8 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(switch (_plan) {
-                  DebtPlan.instalment => l10n.debtPlanInstalmentHelp,
+                  DebtPlan.instalment =>
+                    Region.isMalaysia ? l10n.debtPlanInstalmentHelp : l10n.debtPlanInstalmentHelpUniversal,
                   DebtPlan.reducing => l10n.debtPlanReducingHelp,
                   DebtPlan.flexible => l10n.debtPlanFlexibleHelp,
                 }, style: theme.textTheme.bodySmall?.copyWith(color: context.finance.subtleText)),

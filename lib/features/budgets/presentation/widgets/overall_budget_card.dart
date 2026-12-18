@@ -2,10 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/money/money.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/widgets/motion.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/budget.dart';
 import 'budget_visuals.dart';
-import '../../../../core/widgets/motion.dart';
 
 /// Hero card for the overall monthly budget with a progress ring.
 class OverallBudgetCard extends StatelessWidget {

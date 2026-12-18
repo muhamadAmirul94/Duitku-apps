@@ -185,7 +185,7 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   open as before. Pricing unchanged: lifetime RM 29.90 launch, RM 49.90 regular, no subscription.
 - *Delivered in 1.0.1.*
 
-## Phase 11 — Smart debt freedom planner & production polish (1.1.0, built)
+## Phase 11 — Smart debt freedom planner & production polish (1.1.0, ✅ approved)
 - Debt types (credit card, personal, car, home, student/PTPTN, BNPL, family & friends, business,
   other) with creditor, original and current balance, minimum payment, due date, frequency,
   history, remaining instalments, notes, wallet and statuses (active, overdue, settled, archived).
@@ -200,14 +200,17 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   recommendations, comparison, simulations and reports. No subscriptions.
 - *Built in 1.1.0 (database version 8); approved by the owner on 2026-12-18.*
 
-## Phase 12 — Global localization & country personalization (1.2.0, in progress)
-- Country chosen at onboarding (changeable later) sets currency, date and number formats, first
-  day of week and suggested categories.
-- More app languages beyond English and Bahasa Melayu (e.g. Bahasa Indonesia, Simplified Chinese,
-  Tamil), with the same rule that every string exists in every language.
-- ASB, Tabung Haji and EPF become **optional country templates** (offered to Malaysian users,
-  hidden by default elsewhere) alongside templates for other countries' savings schemes.
-- Localized store listings and website pages.
+## Phase 12 — Global localization & country personalization (1.2.0, built — awaiting approval)
+- ✅ Optional country (first run and Settings), Global by default for new installs; Malaysia
+  inferred for existing ringgit users. Country, language and currency stay independent.
+- ✅ Number formats (automatic by country or chosen), symbol position, country date formats.
+- ✅ Budget month start day for salary cycles.
+- ✅ Country templates: Malaysian schemes for Malaysia, universal savings types for everyone;
+  existing records always kept.
+- ✅ Islamic options, off by default (Hajj / Umrah goals). No zakat or tax calculators.
+- ✅ Translation guide and key/placeholder completeness test.
+- Later: more app languages (e.g. Bahasa Indonesia, Simplified Chinese, Tamil) and localized
+  store listings, each as its own approved change.
 
 ## Phase 13 — Smart financial assistant (planned)
 - On-device insights: unusual spending, subscriptions found in history, budget suggestions from

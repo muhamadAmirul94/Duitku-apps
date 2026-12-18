@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/region/country.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../domain/goal.dart';
@@ -9,7 +10,7 @@ import '../domain/savings_account.dart';
 extension GoalKindVisuals on GoalKind {
   IconData get icon => switch (this) {
     GoalKind.emergency => Icons.health_and_safety_rounded,
-    GoalKind.hariRaya => Icons.nightlight_round,
+    GoalKind.hariRaya => Region.hariRaya ? Icons.nightlight_round : Icons.celebration_rounded,
     GoalKind.wedding => Icons.favorite_rounded,
     GoalKind.hajj => Icons.mosque_rounded,
     GoalKind.house => Icons.home_rounded,
@@ -35,7 +36,7 @@ extension GoalKindVisuals on GoalKind {
 
   String label(AppLocalizations l10n) => switch (this) {
     GoalKind.emergency => l10n.goalKindEmergency,
-    GoalKind.hariRaya => l10n.goalKindHariRaya,
+    GoalKind.hariRaya => Region.hariRaya ? l10n.goalKindHariRaya : l10n.goalKindFestive,
     GoalKind.wedding => l10n.goalKindWedding,
     GoalKind.hajj => l10n.goalKindHajj,
     GoalKind.house => l10n.goalKindHouse,
@@ -54,6 +55,10 @@ extension SavingsAccountKindVisuals on SavingsAccountKind {
     SavingsAccountKind.epf => Icons.elderly_rounded,
     SavingsAccountKind.sspn => Icons.school_rounded,
     SavingsAccountKind.prs => Icons.beach_access_rounded,
+    SavingsAccountKind.retirement => Icons.chair_rounded,
+    SavingsAccountKind.investment => Icons.show_chart_rounded,
+    SavingsAccountKind.fixedDeposit => Icons.lock_clock_rounded,
+    SavingsAccountKind.education => Icons.menu_book_rounded,
     SavingsAccountKind.other => Icons.account_balance_rounded,
   };
 
@@ -63,6 +68,10 @@ extension SavingsAccountKindVisuals on SavingsAccountKind {
     SavingsAccountKind.epf => const Color(0xFF2563EB),
     SavingsAccountKind.sspn => const Color(0xFF7C3AED),
     SavingsAccountKind.prs => const Color(0xFF0891B2),
+    SavingsAccountKind.retirement => const Color(0xFF2563EB),
+    SavingsAccountKind.investment => const Color(0xFFCA8A04),
+    SavingsAccountKind.fixedDeposit => const Color(0xFF0D9488),
+    SavingsAccountKind.education => const Color(0xFF7C3AED),
     SavingsAccountKind.other => const Color(0xFF64748B),
   };
 
@@ -72,6 +81,10 @@ extension SavingsAccountKindVisuals on SavingsAccountKind {
     SavingsAccountKind.epf => l10n.accountKindEpf,
     SavingsAccountKind.sspn => l10n.accountKindSspn,
     SavingsAccountKind.prs => l10n.accountKindPrs,
+    SavingsAccountKind.retirement => l10n.accountKindRetirement,
+    SavingsAccountKind.investment => l10n.accountKindInvestment,
+    SavingsAccountKind.fixedDeposit => l10n.accountKindFixedDeposit,
+    SavingsAccountKind.education => l10n.accountKindEducation,
     SavingsAccountKind.other => l10n.accountKindOther,
   };
 }

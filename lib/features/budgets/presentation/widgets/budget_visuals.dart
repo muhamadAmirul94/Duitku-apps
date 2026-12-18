@@ -2,10 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/money/money.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/widgets/motion.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../transactions/presentation/category_visuals.dart';
 import '../../domain/budget.dart';
-import '../../../../core/widgets/motion.dart';
 
 extension BudgetLevelVisuals on BudgetLevel {
   Color color(BuildContext context) => switch (this) {

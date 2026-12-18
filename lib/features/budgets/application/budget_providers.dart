@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/database/database_provider.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../dashboard/application/dashboard_providers.dart';
+import '../../settings/application/settings_controller.dart';
 import '../data/budget_repository.dart';
 import '../domain/budget.dart';
 
@@ -23,12 +24,12 @@ final budgetByIdProvider = FutureProvider.autoDispose.family<Budget?, int>((ref,
 /// Status of every budget for a month; overall budget first.
 final budgetStatusesProvider = FutureProvider.autoDispose.family<List<BudgetStatus>, MonthKey>((ref, month) {
   ref.watch(dataRevisionProvider);
-  return ref.watch(budgetRepositoryProvider).statuses(month);
+  return ref.watch(budgetRepositoryProvider).statuses(month, cycle: ref.watch(budgetCycleProvider));
 });
 
-/// Budget statuses for the current month (per [clockProvider]).
+/// Budget statuses for the current budget month (per [clockProvider]).
 final currentBudgetStatusesProvider = FutureProvider.autoDispose<List<BudgetStatus>>((ref) {
-  final month = AppDates.monthOf(ref.watch(clockProvider)());
+  final month = ref.watch(budgetCycleProvider).monthOf(ref.watch(clockProvider)());
   return ref.watch(budgetStatusesProvider(month).future);
 });
 
@@ -43,9 +44,9 @@ class BudgetActions {
 
   void _bump() => _ref.read(dataRevisionProvider.notifier).bump();
 
-  /// New budgets start in the current month.
+  /// New budgets start in the current budget month.
   Future<void> create(BudgetDraft draft) async {
-    await _repo.create(draft, startMonth: AppDates.monthOf(_ref.read(clockProvider)()));
+    await _repo.create(draft, startMonth: _ref.read(budgetCycleProvider).monthOf(_ref.read(clockProvider)()));
     _bump();
   }
 

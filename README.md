@@ -69,12 +69,23 @@ Built with Flutter by **Owns Creative Studio**.
 | Platform | Android (iOS planned) |
 | Package ID | `com.ownscreative.mybudgetly` (final; cannot change after the first upload) |
 | Currency | MYR (RM) by default; 24 currencies to choose from. Stored as integer hundredths |
+| Region | Optional country (29 + Global): local savings types, number and date formats; independent of language and currency |
 | Languages | Bahasa Melayu, English |
 | Data | Offline-first, encrypted SQLite (SQLCipher) on the device. No account, no server. |
 | Price | Free with ads; Premium is a one-time purchase (launch RM 29.90, then RM 49.90) |
-| Status | Version 1.1.0 (Phase 11, smart debt freedom planner) built, awaiting approval. See [ROADMAP.md](ROADMAP.md) |
+| Status | Version 1.2.0 (Phase 12, global localization & country personalization) built, awaiting approval. See [ROADMAP.md](ROADMAP.md) |
 
 ## Features
+
+**Phase 12: Global localization & country personalization**
+- Optional country (29 countries or Global) in setup and Settings; language, currency and country
+  are independent and nothing is ever converted
+- Number formats (1,234.56 · 1.234,56 · 1 234,56 · 1'234.56 · 12,34,567.89), automatic or chosen,
+  and dates in the country's style
+- Budget month that starts on payday
+- Malaysian schemes (ASB, Tabung Haji, EPF, SSPN, PRS) for Malaysia, universal savings types for
+  everyone; optional Islamic options (Hajj / Umrah goals), off by default
+- Translation guide: [docs/TRANSLATING.md](docs/TRANSLATING.md)
 
 **Phase 10: Premium and Play Store**
 - MyBudgetly Premium, pay once and use forever: no ads, unlimited receipt scans, PDF reports and

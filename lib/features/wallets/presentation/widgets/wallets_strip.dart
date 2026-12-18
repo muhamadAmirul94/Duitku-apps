@@ -7,9 +7,9 @@ import '../../../../core/money/money.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../settings/application/settings_controller.dart';
 import '../../application/wallet_providers.dart';
 import '../wallet_visuals.dart';
-import '../../../settings/application/settings_controller.dart';
 
 /// Dashboard section: each active wallet with its balance.
 class WalletsStrip extends ConsumerWidget {

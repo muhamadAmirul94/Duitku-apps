@@ -26,7 +26,7 @@ OUT = ROOT / "website"
 DEFAULT_BASE = "https://ownscreative.github.io"
 
 EMAIL = "ownscreativestudio@gmail.com"
-EFFECTIVE = {"en": "16 December 2026", "ms": "16 Disember 2026"}
+EFFECTIVE = {"en": "18 December 2026", "ms": "18 Disember 2026"}
 LAUNCH_PRICE = "RM29.90"
 REGULAR_PRICE = "RM49.90"
 YEAR = "2026"
@@ -628,8 +628,9 @@ def features(lang, rel):
                 "without an internet connection.")
         extra_h, extra_p = "Your language, your currency", (
             "MyBudgetly speaks Bahasa Melayu and English, has light and dark themes, and supports 24 "
-            "currencies. Ringgit is the default; currencies without cents, such as the rupiah and yen, use "
-            "whole amounts."
+            "currencies. Choose your country (or Global) for local savings types and number and date "
+            "formats, and start your budget month on payday. Currencies without cents, such as the rupiah "
+            "and yen, use whole amounts. Nothing is ever converted."
         )
         notes = ("PDF reports, unlimited receipt scans and the debt freedom planner are part of "
                  "MyBudgetly Premium. Everything else is free.")
@@ -642,8 +643,10 @@ def features(lang, rel):
                 "Cukup mudah untuk setiap hari, cukup berkuasa untuk seluruh kehidupan kewangan anda. Dan "
                 "semuanya berfungsi tanpa sambungan internet.")
         extra_h, extra_p = "Bahasa anda, mata wang anda", (
-            "MyBudgetly menyokong Bahasa Melayu dan English, tema cerah dan gelap, serta 24 mata wang. Ringgit "
-            "ialah mata wang lalai; mata wang tanpa sen, seperti rupiah dan yen, menggunakan jumlah penuh."
+            "MyBudgetly menyokong Bahasa Melayu dan English, tema cerah dan gelap, serta 24 mata wang. Pilih "
+            "negara anda (atau Global) untuk jenis simpanan tempatan serta format nombor dan tarikh, dan mulakan "
+            "bulan bajet pada hari gaji. Mata wang tanpa sen, seperti rupiah dan yen, menggunakan jumlah penuh. "
+            "Tiada yang ditukar nilai."
         )
         notes = ("Laporan PDF, imbasan resit tanpa had dan perancang bebas hutang adalah sebahagian "
                  "daripada MyBudgetly Premium. Yang lain semuanya percuma.")
@@ -682,14 +685,15 @@ def premium(lang, rel):
         ("Budgets, wallets and transfers" if en else "Bajet, dompet dan pindahan", Y, Y),
         ("Bills, recurring income and reminders" if en else "Bil, pendapatan berulang dan peringatan", Y, Y),
         ("Debts, loans and credit cards" if en else "Hutang, pinjaman dan kad kredit", Y, Y),
-        ("Savings goals, ASB / Tabung Haji / EPF" if en else "Matlamat simpanan, ASB / Tabung Haji / KWSP", Y, Y),
+        ("Savings goals, long-term savings (ASB / Tabung Haji / EPF in Malaysia)" if en else
+         "Matlamat simpanan, simpanan jangka panjang (ASB / Tabung Haji / KWSP di Malaysia)", Y, Y),
         ("Reports, charts and search" if en else "Laporan, carta dan carian", Y, Y),
         ("CSV export" if en else "Eksport CSV", Y, Y),
         ("Receipt photos" if en else "Foto resit", Y, Y),
         ("App lock, encryption and encrypted backup" if en else "Kunci aplikasi, penyulitan dan sandaran disulitkan",
          Y, Y),
-        ("24 currencies, Bahasa Melayu & English, dark mode" if en else
-         "24 mata wang, Bahasa Melayu & English, mod gelap", Y, Y),
+        ("24 currencies, 29 countries, Bahasa Melayu & English, dark mode" if en else
+         "24 mata wang, 29 negara, Bahasa Melayu & English, mod gelap", Y, Y),
         ("Receipt scanning" if en else "Imbasan resit",
          "5 a month<br><span class=\"muted small\">+3 per rewarded ad</span>" if en else
          "5 sebulan<br><span class=\"muted small\">+3 bagi setiap iklan berganjaran</span>",
@@ -897,8 +901,9 @@ described below. <strong>Premium removes all ads.</strong></li>
 Program Policies, and, where they apply to you, the EU and UK GDPR and US state privacy laws.</p>"""),
             ("on-device", "1. Information that stays on your phone", """
 <p>Everything you enter in MyBudgetly is stored only on your phone: transactions, amounts, categories, notes,
-wallets, budgets, bills, debts, savings goals, ASB / Tabung Haji / EPF balances, your name, your settings and
-receipt photos.</p>
+wallets, budgets, bills, debts, savings goals, long-term savings balances (such as ASB, Tabung Haji or EPF),
+your name, your settings (including the country and number format you choose) and receipt photos. Your country is
+used only on your phone, to choose local options and formats; it is never sent anywhere.</p>
 <ul>
 <li>It is kept in an <strong>encrypted database</strong> (SQLCipher, AES-256). Receipt photos are encrypted
 separately (AES-256-GCM). The keys are random and are protected by Android’s secure key storage (Keystore).</li>
@@ -1062,8 +1067,10 @@ Pembangun Google Play, dan, jika terpakai kepada anda, GDPR EU dan UK serta unda
 Amerika Syarikat.</p>"""),
         ("on-device", "1. Maklumat yang kekal dalam telefon anda", """
 <p>Semua yang anda masukkan dalam MyBudgetly disimpan hanya dalam telefon anda: transaksi, jumlah, kategori,
-catatan, dompet, bajet, bil, hutang, matlamat simpanan, baki ASB / Tabung Haji / KWSP, nama anda, tetapan dan
-foto resit.</p>
+catatan, dompet, bajet, bil, hutang, matlamat simpanan, baki simpanan jangka panjang (seperti ASB, Tabung Haji
+atau KWSP), nama anda, tetapan (termasuk negara dan format nombor yang anda pilih) dan foto resit. Negara anda
+digunakan hanya dalam telefon anda, untuk memilih pilihan dan format tempatan; ia tidak pernah dihantar ke
+mana-mana.</p>
 <ul>
 <li>Ia disimpan dalam <strong>pangkalan data yang disulitkan</strong> (SQLCipher, AES-256). Foto resit
 disulitkan secara berasingan (AES-256-GCM). Kunci adalah rawak dan dilindungi oleh storan kunci selamat Android

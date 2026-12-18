@@ -4,12 +4,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/feedback.dart';
+import '../../../core/widgets/motion.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../settings/application/settings_controller.dart';
 import '../../settings/domain/app_settings.dart';
 import '../../settings/presentation/language_toggle.dart';
-import '../../../core/widgets/feedback.dart';
-import '../../../core/widgets/motion.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});

@@ -8,9 +8,9 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../settings/application/settings_controller.dart';
 import '../application/wallet_providers.dart';
 import '../domain/wallet.dart';
-import '../../settings/application/settings_controller.dart';
 import 'wallet_visuals.dart';
 
 /// Lists wallets with their balances. Active wallets can be reordered;

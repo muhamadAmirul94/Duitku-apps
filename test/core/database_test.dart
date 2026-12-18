@@ -896,4 +896,97 @@ void main() {
       }
     });
   });
+
+  Future<Database> upgradeFromV8(Future<void> Function(Database v8) seed) async {
+    sqfliteFfiInit();
+    final dir = await Directory.systemTemp.createTemp('mybudgetly_migration_v9');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = '${dir.path}/upgrade.db';
+    final v8 = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate, version: 8);
+    await seed(v8);
+    await v8.close();
+    final latest = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate);
+    addTearDown(latest.close);
+    return latest;
+  }
+
+  Future<Map<String, String>> settingsOf(Database db) async => {
+    for (final r in await db.query('settings')) r['key']! as String: r['value']! as String,
+  };
+
+  test('upgrades from v8 to v9: savings rebuilt with every balance and id kept, Malaysia inferred', () async {
+    late int asb;
+    late int gone;
+    final db = await upgradeFromV8((v8) async {
+      await v8.insert('settings', {'key': 'onboarding_complete', 'value': 'true'});
+      asb = await v8.insert('savings_accounts', {'kind': 'asb', 'created_at': 0, 'updated_at': 0});
+      gone = await v8.insert('savings_accounts', {'kind': 'epf', 'created_at': 0, 'updated_at': 0});
+      await v8.insert('savings_balances', {
+        'account_id': asb,
+        'balance_sen': 100000,
+        'recorded_on': 20261101,
+        'created_at': 0,
+      });
+      await v8.insert('savings_balances', {
+        'account_id': asb,
+        'balance_sen': 120000,
+        'recorded_on': 20261201,
+        'created_at': 0,
+      });
+      await v8.delete('savings_accounts', where: 'id = ?', whereArgs: [gone]);
+      await v8.insert('goals', {
+        'kind': 'hajj',
+        'name': 'Haji',
+        'target_sen': 1000000,
+        'created_at': 0,
+        'updated_at': 0,
+      });
+    });
+    expect(await db.getVersion(), Migrations.latestVersion);
+    expect((await db.query('savings_accounts')).single['id'], asb);
+    final balances = await db.query('savings_balances', orderBy: 'recorded_on');
+    expect(balances.map((r) => r['balance_sen']), [100000, 120000]);
+    // Deleted ids are never handed out again.
+    final next = await db.insert('savings_accounts', {
+      'kind': 'retirement',
+      'created_at': 0,
+      'updated_at': 0,
+    });
+    expect(next, greaterThan(gone));
+    // Deleting an account still removes its balances.
+    await db.delete('savings_accounts', where: 'id = ?', whereArgs: [asb]);
+    expect(await db.query('savings_balances'), isEmpty);
+    final settings = await settingsOf(db);
+    expect(settings['country'], 'MY');
+    expect(settings['islamic_options'], 'true');
+    expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty);
+  });
+
+  test('v9 infers nothing for a new install or another currency', () async {
+    final fresh = await upgradeFromV8((_) async {});
+    expect(await settingsOf(fresh), isNot(contains('country')));
+    final euro = await upgradeFromV8((v8) async {
+      await v8.insert('settings', {'key': 'onboarding_complete', 'value': 'true'});
+      await v8.insert('settings', {'key': 'currency', 'value': 'EUR'});
+    });
+    final s = await settingsOf(euro);
+    expect(s, isNot(contains('country')));
+    expect(s, isNot(contains('islamic_options')));
+  });
+
+  test('v9 savings kinds: universal kinds allowed, unknown refused, other still needs a name', () async {
+    final db = await openTestDatabase();
+    addTearDown(db.close);
+    for (final kind in ['retirement', 'investment', 'fixed_deposit', 'education', 'asb', 'tabung_haji']) {
+      await db.insert('savings_accounts', {'kind': kind, 'created_at': 0, 'updated_at': 0});
+    }
+    expect(
+      () => db.insert('savings_accounts', {'kind': 'crypto', 'created_at': 0, 'updated_at': 0}),
+      throwsA(isA<DatabaseException>()),
+    );
+    expect(
+      () => db.insert('savings_accounts', {'kind': 'other', 'created_at': 0, 'updated_at': 0}),
+      throwsA(isA<DatabaseException>()),
+    );
+  });
 }

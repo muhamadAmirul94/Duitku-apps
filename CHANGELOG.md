@@ -6,11 +6,37 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-18 — Global localization & country personalization
+
 ### Added
+- Country (optional) in first-run setup and in Settings → Region & format: 29 countries plus
+  "Global / other". Country, language and currency are separate settings; choosing a country never
+  changes the language or converts an amount. In Settings the country's currency is offered with
+  a choice to keep yours; at first run (nothing recorded yet) it is filled in and can be changed.
+- Number format: automatic (follows the country) or chosen by hand — 1,234.56, 1.234,56,
+  1 234,56, 1'234.56 or lakh grouping 12,34,567.89. In automatic mode the euro and dong go after
+  the amount in the countries that write them so. Amounts are still integer minor units.
+- Dates follow the country where the date data exists (for example day-first English for
+  Malaysia, the UK and Australia, month-first for the US).
+- Budget month start day (1–28) for salary cycles: budgets, carry-over, the daily allowance and
+  Home's monthly income and spending follow it; history and reports stay in calendar months.
+  The budget screen shows the cycle's dates.
+- Country templates: ASB, Tabung Haji, EPF / KWSP, SSPN and PRS are offered with Malaysia; everyone
+  else gets universal long-term savings types (retirement, investment, fixed deposit, education,
+  other). "PTPTN" and "Hari Raya" are shown where they apply ("Student loan" and "Festive season"
+  elsewhere). Records you already have are always kept and shown.
+- Islamic options (off by default): Hajj / Umrah savings goals.
+- docs/TRANSLATING.md and a test that every language has every key and placeholder.
 - Debt freedom planner: "Repaid by month" shows what you repaid on your debts in each of the
   last six months.
 - The Replica skills (MIT, by Jake Schincariol) are kept in `.claude/skills` for AI-assisted
   work on the project. They are development tools only and are not part of the app.
+
+### Changed
+- Database version 9: long-term savings accept the universal types. Updating installs that use
+  ringgit get Malaysia as their country, and Islamic options are turned on for anyone with a
+  Hajj goal, so nothing they use disappears. New installs start as Global.
+- Settings: the currency moved into the new "Region & format" section.
 
 ## [1.1.0] - 2026-12-18 — Smart debt freedom planner
 

@@ -54,6 +54,7 @@ class _MyBudgetlyAppState extends ConsumerState<MyBudgetlyApp> {
     final settings = ref.watch(settingsControllerProvider).value;
     final deviceLocale = ref.watch(deviceLocaleProvider);
     final language = settings?.language ?? AppLanguage.fromDeviceLocale(deviceLocale);
+    final locale = settings?.locale ?? language.locale;
 
     return MaterialApp.router(
       title: 'MyBudgetly',
@@ -61,8 +62,10 @@ class _MyBudgetlyAppState extends ConsumerState<MyBudgetlyApp> {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: settings?.themeMode ?? ThemeMode.system,
-      locale: language.locale,
-      supportedLocales: AppLocalizations.supportedLocales,
+      locale: locale,
+      // The country variant (e.g. en_GB) is listed so dates and Material texts use it; strings come
+      // from the language's ARB file.
+      supportedLocales: [...AppLocalizations.supportedLocales, if (locale.countryCode != null) locale],
       localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
       routerConfig: ref.watch(routerProvider),
       builder: (context, child) => AppLockGate(child: child ?? const SizedBox.shrink()),

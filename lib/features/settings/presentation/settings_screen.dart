@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../app/routes.dart';
-import '../../../core/money/currency.dart';
 import '../../../core/money/money.dart';
+import '../../../core/region/country.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -23,6 +23,7 @@ import '../application/data_reset_service.dart';
 import '../application/settings_controller.dart';
 import '../domain/app_settings.dart';
 import 'currency_picker.dart';
+import 'region_settings.dart';
 
 final packageInfoProvider = FutureProvider<PackageInfo>((ref) => PackageInfo.fromPlatform());
 
@@ -102,9 +103,9 @@ class SettingsScreen extends ConsumerWidget {
                     width: double.infinity,
                     child: SegmentedButton<AppLanguage>(
                       showSelectedIcon: false,
-                      segments: const [
-                        ButtonSegment(value: AppLanguage.malay, label: Text('Bahasa Melayu')),
-                        ButtonSegment(value: AppLanguage.english, label: Text('English')),
+                      segments: [
+                        for (final language in AppLanguage.values)
+                          ButtonSegment(value: language, label: Text(language.nativeName)),
                       ],
                       selected: {settings?.language ?? AppLanguage.malay},
                       onSelectionChanged: (s) => controller.setLanguage(s.first),
@@ -114,6 +115,8 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
           ),
+          _SectionTitle(l10n.sectionRegion),
+          RegionSettingsCard(settings: settings, onChangeCurrency: () => _changeCurrency(context, ref)),
           _SectionTitle(l10n.sectionGeneral),
           Card(
             clipBehavior: Clip.antiAlias,
@@ -155,7 +158,7 @@ class SettingsScreen extends ConsumerWidget {
                 ListTile(
                   leading: const Icon(Icons.savings_outlined),
                   title: Text(l10n.savingsTitle),
-                  subtitle: Text(l10n.savingsSubtitle),
+                  subtitle: Text(Region.isMalaysia ? l10n.savingsSubtitle : l10n.savingsSubtitleUniversal),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push(Routes.savings),
                 ),
@@ -174,15 +177,6 @@ class SettingsScreen extends ConsumerWidget {
                   subtitle: Text(l10n.manageCategoriesSubtitle),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push(Routes.categories),
-                ),
-                const Divider(),
-                ListTile(
-                  key: const Key('currencyTile'),
-                  leading: const Icon(Icons.payments_outlined),
-                  title: Text(l10n.currency),
-                  subtitle: Text(currencyLabel(l10n, Currency.fromCode(settings?.currencyCode))),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: settings == null ? null : () => _changeCurrency(context, ref),
                 ),
               ],
             ),

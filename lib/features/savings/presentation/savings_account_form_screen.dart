@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/routes.dart';
 import '../../../core/money/amount_input_formatter.dart';
 import '../../../core/money/money.dart';
+import '../../../core/region/country.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/widgets/date_field.dart';
@@ -54,7 +55,8 @@ class _AccountForm extends ConsumerStatefulWidget {
 
 class _AccountFormState extends ConsumerState<_AccountForm> {
   final _formKey = GlobalKey<FormState>();
-  late SavingsAccountKind _kind = widget.existing?.kind ?? SavingsAccountKind.asb;
+  late SavingsAccountKind _kind =
+      widget.existing?.kind ?? (Region.isMalaysia ? SavingsAccountKind.asb : SavingsAccountKind.retirement);
   late final TextEditingController _name = TextEditingController(text: widget.existing?.name ?? '');
   final _balance = TextEditingController();
   DateTime _date = DateTime.now();
@@ -119,7 +121,10 @@ class _AccountFormState extends ConsumerState<_AccountForm> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final k in SavingsAccountKind.values)
+                for (final k in SavingsAccountKind.offered(
+                  malaysia: Region.isMalaysia,
+                  keep: _existing?.kind,
+                ))
                   ChoiceChip(
                     key: Key('accountKind_${k.dbValue}'),
                     avatar: Icon(k.icon, size: 18, color: k == _kind ? Colors.white : k.color),
@@ -144,7 +149,7 @@ class _AccountFormState extends ConsumerState<_AccountForm> {
               textCapitalization: TextCapitalization.words,
               decoration: InputDecoration(
                 labelText: nameRequired ? l10n.accountNameLabel : l10n.accountNameOptionalLabel,
-                hintText: l10n.accountNameHint,
+                hintText: Region.isMalaysia ? l10n.accountNameHint : l10n.accountNameHintUniversal,
               ),
               validator: (v) =>
                   nameRequired && (v == null || v.trim().isEmpty) ? l10n.accountNameRequired : null,

@@ -11,6 +11,7 @@ import '../../../core/widgets/feedback.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../dashboard/application/dashboard_providers.dart';
+import '../../settings/application/settings_controller.dart';
 import '../../wallets/application/wallet_providers.dart';
 import '../../wallets/domain/wallet.dart';
 import '../../wallets/presentation/wallet_visuals.dart';
@@ -212,7 +213,10 @@ class _GoalFormState extends ConsumerState<_GoalForm> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final k in GoalKind.values)
+                for (final k in GoalKind.offered(
+                  islamic: ref.watch(settingsControllerProvider).value?.islamicOptions ?? false,
+                  keep: _existing?.kind,
+                ))
                   ChoiceChip(
                     key: Key('goalKind_${k.dbValue}'),
                     avatar: Icon(k.icon, size: 18, color: k == _kind ? Colors.white : k.color),

@@ -3,15 +3,17 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes.dart';
+import '../../../core/money/currency.dart';
 import '../../../core/money/money.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/feedback.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../settings/application/settings_controller.dart';
 import '../../settings/presentation/currency_picker.dart';
+import '../../settings/presentation/region_settings.dart';
 import '../application/profile_controller.dart';
 import '../domain/user_profile.dart';
 import 'profile_avatar.dart';
-import '../../../core/widgets/feedback.dart';
 
 /// Used for first-run profile setup and for editing the profile later.
 class ProfileFormScreen extends ConsumerStatefulWidget {
@@ -61,6 +63,23 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
       if (!mounted) return;
       setState(() => _saving = false);
       ScaffoldMessenger.of(context).showMessage(AppLocalizations.of(context).saveFailed);
+    }
+  }
+
+  // Optional. On first run nothing is recorded yet, so a country also brings its currency, which
+  // the user can still change below. Language stays as chosen.
+  Future<void> _pickCountry() async {
+    final settings = ref.read(settingsControllerProvider).value;
+    final picked = await showCountryPicker(context, current: settings?.country);
+    if (picked == null || !mounted) return;
+    final controller = ref.read(settingsControllerProvider.notifier);
+    try {
+      await controller.setCountry(picked.country?.code);
+      final country = picked.country;
+      if (country != null) await controller.setCurrency(Currency.fromCode(country.currencyCode));
+      if (mounted) setState(() {});
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showMessage(AppLocalizations.of(context).saveFailed);
     }
   }
 
@@ -151,6 +170,21 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
               ),
               if (widget.isFirstRun) ...[
                 const SizedBox(height: 24),
+                Text(l10n.profileCountryLabel, style: theme.textTheme.titleSmall),
+                const SizedBox(height: 8),
+                Card(
+                  margin: EdgeInsets.zero,
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    key: const Key('setupCountryTile'),
+                    leading: const Icon(Icons.public_rounded),
+                    title: Text(countryName(l10n, ref.watch(settingsControllerProvider).value?.country)),
+                    subtitle: Text(l10n.countrySettingHelp),
+                    trailing: const Icon(Icons.expand_more_rounded),
+                    onTap: _pickCountry,
+                  ),
+                ),
+                const SizedBox(height: 16),
                 Text(l10n.currency, style: theme.textTheme.titleSmall),
                 const SizedBox(height: 8),
                 Card(

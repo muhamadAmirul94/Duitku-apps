@@ -8,11 +8,30 @@ enum SavingsAccountKind {
   epf('epf'),
   sspn('sspn'),
   prs('prs'),
+  retirement('retirement'),
+  investment('investment'),
+  fixedDeposit('fixed_deposit'),
+  education('education'),
   other('other');
 
   const SavingsAccountKind(this.dbValue);
 
   final String dbValue;
+
+  /// Malaysian schemes, offered with the Malaysia template (and always shown once recorded).
+  static const malaysian = [asb, tabungHaji, epf, sspn, prs];
+
+  /// Types anyone can use.
+  static const universal = [retirement, investment, fixedDeposit, education, other];
+
+  /// The types to offer: Malaysian schemes only for Malaysia, plus [keep] (an existing account's
+  /// type) so editing never hides what the user already has.
+  static List<SavingsAccountKind> offered({required bool malaysia, SavingsAccountKind? keep}) => [
+    for (final k in values)
+      if ((malaysia && malaysian.contains(k)) || universal.contains(k) || k == keep) k,
+  ];
+
+  bool get isMalaysian => malaysian.contains(this);
 
   static SavingsAccountKind fromDb(String value) =>
       values.firstWhere((k) => k.dbValue == value, orElse: () => other);

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/region/country.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -116,7 +117,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
           ),
           const SizedBox(height: 12),
           Text(
-            l10n.premiumFreeNote,
+            Region.isMalaysia ? l10n.premiumFreeNote : l10n.premiumFreeNoteUniversal,
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
               height: 1.4,

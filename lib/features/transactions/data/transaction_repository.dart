@@ -217,14 +217,22 @@ class TransactionRepository {
   }
 
   /// Totals per category for a month, largest first.
-  Future<List<CategoryTotal>> categoryTotals(MonthKey month, TransactionType type) async {
+  Future<List<CategoryTotal>> categoryTotals(MonthKey month, TransactionType type) =>
+      categoryTotalsBetween(AppDates.startOfMonth(month), AppDates.endOfMonth(month), type);
+
+  /// Totals per category from [start] up to [endExclusive], largest first.
+  Future<List<CategoryTotal>> categoryTotalsBetween(
+    DateTime start,
+    DateTime endExclusive,
+    TransactionType type,
+  ) async {
     final rows = await _db.rawQuery(
       '''
       SELECT c.*, SUM(t.amount_sen) AS total
       FROM transactions t JOIN categories c ON c.id = t.category_id
       WHERE t.type = ? AND t.occurred_at >= ? AND t.occurred_at < ?
       GROUP BY c.id ORDER BY total DESC''',
-      [type.dbValue, _ms(AppDates.startOfMonth(month)), _ms(AppDates.endOfMonth(month))],
+      [type.dbValue, _ms(start), _ms(endExclusive)],
     );
     return rows
         .map((r) => CategoryTotal(category: Category.fromRow(r), totalSen: r['total'] as int))

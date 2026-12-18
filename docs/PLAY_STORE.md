@@ -168,7 +168,7 @@ BILLS AND DEBTS
 • Overdue and upcoming payments, progress, and reminders before and after due dates
 
 SAVE
-• Savings goals for an emergency fund, Hari Raya, a wedding, Hajj or a house deposit
+• Savings goals for an emergency fund, Hari Raya, a wedding, a house deposit or (with Islamic options) Hajj
 • Track ASB, Tabung Haji, EPF/KWSP, SSPN and PRS balances
 
 REPORTS
@@ -180,7 +180,7 @@ PRIVATE AND SECURE
 • Password-protected backups you keep anywhere, including Google Drive
 • Works offline; your financial data is never uploaded
 
-24 currencies · Bahasa Melayu and English · Light and dark theme
+24 currencies · 29 countries with local number and date formats · Budget month from payday · Bahasa Melayu and English · Light and dark theme
 
 PREMIUM — PAY ONCE, USE FOREVER
 One payment, no subscription: no ads, unlimited receipt scans, PDF reports and the debt freedom planner (snowball, avalanche or your own order, monthly recommendations, interest savings and what-if). Free users get 5 receipt scans a month.
@@ -206,7 +206,7 @@ BIL DAN HUTANG
 • Bayaran tertunggak dan akan datang, kemajuan, serta peringatan sebelum dan selepas tarikh akhir
 
 SIMPAN
-• Matlamat simpanan untuk dana kecemasan, Hari Raya, perkahwinan, haji atau deposit rumah
+• Matlamat simpanan untuk dana kecemasan, Hari Raya, perkahwinan, deposit rumah atau (dengan pilihan Islam) haji
 • Jejak baki ASB, Tabung Haji, KWSP, SSPN dan PRS
 
 LAPORAN
@@ -218,7 +218,7 @@ PERIBADI DAN SELAMAT
 • Sandaran dilindungi kata laluan yang boleh disimpan di mana-mana, termasuk Google Drive
 • Berfungsi tanpa internet; data kewangan anda tidak pernah dimuat naik
 
-24 mata wang · Bahasa Melayu dan English · Tema cerah dan gelap
+24 mata wang · 29 negara dengan format nombor dan tarikh tempatan · Bulan bajet dari hari gaji · Bahasa Melayu dan English · Tema cerah dan gelap
 
 PREMIUM — BAYAR SEKALI, GUNA SELAMANYA
 Satu bayaran, tiada langganan: tiada iklan, imbasan resit tanpa had, laporan PDF dan perancang bebas hutang (snowball, avalanche atau susunan sendiri, cadangan bulanan, penjimatan faedah dan 'bagaimana jika'). Pengguna percuma mendapat 5 imbasan resit sebulan.

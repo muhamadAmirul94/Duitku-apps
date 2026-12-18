@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/utils/budget_cycle.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../transactions/domain/category.dart';
 
@@ -61,6 +62,7 @@ class BudgetStatus {
     required this.month,
     required this.carrySen,
     required this.spentSen,
+    this.cycle = BudgetCycle.calendar,
   });
 
   static const int warningPercent = 80;
@@ -72,6 +74,9 @@ class BudgetStatus {
   /// Always 0 when rollover is off.
   final int carrySen;
   final int spentSen;
+
+  /// The budget month [month] names: from the 1st, or from the user's chosen start day.
+  final BudgetCycle cycle;
 
   /// The limit for this month including any carry-over.
   int get limitSen => budget.amountSen + carrySen;
@@ -98,16 +103,14 @@ class BudgetStatus {
   double get progress =>
       limitSen <= 0 ? (spentSen > 0 ? 1 : 0) : (spentSen / limitSen).clamp(0, 1).toDouble();
 
-  /// How much can be spent per day for the rest of the month, counting
+  /// How much can be spent per day for the rest of the budget month, counting
   /// [today]. Null when the month is not current or nothing is left.
   int? dailyAllowanceSen(DateTime today) {
-    if (AppDates.monthOf(today) != month || remainingSen <= 0) return null;
-    final daysLeft = AppDates.endOfMonth(month).difference(AppDates.startOfDay(today)).inDays;
-    return remainingSen ~/ daysLeft;
+    if (cycle.monthOf(today) != month || remainingSen <= 0) return null;
+    return remainingSen ~/ cycle.daysLeft(today);
   }
 
-  int daysLeftInMonth(DateTime today) =>
-      AppDates.endOfMonth(month).difference(AppDates.startOfDay(today)).inDays;
+  int daysLeftInMonth(DateTime today) => cycle.daysLeft(today);
 }
 
 abstract final class BudgetMonths {
@@ -121,7 +124,12 @@ abstract final class BudgetMonths {
   /// budget. With rollover, the carry for each month is the previous month's
   /// limit (including its own carry) minus what was spent, starting at 0 in
   /// the budget's first month.
-  static BudgetStatus status(Budget budget, MonthKey month, Map<int, int> spentByMonth) {
+  static BudgetStatus status(
+    Budget budget,
+    MonthKey month,
+    Map<int, int> spentByMonth, {
+    BudgetCycle cycle = BudgetCycle.calendar,
+  }) {
     var carry = 0;
     if (budget.rollover) {
       var m = budget.startMonth;
@@ -135,6 +143,7 @@ abstract final class BudgetMonths {
       month: month,
       carrySen: carry,
       spentSen: spentByMonth[encode(month)] ?? 0,
+      cycle: cycle,
     );
   }
 }

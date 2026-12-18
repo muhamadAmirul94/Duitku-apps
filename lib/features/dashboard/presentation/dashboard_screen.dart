@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes.dart';
+import '../../../core/widgets/motion.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -12,17 +13,16 @@ import '../../bills/presentation/widgets/upcoming_bills_card.dart';
 import '../../budgets/presentation/widgets/budget_summary_card.dart';
 import '../../debts/presentation/widgets/debt_summary_card.dart';
 import '../../profile/application/profile_controller.dart';
-import '../../savings/presentation/widgets/savings_summary_card.dart';
 import '../../profile/presentation/profile_avatar.dart';
+import '../../savings/presentation/widgets/savings_summary_card.dart';
+import '../../settings/application/settings_controller.dart';
 import '../../transactions/domain/transaction_type.dart';
 import '../../transactions/presentation/widgets/transaction_tile.dart';
-import '../application/dashboard_providers.dart';
 import '../../wallets/presentation/widgets/wallets_strip.dart';
-import '../../settings/application/settings_controller.dart';
+import '../application/dashboard_providers.dart';
 import 'widgets/balance_card.dart';
 import 'widgets/category_breakdown_card.dart';
 import 'widgets/weekly_spending_card.dart';
-import '../../../core/widgets/motion.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});

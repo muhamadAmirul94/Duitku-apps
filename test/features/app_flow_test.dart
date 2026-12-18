@@ -45,12 +45,12 @@ void main() {
 
     expect(find.text("Let's get to know you"), findsOneWidget);
     // Empty name is rejected.
-    await tester.tap(find.text('Continue'));
+    await scrollAndTap(tester, find.text('Continue'));
     await tester.pumpAndSettle();
     expect(find.text('Please enter your name'), findsOneWidget);
 
     await tester.enterText(find.byType(TextFormField), 'Nur Aisyah');
-    await tester.tap(find.text('Continue'));
+    await scrollAndTap(tester, find.text('Continue'));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Nur'), findsWidgets);

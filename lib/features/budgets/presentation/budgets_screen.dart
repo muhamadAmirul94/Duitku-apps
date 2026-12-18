@@ -9,6 +9,7 @@ import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../dashboard/application/dashboard_providers.dart';
+import '../../settings/application/settings_controller.dart';
 import '../application/budget_providers.dart';
 import '../domain/budget.dart';
 import 'widgets/budget_visuals.dart';
@@ -28,7 +29,8 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final now = ref.watch(clockProvider)();
-    final current = AppDates.monthOf(now);
+    final cycle = ref.watch(budgetCycleProvider);
+    final current = cycle.monthOf(now);
     final month = _month ?? current;
     final statuses = ref.watch(budgetStatusesProvider(month));
     final hasAnyBudget = ref.watch(budgetsProvider).value?.isNotEmpty ?? false;
@@ -50,6 +52,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
           MonthSwitcher(
             month: month,
             canGoNext: month != current,
+            cycle: cycle,
             onChanged: (m) => setState(() => _month = m),
           ),
           Expanded(

@@ -194,14 +194,17 @@ void main() {
     expect(months.first.$1, (year: 2026, month: 7));
     expect(months.last.$1, (year: 2026, month: 12));
     // Atome's November payment; nothing else repaid in the demo.
-    expect({for (final (m, sen) in months) m: sen}, {
-      (year: 2026, month: 7): 0,
-      (year: 2026, month: 8): 0,
-      (year: 2026, month: 9): 0,
-      (year: 2026, month: 10): 0,
-      (year: 2026, month: 11): 20000,
-      (year: 2026, month: 12): 0,
-    });
+    expect(
+      {for (final (m, sen) in months) m: sen},
+      {
+        (year: 2026, month: 7): 0,
+        (year: 2026, month: 8): 0,
+        (year: 2026, month: 9): 0,
+        (year: 2026, month: 10): 0,
+        (year: 2026, month: 11): 20000,
+        (year: 2026, month: 12): 0,
+      },
+    );
     // A payment late on the last day of November stays in November; one on 1 December moves on.
     await DebtRepository(db).pay(4, amountSen: 5000, walletId: 2, paidAt: DateTime(2026, 11, 30, 23, 59));
     await DebtRepository(db).pay(4, amountSen: 7000, walletId: 2, paidAt: DateTime(2026, 12, 1, 0, 1));

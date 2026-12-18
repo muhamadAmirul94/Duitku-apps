@@ -104,15 +104,32 @@ screen decides between onboarding, profile setup and home.
   Currencies with `decimals: 0` (IDR, VND, JPY, KRW) only accept whole amounts (stored as multiples
   of 100) and round computed values for display; use `Money.roundUpToUnit` for amounts the user
   must pay or save. Never hard-code "RM" in text; use `Money.symbol`. Changing the currency never
-  converts stored amounts. Tests that change it must reset `Money.currency = Currency.myr`.
+  converts stored amounts. `Money.style` (`NumberStyle`: separators, lakh grouping) and
+  `Money.symbolAfter` are set with the currency from settings; input fields still use plain digits
+  and a dot (`toInputText`, `AmountInputFormatter`). `flutter_test_config.dart` calls `Money.reset()`
+  and `Region.reset()` after every test.
+- **Region (1.2.0, DB v9):** the country is optional (`countryCode` NULL = Global, stored as `''`)
+  and independent of language and currency; it never changes stored data. `Country.all`
+  (`core/region/country.dart`) holds each country's suggested currency, number style, symbol
+  position, template and Hari Raya flag; `Region.country` mirrors the setting for labels.
+  Malaysian-only wording (ASB / Tabung Haji / EPF / SSPN / PRS, PTPTN, Hari Raya, examples) is
+  chosen with `Region.isMalaysia` / `Region.hariRaya` and has a `...Universal` ARB twin. Offer
+  lists (`SavingsAccountKind.offered`, `GoalKind.offered`) always keep an existing record's kind.
+  Islamic options (`islamicOptions`, off by default) gate Hajj goals. No zakat or tax calculators.
+  The app locale is `AppSettings.locale` (language plus country when intl has date data).
+- **Budget month:** `budgetStartDay` 1–28 (`BudgetCycle`, `core/utils/budget_cycle.dart`, read
+  through `budgetCycleProvider`). A cycle is named after the month holding most of its days (start
+  day ≤ 15: the month it starts in). Budgets, carry-over, daily allowance and Home's monthly totals
+  use it; transaction history and reports stay in calendar months.
 - **Amounts are positive;** direction comes from `type` (`income` / `expense`).
 - **Dates** are stored as `INTEGER` milliseconds since epoch, created from local `DateTime`s. Group
   by calendar day in Dart, not SQLite (SQLite does not know the device timezone).
 - **Material import:** Flutter 3.50 moved Material out of the SDK. Import
   `package:material_ui/material_ui.dart`, **not** `package:flutter/material.dart`. Localization
   delegates come from `GlobalMaterialLocalizations.delegates` in `material_ui`.
-- **All user-facing text** goes in `lib/l10n/app_en.arb` and `lib/l10n/app_ms.arb` (both, always).
-  Malay is the default for non-English devices.
+- **All user-facing text** goes in `lib/l10n/app_en.arb` and `lib/l10n/app_ms.arb` (both, always;
+  `region_test.dart` checks every ARB file has every key and placeholder). Malay is the default for
+  non-English devices. Adding a language or country: `docs/TRANSLATING.md`.
 - Built-in categories are identified by `system_key` and translated in
   `category_visuals.dart`. Icons are stored by key, never as code points.
 - Colours come from `Theme.of(context).colorScheme` or `context.finance` (`FinancePalette`), not

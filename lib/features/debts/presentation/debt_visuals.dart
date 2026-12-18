@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/money/rate.dart';
+import '../../../core/region/country.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -33,7 +34,7 @@ extension DebtKindVisuals on DebtKind {
   };
 
   String label(AppLocalizations l10n) => switch (this) {
-    DebtKind.ptptn => l10n.debtKindPtptn,
+    DebtKind.ptptn => Region.isMalaysia ? l10n.debtKindPtptn : l10n.debtKindStudentLoan,
     DebtKind.car => l10n.debtKindCar,
     DebtKind.home => l10n.debtKindHome,
     DebtKind.personal => l10n.debtKindPersonal,

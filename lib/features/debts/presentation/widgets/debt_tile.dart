@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/money/money.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../l10n/generated/app_localizations.dart';
-import '../../domain/debt.dart';
 import '../../../bills/domain/recurrence.dart';
 import '../../../bills/presentation/bill_visuals.dart';
+import '../../domain/debt.dart';
 import '../debt_visuals.dart';
 
 /// A debt in a list: what is left and how far it has been repaid.

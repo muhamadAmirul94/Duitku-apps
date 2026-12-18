@@ -30,6 +30,8 @@ Future<void> seedDemo(Database db, {String lang = 'en', String theme = 'light'})
   await db.insert('settings', {'key': 'onboarding_complete', 'value': 'true'});
   await db.insert('settings', {'key': 'language', 'value': lang});
   await db.insert('settings', {'key': 'theme_mode', 'value': theme});
+  // The demo is a Malaysian household.
+  await db.insert('settings', {'key': 'country', 'value': 'MY'});
   await db.insert('profile', {
     'id': 1,
     'name': 'Nur Aisyah',
