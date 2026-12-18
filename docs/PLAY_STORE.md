@@ -164,7 +164,8 @@ BUDGET
 
 BILLS AND DEBTS
 • Bills and subscriptions (TNB, Air, Unifi, Astro, rent…) with reminders on your phone
-• PTPTN, car, home and personal loans, credit cards, PayLater and money owed between friends
+• PTPTN, car, home, personal and business loans, credit cards, PayLater and money owed between friends
+• Overdue and upcoming payments, progress, and reminders before and after due dates
 
 SAVE
 • Savings goals for an emergency fund, Hari Raya, a wedding, Hajj or a house deposit
@@ -182,7 +183,7 @@ PRIVATE AND SECURE
 24 currencies · Bahasa Melayu and English · Light and dark theme
 
 PREMIUM — PAY ONCE, USE FOREVER
-One payment, no subscription: no ads, unlimited receipt scans, PDF reports and the debt payoff planner (snowball and avalanche). Free users get 5 receipt scans a month.
+One payment, no subscription: no ads, unlimited receipt scans, PDF reports and the debt freedom planner (snowball, avalanche or your own order, monthly recommendations, interest savings and what-if). Free users get 5 receipt scans a month.
 ```
 
 **Full description (BM)**
@@ -201,7 +202,8 @@ BAJET
 
 BIL DAN HUTANG
 • Bil dan langganan (TNB, Air, Unifi, Astro, sewa…) dengan peringatan dalam telefon
-• PTPTN, pinjaman kereta, rumah dan peribadi, kad kredit, PayLater dan hutang antara kawan
+• PTPTN, pinjaman kereta, rumah, peribadi dan perniagaan, kad kredit, PayLater dan hutang antara kawan
+• Bayaran tertunggak dan akan datang, kemajuan, serta peringatan sebelum dan selepas tarikh akhir
 
 SIMPAN
 • Matlamat simpanan untuk dana kecemasan, Hari Raya, perkahwinan, haji atau deposit rumah
@@ -219,7 +221,7 @@ PERIBADI DAN SELAMAT
 24 mata wang · Bahasa Melayu dan English · Tema cerah dan gelap
 
 PREMIUM — BAYAR SEKALI, GUNA SELAMANYA
-Satu bayaran, tiada langganan: tiada iklan, imbasan resit tanpa had, laporan PDF dan perancang bayar hutang (snowball dan avalanche). Pengguna percuma mendapat 5 imbasan resit sebulan.
+Satu bayaran, tiada langganan: tiada iklan, imbasan resit tanpa had, laporan PDF dan perancang bebas hutang (snowball, avalanche atau susunan sendiri, cadangan bulanan, penjimatan faedah dan 'bagaimana jika'). Pengguna percuma mendapat 5 imbasan resit sebulan.
 ```
 
 **Graphics**

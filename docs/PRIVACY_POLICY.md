@@ -24,7 +24,8 @@ MyBudgetly server; **we never receive, see, sell or share your financial data.**
   you send them (for example Google Drive, email or your phone's storage). Backup files are
   protected with a password you choose; CSV and PDF files are not encrypted.
 - **Android cloud backup is turned off** for the app's data.
-- **Reminders** are notifications scheduled on your phone; they never show amounts.
+- **Reminders** (bills and debts) are notifications scheduled on your phone; they never show amounts,
+  and debt names only if you turn that on.
 
 ## 2. Ads (free version)
 
@@ -69,7 +70,7 @@ information about the library itself, not your photos or their text.
 | Internet, network state | Ads and Google Play purchases only |
 | Advertising ID (AD_ID, ad services) | Ads (free version) |
 | Billing | Google Play purchase |
-| Notifications, run at start-up | Bill reminders |
+| Notifications, run at start-up | Bill and debt reminders, including after the phone restarts |
 | Biometric / fingerprint | Optional app lock |
 | Camera / photos | Only through Android's own camera and photo picker, when you attach a receipt |
 

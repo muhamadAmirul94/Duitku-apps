@@ -6,6 +6,44 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18 — Smart debt freedom planner
+
+### Added
+- Debts: creditor, original amount, payment frequency (weekly, every 2 weeks, monthly, every 3
+  months, yearly) with a first due date, notes, payments left, a "business debt" type, your own
+  type name for "Other", and archiving (archived debts leave totals, plans and reminders; their
+  payments stay in history).
+- Due tracking: each debt is active, due today, overdue, settled or archived. Missed due dates
+  are found from the payments you recorded (partial payments leave the rest due).
+- Debts dashboard: overall progress, monthly commitments, overdue payments and payments due in
+  the next 14 days, each with a Record button; archived debts folded away.
+- Debt freedom planner (Premium): this month's recommendation (missed and due minimums first;
+  extra only when wallets cover the payments and other bills due in 30 days, otherwise a
+  warning), snowball, avalanche or your own order, per-debt "minimum only" for loans with early
+  settlement penalties, strategy comparison with interest savings, timeline, milestones,
+  what-if results and a three-month repayment calendar. All figures are labelled estimates and
+  their assumptions are listed. MyBudgetly never makes a payment.
+- Debt reminders, all configurable in Settings → Debt reminders: 7, 3 and 1 days before, on the
+  due date, 1/3/7 days after a missed payment, settlement celebration and an optional salary-day
+  reminder (free); weekly summary, monthly plan and new target debt (Premium). No amounts ever;
+  debt names only if you turn that on. Tapping a reminder opens the debt, the debts list or the
+  planner.
+- Tests: strategy ordering and rollover, exclusions, minimum protection, shortfall, partial and
+  full repayments, settlement, JPY precision, due tracking, reminder planning and cancellation,
+  migration v7 → v8, Phase 11 screens at 200% text in English and Bahasa Melayu.
+
+### Changed
+- Database version 8: the debts table is rebuilt with the new columns; ids, repayments and
+  reminder bills keep their links. 1.0.x backups restore and are migrated.
+- A debt's "Remind me each month" is now "Add to Bills & recurring": debt reminders come from the
+  debt itself, so a debt in Bills is not announced twice.
+- The notification channel is called "Reminders" (bills, recurring income and debts).
+- Snowball is explained as popularised by Dave Ramsey, with a note that MyBudgetly is not
+  affiliated with or endorsed by him.
+
+### Fixed
+- The debt form's due-day dropdown no longer overflows at large text sizes in Bahasa Melayu.
+
 ## [1.0.1] - 2026-12-17 — Launch polish & AdMob production
 
 ### Added

@@ -56,7 +56,11 @@ the files the user exports, the ad and billing libraries, and the people around 
   recent apps, and the screen is hidden on non-secure displays and casting.
 - With the app lock on, MyBudgetly also calls `setRecentsScreenshotEnabled(false)` (Android 13+), so
   the recent-apps preview is blank even without blocking screenshots.
-- Notifications never contain amounts (Phase 4 rule).
+- Notifications never contain amounts (Phase 4 rule). Debt reminders (1.1.0) also leave out debt
+  names unless the user turns "Show debt names in notifications" on, because Android can show
+  notification text on the lock screen. A tapped notification carries only a screen route
+  (`/debt/3`, `/debts`, `/debts/planner`, `/bills`); `HomeShell` opens only those patterns, and the
+  app lock still covers the app first.
 
 ### 3. Data at rest
 - The database is encrypted with SQLCipher 4 (AES-256, per-page HMAC, PBKDF2 key derivation is

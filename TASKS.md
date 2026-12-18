@@ -660,3 +660,45 @@ Owner's launch-polish request (first called Phase 11). No new major features, no
 - [ ] Real (production) ads: only through the Play build with your phone registered as an AdMob
   test device
 - [ ] Pre-launch report and Android vitals
+
+## Phase 11 — Smart debt freedom planner (1.1.0)
+
+### Data and maths
+- [x] Migration v8: debts rebuilt with creditor, type label, note, frequency, interval, first due,
+  extra allowed, priority and archived; ids, repayments and reminder bills keep their links
+- [x] Due tracking (pure Dart): missed and next due dates from recorded payments
+- [x] Manual priority strategy and per-debt exclusion from extra payments
+- [x] Strategy comparison, interest saved, milestones (integer sen)
+- [x] Recommendations: minimums first, shortfall warning, never pays automatically
+
+### Screens
+- [x] Debt form: creditor, original amount, frequency and first due date, extra payments, notes
+- [x] Debt detail: state chip, next / missed payment, payments left, archive and restore
+- [x] Debts dashboard: progress, commitments, overdue and upcoming with Record, archived
+- [x] Debt freedom planner (Premium) with recommendation, comparison, timeline, milestones,
+  what-if, calendar and assumptions
+- [x] Debt reminder settings (Settings and each debt)
+
+### Notifications
+- [x] Before (7/3/1), due today, overdue (1/3/7 days after), settlement, salary day (free)
+- [x] Weekly summary, monthly plan, new target (Premium)
+- [x] No amounts; names only when turned on; nothing for settled or archived debts
+- [x] Rescheduled after payments, edits, restore, resume (time zone) and restart (boot receiver)
+- [x] A tap opens the debt, debts list or planner behind the app lock
+
+### Release
+- [x] Version 1.1.0+12; docs, website and store text updated
+- [x] Analyzer clean; full test suite passes
+- [x] Release APK with test ads
+
+### Owner device checklist (1.1.0) — needs a physical phone
+- [ ] Install over 1.0.1: debts, repayments and reminder bills kept; Debts shows the new sections
+- [ ] Add a weekly or every-2-weeks debt with a first due date; check its next payment
+- [ ] Record a payment from the Overdue list; the debt and the wallet both change once
+- [ ] Planner: switch strategies, reorder "My order", turn a debt to minimum only, what-if chips
+- [ ] Settings → Debt reminders: 7 days before; set the time to the next hour and wait for it
+- [ ] Lock screen: reminder shows no amount and (by default) no debt name
+- [ ] Tap a debt reminder with the app lock on: unlock, then the debt opens
+- [ ] Pay off a small debt: a "Debt settled" notification appears once
+- [ ] Free user (uninstall Premium on a test account or use a fresh install): planner shows Premium,
+  basic reminders still arrive

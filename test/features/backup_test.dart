@@ -181,6 +181,67 @@ void main() {
       expect((await target.query('settings')).single['value'], 'ms');
     });
 
+    test('a 1.0.x backup (version 7) with debts restores into version 8 with links kept', () async {
+      sqfliteFfiInit();
+      final dir = await databaseFactoryFfiNoIsolate.getDatabasesPath();
+      final path = '$dir/backup_v7_${DateTime.now().microsecondsSinceEpoch}.db';
+      final old = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate, version: 7);
+      final debtOut = (await old.query('categories', where: "system_key = 'debt_out'")).single['id'];
+      final debt = await old.insert('debts', {
+        'direction': 'borrowed',
+        'kind': 'personal',
+        'name': 'Loan',
+        'plan': 'reducing',
+        'balance_sen': 500000,
+        'original_sen': 500000,
+        'balance_at': 1000,
+        'balance_after_id': 0,
+        'rate_bp': 650,
+        'payment_sen': 45000,
+        'due_day': 10,
+        'category_id': debtOut,
+        'wallet_id': kCashWalletId,
+        'created_at': 0,
+        'updated_at': 0,
+      });
+      await old.insert('transactions', {
+        'type': 'expense',
+        'amount_sen': 45000,
+        'category_id': debtOut,
+        'wallet_id': kCashWalletId,
+        'debt_id': debt,
+        'occurred_at': 2000,
+        'created_at': 0,
+        'updated_at': 0,
+      });
+      await old.insert('bills', {
+        'type': 'expense',
+        'name': 'Loan',
+        'amount_sen': 45000,
+        'category_id': debtOut,
+        'wallet_id': kCashWalletId,
+        'frequency': 'monthly',
+        'start_date': 20270110,
+        'debt_id': debt,
+        'created_at': 0,
+        'updated_at': 0,
+      });
+      final tables = await repo(old).readAll(includeReceipts: true);
+      await old.close();
+      await databaseFactoryFfiNoIsolate.deleteDatabase(path);
+
+      await repo(target).replaceAll(contents(tables, schema: 7));
+      final row = (await target.query('debts')).single;
+      expect(row['id'], debt);
+      expect(row['balance_sen'], 500000);
+      expect(row['frequency'], 'monthly');
+      expect(row['extra_allowed'], 1);
+      expect(row['is_archived'], 0);
+      expect((await target.query('transactions', where: 'debt_id = ?', whereArgs: [debt])), hasLength(1));
+      expect((await target.query('bills', where: 'debt_id = ?', whereArgs: [debt])), hasLength(1));
+      expect((await target.rawQuery('PRAGMA foreign_key_check')), isEmpty);
+    });
+
     test('a backup from a newer version is refused and nothing changes', () async {
       final before = await repo(source).readAll(includeReceipts: true);
       await expectLater(

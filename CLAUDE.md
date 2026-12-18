@@ -147,6 +147,22 @@ screen decides between onboarding, profile setup and home.
   paid by transfer. Flat-rate and payoff maths are pure Dart in integer sen (`debts/domain/
   payoff.dart`); rates are basis points. Interest is never added to a stored balance. A debt's
   monthly reminder is a bill with `debt_id`; paying either records the repayment.
+- **Debt schedule and due tracking (1.1.0, DB v8):** a debt is due by `frequency` / `interval_count`
+  from `first_due` (yyyymmdd), or monthly on `due_day` when `first_due` is NULL; instalment loans are
+  always monthly. `DueTracker` (pure Dart, `debt.dart`) matches recorded repayments to due dates
+  (earliest first, only within a due date's period, no carry-forward) to find missed and next
+  payments; `DebtStatus.state` is archived > settled > overdue > dueToday > active. Archived debts
+  (`is_archived`) leave totals, plans, advice and reminders. `extra_allowed = 0` means minimum only;
+  `priority` orders the manual strategy. `RepaymentAdvisor` (`advice.dart`) never skips a minimum,
+  suggests extra only when wallets cover required payments plus other bills due in 30 days, and
+  never pays anything. Planner figures are labelled estimates.
+- **Debt reminders:** `DebtReminderPlanner` (`debt_reminders.dart`) plans them from
+  `DebtReminderSettings` (JSON under `debt_reminders_v1`); ids from `DebtReminderPlanner.idBase`
+  (100000000 + debtId * 16 + slot) and fixed summary ids, all above bill ids. Bills with `debt_id`
+  get no bill reminder (no duplicates). Weekly summary, monthly plan and new target are Premium.
+  Text never has amounts, and debt names only when `showNames`. `ScheduledReminder.route` is
+  opened on tap by `HomeShell`, only if `isNotificationRoute` allows it; add new routes there.
+  Snowball is described as popularised by Dave Ramsey with a no-affiliation note; keep that wording.
 - **Savings:** a goal's saved amount is the sum of `goal_entries` (signed). An entry with
   `transfer_id` takes its amount and date from that transfer (edits follow; deleting the transfer
   deletes the entry); deleting an entry deletes its transfer; deleting a goal keeps transfers.

@@ -19,7 +19,7 @@ of financial data.
 | 9 | Security & backup | ✅ Approved |
 | 10 | Monetisation & Play Store release | ✅ Approved (1.0.0) |
 | — | Launch polish, AdMob production (1.0.1) | ✅ Built |
-| 11 | Smart debt freedom planner, production polish (1.1.0) | In progress |
+| 11 | Smart debt freedom planner, production polish (1.1.0) | ✅ Built, awaiting approval |
 | 12 | Global localization & country personalization (1.2.0) | Planned |
 | 13 | Smart financial assistant | Planned |
 | 14 | Financial forecast & health score | Planned |
@@ -185,7 +185,7 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   open as before. Pricing unchanged: lifetime RM 29.90 launch, RM 49.90 regular, no subscription.
 - *Delivered in 1.0.1.*
 
-## Phase 11 — Smart debt freedom planner & production polish (1.1.0, in progress)
+## Phase 11 — Smart debt freedom planner & production polish (1.1.0, built)
 - Debt types (credit card, personal, car, home, student/PTPTN, BNPL, family & friends, business,
   other) with creditor, original and current balance, minimum payment, due date, frequency,
   history, remaining instalments, notes, wallet and statuses (active, overdue, settled, archived).
@@ -198,6 +198,7 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   recommendation, new target, settlement, salary day) with no amounts on the lock screen.
 - Free: unlimited tracking, manual repayments, basic reminders. Lifetime Premium: planner,
   recommendations, comparison, simulations and reports. No subscriptions.
+- *Built in 1.1.0 (database version 8); awaiting owner approval before Phase 12.*
 
 ## Phase 12 — Global localization & country personalization (1.2.0, planned)
 - Country chosen at onboarding (changeable later) sets currency, date and number formats, first

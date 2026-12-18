@@ -238,7 +238,7 @@ def home(lang, rel):
             premium_eyebrow="MyBudgetly Premium",
             premium_h="Pay once. Use it for life.",
             premium_p="Everything you need to manage your money is free. Premium removes ads and unlocks "
-            "unlimited receipt scans, PDF reports and the debt payoff planner, with one payment through "
+            "unlimited receipt scans, PDF reports and the debt freedom planner, with one payment through "
             "Google Play. No subscription, ever.",
             launch="Launch price",
             regular="Regular price",
@@ -327,7 +327,7 @@ def home(lang, rel):
             premium_eyebrow="MyBudgetly Premium",
             premium_h="Bayar sekali. Guna seumur hidup.",
             premium_p="Semua yang anda perlukan untuk mengurus wang adalah percuma. Premium membuang iklan dan "
-            "membuka imbasan resit tanpa had, laporan PDF dan perancang pelunasan hutang, dengan satu bayaran "
+            "membuka imbasan resit tanpa had, laporan PDF dan perancang bebas hutang, dengan satu bayaran "
             "melalui Google Play. Tiada langganan, selama-lamanya.",
             launch="Harga pelancaran",
             regular="Harga biasa",
@@ -460,10 +460,10 @@ def home(lang, rel):
 def premium_ticks(lang):
     items = (
         ["No ads, anywhere in the app", "Unlimited receipt scans", "Unlimited PDF reports",
-         "Debt payoff planner (snowball and avalanche)", "Restores on a new phone with the same Google account"]
+         "Debt freedom planner: snowball, avalanche or your own order, monthly recommendations and interest savings", "Restores on a new phone with the same Google account"]
         if lang == "en"
         else ["Tiada iklan di mana-mana dalam aplikasi", "Imbasan resit tanpa had", "Laporan PDF tanpa had",
-              "Perancang pelunasan hutang (snowball dan avalanche)",
+              "Perancang bebas hutang: snowball, avalanche atau susunan sendiri, cadangan bulanan dan penjimatan faedah",
               "Dipulihkan pada telefon baharu dengan akaun Google yang sama"]
     )
     return "".join(f"<li>{escape(i)}</li>" for i in items)
@@ -531,11 +531,15 @@ def features(lang, rel):
          ["Repayments are recorded as transactions, so budgets and reports stay right",
           "Credit cards linked to their card wallet",
           "Flat-rate loan calculator",
-          "Debt payoff planner with snowball and avalanche plans and your debt-free date"] if en else
+          "Overdue and upcoming payments, progress and reminders before and after due dates",
+          "Debt freedom planner (Premium): snowball, avalanche or your own order, what-if results and your "
+          "estimated debt-free date"] if en else
          ["Bayaran balik direkod sebagai transaksi, jadi bajet dan laporan kekal tepat",
           "Kad kredit dipautkan kepada dompet kadnya",
           "Kalkulator pinjaman kadar rata",
-          "Perancang pelunasan hutang dengan pelan snowball dan avalanche serta tarikh bebas hutang"],
+          "Bayaran tertunggak dan akan datang, kemajuan serta peringatan sebelum dan selepas tarikh akhir",
+          "Perancang bebas hutang (Premium): snowball, avalanche atau susunan sendiri, keputusan 'bagaimana "
+          "jika' dan anggaran tarikh bebas hutang"],
          "planner"),
         ("goal", ["savings"],
          "Savings goals, ASB, Tabung Haji & EPF" if en else "Matlamat simpanan, ASB, Tabung Haji & KWSP",
@@ -627,7 +631,7 @@ def features(lang, rel):
             "currencies. Ringgit is the default; currencies without cents, such as the rupiah and yen, use "
             "whole amounts."
         )
-        notes = ("PDF reports, unlimited receipt scans and the debt payoff planner are part of "
+        notes = ("PDF reports, unlimited receipt scans and the debt freedom planner are part of "
                  "MyBudgetly Premium. Everything else is free.")
     else:
         title, desc = "Ciri-ciri · MyBudgetly", (
@@ -641,7 +645,7 @@ def features(lang, rel):
             "MyBudgetly menyokong Bahasa Melayu dan English, tema cerah dan gelap, serta 24 mata wang. Ringgit "
             "ialah mata wang lalai; mata wang tanpa sen, seperti rupiah dan yen, menggunakan jumlah penuh."
         )
-        notes = ("Laporan PDF, imbasan resit tanpa had dan perancang pelunasan hutang adalah sebahagian "
+        notes = ("Laporan PDF, imbasan resit tanpa had dan perancang bebas hutang adalah sebahagian "
                  "daripada MyBudgetly Premium. Yang lain semuanya percuma.")
     body = f"""
 <section class="page-hero">
@@ -692,7 +696,7 @@ def premium(lang, rel):
          "Unlimited" if en else "Tanpa had"),
         ("PDF reports" if en else "Laporan PDF",
          "1 per rewarded ad" if en else "1 bagi setiap iklan berganjaran", "Unlimited" if en else "Tanpa had"),
-        ("Debt payoff planner" if en else "Perancang pelunasan hutang", N, Y),
+        ("Debt freedom planner" if en else "Perancang bebas hutang", N, Y),
         ("Ads" if en else "Iklan",
          "Banner at the end of Home and Reports" if en else "Sepanduk di hujung skrin Utama dan Laporan",
          "None" if en else "Tiada"),
@@ -701,7 +705,7 @@ def premium(lang, rel):
     if en:
         title = "Premium · MyBudgetly"
         desc = (f"MyBudgetly Premium is a one-time lifetime purchase: {LAUNCH_PRICE} at launch "
-                f"(regular {REGULAR_PRICE}). No ads, unlimited receipt scans, PDF reports and the payoff planner. "
+                f"(regular {REGULAR_PRICE}). No ads, unlimited receipt scans, PDF reports and the debt freedom planner. "
                 "No subscription.")
         t = dict(
             eyebrow="Premium", h1="Pay once. Yours for life.",
@@ -741,7 +745,7 @@ def premium(lang, rel):
         title = "Premium · MyBudgetly"
         desc = (f"MyBudgetly Premium ialah pembelian seumur hidup sekali bayar: {LAUNCH_PRICE} semasa pelancaran "
                 f"(harga biasa {REGULAR_PRICE}). Tiada iklan, imbasan resit tanpa had, laporan PDF dan perancang "
-                "pelunasan hutang. Tiada langganan.")
+                "bebas hutang. Tiada langganan.")
         t = dict(
             eyebrow="Premium", h1="Bayar sekali. Milik anda seumur hidup.",
             lead="MyBudgetly percuma untuk semua perkara penting. Jika anda mahu tanpa iklan dan alat tambahan, "
@@ -968,8 +972,8 @@ information.</li>
 policies.</li>
 </ul>"""),
             ("notifications", "7. Reminders", """
-<p>Bill and payment reminders are notifications scheduled on your phone. They never show amounts. No reminder
-information is sent anywhere.</p>"""),
+<p>Bill and debt reminders are notifications scheduled on your phone. They never show amounts, and debt names
+appear only if you turn that on. No reminder information is sent anywhere.</p>"""),
             ("permissions", "8. Permissions the app uses", """
 <table>
 <thead><tr><th>Permission</th><th>Why</th></tr></thead>
@@ -977,7 +981,7 @@ information is sent anywhere.</p>"""),
 <tr><td>Internet, network state</td><td>Ads (free version) and Google Play purchases only</td></tr>
 <tr><td>Advertising ID, ad services (AD_ID, Privacy Sandbox)</td><td>Ads (free version)</td></tr>
 <tr><td>Google Play billing</td><td>Buying and restoring Premium</td></tr>
-<tr><td>Notifications, run at start-up, vibrate</td><td>Bill reminders, including after the phone restarts</td></tr>
+<tr><td>Notifications, run at start-up, vibrate</td><td>Bill and debt reminders, including after the phone restarts</td></tr>
 <tr><td>Biometric / fingerprint</td><td>Optional fingerprint or face unlock of the app lock</td></tr>
 <tr><td>Wake lock, foreground service</td><td>Added by Google’s ad library for its background tasks</td></tr>
 </tbody></table>
@@ -1141,8 +1145,9 @@ kewangan anda.</li>
 mengendalikannya di bawah dasarnya sendiri.</li>
 </ul>"""),
         ("notifications", "7. Peringatan", """
-<p>Peringatan bil dan bayaran ialah pemberitahuan yang dijadualkan dalam telefon anda. Ia tidak pernah
-menunjukkan jumlah. Tiada maklumat peringatan dihantar ke mana-mana.</p>"""),
+<p>Peringatan bil dan hutang ialah pemberitahuan yang dijadualkan dalam telefon anda. Ia tidak pernah
+menunjukkan jumlah, dan nama hutang hanya dipaparkan jika anda menghidupkannya. Tiada maklumat peringatan
+dihantar ke mana-mana.</p>"""),
         ("permissions", "8. Kebenaran yang digunakan oleh aplikasi", """
 <table>
 <thead><tr><th>Kebenaran</th><th>Sebab</th></tr></thead>
@@ -1150,7 +1155,7 @@ menunjukkan jumlah. Tiada maklumat peringatan dihantar ke mana-mana.</p>"""),
 <tr><td>Internet, keadaan rangkaian</td><td>Iklan (versi percuma) dan pembelian Google Play sahaja</td></tr>
 <tr><td>ID pengiklanan, perkhidmatan iklan (AD_ID, Privacy Sandbox)</td><td>Iklan (versi percuma)</td></tr>
 <tr><td>Pengebilan Google Play</td><td>Membeli dan memulihkan Premium</td></tr>
-<tr><td>Pemberitahuan, jalan semasa permulaan, getaran</td><td>Peringatan bil, termasuk selepas telefon
+<tr><td>Pemberitahuan, jalan semasa permulaan, getaran</td><td>Peringatan bil dan hutang, termasuk selepas telefon
 dimulakan semula</td></tr>
 <tr><td>Biometrik / cap jari</td><td>Buka kunci aplikasi dengan cap jari atau wajah (pilihan)</td></tr>
 <tr><td>Wake lock, perkhidmatan latar depan</td><td>Ditambah oleh perpustakaan iklan Google untuk tugas latar
@@ -1263,7 +1268,7 @@ never affects a purchase you have already made.</li>
 Google account used to buy it and is personal and non-transferable. You can restore it on another Android phone
 signed in to the same Google account (Settings → MyBudgetly Premium → Restore purchase), subject to Google Play’s
 family and account rules.</li>
-<li>Premium currently includes: no ads, unlimited receipt scans, unlimited PDF reports and the debt payoff
+<li>Premium currently includes: no ads, unlimited receipt scans, unlimited PDF reports and the debt freedom
 planner. We may improve or add features. We will not take away a Premium feature you paid for except where
 required by law, by Google Play or Android, or for security reasons, in which case we will try to offer a fair
 alternative.</li>
@@ -1376,7 +1381,7 @@ wang dan cukai; perubahan harga tidak menjejaskan pembelian yang telah anda buat
 akaun Google yang digunakan untuk membelinya dan adalah peribadi serta tidak boleh dipindah milik. Anda boleh
 memulihkannya pada telefon Android lain yang log masuk dengan akaun Google yang sama (Tetapan → MyBudgetly
 Premium → Pulihkan pembelian), tertakluk kepada peraturan keluarga dan akaun Google Play.</li>
-<li>Premium kini termasuk: tiada iklan, imbasan resit tanpa had, laporan PDF tanpa had dan perancang pelunasan
+<li>Premium kini termasuk: tiada iklan, imbasan resit tanpa had, laporan PDF tanpa had dan perancang bebas
 hutang. Kami mungkin menambah baik atau menambah ciri. Kami tidak akan menarik balik ciri Premium yang telah anda
 bayar kecuali jika dikehendaki oleh undang-undang, oleh Google Play atau Android, atau atas sebab keselamatan,
 dan dalam keadaan itu kami akan cuba menawarkan alternatif yang adil.</li>
