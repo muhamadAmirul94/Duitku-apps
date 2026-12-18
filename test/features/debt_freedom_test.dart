@@ -188,6 +188,35 @@ void main() {
     expect((await DebtRepository(db).planSettings()).$1, PayoffStrategy.manual);
   });
 
+  test('repaid by month buckets repayments and card payments into local months', () async {
+    final months = await DebtRepository(db).repaidByMonth(demoNow);
+    expect(months, hasLength(6));
+    expect(months.first.$1, (year: 2026, month: 7));
+    expect(months.last.$1, (year: 2026, month: 12));
+    // Atome's November payment; nothing else repaid in the demo.
+    expect({for (final (m, sen) in months) m: sen}, {
+      (year: 2026, month: 7): 0,
+      (year: 2026, month: 8): 0,
+      (year: 2026, month: 9): 0,
+      (year: 2026, month: 10): 0,
+      (year: 2026, month: 11): 20000,
+      (year: 2026, month: 12): 0,
+    });
+    // A payment late on the last day of November stays in November; one on 1 December moves on.
+    await DebtRepository(db).pay(4, amountSen: 5000, walletId: 2, paidAt: DateTime(2026, 11, 30, 23, 59));
+    await DebtRepository(db).pay(4, amountSen: 7000, walletId: 2, paidAt: DateTime(2026, 12, 1, 0, 1));
+    final after = {for (final (m, sen) in await DebtRepository(db).repaidByMonth(demoNow)) m: sen};
+    expect(after[(year: 2026, month: 11)], 25000);
+    expect(after[(year: 2026, month: 12)], 7000);
+  });
+
+  testWidgets('the planner shows what was repaid each month', (tester) async {
+    await start(tester);
+    await open(tester, Routes.payoffPlanner);
+    await scrollTo(tester, find.byKey(const Key('repaidByMonthTotal')));
+    expect(find.text('RM 200.00 repaid in the last six months'), findsOneWidget);
+  });
+
   testWidgets('a shortfall warns instead of suggesting extra', (tester) async {
     // Empty every wallet: a big expense leaves nothing to pay with.
     final wallets = await db.query('wallets');

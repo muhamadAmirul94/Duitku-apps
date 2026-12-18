@@ -939,5 +939,8 @@
   "recommendationTarget": "Sasaran semasa: {name}",
   "recommendationFunds": "Dalam dompet anda: {available} · Bil lain dalam 30 hari akan datang: {bills}",
   "recommendationNeverPays": "MyBudgetly tidak membuat sebarang bayaran untuk anda. Rekod bayaran selepas anda membayarnya melalui bank.",
-  "debtRepaidSoFar": "{amount} telah dibayar setakat ini"
+  "debtRepaidSoFar": "{amount} telah dibayar setakat ini",
+  "repaidByMonthTitle": "Dibayar mengikut bulan",
+  "repaidByMonthEmpty": "Tiada bayaran balik direkodkan dalam enam bulan lepas.",
+  "repaidByMonthTotal": "{amount} dibayar dalam enam bulan lepas"
 }

@@ -767,3 +767,71 @@ class RepaymentCalendar extends StatelessWidget {
     );
   }
 }
+
+/// Repaid in each of the last six months, as bars.
+class RepaidByMonth extends ConsumerWidget {
+  const RepaidByMonth({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final months = ref.watch(repaidByMonthProvider).value;
+    if (months == null) return const SizedBox(height: 80);
+    final total = months.fold(0, (sum, m) => sum + m.$2);
+    final largest = months.fold(0, (max, m) => m.$2 > max ? m.$2 : max);
+    return Card(
+      key: const Key('repaidByMonth'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (total == 0)
+              Text(l10n.repaidByMonthEmpty, style: theme.textTheme.bodyMedium)
+            else ...[
+              for (final (month, sen) in months)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 5),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 84,
+                        child: Text(monthLabel(context, month), style: theme.textTheme.bodySmall),
+                      ),
+                      Expanded(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(4),
+                          child: LinearProgressIndicator(
+                            // Geometry only.
+                            value: largest == 0 ? 0 : sen / largest,
+                            minHeight: 10,
+                            color: context.finance.income,
+                            backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        Money.format(sen),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.repaidByMonthTotal(Money.format(total)),
+                key: const Key('repaidByMonthTotal'),
+                style: theme.textTheme.bodySmall?.copyWith(color: context.finance.subtleText),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -146,8 +146,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get noTransactionsTitle => 'Belum ada transaksi';
 
   @override
-  String get noTransactionsBody =>
-      'Tekan + untuk merekod pendapatan atau perbelanjaan pertama anda.';
+  String get noTransactionsBody => 'Tekan + untuk merekod pendapatan atau perbelanjaan pertama anda.';
 
   @override
   String get noSpendingThisMonth => 'Tiada perbelanjaan direkodkan bulan ini.';
@@ -301,8 +300,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get deleteAllData => 'Padam semua data';
 
   @override
-  String get deleteAllDataSubtitle =>
-      'Buang profil, transaksi dan tetapan anda daripada peranti ini';
+  String get deleteAllDataSubtitle => 'Buang profil, transaksi dan tetapan anda daripada peranti ini';
 
   @override
   String get deleteAllDataTitle => 'Padam semua data?';
@@ -386,8 +384,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get budgetExists => 'Bajet untuk ini sudah wujud.';
 
   @override
-  String get allCategoriesBudgeted =>
-      'Semua kategori perbelanjaan sudah mempunyai bajet.';
+  String get allCategoriesBudgeted => 'Semua kategori perbelanjaan sudah mempunyai bajet.';
 
   @override
   String get statusOnTrack => 'Terkawal';
@@ -466,8 +463,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get reorderHint => 'Seret pemegang untuk menyusun semula.';
 
   @override
-  String get archivedCategoriesHint =>
-      'Disembunyikan semasa menambah transaksi. Transaksi sedia ada kekal.';
+  String get archivedCategoriesHint => 'Disembunyikan semasa menambah transaksi. Transaksi sedia ada kekal.';
 
   @override
   String get reorderHandle => 'Susun semula';
@@ -574,15 +570,13 @@ class AppLocalizationsMs extends AppLocalizations {
   String get openingBalanceLabel => 'Baki permulaan';
 
   @override
-  String get openingBalanceHelp =>
-      'Baki sebelum transaksi pertama yang anda rekodkan dalam MyBudgetly.';
+  String get openingBalanceHelp => 'Baki sebelum transaksi pertama yang anda rekodkan dalam MyBudgetly.';
 
   @override
   String get openingOwedLabel => 'Ini wang terhutang';
 
   @override
-  String get openingOwedHelp =>
-      'Untuk kad kredit dan overdraf. Disimpan sebagai baki negatif.';
+  String get openingOwedHelp => 'Untuk kad kredit dan overdraf. Disimpan sebagai baki negatif.';
 
   @override
   String get walletSaved => 'Dompet disimpan';
@@ -603,8 +597,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get deleteWalletBody => 'Tindakan ini tidak boleh dibatalkan.';
 
   @override
-  String get lastWalletError =>
-      'Kekalkan sekurang-kurangnya satu dompet aktif.';
+  String get lastWalletError => 'Kekalkan sekurang-kurangnya satu dompet aktif.';
 
   @override
   String get archivedWalletsHint =>
@@ -650,8 +643,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get deleteTransferBody => 'Baki kedua-dua dompet akan dikemas kini.';
 
   @override
-  String get transferNeedsTwoWallets =>
-      'Tambah dompet kedua untuk memindahkan wang antara dompet.';
+  String get transferNeedsTwoWallets => 'Tambah dompet kedua untuk memindahkan wang antara dompet.';
 
   @override
   String get transferExplainer =>
@@ -724,34 +716,19 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String everyWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count minggu',
-      one: 'minggu',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count minggu', one: 'minggu');
     return 'Setiap $_temp0';
   }
 
   @override
   String everyMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count bulan',
-      one: 'bulan',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count bulan', one: 'bulan');
     return 'Setiap $_temp0';
   }
 
   @override
   String everyYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count tahun',
-      one: 'tahun',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count tahun', one: 'tahun');
     return 'Setiap $_temp0';
   }
 
@@ -797,8 +774,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get deleteBillTitle => 'Padam item ini?';
 
   @override
-  String get deleteBillBody =>
-      'Bayaran yang telah direkodkan kekal dalam transaksi anda.';
+  String get deleteBillBody => 'Bayaran yang telah direkodkan kekal dalam transaksi anda.';
 
   @override
   String get pauseBill => 'Jeda';
@@ -913,12 +889,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get billsCtaTitle => 'Jejak bil anda';
 
   @override
-  String get billsCtaBody =>
-      'Dapatkan peringatan sebelum TNB, Unifi atau sewa perlu dibayar.';
+  String get billsCtaBody => 'Dapatkan peringatan sebelum TNB, Unifi atau sewa perlu dibayar.';
 
   @override
-  String get nothingDueSoon =>
-      'Tiada apa-apa perlu dibayar dalam 7 hari akan datang.';
+  String get nothingDueSoon => 'Tiada apa-apa perlu dibayar dalam 7 hari akan datang.';
 
   @override
   String get paymentHistory => 'Sejarah bayaran';
@@ -930,8 +904,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get billRemindersSetting => 'Peringatan bil';
 
   @override
-  String get billRemindersSubtitle =>
-      'Pemberitahuan pada peranti ini sebelum bil perlu dibayar';
+  String get billRemindersSubtitle => 'Pemberitahuan pada peranti ini sebelum bil perlu dibayar';
 
   @override
   String get notificationsDenied =>
@@ -941,8 +914,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get billRemindersChannel => 'Peringatan';
 
   @override
-  String get billRemindersChannelDescription =>
-      'Peringatan bil, pendapatan berulang dan bayaran hutang';
+  String get billRemindersChannelDescription => 'Peringatan bil, pendapatan berulang dan bayaran hutang';
 
   @override
   String billReminderBody(int days) {
@@ -1026,8 +998,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get debtFreeLabel => 'Bebas hutang pada';
 
   @override
-  String get planNotFinished =>
-      'Tidak selesai dalam 50 tahun dengan bayaran ini';
+  String get planNotFinished => 'Tidak selesai dalam 50 tahun dengan bayaran ini';
 
   @override
   String get planNotFinishedLong =>
@@ -1135,8 +1106,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Ansuran bulanan tetap dengan faedah kadar rata, seperti sewa beli, pinjaman peribadi, PTPTN atau PayLater. Guna 0% jika tanpa faedah.';
 
   @override
-  String get debtPlanReducingHelp =>
-      'Faedah dikenakan atas baki, seperti kad kredit dan pinjaman rumah.';
+  String get debtPlanReducingHelp => 'Faedah dikenakan atas baki, seperti kad kredit dan pinjaman rumah.';
 
   @override
   String get debtPlanFlexibleHelp =>
@@ -1179,8 +1149,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get debtPaymentLabel => 'Bayaran bulanan';
 
   @override
-  String get debtPaymentHelp =>
-      'Pilihan. Diperlukan untuk tarikh selesai dan peringatan.';
+  String get debtPaymentHelp => 'Pilihan. Diperlukan untuk tarikh selesai dan peringatan.';
 
   @override
   String instalmentFixed(String amount) {
@@ -1191,8 +1160,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get creditLimitLabel => 'Had kredit (pilihan)';
 
   @override
-  String get debtBalanceEditHint =>
-      'Untuk menukar jumlah hutang, guna Kemas kini baki pada hutang ini.';
+  String get debtBalanceEditHint => 'Untuk menukar jumlah hutang, guna Kemas kini baki pada hutang ini.';
 
   @override
   String get followCardWallet => 'Guna dompet kad kredit saya';
@@ -1210,8 +1178,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get recordLentTitle => 'Rekod wang yang saya pinjamkan';
 
   @override
-  String get recordLentHelp =>
-      'Dikeluarkan daripada dompet di bawah hari ini, dalam Hutang & pinjaman';
+  String get recordLentHelp => 'Dikeluarkan daripada dompet di bawah hari ini, dalam Hutang & pinjaman';
 
   @override
   String get recordBorrowedTitle => 'Rekod wang yang saya terima';
@@ -1340,8 +1307,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get interestStillToPay => 'Faedah yang akan dibayar';
 
   @override
-  String get debtNeedsPayment =>
-      'Tambah bayaran bulanan untuk lihat bila ia selesai.';
+  String get debtNeedsPayment => 'Tambah bayaran bulanan untuk lihat bila ia selesai.';
 
   @override
   String get paymentBelowInterest =>
@@ -1369,8 +1335,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Tetapkan bayaran bulanan dan hari bayaran untuk menambahnya ke Bil & berulang.';
 
   @override
-  String get billLinkedToDebt =>
-      'Peringatan untuk hutang: membayarnya turut mengurangkan hutang anda.';
+  String get billLinkedToDebt => 'Peringatan untuk hutang: membayarnya turut mengurangkan hutang anda.';
 
   @override
   String get paymentPlan => 'Pelan bayaran';
@@ -1458,8 +1423,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get plannerEmptyTitle => 'Belum ada untuk dirancang';
 
   @override
-  String get plannerEmptyBody =>
-      'Tambah hutang anda untuk lihat bila anda boleh bebas hutang.';
+  String get plannerEmptyBody => 'Tambah hutang anda untuk lihat bila anda boleh bebas hutang.';
 
   @override
   String get plannerNeedsPayments =>
@@ -1487,8 +1451,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get currencySearchHint => 'Cari mata wang';
 
   @override
-  String get currencySetupHint =>
-      'Anda boleh menukarnya kemudian dalam Tetapan';
+  String get currencySetupHint => 'Anda boleh menukarnya kemudian dalam Tetapan';
 
   @override
   String currencyChangeTitle(String name) {
@@ -1609,8 +1572,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get goalsSection => 'Matlamat';
 
   @override
-  String get noActiveGoals =>
-      'Tiada matlamat aktif. Mulakan satu untuk rancangan besar anda.';
+  String get noActiveGoals => 'Tiada matlamat aktif. Mulakan satu untuk rancangan besar anda.';
 
   @override
   String get completedGoals => 'Selesai';
@@ -1723,8 +1685,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get goalAlreadySaved => 'Sudah disimpan (pilihan)';
 
   @override
-  String get goalAlreadySavedHelp =>
-      'Wang yang sudah anda simpan untuk ini. Baki dompet tidak berubah.';
+  String get goalAlreadySavedHelp => 'Wang yang sudah anda simpan untuk ini. Baki dompet tidak berubah.';
 
   @override
   String get goalHasDate => 'Tetapkan tarikh sasaran';
@@ -1780,8 +1741,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get goalNotMovedHelp =>
-      'Hanya matlamat berubah; baki dompet kekal sama.';
+  String get goalNotMovedHelp => 'Hanya matlamat berubah; baki dompet kekal sama.';
 
   @override
   String get goalMoneyAdded => 'Ditambah ke matlamat anda';
@@ -1917,8 +1877,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get balanceHistory => 'Sejarah baki';
 
   @override
-  String get balanceSameDayHelp =>
-      'Baki yang sudah direkodkan pada hari ini akan diganti.';
+  String get balanceSameDayHelp => 'Baki yang sudah direkodkan pada hari ini akan diganti.';
 
   @override
   String get deleteBalanceRecordTitle => 'Padam baki ini?';
@@ -2003,8 +1962,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get reportSpendingSame =>
-      'Perbelanjaan sama seperti tempoh sebelumnya';
+  String get reportSpendingSame => 'Perbelanjaan sama seperti tempoh sebelumnya';
 
   @override
   String reportLargestExpense(String amount, String category) {
@@ -2018,8 +1976,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get reportCashFlow => 'Aliran tunai';
 
   @override
-  String get reportCashFlowHint =>
-      'Jumlah terkumpul pendapatan tolak perbelanjaan';
+  String get reportCashFlowHint => 'Jumlah terkumpul pendapatan tolak perbelanjaan';
 
   @override
   String get reportByCategory => 'Ikut kategori';
@@ -2121,12 +2078,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get exportCsv => 'CSV';
 
   @override
-  String get exportPdfHint =>
-      'Ringkasan boleh dicetak dengan kategori, jumlah dan setiap transaksi.';
+  String get exportPdfHint => 'Ringkasan boleh dicetak dengan kategori, jumlah dan setiap transaksi.';
 
   @override
-  String get exportCsvHint =>
-      'Setiap transaksi, untuk Excel, Google Sheets atau Numbers.';
+  String get exportCsvHint => 'Setiap transaksi, untuk Excel, Google Sheets atau Numbers.';
 
   @override
   String get exportSave => 'Simpan';
@@ -2201,24 +2156,17 @@ class AppLocalizationsMs extends AppLocalizations {
   String get searchIntroTitle => 'Cari transaksi anda';
 
   @override
-  String get searchIntroBody =>
-      'Taip catatan, kategori, dompet atau amaun tepat, atau guna penapis di atas.';
+  String get searchIntroBody => 'Taip catatan, kategori, dompet atau amaun tepat, atau guna penapis di atas.';
 
   @override
   String get searchNoResults => 'Tiada transaksi yang sepadan';
 
   @override
-  String get searchNoResultsBody =>
-      'Cuba perkataan lain atau kurangkan penapis.';
+  String get searchNoResultsBody => 'Cuba perkataan lain atau kurangkan penapis.';
 
   @override
   String searchResultCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count hasil',
-      one: '1 hasil',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count hasil', one: '1 hasil');
     return '$_temp0';
   }
 
@@ -2257,12 +2205,10 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get receiptPrivacyNote =>
-      'Foto dan teks yang dibaca daripadanya kekal dalam telefon ini.';
+  String get receiptPrivacyNote => 'Foto dan teks yang dibaca daripadanya kekal dalam telefon ini.';
 
   @override
-  String get receiptPickFailed =>
-      'Kamera atau foto tidak dapat dibuka. Sila cuba lagi.';
+  String get receiptPickFailed => 'Kamera atau foto tidak dapat dibuka. Sila cuba lagi.';
 
   @override
   String get receiptNotRead =>
@@ -2272,8 +2218,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get receiptFoundTitle => 'Dijumpai pada resit';
 
   @override
-  String get receiptFoundBody =>
-      'Semak dahulu sebelum digunakan. Nyahtanda apa-apa yang salah.';
+  String get receiptFoundBody => 'Semak dahulu sebelum digunakan. Nyahtanda apa-apa yang salah.';
 
   @override
   String get receiptMerchantAsNote => 'Kedai (sebagai catatan)';
@@ -2314,12 +2259,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get receiptDeleteOlder => 'Padam resit lama';
 
   @override
-  String get receiptDeleteOlderHint =>
-      'Transaksi dikekalkan; hanya foto dibuang';
+  String get receiptDeleteOlderHint => 'Transaksi dikekalkan; hanya foto dibuang';
 
   @override
-  String get receiptDeleteOlderTitle =>
-      'Padam resit transaksi yang lebih lama daripada';
+  String get receiptDeleteOlderTitle => 'Padam resit transaksi yang lebih lama daripada';
 
   @override
   String receiptOlderMonths(int count) {
@@ -2338,8 +2281,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get receiptDeleteAllTitle => 'Padam semua foto resit?';
 
   @override
-  String get receiptDeleteAllBody =>
-      'Transaksi anda kekal. Foto tidak boleh dipulihkan.';
+  String get receiptDeleteAllBody => 'Transaksi anda kekal. Foto tidak boleh dipulihkan.';
 
   @override
   String receiptsDeleted(int count) {
@@ -2446,8 +2388,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get fingerprintReason => 'Buka MyBudgetly';
 
   @override
-  String get fingerprintConfirmReason =>
-      'Sahkan cap jari atau wajah anda untuk digunakan bagi MyBudgetly';
+  String get fingerprintConfirmReason => 'Sahkan cap jari atau wajah anda untuk digunakan bagi MyBudgetly';
 
   @override
   String get fingerprintUsePin => 'Guna PIN';
@@ -2625,8 +2566,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get restoreDone => 'Sandaran dipulihkan';
 
   @override
-  String get restoreFailed =>
-      'Sandaran ini tidak dapat dipulihkan. Tiada apa-apa yang diubah.';
+  String get restoreFailed => 'Sandaran ini tidak dapat dipulihkan. Tiada apa-apa yang diubah.';
 
   @override
   String get dbErrorTitle => 'MyBudgetly tidak dapat membuka data anda';
@@ -2690,8 +2630,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get premiumPlanner => 'Perancang bayar hutang';
 
   @override
-  String get premiumPlannerBody =>
-      'Pelan snowball dan avalanche dengan tarikh bebas hutang anda.';
+  String get premiumPlannerBody => 'Pelan snowball dan avalanche dengan tarikh bebas hutang anda.';
 
   @override
   String get premiumFreeNote =>
@@ -2734,8 +2673,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get premiumRestored => 'Premium dipulihkan';
 
   @override
-  String get premiumNotFound =>
-      'Tiada pembelian Premium ditemui untuk akaun Google ini.';
+  String get premiumNotFound => 'Tiada pembelian Premium ditemui untuk akaun Google ini.';
 
   @override
   String get premiumTileFree => 'Tiada iklan, imbasan tanpa had, laporan PDF';
@@ -2753,12 +2691,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get adPrivacyChoices => 'Pilihan privasi iklan';
 
   @override
-  String get adPrivacyChoicesSubtitle =>
-      'Ubah cara Google boleh menggunakan data anda untuk iklan';
+  String get adPrivacyChoicesSubtitle => 'Ubah cara Google boleh menggunakan data anda untuk iklan';
 
   @override
-  String get adUnavailable =>
-      'Tiada iklan tersedia sekarang. Semak sambungan anda dan cuba lagi.';
+  String get adUnavailable => 'Tiada iklan tersedia sekarang. Semak sambungan anda dan cuba lagi.';
 
   @override
   String get adNotFinished => 'Iklan ditutup awal, jadi tiada apa yang dibuka.';
@@ -2824,8 +2760,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get debtOverdueBody =>
-      'Satu bayaran nampaknya tertunggak. Rekodkan jika anda sudah bayar.';
+  String get debtOverdueBody => 'Satu bayaran nampaknya tertunggak. Rekodkan jika anda sudah bayar.';
 
   @override
   String get debtWeeklyTitle => 'Semakan hutang mingguan';
@@ -2837,8 +2772,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get debtMonthlyTitle => 'Pelan bayaran balik bulan ini';
 
   @override
-  String get debtMonthlyBody =>
-      'Buka MyBudgetly untuk melihat cadangan bulan ini.';
+  String get debtMonthlyBody => 'Buka MyBudgetly untuk melihat cadangan bulan ini.';
 
   @override
   String get debtSalaryTitle => 'Hari gaji';
@@ -2850,8 +2784,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get debtTargetTitle => 'Hutang fokus baharu';
 
   @override
-  String get debtTargetBody =>
-      'Pelan anda beralih ke hutang seterusnya. Buka MyBudgetly untuk melihatnya.';
+  String get debtTargetBody => 'Pelan anda beralih ke hutang seterusnya. Buka MyBudgetly untuk melihatnya.';
 
   @override
   String debtTargetBodyNamed(String name) {
@@ -2972,8 +2905,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get debtReminderSettings => 'Peringatan hutang';
 
   @override
-  String get debtReminderSettingsHelp =>
-      'Pilih bila anda diingatkan sebelum dan selepas tarikh akhir.';
+  String get debtReminderSettingsHelp => 'Pilih bila anda diingatkan sebelum dan selepas tarikh akhir.';
 
   @override
   String get archive => 'Arkibkan';
@@ -2993,15 +2925,13 @@ class AppLocalizationsMs extends AppLocalizations {
   String get debtReminderPremiumNote => 'Termasuk dalam Premium.';
 
   @override
-  String get debtRemindersAllOff =>
-      'Peringatan dimatikan untuk seluruh aplikasi.';
+  String get debtRemindersAllOff => 'Peringatan dimatikan untuk seluruh aplikasi.';
 
   @override
   String get debtRemindersDueHeader => 'Tarikh akhir bayaran';
 
   @override
-  String get debtRemindersBefore =>
-      'Ingatkan saya sebelum bayaran perlu dibuat';
+  String get debtRemindersBefore => 'Ingatkan saya sebelum bayaran perlu dibuat';
 
   @override
   String get debtRemindersOnDueDay => 'Pada tarikh akhir bayaran';
@@ -3010,8 +2940,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get debtRemindersOverdue => 'Jika bayaran terlepas';
 
   @override
-  String get debtRemindersOverdueHelp =>
-      '1, 3 dan 7 hari selepas tarikh akhir, sehingga bayaran direkodkan.';
+  String get debtRemindersOverdueHelp => '1, 3 dan 7 hari selepas tarikh akhir, sehingga bayaran direkodkan.';
 
   @override
   String get debtRemindersProgressHeader => 'Kemajuan';
@@ -3020,8 +2949,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get debtRemindersWeekly => 'Ringkasan kemajuan mingguan';
 
   @override
-  String get debtRemindersWeeklyHelp =>
-      'Peringatan mingguan untuk melihat sejauh mana kemajuan anda.';
+  String get debtRemindersWeeklyHelp => 'Peringatan mingguan untuk melihat sejauh mana kemajuan anda.';
 
   @override
   String get debtRemindersWeekday => 'Hari dalam minggu';
@@ -3030,15 +2958,13 @@ class AppLocalizationsMs extends AppLocalizations {
   String get debtRemindersMonthly => 'Pelan bayaran balik bulanan';
 
   @override
-  String get debtRemindersMonthlyHelp =>
-      'Pada 1hb: cadangan anda untuk bulan ini sudah sedia.';
+  String get debtRemindersMonthlyHelp => 'Pada 1hb: cadangan anda untuk bulan ini sudah sedia.';
 
   @override
   String get debtRemindersTarget => 'Sasaran hutang baharu';
 
   @override
-  String get debtRemindersTargetHelp =>
-      'Apabila strategi anda beralih kepada hutang seterusnya.';
+  String get debtRemindersTargetHelp => 'Apabila strategi anda beralih kepada hutang seterusnya.';
 
   @override
   String get debtRemindersSettled => 'Raikan hutang selesai';
@@ -3053,8 +2979,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get debtRemindersSalary => 'Peringatan hari gaji';
 
   @override
-  String get debtRemindersSalaryHelp =>
-      'Peringatan untuk mengasingkan bayaran hutang apabila gaji masuk.';
+  String get debtRemindersSalaryHelp => 'Peringatan untuk mengasingkan bayaran hutang apabila gaji masuk.';
 
   @override
   String get debtRemindersSalaryDay => 'Gaji masuk pada';
@@ -3126,8 +3051,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get plannerStrategyTitle => 'Strategi';
 
   @override
-  String get plannerOrderManualHelp =>
-      'Seret, atau guna anak panah. Disimpan serta-merta.';
+  String get plannerOrderManualHelp => 'Seret, atau guna anak panah. Disimpan serta-merta.';
 
   @override
   String get plannerExtraAllowedTitle => 'Bayaran tambahan';
@@ -3162,8 +3086,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get comparisonMinimumOnly => 'Bayaran minimum sahaja';
 
   @override
-  String get comparisonSame =>
-      'Snowball dan Avalanche melibatkan faedah yang sama untuk hutang anda.';
+  String get comparisonSame => 'Snowball dan Avalanche melibatkan faedah yang sama untuk hutang anda.';
 
   @override
   String comparisonSnowballCost(String amount) {
@@ -3196,8 +3119,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get whatIfTitle => 'Bagaimana jika?';
 
   @override
-  String get whatIfQuestion =>
-      'Bagaimana jika anda membayar lebih setiap bulan?';
+  String get whatIfQuestion => 'Bagaimana jika anda membayar lebih setiap bulan?';
 
   @override
   String whatIfResult(String amount, String month, String interest) {
@@ -3269,12 +3191,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'Tetapkan jumlah tambahan di bawah untuk melihat ke mana ia patut pergi.';
 
   @override
-  String get recommendationAllExcluded =>
-      'Setiap hutang ditetapkan kepada bayaran minimum sahaja.';
+  String get recommendationAllExcluded => 'Setiap hutang ditetapkan kepada bayaran minimum sahaja.';
 
   @override
-  String get recommendationShortNoExtra =>
-      'Tiada tambahan bulan ini: utamakan bayaran minimum dahulu.';
+  String get recommendationShortNoExtra => 'Tiada tambahan bulan ini: utamakan bayaran minimum dahulu.';
 
   @override
   String get recommendationNoRoom =>
@@ -3297,5 +3217,16 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String debtRepaidSoFar(String amount) {
     return '$amount telah dibayar setakat ini';
+  }
+
+  @override
+  String get repaidByMonthTitle => 'Dibayar mengikut bulan';
+
+  @override
+  String get repaidByMonthEmpty => 'Tiada bayaran balik direkodkan dalam enam bulan lepas.';
+
+  @override
+  String repaidByMonthTotal(String amount) {
+    return '$amount dibayar dalam enam bulan lepas';
   }
 }

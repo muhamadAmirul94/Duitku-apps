@@ -1908,5 +1908,15 @@
         "type": "String"
       }
     }
+  },
+  "repaidByMonthTitle": "Repaid by month",
+  "repaidByMonthEmpty": "No repayments recorded in the last six months.",
+  "repaidByMonthTotal": "{amount} repaid in the last six months",
+  "@repaidByMonthTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

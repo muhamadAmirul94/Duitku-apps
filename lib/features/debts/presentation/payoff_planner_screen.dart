@@ -365,6 +365,7 @@ class _PlannerState extends ConsumerState<_Planner> {
                     monthAt: data.monthAt,
                   ),
                 ),
+              PlannerSection(title: l10n.repaidByMonthTitle, child: const RepaidByMonth()),
               PlannerSection(
                 title: l10n.calendarTitle,
                 child: RepaymentCalendar(entries: repaymentCalendar(data.owing, data.today)),

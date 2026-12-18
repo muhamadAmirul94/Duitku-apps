@@ -19,8 +19,8 @@ of financial data.
 | 9 | Security & backup | ✅ Approved |
 | 10 | Monetisation & Play Store release | ✅ Approved (1.0.0) |
 | — | Launch polish, AdMob production (1.0.1) | ✅ Built |
-| 11 | Smart debt freedom planner, production polish (1.1.0) | ✅ Built, awaiting approval |
-| 12 | Global localization & country personalization (1.2.0) | Planned |
+| 11 | Smart debt freedom planner, production polish (1.1.0) | ✅ Approved |
+| 12 | Global localization & country personalization (1.2.0) | In progress |
 | 13 | Smart financial assistant | Planned |
 | 14 | Financial forecast & health score | Planned |
 | 15 | Net worth & asset management | Planned |
@@ -198,9 +198,9 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   recommendation, new target, settlement, salary day) with no amounts on the lock screen.
 - Free: unlimited tracking, manual repayments, basic reminders. Lifetime Premium: planner,
   recommendations, comparison, simulations and reports. No subscriptions.
-- *Built in 1.1.0 (database version 8); awaiting owner approval before Phase 12.*
+- *Built in 1.1.0 (database version 8); approved by the owner on 2026-12-18.*
 
-## Phase 12 — Global localization & country personalization (1.2.0, planned)
+## Phase 12 — Global localization & country personalization (1.2.0, in progress)
 - Country chosen at onboarding (changeable later) sets currency, date and number formats, first
   day of week and suggested categories.
 - More app languages beyond English and Bahasa Melayu (e.g. Bahasa Indonesia, Simplified Chinese,

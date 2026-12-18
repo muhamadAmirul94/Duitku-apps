@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- Debt freedom planner: "Repaid by month" shows what you repaid on your debts in each of the
+  last six months.
+- The Replica skills (MIT, by Jake Schincariol) are kept in `.claude/skills` for AI-assisted
+  work on the project. They are development tools only and are not part of the app.
+
 ## [1.1.0] - 2026-12-18 — Smart debt freedom planner
 
 ### Added

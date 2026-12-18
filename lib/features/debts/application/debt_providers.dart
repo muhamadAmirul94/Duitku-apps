@@ -126,6 +126,12 @@ final debtActionsProvider = Provider<DebtActions>((ref) => DebtActions(ref));
 
 /// Debt writes. Each one bumps [dataRevisionProvider], which refreshes the
 /// screens and re-plans reminders.
+/// Repaid on the debts the user owes in each of the last six months, oldest first.
+final repaidByMonthProvider = FutureProvider.autoDispose<List<(MonthKey, int)>>((ref) {
+  ref.watch(dataRevisionProvider);
+  return ref.watch(debtRepositoryProvider).repaidByMonth(ref.watch(clockProvider)());
+});
+
 /// The user's debt reminder choices.
 final debtReminderSettingsProvider = FutureProvider.autoDispose<DebtReminderSettings>((ref) {
   ref.watch(dataRevisionProvider);

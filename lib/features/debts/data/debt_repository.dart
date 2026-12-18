@@ -148,6 +148,39 @@ class DebtRepository {
     return result;
   }
 
+  /// What was repaid on debts the user owes in each of the last [months] months (oldest first,
+  /// this month last, months without repayments as 0). Repayment transactions and payments to
+  /// credit cards that are tracked as debts; archived debts included. Bucketed by local month.
+  Future<List<(MonthKey, int)>> repaidByMonth(DateTime now, {int months = 6}) async {
+    final first = AppDates.addMonths(AppDates.monthOf(now), -(months - 1));
+    final from = AppDates.startOfMonth(first).millisecondsSinceEpoch;
+    final to = AppDates.endOfMonth(AppDates.monthOf(now)).millisecondsSinceEpoch;
+    final rows = [
+      ...await _db.rawQuery(
+        '''SELECT t.occurred_at AS at, t.amount_sen AS amount
+           FROM transactions t JOIN debts d ON d.id = t.debt_id
+           WHERE d.direction = 'borrowed' AND t.type = 'expense' AND d.card_wallet_id IS NULL
+             AND t.occurred_at >= ? AND t.occurred_at < ?''',
+        [from, to],
+      ),
+      ...await _db.rawQuery(
+        '''SELECT x.occurred_at AS at, x.amount_sen AS amount
+           FROM transfers x JOIN debts d ON d.card_wallet_id = x.to_wallet_id
+           WHERE x.occurred_at >= ? AND x.occurred_at < ?''',
+        [from, to],
+      ),
+    ];
+    final totals = <MonthKey, int>{};
+    for (final r in rows) {
+      final month = AppDates.monthOf(DateTime.fromMillisecondsSinceEpoch(r['at']! as int));
+      totals[month] = (totals[month] ?? 0) + (r['amount']! as int);
+    }
+    return [
+      for (var i = 0; i < months; i++)
+        if (AppDates.addMonths(first, i) case final m) (m, totals[m] ?? 0),
+    ];
+  }
+
   // ------------------------------------------------------------------ writes
 
   /// Creates a debt. With [record], the money changing hands now is also
