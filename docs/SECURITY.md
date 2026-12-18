@@ -11,7 +11,7 @@ the files the user exports, the ad and billing libraries, and the people around 
 
 | Asset | Where it lives |
 |---|---|
-| Financial data (transactions, wallets, budgets, bills, debts, goals, profile name, settings including country, number format, budget start day and insight preferences) | SQLite database in the app's private storage, encrypted with SQLCipher |
+| Financial data (transactions, wallets, budgets, bills, debts, goals, assets and liabilities with their values, profile name, settings including country, number format, budget start day and insight preferences) | SQLite database in the app's private storage, encrypted with SQLCipher |
 | Database key (random 256 bits) | `flutter_secure_storage`, encrypted with a key held in the Android Keystore |
 | App lock PIN | Only a salted PBKDF2-HMAC-SHA256 hash (120,000 iterations), in the same secure storage |
 | Receipt photos | Files in the app's private `receipts` folder, each encrypted with AES-256-GCM under a random 256-bit receipt key |

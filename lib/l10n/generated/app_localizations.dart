@@ -6646,6 +6646,365 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A guide to your own records, worked out on this phone. Not financial advice.'**
   String get healthDisclaimer;
+
+  /// No description provided for @netWorthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth'**
+  String get netWorthTitle;
+
+  /// No description provided for @netWorthChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} since the end of last month'**
+  String netWorthChange(String amount);
+
+  /// No description provided for @netWorthOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'What you own'**
+  String get netWorthOwn;
+
+  /// No description provided for @netWorthOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'What you owe'**
+  String get netWorthOwe;
+
+  /// No description provided for @netWorthWallets.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallets'**
+  String get netWorthWallets;
+
+  /// No description provided for @netWorthSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-term savings'**
+  String get netWorthSavings;
+
+  /// No description provided for @netWorthAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Assets'**
+  String get netWorthAssets;
+
+  /// No description provided for @netWorthOwedToYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to you'**
+  String get netWorthOwedToYou;
+
+  /// No description provided for @netWorthCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit cards'**
+  String get netWorthCards;
+
+  /// No description provided for @netWorthDebts.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts & loans'**
+  String get netWorthDebts;
+
+  /// No description provided for @netWorthLiabilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Liabilities'**
+  String get netWorthLiabilities;
+
+  /// No description provided for @netWorthHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Over time'**
+  String get netWorthHistory;
+
+  /// No description provided for @netWorthChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth from {start} ({startAmount}) to {end} ({endAmount})'**
+  String netWorthChartLabel(
+    String start,
+    String startAmount,
+    String end,
+    String endAmount,
+  );
+
+  /// No description provided for @netWorthAddAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'Add asset'**
+  String get netWorthAddAsset;
+
+  /// No description provided for @netWorthAddLiability.
+  ///
+  /// In en, this message translates to:
+  /// **'Add liability'**
+  String get netWorthAddLiability;
+
+  /// No description provided for @netWorthNoAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Add property, vehicles, investments or gold to see everything you own in one place.'**
+  String get netWorthNoAssets;
+
+  /// No description provided for @netWorthNoLiabilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you owe that you don\'t track as a debt, such as a family loan, can be added here.'**
+  String get netWorthNoLiabilities;
+
+  /// No description provided for @netWorthClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold or closed'**
+  String get netWorthClosed;
+
+  /// No description provided for @netWorthHowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth is what you own minus what you owe: your wallet balances, long-term savings, assets and money owed to you, less credit cards, debts and liabilities. Asset and savings values are the ones you typed in; nothing is looked up or sent. Earlier months use the balances and values recorded by then. Debts count from the day you added them.'**
+  String get netWorthHowBody;
+
+  /// No description provided for @netWorthUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String netWorthUpdated(String date);
+
+  /// No description provided for @assetKindProperty.
+  ///
+  /// In en, this message translates to:
+  /// **'Property'**
+  String get assetKindProperty;
+
+  /// No description provided for @assetKindVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get assetKindVehicle;
+
+  /// No description provided for @assetKindInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'Investments'**
+  String get assetKindInvestment;
+
+  /// No description provided for @assetKindGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get assetKindGold;
+
+  /// No description provided for @assetKindBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get assetKindBusiness;
+
+  /// No description provided for @assetKindValuables.
+  ///
+  /// In en, this message translates to:
+  /// **'Valuables'**
+  String get assetKindValuables;
+
+  /// No description provided for @assetKindOtherAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'Other asset'**
+  String get assetKindOtherAsset;
+
+  /// No description provided for @assetKindLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan'**
+  String get assetKindLoan;
+
+  /// No description provided for @assetKindOtherLiability.
+  ///
+  /// In en, this message translates to:
+  /// **'Other liability'**
+  String get assetKindOtherLiability;
+
+  /// No description provided for @newAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'New asset'**
+  String get newAsset;
+
+  /// No description provided for @newLiability.
+  ///
+  /// In en, this message translates to:
+  /// **'New liability'**
+  String get newLiability;
+
+  /// No description provided for @editAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit asset'**
+  String get editAsset;
+
+  /// No description provided for @editLiability.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit liability'**
+  String get editLiability;
+
+  /// No description provided for @assetKindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get assetKindLabel;
+
+  /// No description provided for @assetNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get assetNameLabel;
+
+  /// No description provided for @assetNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Family home, car, gold coins'**
+  String get assetNameHint;
+
+  /// No description provided for @liabilityNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Loan from family'**
+  String get liabilityNameHint;
+
+  /// No description provided for @assetNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get assetNameRequired;
+
+  /// No description provided for @assetNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get assetNoteLabel;
+
+  /// No description provided for @assetValueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get assetValueLabel;
+
+  /// No description provided for @liabilityValueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount owed'**
+  String get liabilityValueLabel;
+
+  /// No description provided for @assetValueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Value on'**
+  String get assetValueDate;
+
+  /// No description provided for @assetValueInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value'**
+  String get assetValueInvalid;
+
+  /// No description provided for @assetValueNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Type in what it is worth, for example from a recent valuation, statement or price you checked. MyBudgetly never looks prices up.'**
+  String get assetValueNote;
+
+  /// No description provided for @assetSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get assetSaved;
+
+  /// No description provided for @updateValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Update value'**
+  String get updateValue;
+
+  /// No description provided for @valueHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Value history'**
+  String get valueHistory;
+
+  /// No description provided for @valueUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Value updated'**
+  String get valueUpdated;
+
+  /// No description provided for @valueSameDayHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A value for the same day replaces the one recorded before.'**
+  String get valueSameDayHelp;
+
+  /// No description provided for @deleteValueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this value?'**
+  String get deleteValueTitle;
+
+  /// No description provided for @valueDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Value deleted'**
+  String get valueDeleted;
+
+  /// No description provided for @deleteAssetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteAssetTitle(String name);
+
+  /// No description provided for @deleteAssetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its value history is deleted too, and it leaves past net worth. If you sold it, mark it as sold instead to keep its history.'**
+  String get deleteAssetBody;
+
+  /// No description provided for @assetDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get assetDeleted;
+
+  /// No description provided for @markClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as sold or closed'**
+  String get markClosed;
+
+  /// No description provided for @markClosedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its value becomes 0 from today and it moves to Sold or closed. Its history stays in past net worth.'**
+  String get markClosedBody;
+
+  /// No description provided for @markClosedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as sold or closed'**
+  String get markClosedDone;
+
+  /// No description provided for @reopenAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'Track again'**
+  String get reopenAsset;
+
+  /// No description provided for @reopenAssetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking again. Update its value when you can.'**
+  String get reopenAssetDone;
 }
 
 class _AppLocalizationsDelegate

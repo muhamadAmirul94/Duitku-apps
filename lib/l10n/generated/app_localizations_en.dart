@@ -3933,4 +3933,202 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get healthDisclaimer =>
       'A guide to your own records, worked out on this phone. Not financial advice.';
+
+  @override
+  String get netWorthTitle => 'Net worth';
+
+  @override
+  String netWorthChange(String amount) {
+    return '$amount since the end of last month';
+  }
+
+  @override
+  String get netWorthOwn => 'What you own';
+
+  @override
+  String get netWorthOwe => 'What you owe';
+
+  @override
+  String get netWorthWallets => 'Wallets';
+
+  @override
+  String get netWorthSavings => 'Long-term savings';
+
+  @override
+  String get netWorthAssets => 'Assets';
+
+  @override
+  String get netWorthOwedToYou => 'Owed to you';
+
+  @override
+  String get netWorthCards => 'Credit cards';
+
+  @override
+  String get netWorthDebts => 'Debts & loans';
+
+  @override
+  String get netWorthLiabilities => 'Liabilities';
+
+  @override
+  String get netWorthHistory => 'Over time';
+
+  @override
+  String netWorthChartLabel(
+    String start,
+    String startAmount,
+    String end,
+    String endAmount,
+  ) {
+    return 'Net worth from $start ($startAmount) to $end ($endAmount)';
+  }
+
+  @override
+  String get netWorthAddAsset => 'Add asset';
+
+  @override
+  String get netWorthAddLiability => 'Add liability';
+
+  @override
+  String get netWorthNoAssets =>
+      'Add property, vehicles, investments or gold to see everything you own in one place.';
+
+  @override
+  String get netWorthNoLiabilities =>
+      'Money you owe that you don\'t track as a debt, such as a family loan, can be added here.';
+
+  @override
+  String get netWorthClosed => 'Sold or closed';
+
+  @override
+  String get netWorthHowBody =>
+      'Net worth is what you own minus what you owe: your wallet balances, long-term savings, assets and money owed to you, less credit cards, debts and liabilities. Asset and savings values are the ones you typed in; nothing is looked up or sent. Earlier months use the balances and values recorded by then. Debts count from the day you added them.';
+
+  @override
+  String netWorthUpdated(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String get assetKindProperty => 'Property';
+
+  @override
+  String get assetKindVehicle => 'Vehicle';
+
+  @override
+  String get assetKindInvestment => 'Investments';
+
+  @override
+  String get assetKindGold => 'Gold';
+
+  @override
+  String get assetKindBusiness => 'Business';
+
+  @override
+  String get assetKindValuables => 'Valuables';
+
+  @override
+  String get assetKindOtherAsset => 'Other asset';
+
+  @override
+  String get assetKindLoan => 'Loan';
+
+  @override
+  String get assetKindOtherLiability => 'Other liability';
+
+  @override
+  String get newAsset => 'New asset';
+
+  @override
+  String get newLiability => 'New liability';
+
+  @override
+  String get editAsset => 'Edit asset';
+
+  @override
+  String get editLiability => 'Edit liability';
+
+  @override
+  String get assetKindLabel => 'Type';
+
+  @override
+  String get assetNameLabel => 'Name';
+
+  @override
+  String get assetNameHint => 'e.g. Family home, car, gold coins';
+
+  @override
+  String get liabilityNameHint => 'e.g. Loan from family';
+
+  @override
+  String get assetNameRequired => 'Enter a name';
+
+  @override
+  String get assetNoteLabel => 'Note (optional)';
+
+  @override
+  String get assetValueLabel => 'Value';
+
+  @override
+  String get liabilityValueLabel => 'Amount owed';
+
+  @override
+  String get assetValueDate => 'Value on';
+
+  @override
+  String get assetValueInvalid => 'Enter a value';
+
+  @override
+  String get assetValueNote =>
+      'Type in what it is worth, for example from a recent valuation, statement or price you checked. MyBudgetly never looks prices up.';
+
+  @override
+  String get assetSaved => 'Saved';
+
+  @override
+  String get updateValue => 'Update value';
+
+  @override
+  String get valueHistory => 'Value history';
+
+  @override
+  String get valueUpdated => 'Value updated';
+
+  @override
+  String get valueSameDayHelp =>
+      'A value for the same day replaces the one recorded before.';
+
+  @override
+  String get deleteValueTitle => 'Delete this value?';
+
+  @override
+  String get valueDeleted => 'Value deleted';
+
+  @override
+  String deleteAssetTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteAssetBody =>
+      'Its value history is deleted too, and it leaves past net worth. If you sold it, mark it as sold instead to keep its history.';
+
+  @override
+  String get assetDeleted => 'Deleted';
+
+  @override
+  String get markClosed => 'Mark as sold or closed';
+
+  @override
+  String get markClosedBody =>
+      'Its value becomes 0 from today and it moves to Sold or closed. Its history stays in past net worth.';
+
+  @override
+  String get markClosedDone => 'Marked as sold or closed';
+
+  @override
+  String get reopenAsset => 'Track again';
+
+  @override
+  String get reopenAssetDone =>
+      'Tracking again. Update its value when you can.';
 }

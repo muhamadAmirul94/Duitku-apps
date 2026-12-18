@@ -119,6 +119,18 @@ void main() {
     );
 
     test('reads every table, and restores them exactly into another database', () async {
+      final house = await source.insert('assets', {
+        'kind': 'property',
+        'name': 'House',
+        'created_at': 0,
+        'updated_at': 0,
+      });
+      await source.insert('asset_values', {
+        'asset_id': house,
+        'value_sen': 40000000,
+        'recorded_on': 20261201,
+        'created_at': 0,
+      });
       final tables = await repo(source).readAll(includeReceipts: true);
       expect(
         tables.keys,
@@ -130,8 +142,11 @@ void main() {
           'goals',
           'goal_entries',
           'receipts',
+          'assets',
+          'asset_values',
         ]),
       );
+      expect(tables['asset_values']!.rows, hasLength(1));
       expect(tables.keys.where((t) => t.startsWith('sqlite_')), isEmpty);
       expect(tables['transactions']!.rows, hasLength(2));
 

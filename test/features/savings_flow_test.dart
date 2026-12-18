@@ -236,7 +236,10 @@ void main() {
     expect(find.text('Umrah'), findsOneWidget);
     expect(find.text('25%'), findsOneWidget);
     expect(find.text('Simpanan jangka panjang'), findsOneWidget);
-    expect(find.text('RM 80,000.00'), findsOneWidget);
+    expect(
+      find.descendant(of: find.byKey(const Key('savingsSummaryCard')), matching: find.text('RM 80,000.00')),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Umrah'));
     await tester.pumpAndSettle();
     expect(find.text('Tambah wang'), findsOneWidget);

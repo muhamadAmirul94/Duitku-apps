@@ -27,6 +27,8 @@ MyBudgetly server; **we never receive, see, sell or share your financial data.**
   from your own records. No AI service or server is involved, and you can turn them off.
 - **The cash-flow forecast and health score** are worked out on your phone from your own records
   and are never sent anywhere.
+- **Assets and liabilities** (such as property, vehicles, investments or gold) and their values are
+  what you type in. They are stored only on your phone; MyBudgetly never looks prices up.
 - **Your country** is used only on your phone, to choose local options and number and date
   formats. It is never sent anywhere.
 - **Android cloud backup is turned off** for the app's data.

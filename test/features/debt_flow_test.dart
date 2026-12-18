@@ -260,8 +260,9 @@ void main() {
     await addDebt(name: 'Aiman', sen: 5000, direction: DebtDirection.lent);
     await start(tester);
     await scrollTo(tester, find.byKey(const Key('debtSummaryCard')));
-    expect(find.text('RM 1,200.00'), findsOneWidget);
-    expect(find.text('RM 50.00'), findsOneWidget);
+    final card = find.byKey(const Key('debtSummaryCard'));
+    expect(find.descendant(of: card, matching: find.text('RM 1,200.00')), findsOneWidget);
+    expect(find.descendant(of: card, matching: find.text('RM 50.00')), findsOneWidget);
     expect(find.textContaining('Debt-free by'), findsOneWidget);
   });
 

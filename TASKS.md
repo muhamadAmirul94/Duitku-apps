@@ -806,3 +806,37 @@ Owner's launch-polish request (first called Phase 11). No new major features, no
 - [ ] Health score: each part shows what was measured; a part with no data says "Not measured"
 - [ ] Settings → Hide balances: amounts on the card and Forecast show as hidden, the chart is hidden
 - [ ] Flight mode on: forecast and score still work
+
+## Phase 15 — Net worth & asset management (1.5.0)
+
+### Data (DB v10)
+- [x] `assets` (kind, name, note, archived) and `asset_values` (one per day, cascade), migration test
+- [x] `AssetRepository`: create with first value, update (side kept), record/delete values (one
+  kept), close (value 0 that day + archive), reopen, delete
+
+### Engine (pure Dart, integer sen, `networth/domain/net_worth.dart`)
+- [x] Own: wallets, long-term savings accounts, assets, money lent; owe: credit-card wallets,
+  debts (not card-following, not archived), liabilities
+- [x] Today equals the balances shown elsewhere; month ends use what was recorded before them
+- [x] Change since last month; history from the first record, up to 11 month ends + today
+
+### App
+- [x] Home Net worth card, Net worth screen (chart, breakdown, assets, liabilities, sold or closed)
+- [x] Asset / liability form and detail (update value, history, sold or closed, track again, delete)
+- [x] Hidden balances respected; accessibility test covers Net worth and an asset
+- [x] Savings row date moved under the name (overflow at 200% text with the new demo data)
+
+### Release
+- [x] Version 1.5.0+16; docs, website and store text updated
+- [x] Analyzer clean; full test suite passes
+- [x] Release APK with test ads
+
+### Owner device checklist (1.5.0) — needs a physical phone
+- [ ] Update from 1.4.0 keeps all data (database v10)
+- [ ] Home shows a Net worth card; tapping it opens Net worth
+- [ ] Add a house and a car with values; net worth and "What you own" go up by those amounts
+- [ ] Update a value on another day: the history shows both, with the change
+- [ ] Add a liability (e.g. a family loan): "What you owe" goes up
+- [ ] Mark the car as sold: it moves to Sold or closed and leaves today's net worth
+- [ ] Hide balances: amounts on the card and screens are hidden and the chart is hidden
+- [ ] Make a backup and restore it: assets and their values come back

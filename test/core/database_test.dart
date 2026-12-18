@@ -38,6 +38,8 @@ void main() {
         'savings_accounts',
         'savings_balances',
         'receipts',
+        'assets',
+        'asset_values',
       ]),
     );
   });
@@ -986,6 +988,94 @@ void main() {
     );
     expect(
       () => db.insert('savings_accounts', {'kind': 'other', 'created_at': 0, 'updated_at': 0}),
+      throwsA(isA<DatabaseException>()),
+    );
+  });
+
+  test('upgrades from v9 to v10: asset tables added, everything else kept', () async {
+    sqfliteFfiInit();
+    final dir = await Directory.systemTemp.createTemp('mybudgetly_migration_v10');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = '${dir.path}/upgrade.db';
+    final v9 = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate, version: 9);
+    final account = await v9.insert('savings_accounts', {'kind': 'epf', 'created_at': 0, 'updated_at': 0});
+    await v9.insert('savings_balances', {
+      'account_id': account,
+      'balance_sen': 5000000,
+      'recorded_on': 20261201,
+      'created_at': 0,
+    });
+    await v9.close();
+    final db = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate);
+    addTearDown(db.close);
+    expect(await db.getVersion(), Migrations.latestVersion);
+    expect((await db.query('savings_balances')).single['balance_sen'], 5000000);
+    expect(await db.query('assets'), isEmpty);
+    final house = await db.insert('assets', {
+      'kind': 'property',
+      'name': 'House',
+      'created_at': 0,
+      'updated_at': 0,
+    });
+    await db.insert('asset_values', {
+      'asset_id': house,
+      'value_sen': 1,
+      'recorded_on': 20261201,
+      'created_at': 0,
+    });
+    // One value per asset and day.
+    expect(
+      () => db.insert('asset_values', {
+        'asset_id': house,
+        'value_sen': 2,
+        'recorded_on': 20261201,
+        'created_at': 0,
+      }),
+      throwsA(isA<DatabaseException>()),
+    );
+    // Deleting an asset deletes its values.
+    await db.delete('assets', where: 'id = ?', whereArgs: [house]);
+    expect(await db.query('asset_values'), isEmpty);
+    expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty);
+  });
+
+  test('v10 asset constraints', () async {
+    final db = await openTestDatabase();
+    addTearDown(db.close);
+    Future<int> asset(String kind, String name) =>
+        db.insert('assets', {'kind': kind, 'name': name, 'created_at': 0, 'updated_at': 0});
+    for (final kind in [
+      'property',
+      'vehicle',
+      'investment',
+      'gold',
+      'business',
+      'valuables',
+      'other_asset',
+      'loan',
+      'other_liability',
+    ]) {
+      await asset(kind, kind);
+    }
+    expect(() => asset('crypto', 'x'), throwsA(isA<DatabaseException>()));
+    expect(() => asset('gold', '   '), throwsA(isA<DatabaseException>()));
+    final id = await asset('gold', 'Coins');
+    expect(
+      () => db.insert('asset_values', {
+        'asset_id': id,
+        'value_sen': -1,
+        'recorded_on': 20261201,
+        'created_at': 0,
+      }),
+      throwsA(isA<DatabaseException>()),
+    );
+    expect(
+      () => db.insert('asset_values', {
+        'asset_id': 9999,
+        'value_sen': 1,
+        'recorded_on': 20261201,
+        'created_at': 0,
+      }),
       throwsA(isA<DatabaseException>()),
     );
   });

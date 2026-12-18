@@ -73,9 +73,15 @@ Built with Flutter by **Owns Creative Studio**.
 | Languages | Bahasa Melayu, English |
 | Data | Offline-first, encrypted SQLite (SQLCipher) on the device. No account, no server. |
 | Price | Free with ads; Premium is a one-time purchase (launch RM 29.90, then RM 49.90) |
-| Status | Version 1.4.0 (Phase 14, financial forecast & health score) built, awaiting approval. See [ROADMAP.md](ROADMAP.md) |
+| Status | Version 1.5.0 (Phase 15, net worth & asset management) built, awaiting approval. See [ROADMAP.md](ROADMAP.md) |
 
 ## Features
+
+**Phase 15: Net worth & asset management**
+- Property, vehicles, investments, gold and other assets, plus loans and other liabilities, with
+  values you type in and their history
+- Net worth today, the change since last month and a 12-month chart, from your wallets, long-term
+  savings, assets, debts and credit cards
 
 **Phase 14: Financial forecast & health score**
 - Expected balance for the next 30, 60 or 90 days from your bills, income, debt payments and usual

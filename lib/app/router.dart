@@ -19,6 +19,9 @@ import '../features/debts/presentation/payoff_planner_screen.dart';
 import '../features/forecast/presentation/forecast_screen.dart';
 import '../features/forecast/presentation/health_screen.dart';
 import '../features/insights/presentation/insights_screen.dart';
+import '../features/networth/presentation/asset_detail_screen.dart';
+import '../features/networth/presentation/asset_form_screen.dart';
+import '../features/networth/presentation/net_worth_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/premium/presentation/premium_screen.dart';
 import '../features/profile/presentation/profile_form_screen.dart';
@@ -173,6 +176,22 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.insights, parentNavigatorKey: _rootKey, builder: (_, _) => const InsightsScreen()),
       GoRoute(path: Routes.forecast, parentNavigatorKey: _rootKey, builder: (_, _) => const ForecastScreen()),
       GoRoute(path: Routes.health, parentNavigatorKey: _rootKey, builder: (_, _) => const HealthScreen()),
+      GoRoute(path: Routes.netWorth, parentNavigatorKey: _rootKey, builder: (_, _) => const NetWorthScreen()),
+      GoRoute(
+        path: '/asset/new',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => AssetFormScreen(liability: state.uri.queryParameters['side'] == 'liability'),
+      ),
+      GoRoute(
+        path: '/asset/:id',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => _assetScreen(state, (id) => AssetDetailScreen(assetId: id)),
+      ),
+      GoRoute(
+        path: '/asset/:id/edit',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => _assetScreen(state, (id) => AssetFormScreen(assetId: id)),
+      ),
       GoRoute(path: Routes.newGoal, parentNavigatorKey: _rootKey, builder: (_, _) => const GoalFormScreen()),
       GoRoute(
         path: '/goal/:id',
@@ -258,4 +277,9 @@ Widget _debtScreen(GoRouterState state, Widget Function(int id) build) {
 Widget _savingsScreen(GoRouterState state, Widget Function(int id) build) {
   final id = int.tryParse(state.pathParameters['id'] ?? '');
   return id == null ? const SavingsScreen() : build(id);
+}
+
+Widget _assetScreen(GoRouterState state, Widget Function(int id) build) {
+  final id = int.tryParse(state.pathParameters['id'] ?? '');
+  return id == null ? const NetWorthScreen() : build(id);
 }

@@ -3,7 +3,7 @@ description: "MyBudgetly - premium personal finance app by Owns Creative Studio.
 publish_to: 'none'
 
 # version: <semver>+<build number>. Increase the build number for every Play Store upload.
-version: 1.4.0+15
+version: 1.5.0+16
 
 environment:
   sdk: ^3.14.3

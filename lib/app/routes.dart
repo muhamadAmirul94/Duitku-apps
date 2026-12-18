@@ -30,6 +30,7 @@ abstract final class Routes {
   static const insights = '/insights';
   static const forecast = '/forecast';
   static const health = '/health';
+  static const netWorth = '/net-worth';
 
   /// The PIN screen; `flow` is a `PinFlow` name.
   static String pin(Enum flow) => '/security/pin?flow=${flow.name}';
@@ -63,6 +64,13 @@ abstract final class Routes {
   static String editGoal(int id) => '/goal/$id/edit';
 
   static String savingsAccount(int id) => '/savings-account/$id';
+
+  /// [liability] picks the side of a new item.
+  static String newAsset({bool liability = false}) => '/asset/new?side=${liability ? 'liability' : 'asset'}';
+
+  static String asset(int id) => '/asset/$id';
+
+  static String editAsset(int id) => '/asset/$id/edit';
 
   static String editSavingsAccount(int id) => '/savings-account/$id/edit';
 }

@@ -41,6 +41,8 @@ void main() {
     Routes.insights,
     Routes.forecast,
     Routes.health,
+    Routes.netWorth,
+    Routes.asset(1),
     Routes.profileEdit,
   ];
 

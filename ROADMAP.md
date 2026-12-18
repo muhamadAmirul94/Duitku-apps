@@ -228,9 +228,14 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   what was measured and how it is scored. Neutral wording; labelled not financial advice.
 - ✅ Home Outlook card, Forecast and Health score screens. Free for everyone.
 
-## Phase 15 — Net worth & asset management (planned)
-- Assets (property, vehicles, investments, gold) and liabilities with typed-in values and history.
-- Net worth over time; savings accounts and debts feed in, wallets stay separate as today.
+## Phase 15 — Net worth & asset management (1.5.0, built — awaiting approval)
+- ✅ Assets (property, vehicles, investments, gold, business, valuables, other) and liabilities
+  (loans, other) with typed-in values and a value history; mark as sold or closed, track again.
+  DB v10 (`assets`, `asset_values`). Nothing is looked up online.
+- ✅ Net worth now, change since last month and over the last 12 months: wallets, long-term
+  savings accounts, assets and money owed to you, less credit cards, debts and liabilities.
+  Wallets stay separate from assets; credit-card debts are counted once, through their wallet.
+- ✅ Home Net worth card, Net worth screen, asset form and detail screens. Free for everyone.
 
 ## Phase 16 — Optional Islamic finance & zakat (planned)
 - An **optional module**, off by default, turned on from Settings by anyone interested; the app

@@ -19,6 +19,7 @@ abstract final class Migrations {
     _v7,
     _v8,
     _v9,
+    _v10,
   ];
 
   /// Applies every migration after [from] up to and including [to].
@@ -518,5 +519,32 @@ abstract final class Migrations {
     if ((await txn.rawQuery('PRAGMA foreign_key_check')).isNotEmpty) {
       throw StateError('v9: foreign keys broken after rebuilding savings accounts');
     }
+  }
+
+  /// Phase 15: assets and liabilities the user values by hand (property, vehicles, investments,
+  /// gold, other loans), each with a value history, for net worth. Values are typed in; nothing
+  /// is fetched. Adds tables only; no existing data changes.
+  static Future<void> _v10(Transaction txn) async {
+    await txn.execute('''
+      CREATE TABLE assets (
+        id          INTEGER PRIMARY KEY AUTOINCREMENT,
+        kind        TEXT    NOT NULL CHECK (kind IN ('property', 'vehicle', 'investment', 'gold', 'business',
+                                                     'valuables', 'other_asset', 'loan', 'other_liability')),
+        name        TEXT    NOT NULL CHECK (length(trim(name)) BETWEEN 1 AND 40),
+        note        TEXT    CHECK (note IS NULL OR length(note) <= 200),
+        is_archived INTEGER NOT NULL DEFAULT 0 CHECK (is_archived IN (0, 1)),
+        created_at  INTEGER NOT NULL,
+        updated_at  INTEGER NOT NULL
+      )''');
+    await txn.execute('''
+      CREATE TABLE asset_values (
+        id          INTEGER PRIMARY KEY AUTOINCREMENT,
+        asset_id    INTEGER NOT NULL REFERENCES assets (id) ON DELETE CASCADE,
+        value_sen   INTEGER NOT NULL CHECK (value_sen >= 0),
+        recorded_on INTEGER NOT NULL CHECK (recorded_on BETWEEN 19000101 AND 99991231),
+        created_at  INTEGER NOT NULL,
+        UNIQUE (asset_id, recorded_on)
+      )''');
+    await txn.execute('CREATE INDEX idx_asset_values_asset ON asset_values (asset_id, recorded_on)');
   }
 }

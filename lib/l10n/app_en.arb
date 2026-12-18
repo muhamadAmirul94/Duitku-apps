@@ -2372,5 +2372,101 @@
   "healthBudgetsHelp": "Each budget counts once for each month. A budget scores when spending stayed within its limit, carry-over included.",
   "healthBudgetsUnavailable": "No budgets in these months. Set one to include this part.",
   "healthScaledNote": "Each part is worth 25 points. Parts that cannot be measured are left out and the score is scaled to the rest.",
-  "healthDisclaimer": "A guide to your own records, worked out on this phone. Not financial advice."
+  "healthDisclaimer": "A guide to your own records, worked out on this phone. Not financial advice.",
+  "netWorthTitle": "Net worth",
+  "netWorthChange": "{amount} since the end of last month",
+  "@netWorthChange": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "netWorthOwn": "What you own",
+  "netWorthOwe": "What you owe",
+  "netWorthWallets": "Wallets",
+  "netWorthSavings": "Long-term savings",
+  "netWorthAssets": "Assets",
+  "netWorthOwedToYou": "Owed to you",
+  "netWorthCards": "Credit cards",
+  "netWorthDebts": "Debts & loans",
+  "netWorthLiabilities": "Liabilities",
+  "netWorthHistory": "Over time",
+  "netWorthChartLabel": "Net worth from {start} ({startAmount}) to {end} ({endAmount})",
+  "@netWorthChartLabel": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "startAmount": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      },
+      "endAmount": {
+        "type": "String"
+      }
+    }
+  },
+  "netWorthAddAsset": "Add asset",
+  "netWorthAddLiability": "Add liability",
+  "netWorthNoAssets": "Add property, vehicles, investments or gold to see everything you own in one place.",
+  "netWorthNoLiabilities": "Money you owe that you don't track as a debt, such as a family loan, can be added here.",
+  "netWorthClosed": "Sold or closed",
+  "netWorthHowBody": "Net worth is what you own minus what you owe: your wallet balances, long-term savings, assets and money owed to you, less credit cards, debts and liabilities. Asset and savings values are the ones you typed in; nothing is looked up or sent. Earlier months use the balances and values recorded by then. Debts count from the day you added them.",
+  "netWorthUpdated": "Updated {date}",
+  "@netWorthUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "assetKindProperty": "Property",
+  "assetKindVehicle": "Vehicle",
+  "assetKindInvestment": "Investments",
+  "assetKindGold": "Gold",
+  "assetKindBusiness": "Business",
+  "assetKindValuables": "Valuables",
+  "assetKindOtherAsset": "Other asset",
+  "assetKindLoan": "Loan",
+  "assetKindOtherLiability": "Other liability",
+  "newAsset": "New asset",
+  "newLiability": "New liability",
+  "editAsset": "Edit asset",
+  "editLiability": "Edit liability",
+  "assetKindLabel": "Type",
+  "assetNameLabel": "Name",
+  "assetNameHint": "e.g. Family home, car, gold coins",
+  "liabilityNameHint": "e.g. Loan from family",
+  "assetNameRequired": "Enter a name",
+  "assetNoteLabel": "Note (optional)",
+  "assetValueLabel": "Value",
+  "liabilityValueLabel": "Amount owed",
+  "assetValueDate": "Value on",
+  "assetValueInvalid": "Enter a value",
+  "assetValueNote": "Type in what it is worth, for example from a recent valuation, statement or price you checked. MyBudgetly never looks prices up.",
+  "assetSaved": "Saved",
+  "updateValue": "Update value",
+  "valueHistory": "Value history",
+  "valueUpdated": "Value updated",
+  "valueSameDayHelp": "A value for the same day replaces the one recorded before.",
+  "deleteValueTitle": "Delete this value?",
+  "valueDeleted": "Value deleted",
+  "deleteAssetTitle": "Delete {name}?",
+  "@deleteAssetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAssetBody": "Its value history is deleted too, and it leaves past net worth. If you sold it, mark it as sold instead to keep its history.",
+  "assetDeleted": "Deleted",
+  "markClosed": "Mark as sold or closed",
+  "markClosedBody": "Its value becomes 0 from today and it moves to Sold or closed. Its history stays in past net worth.",
+  "markClosedDone": "Marked as sold or closed",
+  "reopenAsset": "Track again",
+  "reopenAssetDone": "Tracking again. Update its value when you can."
 }

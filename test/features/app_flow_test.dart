@@ -119,7 +119,12 @@ void main() {
 
     expect(find.text('Transaction saved'), findsOneWidget);
     expect(find.text('-RM 12.50'), findsWidgets);
-    expect(find.text('Spending, last 7 days', skipOffstage: false), findsOneWidget);
+    await tester.dragUntilVisible(
+      find.text('Spending, last 7 days'),
+      find.byType(ListView).first,
+      const Offset(0, -300),
+    );
+    expect(find.text('Spending, last 7 days'), findsOneWidget);
     await tester.dragUntilVisible(
       find.text('Spending by category'),
       find.byType(ListView).first,

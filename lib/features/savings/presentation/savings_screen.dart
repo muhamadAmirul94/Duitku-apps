@@ -253,24 +253,18 @@ class _AccountTile extends StatelessWidget {
       onTap: () => context.push(Routes.savingsAccount(account.id)),
       leading: SavingsAvatar(icon: account.kind.icon, color: account.kind.color, size: 40),
       title: Text(account.title(l10n), maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: subtitle == null ? null : Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
-      trailing: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Text(
-            Money.format(status.balanceSen),
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w700,
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
-          ),
-          if (latest != null)
-            Text(
-              dayLabel(context, latest.recordedOn),
-              style: theme.textTheme.bodySmall?.copyWith(color: context.finance.subtleText),
-            ),
-        ],
+      // The date goes under the name so the trailing amount stays one line at large text sizes.
+      subtitle: Text(
+        [?subtitle, if (latest != null) dayLabel(context, latest.recordedOn)].join(' · '),
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      ),
+      trailing: Text(
+        Money.format(status.balanceSen),
+        style: theme.textTheme.titleSmall?.copyWith(
+          fontWeight: FontWeight.w700,
+          fontFeatures: const [FontFeature.tabularFigures()],
+        ),
       ),
     );
   }

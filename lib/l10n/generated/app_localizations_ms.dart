@@ -3862,4 +3862,202 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get healthDisclaimer =>
       'Panduan kepada rekod anda sendiri, dikira dalam telefon ini. Bukan nasihat kewangan.';
+
+  @override
+  String get netWorthTitle => 'Nilai bersih';
+
+  @override
+  String netWorthChange(String amount) {
+    return '$amount sejak akhir bulan lepas';
+  }
+
+  @override
+  String get netWorthOwn => 'Apa yang anda miliki';
+
+  @override
+  String get netWorthOwe => 'Apa yang anda berhutang';
+
+  @override
+  String get netWorthWallets => 'Dompet';
+
+  @override
+  String get netWorthSavings => 'Simpanan jangka panjang';
+
+  @override
+  String get netWorthAssets => 'Aset';
+
+  @override
+  String get netWorthOwedToYou => 'Hutang kepada anda';
+
+  @override
+  String get netWorthCards => 'Kad kredit';
+
+  @override
+  String get netWorthDebts => 'Hutang & pinjaman';
+
+  @override
+  String get netWorthLiabilities => 'Liabiliti';
+
+  @override
+  String get netWorthHistory => 'Dari masa ke masa';
+
+  @override
+  String netWorthChartLabel(
+    String start,
+    String startAmount,
+    String end,
+    String endAmount,
+  ) {
+    return 'Nilai bersih dari $start ($startAmount) hingga $end ($endAmount)';
+  }
+
+  @override
+  String get netWorthAddAsset => 'Tambah aset';
+
+  @override
+  String get netWorthAddLiability => 'Tambah liabiliti';
+
+  @override
+  String get netWorthNoAssets =>
+      'Tambah hartanah, kenderaan, pelaburan atau emas untuk melihat semua yang anda miliki di satu tempat.';
+
+  @override
+  String get netWorthNoLiabilities =>
+      'Wang yang anda hutang tetapi tidak dijejak sebagai hutang, seperti pinjaman keluarga, boleh ditambah di sini.';
+
+  @override
+  String get netWorthClosed => 'Dijual atau ditutup';
+
+  @override
+  String get netWorthHowBody =>
+      'Nilai bersih ialah apa yang anda miliki tolak apa yang anda berhutang: baki dompet, simpanan jangka panjang, aset dan hutang kepada anda, tolak kad kredit, hutang dan liabiliti. Nilai aset dan simpanan ialah yang anda masukkan; tiada apa-apa dicari atau dihantar. Bulan-bulan lepas menggunakan baki dan nilai yang direkodkan pada masa itu. Hutang dikira mulai hari ia ditambah.';
+
+  @override
+  String netWorthUpdated(String date) {
+    return 'Dikemas kini $date';
+  }
+
+  @override
+  String get assetKindProperty => 'Hartanah';
+
+  @override
+  String get assetKindVehicle => 'Kenderaan';
+
+  @override
+  String get assetKindInvestment => 'Pelaburan';
+
+  @override
+  String get assetKindGold => 'Emas';
+
+  @override
+  String get assetKindBusiness => 'Perniagaan';
+
+  @override
+  String get assetKindValuables => 'Barang berharga';
+
+  @override
+  String get assetKindOtherAsset => 'Aset lain';
+
+  @override
+  String get assetKindLoan => 'Pinjaman';
+
+  @override
+  String get assetKindOtherLiability => 'Liabiliti lain';
+
+  @override
+  String get newAsset => 'Aset baharu';
+
+  @override
+  String get newLiability => 'Liabiliti baharu';
+
+  @override
+  String get editAsset => 'Sunting aset';
+
+  @override
+  String get editLiability => 'Sunting liabiliti';
+
+  @override
+  String get assetKindLabel => 'Jenis';
+
+  @override
+  String get assetNameLabel => 'Nama';
+
+  @override
+  String get assetNameHint => 'cth. Rumah keluarga, kereta, syiling emas';
+
+  @override
+  String get liabilityNameHint => 'cth. Pinjaman daripada keluarga';
+
+  @override
+  String get assetNameRequired => 'Masukkan nama';
+
+  @override
+  String get assetNoteLabel => 'Nota (pilihan)';
+
+  @override
+  String get assetValueLabel => 'Nilai';
+
+  @override
+  String get liabilityValueLabel => 'Jumlah terhutang';
+
+  @override
+  String get assetValueDate => 'Nilai pada';
+
+  @override
+  String get assetValueInvalid => 'Masukkan nilai';
+
+  @override
+  String get assetValueNote =>
+      'Masukkan nilainya, contohnya daripada penilaian, penyata atau harga yang anda semak baru-baru ini. MyBudgetly tidak pernah mencari harga.';
+
+  @override
+  String get assetSaved => 'Disimpan';
+
+  @override
+  String get updateValue => 'Kemas kini nilai';
+
+  @override
+  String get valueHistory => 'Sejarah nilai';
+
+  @override
+  String get valueUpdated => 'Nilai dikemas kini';
+
+  @override
+  String get valueSameDayHelp =>
+      'Nilai bagi hari yang sama menggantikan nilai yang direkodkan sebelum ini.';
+
+  @override
+  String get deleteValueTitle => 'Padam nilai ini?';
+
+  @override
+  String get valueDeleted => 'Nilai dipadam';
+
+  @override
+  String deleteAssetTitle(String name) {
+    return 'Padam $name?';
+  }
+
+  @override
+  String get deleteAssetBody =>
+      'Sejarah nilainya juga dipadam, dan ia keluar daripada nilai bersih lepas. Jika anda menjualnya, tandakan sebagai dijual untuk menyimpan sejarahnya.';
+
+  @override
+  String get assetDeleted => 'Dipadam';
+
+  @override
+  String get markClosed => 'Tandakan dijual atau ditutup';
+
+  @override
+  String get markClosedBody =>
+      'Nilainya menjadi 0 mulai hari ini dan ia dipindahkan ke Dijual atau ditutup. Sejarahnya kekal dalam nilai bersih lepas.';
+
+  @override
+  String get markClosedDone => 'Ditandakan dijual atau ditutup';
+
+  @override
+  String get reopenAsset => 'Jejak semula';
+
+  @override
+  String get reopenAssetDone =>
+      'Dijejak semula. Kemas kini nilainya apabila boleh.';
 }

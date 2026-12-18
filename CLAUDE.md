@@ -73,7 +73,7 @@ Haji / EPF tracking), `reports` (reports, category drill-down, search, CSV/PDF e
 (receipt photos, on-device OCR, storage), `security` (app lock, PIN, biometrics, window flags),
 `backup` (encrypted backup file and restore), `premium` (lifetime purchase, free-tier limits),
 `ads` (AdMob consent, banners, rewarded ads), `insights` (on-device tips), `forecast` (cash-flow
-forecast, health score), `settings`. The `Category` model lives in
+forecast, health score), `networth` (assets, liabilities, net worth), `settings`. The `Category` model lives in
 `transactions/domain`; category management (repository, providers, screens) lives in `categories`.
 
 ### State management (Riverpod 3)
@@ -187,7 +187,7 @@ screen decides between onboarding, profile setup and home.
   Withdrawals never exceed what is saved. Goal maths (months left, monthly need from the balance at
   the start of the month) is pure Dart in `savings/domain/goal.dart`. ASB / Tabung Haji / EPF are
   `savings_accounts` with typed-in `savings_balances` (one per day); they are never wallets and
-  never part of any balance or total.
+  never part of any balance or total except net worth.
 - **Reports:** `TransactionRepository.search(TransactionQuery)` returns the transactions; all
   report maths (totals, buckets, cash flow, categories, previous period) is pure Dart in
   `reports/domain/report.dart`. Built-in category and wallet names are translated, so search
@@ -270,6 +270,15 @@ screen decides between onboarding, profile setup and home.
   over the last 90 days. The health score uses complete budget months (a first month recorded
   more than 7 days late is skipped); parts that cannot be measured are left out, never guessed.
   Wording stays neutral; estimates are labelled. Nothing is stored.
+- **Net worth (1.5.0, DB v10):** `assets` (kind decides asset or liability: `AssetKind.liabilities`
+  are `loan`, `other_liability`) with typed-in `asset_values` (one per day, like savings balances;
+  at least one kept). "Sold or closed" (`AssetRepository.close`) records 0 that day and archives;
+  history keeps it. `NetWorthEngine` (`networth/domain/net_worth.dart`, pure Dart, integer sen):
+  own = non-card wallets + savings accounts + assets + lent debts; owe = credit-card wallets'
+  negative balance + borrowed debts (not those following a card, not archived) + liabilities.
+  Today uses every current balance (equal to wallet totals elsewhere); month ends use movements,
+  values and repayments recorded before them, and a debt counts from `created_at`. Values are
+  never fetched.
 - **Transfers** live in their own table and are never income, expenses or budget spending. Any new
   report or total must keep them out unless it is a per-wallet balance.
 

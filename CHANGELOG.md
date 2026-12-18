@@ -6,6 +6,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-18 — Net worth & asset management
+
+### Added
+- Assets and liabilities you value yourself (Home → Net worth): property, vehicles, investments,
+  gold, business, valuables or other; loans and other liabilities (money you owe that you don't
+  track as a debt). Each has a name, optional note and a value history: update the value on any
+  day (the same day replaces), delete a value (one always stays), edit, delete, or mark as sold or
+  closed (its value is 0 from that day and its history stays). Prices are never looked up.
+- Net worth: what you own (wallets, long-term savings accounts such as EPF or ASB, assets, money
+  owed to you) minus what you owe (credit cards, debts and loans, liabilities), the change since
+  the end of last month, and a chart of the last 12 months worked out from the balances and values
+  recorded by each month end. A credit card that follows a wallet is counted once, through the
+  wallet; archived debts are left out. Debts count from the day they were added.
+- A Net worth card on Home (shown once anything is recorded). Hidden balances stay hidden.
+
+### Changed
+- Database version 10: new `assets` and `asset_values` tables; nothing existing changes. Both are
+  included in backups automatically.
+- Savings screen: a long-term savings row shows its date under the name, so the amount fits at
+  large text sizes.
+
 ## [1.4.0] - 2026-12-18 — Financial forecast & health score
 
 ### Added

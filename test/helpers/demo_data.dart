@@ -8,8 +8,12 @@ import 'package:mybudgetly/features/budgets/domain/budget.dart';
 import 'package:mybudgetly/features/debts/data/debt_repository.dart';
 import 'package:mybudgetly/features/debts/domain/debt.dart';
 import 'package:mybudgetly/features/debts/domain/payoff.dart';
+import 'package:mybudgetly/features/networth/data/asset_repository.dart';
+import 'package:mybudgetly/features/networth/domain/asset.dart';
 import 'package:mybudgetly/features/savings/data/goal_repository.dart';
+import 'package:mybudgetly/features/savings/data/savings_account_repository.dart';
 import 'package:mybudgetly/features/savings/domain/goal.dart';
+import 'package:mybudgetly/features/savings/domain/savings_account.dart';
 import 'package:mybudgetly/features/transactions/data/transaction_repository.dart';
 import 'package:mybudgetly/features/transactions/domain/category.dart';
 import 'package:mybudgetly/features/transactions/domain/money_transaction.dart';
@@ -243,4 +247,33 @@ Future<void> seedDemo(Database db, {String lang = 'en', String theme = 'light'})
   // November's Atome payment, so only the personal loan is overdue.
   await d.pay(bnpl, amountSen: 20000, walletId: maybank, paidAt: DateTime(2026, 11, 20, 12));
   await d.savePlanSettings(PayoffStrategy.avalanche, 30000);
+
+  // Long-term savings and hand-valued assets, for net worth.
+  final ms = lang == 'ms';
+  final sa = SavingsAccountRepository(db);
+  final epf = await sa.create(SavingsAccountKind.epf, balanceSen: 4210000, recordedOn: 20260701);
+  await sa.recordBalance(epf, balanceSen: 4485000, recordedOn: 20261001);
+  final a = AssetRepository(db);
+  final house = await a.create(
+    AssetKind.property,
+    name: ms ? 'Rumah teres Shah Alam' : 'Terrace house, Shah Alam',
+    valueSen: 42000000,
+    recordedOn: 20260115,
+  );
+  await a.recordValue(house, valueSen: 43500000, recordedOn: 20261101);
+  final car = await a.create(AssetKind.vehicle, name: 'Proton Saga', valueSen: 3300000, recordedOn: 20260115);
+  await a.recordValue(car, valueSen: 3050000, recordedOn: 20261101);
+  final gold = await a.create(
+    AssetKind.gold,
+    name: ms ? 'Syiling emas 20 g' : 'Gold coins 20 g',
+    valueSen: 820000,
+    recordedOn: 20260601,
+  );
+  await a.recordValue(gold, valueSen: 910000, recordedOn: 20261201);
+  await a.create(
+    AssetKind.otherLiability,
+    name: ms ? 'Pinjaman daripada ibu' : 'Loan from Mum',
+    valueSen: 300000,
+    recordedOn: 20260901,
+  );
 }

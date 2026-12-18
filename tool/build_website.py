@@ -690,6 +690,7 @@ def premium(lang, rel):
         ("Reports, charts and search" if en else "Laporan, carta dan carian", Y, Y),
         ("Smart insights, worked out on your phone" if en else "Cerapan pintar, dikira dalam telefon anda", Y, Y),
         ("Cash-flow forecast and health score" if en else "Ramalan aliran tunai dan skor kesihatan", Y, Y),
+        ("Net worth with assets you value yourself" if en else "Nilai bersih dengan aset yang anda nilai sendiri", Y, Y),
         ("CSV export" if en else "Eksport CSV", Y, Y),
         ("Receipt photos" if en else "Foto resit", Y, Y),
         ("App lock, encryption and encrypted backup" if en else "Kunci aplikasi, penyulitan dan sandaran disulitkan",
@@ -904,6 +905,7 @@ Program Policies, and, where they apply to you, the EU and UK GDPR and US state 
             ("on-device", "1. Information that stays on your phone", """
 <p>Everything you enter in MyBudgetly is stored only on your phone: transactions, amounts, categories, notes,
 wallets, budgets, bills, debts, savings goals, long-term savings balances (such as ASB, Tabung Haji or EPF),
+assets and liabilities you value yourself (such as property, vehicles or gold; prices are never looked up),
 your name, your settings (including the country and number format you choose) and receipt photos. Your country is
 used only on your phone, to choose local options and formats; it is never sent anywhere. Insights (unusual
 spending, repeating payments, budget ideas), the cash-flow forecast and the health score are worked out on your
@@ -1072,7 +1074,8 @@ Amerika Syarikat.</p>"""),
         ("on-device", "1. Maklumat yang kekal dalam telefon anda", """
 <p>Semua yang anda masukkan dalam MyBudgetly disimpan hanya dalam telefon anda: transaksi, jumlah, kategori,
 catatan, dompet, bajet, bil, hutang, matlamat simpanan, baki simpanan jangka panjang (seperti ASB, Tabung Haji
-atau KWSP), nama anda, tetapan (termasuk negara dan format nombor yang anda pilih) dan foto resit. Negara anda
+atau KWSP), aset dan liabiliti yang anda nilai sendiri (seperti hartanah, kenderaan atau emas; harga tidak pernah
+dicari), nama anda, tetapan (termasuk negara dan format nombor yang anda pilih) dan foto resit. Negara anda
 digunakan hanya dalam telefon anda, untuk memilih pilihan dan format tempatan; ia tidak pernah dihantar ke
 mana-mana. Cerapan (perbelanjaan luar biasa, bayaran berulang, cadangan bajet), ramalan aliran tunai dan skor
 kesihatan dikira dalam telefon anda daripada rekod anda sendiri; tiada perkhidmatan AI atau pelayan terlibat.</p>

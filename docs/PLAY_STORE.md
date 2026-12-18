@@ -170,6 +170,7 @@ BILLS AND DEBTS
 SAVE
 • Savings goals for an emergency fund, Hari Raya, a wedding, a house deposit or (with Islamic options) Hajj
 • Track ASB, Tabung Haji, EPF/KWSP, SSPN and PRS balances
+• Net worth with property, vehicles, investments and gold you value yourself, and a 12-month chart
 
 SMART INSIGHTS
 • Unusual spending, repeating payments that could be bills, missed payments and budget ideas — worked out on your phone, never uploaded
@@ -213,6 +214,7 @@ BIL DAN HUTANG
 SIMPAN
 • Matlamat simpanan untuk dana kecemasan, Hari Raya, perkahwinan, deposit rumah atau (dengan pilihan Islam) haji
 • Jejak baki ASB, Tabung Haji, KWSP, SSPN dan PRS
+• Nilai bersih dengan hartanah, kenderaan, pelaburan dan emas yang anda nilai sendiri, serta carta 12 bulan
 
 CERAPAN PINTAR
 • Perbelanjaan luar biasa, bayaran berulang yang boleh dijadikan bil, bayaran terlepas dan cadangan bajet — dikira dalam telefon, tidak dimuat naik
