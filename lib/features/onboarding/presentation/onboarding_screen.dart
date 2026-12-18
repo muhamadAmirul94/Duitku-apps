@@ -9,6 +9,7 @@ import '../../settings/application/settings_controller.dart';
 import '../../settings/domain/app_settings.dart';
 import '../../settings/presentation/language_toggle.dart';
 import '../../../core/widgets/feedback.dart';
+import '../../../core/widgets/motion.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -149,7 +150,7 @@ class _OnboardingPage extends StatelessWidget {
               children: [
                 TweenAnimationBuilder<double>(
                   tween: Tween(begin: 0.85, end: 1),
-                  duration: const Duration(milliseconds: 700),
+                  duration: context.motion(const Duration(milliseconds: 700)),
                   curve: Curves.easeOutBack,
                   builder: (context, scale, child) => Transform.scale(scale: scale, child: child),
                   child: _Illustration(icon: icon, color: color, size: art),

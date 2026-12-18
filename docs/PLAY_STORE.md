@@ -63,6 +63,14 @@ get the listing removed. For extra safety, search the trademark register of MyIP
    - The build checks the format: an ID with a typo, a unit ID without the App ID, or IDs from two
      different AdMob accounts stop the build with a message naming the line. Google's test IDs in
      this file only print a warning.
+   - **A release APK for testing on your own phone must use test ads.** Build it with the
+     environment variable `MYBUDGETLY_TEST_ADS=true`; the build then puts Google's test IDs in
+     the manifest even though `admob.properties` holds yours (it prints a line saying so):
+     ```bash
+     MYBUDGETLY_TEST_ADS=true flutter build apk --release --split-per-abi --target-platform android-arm64
+     ```
+     On Windows PowerShell: `$env:MYBUDGETLY_TEST_ADS="true"; flutter build apk --release ...`,
+     then `Remove-Item Env:MYBUDGETLY_TEST_ADS` before building for Play. Never upload such a build.
    - Check a release build used your IDs: `aapt2 dump xmltree --file AndroidManifest.xml
      build/app/outputs/flutter-apk/app-arm64-v8a-release.apk | grep ca-app-pub` should list your
      App, banner and rewarded IDs (publisher `4612375913568153`), never `3940256099942544`.
@@ -102,16 +110,26 @@ storeFile=C:\\Users\\<you>\\mybudgetly-upload.jks
 
 ## 5. Build the App Bundle
 
-1. Raise the build number in `pubspec.yaml` for **every** upload (`version: 1.0.0+10`, then
-   `1.0.1+11`, …). Play rejects a number it has seen before.
+1. Raise the build number in `pubspec.yaml` for **every** upload (the current version is
+   `1.0.1+11`; the next upload is `1.0.2+12` or similar). Play rejects a number it has seen before.
+   Make sure `MYBUDGETLY_TEST_ADS` is **not** set in this terminal.
 2. Build:
    ```powershell
    flutter clean
    flutter pub get
    flutter build appbundle --release
    ```
-   The file is `build\app\outputs\bundle\release\app-release.aab`.
-3. Check the merged permissions match `docs/SECURITY.md`:
+   The file is `build\app\outputs\bundle\release\app-release.aab`. It is signed with your upload
+   key only if `android\key.properties` exists; check with
+   `keytool -printcert -jarfile build\app\outputs\bundle\release\app-release.aab` (the owner
+   must be your upload certificate, not "Android Debug").
+3. Check the bundle has your production AdMob IDs (not Google's test IDs):
+   ```powershell
+   flutter build apk --release
+   & "$env:LOCALAPPDATA\Android\Sdk\build-tools\36.0.0\aapt2.exe" dump xmltree --file AndroidManifest.xml build\app\outputs\flutter-apk\app-release.apk | Select-String ca-app-pub
+   ```
+   Every line should show publisher `4612375913568153`.
+4. Check the merged permissions match `docs/SECURITY.md`:
    ```powershell
    flutter build apk --release
    & "$env:LOCALAPPDATA\Android\Sdk\build-tools\36.0.0\aapt2.exe" dump permissions build\app\outputs\flutter-apk\app-release.apk
@@ -319,6 +337,35 @@ to. Publishing steps: `docs/WEBSITE.md`.
   production.
 - Keep `android/key.properties`, the `.jks` file and `android/admob.properties` backed up and out
   of Git.
+
+## Launch checklist (status at 1.0.1)
+
+Done:
+- [x] App complete and polished (Phases 1–10 and launch polish), 1.0.1+11, analyzer clean, automated tests passing
+- [x] Official website live at <https://ownscreative.github.io/> with Privacy Policy, Terms and
+  Support pages in English and Bahasa Melayu
+- [x] `app-ads.txt` live with publisher ID `pub-4612375913568153`
+- [x] AdMob app, banner and rewarded units created; European and US state regulation messages
+  published
+- [x] Production AdMob IDs in `android/admob.properties` (not in Git); debug and
+  `MYBUDGETLY_TEST_ADS=true` builds show test ads only
+- [x] Store listing text (EN/BM), Data safety answers, feature graphic and screenshots prepared
+  (this document)
+
+Still to do (owner, needs your accounts or phone):
+- [ ] Add the empty `.nojekyll` file to the `ownscreative.github.io` repository
+- [ ] Google Play Organisation account: waiting for the D-U-N-S Number, then verification
+- [ ] Copy `android/admob.properties` to the computer you build on; create the upload key and
+  `android/key.properties` (step 4); build and check the signed `.aab` (step 5)
+- [ ] Phone test of the `MYBUDGETLY_TEST_ADS=true` APK (see the 1.0.1 checklist in `TASKS.md`)
+- [ ] Create the app, listing, App content and Data safety in Play Console (step 6)
+- [ ] Payments profile and the `mybudgetly_premium_lifetime` product at MYR 29.90 (step 7)
+- [ ] Internal testing: Play Billing purchase, pending payment and restore with license testers;
+  real ads only with your phone added as an AdMob test device (step 8)
+- [ ] Closed test if Play requires it for your account type; production access; staged rollout
+  (steps 8–9)
+- [ ] After launch: link the app in AdMob, check app-ads.txt "Verified"; after 2–3 months raise
+  the price to MYR 49.90 (step 7.4)
 
 ## iOS (later)
 

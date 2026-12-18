@@ -78,6 +78,7 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
     text: widget.existing == null ? '' : Money.toInputText(widget.existing!.amountSen),
   );
   late final TextEditingController _note = TextEditingController(text: widget.existing?.note ?? '');
+  final _amountFocus = FocusNode();
   late DateTime _date = widget.existing?.occurredAt ?? DateTime.now();
   late Category? _category = widget.existing?.category;
   late Wallet? _wallet = widget.existing?.wallet;
@@ -125,6 +126,7 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
     _receiptActions.discard(_newReceipts);
     _amount.dispose();
     _note.dispose();
+    _amountFocus.dispose();
     super.dispose();
   }
 
@@ -136,7 +138,9 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
     });
   }
 
-  Future<void> _save() async {
+  /// Saves the transaction. With [another], the form stays open for the next one: type, category,
+  /// wallet and date are kept, amount, note and receipts start empty.
+  Future<void> _save({bool another = false}) async {
     final l10n = AppLocalizations.of(context);
     final validForm = _formKey.currentState!.validate();
     final wallet = _wallet ?? _defaultWallet;
@@ -169,7 +173,16 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
       _newReceipts.clear();
       final alert = await _budgetAlert(draft);
       if (!mounted) return;
-      context.pop();
+      if (another) {
+        setState(() {
+          _saving = false;
+          _amount.clear();
+          _note.clear();
+        });
+        _amountFocus.requestFocus();
+      } else {
+        context.pop();
+      }
       messenger.showMessage(alert ?? l10n.transactionSaved);
     } catch (_) {
       if (!mounted) return;
@@ -369,7 +382,9 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
             TextFormField(
               key: const Key('amountField'),
               controller: _amount,
+              focusNode: _amountFocus,
               autofocus: !_isEdit,
+              textInputAction: TextInputAction.done,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [AmountInputFormatter()],
               style: theme.textTheme.headlineMedium?.copyWith(
@@ -470,6 +485,7 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
               controller: _note,
               maxLength: 120,
               textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.done,
               decoration: InputDecoration(
                 labelText: l10n.noteLabel,
                 hintText: l10n.noteHint,
@@ -493,7 +509,23 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: EdgeInsets.fromLTRB(20, 8, 20, 12 + MediaQuery.viewInsetsOf(context).bottom),
-          child: FilledButton(onPressed: _saving ? null : _save, child: Text(l10n.save)),
+          child: _isEdit
+              ? FilledButton(onPressed: _saving ? null : _save, child: Text(l10n.save))
+              : Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        key: const Key('saveAndAddAnother'),
+                        onPressed: _saving ? null : () => _save(another: true),
+                        child: Text(l10n.saveAndAddAnother, textAlign: TextAlign.center),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: FilledButton(onPressed: _saving ? null : _save, child: Text(l10n.save)),
+                    ),
+                  ],
+                ),
         ),
       ),
     );

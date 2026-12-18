@@ -5,6 +5,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../transactions/domain/finance_summary.dart';
+import '../../../../core/widgets/motion.dart';
 
 class BalanceCard extends StatelessWidget {
   const BalanceCard({
@@ -66,11 +67,14 @@ class BalanceCard extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Text(
-                        l10n.totalBalance,
-                        style: const TextStyle(color: AppColors.navy200, fontWeight: FontWeight.w600),
+                      Expanded(
+                        child: Text(
+                          l10n.totalBalance,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(color: AppColors.navy200, fontWeight: FontWeight.w600),
+                        ),
                       ),
-                      const Spacer(),
                       if (onToggleHidden != null)
                         Padding(
                           padding: const EdgeInsets.only(right: 6),
@@ -236,7 +240,7 @@ class _AnimatedAmount extends StatelessWidget {
     if (hidden) return Text(Money.hidden, style: style);
     return TweenAnimationBuilder<int>(
       tween: IntTween(begin: 0, end: sen),
-      duration: const Duration(milliseconds: 900),
+      duration: context.motion(const Duration(milliseconds: 900)),
       curve: Curves.easeOutCubic,
       builder: (context, value, _) => Text(Money.format(value), style: style),
     );

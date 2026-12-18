@@ -43,10 +43,17 @@ class ReceiptCipher {
     return SecretKey(bytes);
   }
 
-  static bool isSealed(List<int> bytes) {
-    if (bytes.length < _headerLength + _nonceLength + _tagLength) return false;
+  static bool isSealed(List<int> bytes) => isSealedHeader(bytes, bytes.length);
+
+  /// Bytes to read from the start of a file for [isSealedHeader].
+  static const magicLength = 4;
+
+  /// Whether a file of [length] bytes that starts with [head] is encrypted, without reading
+  /// the rest of it.
+  static bool isSealedHeader(List<int> head, int length) {
+    if (length < _headerLength + _nonceLength + _tagLength || head.length < _magic.length) return false;
     for (var i = 0; i < _magic.length; i++) {
-      if (bytes[i] != _magic[i]) return false;
+      if (head[i] != _magic[i]) return false;
     }
     return true;
   }

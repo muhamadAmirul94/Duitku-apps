@@ -1,6 +1,6 @@
 # MyBudgetly security review and threat model
 
-Version 1.0.0 (Phase 10). Update this document whenever security behaviour changes.
+Version 1.0.1 (launch polish after Phase 10). Update this document whenever security behaviour changes.
 
 MyBudgetly is an offline-first personal finance app. It has no account and no server. Since
 Phase 10 it has the INTERNET permission, used only by Google AdMob (free users) and Google Play
@@ -175,6 +175,17 @@ the files the user exports, the ad and billing libraries, and the people around 
   all biometric apps do. Class 2 face unlock can be easier to fool (for example by a look-alike or,
   on some phones, a good photo) than a fingerprint; users who worry about this can keep the PIN
   only.
+
+## Checks added in 1.0.1
+
+- AdMob IDs: debug builds and `MYBUDGETLY_TEST_ADS=true` release builds contain only Google's
+  test IDs; normal release builds contain the production IDs (checked in the built manifests).
+  `android/admob.properties` stays gitignored.
+- Ads: offline start, withdrawn consent, a rewarded ad closed early and Premium all show no ads
+  and give no reward; Ad privacy choices only when UMP requires them.
+- Start-up reads only the 4-byte header of each receipt file; files shorter than a sealed file
+  are treated as plain and encrypted.
+- No schema or backup-format change: database version 7; 1.0.0 backups restore.
 
 ## Checks added in 1.0.0
 

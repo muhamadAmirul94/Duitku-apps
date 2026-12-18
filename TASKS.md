@@ -587,9 +587,8 @@ Owner's request after Phase 10. No app code changed; nothing is published automa
   https://ownscreative.github.io/ (privacy, terms, support, app-ads.txt)
 - [x] Publisher ID `pub-4612375913568153` in `app-ads.txt` (live and in `website/app-ads.txt`)
 - [x] AdMob European regulations and US state regulations messages published
-- [ ] Create `android/admob.properties` with the production App ID, banner and rewarded unit IDs
-  on your computer (never commit it); build the signed release and check the IDs
-  (PLAY_STORE.md step 3.5)
+- [x] Production App ID, banner and rewarded unit IDs received (Phase 11) and placed in
+  `android/admob.properties` in the build environment (gitignored, never committed)
 - [ ] Add the empty `.nojekyll` file to the public repository (the browser upload skipped it)
 - [ ] Play Console: website, email, privacy policy URL, Data safety; after launch link the app in
   AdMob and check app-ads.txt shows "Verified"
@@ -601,5 +600,63 @@ Owner's request after Phase 10. No app code changed; nothing is published automa
   different AdMob accounts fail the build; Google's test IDs in it only warn
 - [x] Checked with sample IDs: the debug APK's manifest has only test IDs, the release APK's has
   the production ones; a malformed App ID stops the build
-- [ ] Owner: put the real IDs in `android/admob.properties` and build the signed `.aab`
+- [x] Real IDs in `android/admob.properties` (Phase 11); owner still builds the signed `.aab` on
+  their computer with a copy of that file
 
+
+## Launch polish — AdMob production & launch readiness (1.0.1)
+
+Owner's launch-polish request (first called Phase 11). No new major features, no schema change, nothing published.
+
+### AdMob production
+- [x] Production App, Banner and Rewarded IDs in `android/admob.properties` (gitignored; checked
+  with `git check-ignore`)
+- [x] Debug builds: Google's test IDs only. `MYBUDGETLY_TEST_ADS=true` release builds: test IDs
+  only (for phone testing). Normal release builds: production IDs. Each checked in the built APK's
+  manifest with `aapt2 dump xmltree`
+- [x] Tests: offline start shows no ads and no error, then ads start when back online; withdrawn
+  consent stops banners and rewarded ads; a rewarded ad closed early gives nothing; Ad privacy
+  choices appear in Settings only when required and never for Premium
+- [x] Unchanged and still tested: banners on Home and Reports only, 3 scans or 1 PDF per rewarded
+  ad, 5 free scans a month, no ads for Premium
+
+### UI / UX and accessibility
+- [x] Automated large-text test: 27 screens at 200% font size in English and Bahasa Melayu,
+  scrolled to the end, with realistic data (`test/helpers/demo_data.dart`)
+- [x] Fixed at large text: the Home "Total balance" header row and the wallet strip overflowed
+- [x] Decorative animations (Home entrance, balance count-up, budget bars, onboarding logo) finish
+  at once when Android's "Remove animations" is on
+- [x] Quick entry: "Save & add another" keeps type, category, wallet and date for the next
+  transaction; keyboard Done on amount and note
+- [x] Empty states reviewed on every list and detail screen (already present; nothing added)
+
+### Performance and security
+- [x] Start-up no longer reads every receipt photo in full: only the 4-byte header is checked
+- [x] Reminders are rescheduled only when a reminder changes, not on every data change
+- [x] Encrypted database, receipt encryption, PIN, biometrics and backup tests all pass; database
+  version 7 and backup format unchanged (1.0.0 backups restore)
+- [x] Money and currency maths unchanged and covered (integer sen, 24 currencies)
+
+### Release
+- [x] Version 1.0.1+11
+- [x] Docs: ROADMAP (Phase 11, Phases 12–21 and their rules), PLAY_STORE (test-ads APK, signed
+  AAB checks, launch checklist), CHANGELOG, CLAUDE.md
+- [x] Release APK with test ads for phone testing; production-ID build checked
+
+### Owner device checklist (1.0.1) — needs a physical phone
+- [ ] Install the test-ads APK over 1.0.0 (or restore a 1.0.0 backup): data, PIN and receipts kept
+- [ ] Free user: banner labelled "Ad" at the end of Home and Reports only; "Watch an ad" gives
+  3 scans / 1 PDF only after the ad finishes
+- [ ] Consent: in an EEA/UK country (or with a VPN) the Google form appears once; Settings → Ad
+  privacy choices reopens it
+- [ ] Airplane mode: the whole app works, no ads, no errors
+- [ ] Settings → Display size and text → largest font: screens readable, nothing cut off
+- [ ] Developer options or Accessibility → Remove animations: Home appears without fading
+- [ ] "Save & add another" on a new expense
+- [ ] Fingerprint / face unlock, notifications for a bill, camera scan with OCR
+
+### Needs Play Console (cannot be tested before upload)
+- [ ] Premium purchase, pending payment, refund and restore with license testers
+- [ ] Real (production) ads: only through the Play build with your phone registered as an AdMob
+  test device
+- [ ] Pre-launch report and Android vitals

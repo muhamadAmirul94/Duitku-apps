@@ -5,6 +5,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../transactions/presentation/category_visuals.dart';
 import '../../domain/budget.dart';
+import '../../../../core/widgets/motion.dart';
 
 extension BudgetLevelVisuals on BudgetLevel {
   Color color(BuildContext context) => switch (this) {
@@ -48,7 +49,7 @@ class BudgetProgressBar extends StatelessWidget {
       borderRadius: BorderRadius.circular(height),
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: status.progress),
-        duration: const Duration(milliseconds: 700),
+        duration: context.motion(const Duration(milliseconds: 700)),
         curve: Curves.easeOutCubic,
         builder: (context, value, _) => LinearProgressIndicator(
           value: value,

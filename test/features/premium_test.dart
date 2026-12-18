@@ -244,5 +244,39 @@ void main() {
       expect(ads.prepared, 2);
       expect(ads.rewardedShown, 0);
     });
+
+    test('offline: no ads and no error; ads start once the connection is back', () async {
+      final ads = FakeAdsPlatform(adUnits: units, offline: true);
+      final c = make(FakePremiumStore(owned: false), ads);
+      await c.read(adsProvider.notifier).start();
+      expect(c.read(adsProvider).ready, isFalse);
+      expect(c.read(showBannersProvider), isFalse);
+      expect(await c.read(adsProvider.notifier).showRewarded(), RewardOutcome.unavailable);
+      expect(ads.rewardedShown, 0);
+
+      ads.offline = false;
+      await c.read(adsProvider.notifier).start();
+      expect(c.read(showBannersProvider), isTrue);
+    });
+
+    test('a rewarded ad closed early gives no reward', () async {
+      final ads = FakeAdsPlatform(adUnits: units, reward: RewardOutcome.notEarned);
+      final c = make(FakePremiumStore(owned: false), ads);
+      await c.read(adsProvider.notifier).start();
+      expect(await c.read(adsProvider.notifier).showRewarded(), RewardOutcome.notEarned);
+    });
+
+    test('Ad privacy choices: offered when required; withdrawing consent stops ads', () async {
+      final ads = FakeAdsPlatform(adUnits: units, privacyOptions: true, consentAfterPrivacyOptions: false);
+      final c = make(FakePremiumStore(owned: false), ads);
+      await c.read(adsProvider.notifier).start();
+      expect(c.read(adsProvider).privacyOptions, isTrue);
+      expect(c.read(showBannersProvider), isTrue);
+
+      await c.read(adsProvider.notifier).showPrivacyOptions();
+      expect(ads.privacyOptionsShown, 1);
+      expect(c.read(showBannersProvider), isFalse);
+      expect(await c.read(adsProvider.notifier).showRewarded(), RewardOutcome.unavailable);
+    });
   });
 }

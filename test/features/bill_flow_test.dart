@@ -2,7 +2,10 @@ import 'package:mybudgetly/features/bills/data/bill_repository.dart';
 import 'package:mybudgetly/features/bills/domain/bill.dart';
 import 'package:mybudgetly/features/bills/domain/recurrence.dart';
 import 'package:mybudgetly/features/transactions/domain/transaction_type.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mybudgetly/core/database/database_provider.dart';
+import 'package:mybudgetly/features/bills/application/reminder_sync.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -157,6 +160,25 @@ void main() {
     expect(find.textContaining('Skipped. Next due'), findsOneWidget);
     expect((await db.query('transactions')), hasLength(1));
     expect((await db.query('bills', where: "name = 'TNB'")).single['next_index'], 1);
+  });
+
+  testWidgets('a data change that moves no reminder does not reschedule alarms', (tester) async {
+    await addBill(due: day(10), remind: 3);
+    await start(tester);
+    await tester.pump();
+    expect(reminders.scheduled, hasLength(1));
+    final calls = reminders.replaceCalls;
+    final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
+
+    container.read(dataRevisionProvider.notifier).bump(); // e.g. an ordinary expense was saved
+    await container.read(reminderSyncProvider.future);
+    expect(reminders.replaceCalls, calls);
+
+    await db.update('bills', {'remind_days': 1});
+    container.read(dataRevisionProvider.notifier).bump();
+    await container.read(reminderSyncProvider.future);
+    expect(reminders.replaceCalls, calls + 1);
+    expect(reminders.scheduled, hasLength(1));
   });
 
   testWidgets('edits, pauses and deletes a bill', (tester) async {

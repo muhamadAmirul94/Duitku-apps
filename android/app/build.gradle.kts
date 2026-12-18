@@ -27,6 +27,12 @@ val admobTestAppId = "ca-app-pub-3940256099942544~3347511713"
 val admobTestBannerId = "ca-app-pub-3940256099942544/9214589741"
 val admobTestRewardedId = "ca-app-pub-3940256099942544/5224354917"
 
+// MYBUDGETLY_TEST_ADS=true makes a release build use the test IDs too: for release APKs that are
+// installed on your own phone for testing (R8 and signing as in production, but never live ads).
+// Never set it for the App Bundle you upload to Play.
+val forceTestAds = System.getenv("MYBUDGETLY_TEST_ADS")?.trim()?.lowercase() == "true"
+if (forceTestAds) logger.lifecycle("MYBUDGETLY_TEST_ADS=true: this build shows Google's test ads only.")
+
 // Production IDs, checked so a typo fails the build instead of silently showing no ads.
 val admobAppId: String? = admobProperties.getProperty("appId")?.trim()?.ifEmpty { null }
 val admobBannerId: String? = admobProperties.getProperty("bannerId")?.trim()?.ifEmpty { null }
@@ -86,9 +92,9 @@ android {
         versionName = flutter.versionName
         // Production IDs (release, profile). Without an app ID the SDK still needs a valid one in the
         // manifest, so the test app ID is used and the empty unit IDs keep ads switched off.
-        manifestPlaceholders["admobAppId"] = admobAppId ?: admobTestAppId
-        manifestPlaceholders["admobBannerId"] = admobBannerId ?: ""
-        manifestPlaceholders["admobRewardedId"] = admobRewardedId ?: ""
+        manifestPlaceholders["admobAppId"] = if (forceTestAds) admobTestAppId else admobAppId ?: admobTestAppId
+        manifestPlaceholders["admobBannerId"] = if (forceTestAds) admobTestBannerId else admobBannerId ?: ""
+        manifestPlaceholders["admobRewardedId"] = if (forceTestAds) admobTestRewardedId else admobRewardedId ?: ""
     }
 
     signingConfigs {

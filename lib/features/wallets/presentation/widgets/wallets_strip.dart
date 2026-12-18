@@ -33,7 +33,8 @@ class WalletsStrip extends ConsumerWidget {
           onAction: () => context.push(Routes.wallets),
         ),
         SizedBox(
-          height: 112,
+          // Two lines of text grow with the system font size; the avatar and padding do not.
+          height: 76 + 36 * MediaQuery.textScalerOf(context).scale(14) / 14,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             clipBehavior: Clip.none,
@@ -57,6 +58,7 @@ class WalletsStrip extends ConsumerWidget {
                             textAlign: TextAlign.center,
                             style: theme.textTheme.labelMedium,
                             maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ],
                       ),

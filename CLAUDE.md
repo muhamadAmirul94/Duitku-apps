@@ -138,7 +138,8 @@ screen decides between onboarding, profile setup and home.
 - **Reminders:** `ReminderPlanner` (pure Dart) decides what to schedule; `reminderSyncProvider`
   replaces all scheduled notifications after every data change, on settings changes and on app
   resume. Tests override `reminderSchedulerProvider` (`pumpApp` uses `FakeReminderScheduler`).
-  Notification text must never include amounts.
+  Notification text must never include amounts. `reminderSyncProvider` skips `replaceAll` when the
+  planned reminders are unchanged (signature memo), so data changes do not rewrite every alarm.
 - **Debts:** `direction` is borrowed or lent; repayments are transactions with `debt_id` of the
   repayment type (expense when borrowed, income when lent) in the built-in `debt_out` / `debt_in`
   categories. Outstanding = `balance_sen` − repayments with `id > balance_after_id` ("Update
@@ -169,7 +170,8 @@ screen decides between onboarding, profile setup and home.
   `decryptToScratch` copy that is deleted in `finally`. Backups carry decrypted images; the `receipts` table holds `file_name` and `size_bytes` and cascades
   with its transaction. Files are written by `ReceiptActions.capture` before the transaction is
   saved; the form calls `ReceiptActions.change` after saving and `discard` when it closes. Unknown
-  files are swept at start-up, so a file without a row is never kept. OCR goes through
+  files are swept at start-up, so a file without a row is never kept. Start-up reads only each
+  file's header (`ReceiptCipher.isSealedHeader`) to find old plain photos; never read whole files there. OCR goes through
   `ReceiptScanner` (ML Kit, Latin only; `proguard-rules.pro` covers the other scripts) and the pure
   Dart `ReceiptParser`; suggestions are applied only after the user confirms them. Tests override
   the picker and scanner (`pumpApp`: `FakeReceiptPicker`, `FakeReceiptScanner`, `receiptDir`).
@@ -215,7 +217,9 @@ screen decides between onboarding, profile setup and home.
   reward is given only for `RewardOutcome.earned`. Full-screen ads, the consent form and the
   purchase sheet run inside `AwayGuard`. Debug builds always use Google's test IDs (set in
   `android/app/build.gradle.kts`); release builds use the production IDs from `android/admob.properties` through
-  manifest meta-data and the `com.ownscreative.mybudgetly/ads` channel. Tests: `pumpApp` uses
+  manifest meta-data and the `com.ownscreative.mybudgetly/ads` channel. A release build made with
+  `MYBUDGETLY_TEST_ADS=true` uses the test IDs too: use it for every APK handed out for phone
+  testing, and check the IDs with `aapt2 dump xmltree --file AndroidManifest.xml <apk> | grep ca-app-pub`. Tests: `pumpApp` uses
   `FakePremiumStore` (Premium by default) and `FakeAdsPlatform` (ads off by default); pass free
   ones to test the free tier.
 - **Transfers** live in their own table and are never income, expenses or budget spending. Any new
@@ -239,6 +243,9 @@ including upgrade from the previous version.
   `AppDatabase.openAt(path, version: n)` and then reopened at the latest version.
 - Every feature needs repository tests (SQL correctness, edge cases, month/day boundaries) and a
   widget test for its main user flow. Assert on the database, not just the UI.
+- `test/features/accessibility_test.dart` opens every main screen at 200% text in English and
+  Malay with `seedDemo` (`test/helpers/demo_data.dart`). Add new screens to its list. Decorative
+  animations use `context.motion(duration)` (`core/widgets/motion.dart`) so "Remove animations" works.
 - Widgets in a lazy `ListView` may be off-screen: scroll with `dragUntilVisible` or use
   `skipOffstage: false` for visibility-independent assertions.
 

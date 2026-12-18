@@ -22,6 +22,7 @@ import '../../settings/application/settings_controller.dart';
 import 'widgets/balance_card.dart';
 import 'widgets/category_breakdown_card.dart';
 import 'widgets/weekly_spending_card.dart';
+import '../../../core/widgets/motion.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -232,7 +233,7 @@ class _QuickAction extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -266,7 +267,7 @@ class _Entrance extends StatelessWidget {
   Widget build(BuildContext context) {
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 380 + index * 90),
+      duration: context.motion(Duration(milliseconds: 380 + index * 90)),
       curve: Curves.easeOutCubic,
       builder: (context, t, child) => Opacity(
         opacity: t,

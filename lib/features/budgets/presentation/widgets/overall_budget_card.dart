@@ -5,6 +5,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/budget.dart';
 import 'budget_visuals.dart';
+import '../../../../core/widgets/motion.dart';
 
 /// Hero card for the overall monthly budget with a progress ring.
 class OverallBudgetCard extends StatelessWidget {
@@ -40,7 +41,7 @@ class OverallBudgetCard extends StatelessWidget {
                       children: [
                         TweenAnimationBuilder<double>(
                           tween: Tween(begin: 0, end: status.progress),
-                          duration: const Duration(milliseconds: 800),
+                          duration: context.motion(const Duration(milliseconds: 800)),
                           curve: Curves.easeOutCubic,
                           builder: (context, value, _) => SizedBox.expand(
                             child: CircularProgressIndicator(

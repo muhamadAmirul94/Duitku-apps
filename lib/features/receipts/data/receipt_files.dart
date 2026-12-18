@@ -67,15 +67,26 @@ class ReceiptFiles {
   }
 
   /// Encrypts images saved before receipts were encrypted. Returns how many were changed.
+  ///
+  /// Runs at every start-up, so it reads only the first bytes of each file: an encrypted file
+  /// (all of them, after the first run) is never read in full.
   Future<int> encryptLegacy() async {
     var changed = 0;
     for (final name in names()) {
-      final bytes = _file(name).readAsBytesSync();
-      if (ReceiptCipher.isSealed(bytes)) continue;
-      await write(name, bytes);
+      if (_isSealedFile(name)) continue;
+      await write(name, _file(name).readAsBytesSync());
       changed++;
     }
     return changed;
+  }
+
+  bool _isSealedFile(String fileName) {
+    final file = _file(fileName).openSync();
+    try {
+      return ReceiptCipher.isSealedHeader(file.readSync(ReceiptCipher.magicLength), file.lengthSync());
+    } finally {
+      file.closeSync();
+    }
   }
 
   int sizeOf(String fileName) {

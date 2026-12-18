@@ -21,6 +21,10 @@
   "profileContinue": "Continue",
   "profileEditTitle": "Edit profile",
   "save": "Save",
+  "saveAndAddAnother": "Save & add another",
+  "@saveAndAddAnother": {
+    "description": "New transaction form: saves and keeps the form open for the next transaction."
+  },
   "cancel": "Cancel",
   "delete": "Delete",
   "greetingMorning": "Good morning",

@@ -6,19 +6,41 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-17 — Launch polish & AdMob production
+
 ### Added
+- "Save & add another" on the new transaction form: type, category, wallet and date stay for the
+  next entry. The keyboard's Done key closes it on the amount and note.
+- Release builds made with `MYBUDGETLY_TEST_ADS=true` show Google's test ads, for testing a
+  release APK on a phone without touching real ads.
+- Tests: 200% text size on 27 screens in English and Bahasa Melayu; reduced motion; offline ads;
+  withdrawn consent; rewarded ad closed early; Ad privacy choices; "Save & add another";
+  reminder rescheduling; receipt header check.
+
+### Added (website, before 1.0.1)
 - Official website in `website/` (English and Bahasa Melayu): home, features, Premium, Privacy
   Policy, Terms & Conditions and Contact & Support with FAQ and backup / restore guides; light and
   dark modes; `app-ads.txt` at the site root. Built by `tool/build_website.py`; publishing steps in
   `docs/WEBSITE.md`.
 
 ### Changed
+- Production AdMob IDs are configured for release builds (kept out of Git in
+  `android/admob.properties`); debug builds still show only Google's test ads.
+- Decorative animations finish at once when Android's "Remove animations" setting is on.
+- Faster start-up with many receipts: only each photo's header is checked, not the whole file.
+- Reminders are rescheduled only when one actually changes, saving alarm writes and battery.
 - Debug builds always show Google's test ads, even when `android/admob.properties` holds the
   production IDs; release builds use the production IDs. The build rejects malformed AdMob IDs.
 - The website is live at https://ownscreative.github.io/ with the AdMob publisher ID in
   `app-ads.txt`.
 - `docs/PRIVACY_POLICY.md` has the support email and mentions the US state privacy message; the
   full policy is the website page. `docs/website/app-ads.txt` moved to `website/app-ads.txt`.
+
+
+### Fixed
+- At large font sizes the Home "Total balance" row and the wallet cards overflowed.
+- Bahasa Melayu: the Home quick actions were cut off ("Tambah pendap…"); they now read "Duit masuk"
+  and "Duit keluar".
 
 ## [1.0.0] - 2026-12-16 — Phase 10: Monetisation & Play Store release
 

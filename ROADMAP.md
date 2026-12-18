@@ -1,9 +1,10 @@
 # MyBudgetly Roadmap
 
-Ten phases from foundation to Play Store release. Each phase ends with tests, a working build and
-**owner approval** before the next phase starts. Scope inside a phase can move as we learn, but the
-rules stay fixed: offline-first, money as integer sen, Bahasa Melayu and English, no fake
-features, no exposure of financial data.
+Phases 1-10 took MyBudgetly from foundation to a Play-ready 1.0.0, and 1.0.1 polished it for launch.
+Phases 11-21 are the plan after launch. Each phase ends with tests, a working build and **owner
+approval** before the next phase starts. Scope inside a phase can move as we learn, but the rules stay
+fixed: offline-first, money as integer sen, Bahasa Melayu and English, no fake features, no exposure
+of financial data.
 
 | Phase | Name | Status |
 |---|---|---|
@@ -12,11 +13,32 @@ features, no exposure of financial data.
 | 3 | Wallets & accounts | ✅ Approved |
 | 4 | Bills & recurring payments | ✅ Approved |
 | 5 | Debt management | ✅ Approved |
-| 6 | Savings goals & currencies | ✅ Built, awaiting approval |
-| 7 | Analytics & reports | Planned |
-| 8 | Receipt scanning | Planned |
-| 9 | Security & backup | Planned |
-| 10 | Monetisation & Play Store release | Planned |
+| 6 | Savings goals & currencies | ✅ Approved |
+| 7 | Analytics & reports | ✅ Approved |
+| 8 | Receipt scanning | ✅ Approved |
+| 9 | Security & backup | ✅ Approved |
+| 10 | Monetisation & Play Store release | ✅ Approved (1.0.0) |
+| — | Launch polish, AdMob production (1.0.1) | ✅ Built |
+| 11 | Smart debt freedom planner, production polish (1.1.0) | In progress |
+| 12 | Global localization & country personalization (1.2.0) | Planned |
+| 13 | Smart financial assistant | Planned |
+| 14 | Financial forecast & health score | Planned |
+| 15 | Net worth & asset management | Planned |
+| 16 | Optional Islamic finance & zakat | Planned |
+| 17 | Savings challenge & gamification | Planned |
+| 18 | Home screen widgets | Planned |
+| 19 | Family & shared budget | Planned |
+| 20 | Encrypted cloud sync | Planned |
+| 21 | Apple App Store & iPad support | Planned |
+
+**Rules for Phases 11-21** (owner decision, 2026-12-17):
+- Country-specific financial accounts such as **ASB, Tabung Haji and EPF must be optional
+  templates**, not mandatory features, for international users.
+- **Islamic finance must be an optional module** that interested users can turn on, **without
+  requiring users to declare their religion**.
+- Nothing in these phases may break the offline-first promise, weaken encryption, or add network
+  use without an approved phase and updated privacy documents. Premium stays one-time (no
+  subscriptions) unless the owner decides otherwise.
 
 ---
 
@@ -114,7 +136,7 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   deferred to Phase 10. New permissions: USE_BIOMETRIC / USE_FINGERPRINT. The APK grows by about
   6 MB. Threat model: [docs/SECURITY.md](docs/SECURITY.md).*
 
-## Phase 10 — Monetisation & Play Store release ✅ (delivered, awaiting approval)
+## Phase 10 — Monetisation & Play Store release ✅
 - **AdMob:** banner/native ads only in non-intrusive places, never on data entry screens. Adds the
   INTERNET permission. Google UMP consent flow; privacy policy covering PDPA (Malaysia).
 - **Google Play Billing:** MyBudgetly Premium. Pricing approved by the owner on 2026-12-16 (Malaysia,
@@ -148,7 +170,88 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   (`tool/build_website.py`): home, features, Premium, privacy policy, terms, support/FAQ and
   `app-ads.txt` at the site root. Publishing and AdMob privacy messages: `docs/WEBSITE.md`.
 
+## Launch polish — AdMob production & launch readiness (1.0.1) ✅
+- Production AdMob App, Banner and Rewarded IDs in `android/admob.properties` (never committed);
+  debug builds always show Google's test ads; `MYBUDGETLY_TEST_ADS=true` makes a release build
+  with test ads for phone testing. Banners on Home and Reports only, rewarded ads (3 scans or 1
+  PDF), 5 free scans a month, no ads for Premium, UMP consent and Ad privacy choices unchanged.
+- Offline, consent-withdrawn and early-closed rewarded ads covered by tests.
+- Large text (200%) checked on 27 screens in English and Bahasa Melayu by an automated test; the
+  Home balance card and wallet strip fixed. Decorative animations respect "Remove animations".
+- Quick entry: "Save & add another" on the new transaction form; keyboard Done actions.
+- Performance: start-up reads only receipt headers (not whole photos); reminders are rescheduled
+  only when a reminder actually changes (fewer alarm writes, better battery).
+- No schema change: database version 7 and backup format unchanged, so 1.0.0 data and backups
+  open as before. Pricing unchanged: lifetime RM 29.90 launch, RM 49.90 regular, no subscription.
+- *Delivered in 1.0.1.*
+
+## Phase 11 — Smart debt freedom planner & production polish (1.1.0, in progress)
+- Debt types (credit card, personal, car, home, student/PTPTN, BNPL, family & friends, business,
+  other) with creditor, original and current balance, minimum payment, due date, frequency,
+  history, remaining instalments, notes, wallet and statuses (active, overdue, settled, archived).
+- Debt dashboard: outstanding, paid, monthly commitments, upcoming and overdue payments, progress.
+- Snowball, avalanche and manual priority planner with per-debt exclusion from extra payments;
+  deterministic offline recommendations that never skip a minimum payment and warn when funds
+  are short; what-if simulations, debt-free date and interest-saving estimates labelled as
+  estimates.
+- Configurable debt notifications (7/3/1 days, due today, overdue, weekly summary, monthly
+  recommendation, new target, settlement, salary day) with no amounts on the lock screen.
+- Free: unlimited tracking, manual repayments, basic reminders. Lifetime Premium: planner,
+  recommendations, comparison, simulations and reports. No subscriptions.
+
+## Phase 12 — Global localization & country personalization (1.2.0, planned)
+- Country chosen at onboarding (changeable later) sets currency, date and number formats, first
+  day of week and suggested categories.
+- More app languages beyond English and Bahasa Melayu (e.g. Bahasa Indonesia, Simplified Chinese,
+  Tamil), with the same rule that every string exists in every language.
+- ASB, Tabung Haji and EPF become **optional country templates** (offered to Malaysian users,
+  hidden by default elsewhere) alongside templates for other countries' savings schemes.
+- Localized store listings and website pages.
+
+## Phase 13 — Smart financial assistant (planned)
+- On-device insights: unusual spending, subscriptions found in history, budget suggestions from
+  past months, reminders of bills that look missed.
+- Rules-based and on-device first; any cloud AI would need its own approved phase, explicit opt-in
+  and privacy-document updates. Financial data never leaves the device by default.
+
+## Phase 14 — Financial forecast & health score (planned)
+- Cash-flow forecast from income, bills, debts and recurring spending (pure Dart, integer sen).
+- A transparent health score (savings rate, debt ratio, emergency fund months, budget adherence)
+  with plain explanations and no judgement.
+
+## Phase 15 — Net worth & asset management (planned)
+- Assets (property, vehicles, investments, gold) and liabilities with typed-in values and history.
+- Net worth over time; savings accounts and debts feed in, wallets stay separate as today.
+
+## Phase 16 — Optional Islamic finance & zakat (planned)
+- An **optional module**, off by default, turned on from Settings by anyone interested; the app
+  never asks for or stores a user's religion.
+- Zakat calculator (savings, gold, business) with a user-entered nisab and haul dates; reminders;
+  Islamic financing labels for debts (e.g. profit rate instead of interest).
+
+## Phase 17 — Savings challenge & gamification (planned)
+- Opt-in challenges (52-week, no-spend days, round-ups), streaks and badges, all local.
+- Nothing that encourages spending or rewards ad views beyond today's rewarded-ad rules.
+
+## Phase 18 — Home screen widgets (planned)
+- Android widgets: balance (respecting hidden balances and app lock), budget left, quick add.
+- Widgets show no amounts while the app lock or "hide balances" is on.
+
+## Phase 19 — Family & shared budget (planned)
+- Shared budgets between devices. Needs a sync design (Phase 20) or local transfer; requires its
+  own security review, consent screens and privacy updates.
+
+## Phase 20 — Encrypted cloud sync (planned)
+- Optional, end-to-end encrypted sync and backup across devices; the key never leaves the user's
+  devices in plain form. Needs network use approved in that phase, a threat-model update and new
+  Data safety answers.
+
+## Phase 21 — Apple App Store & iPad support (planned)
+- iOS and iPadOS builds: Keychain storage, Face ID, StoreKit purchase of the same lifetime
+  Premium, App Tracking Transparency where ads need it, iPad layouts, App Store listing and
+  privacy labels.
+
 ---
 
 ### Later (not scheduled)
-iOS release, home-screen widgets, per-wallet currencies with exchange rates (travel), shared/family budgets, Wear OS.
+Per-wallet currencies with exchange rates (travel), Wear OS.

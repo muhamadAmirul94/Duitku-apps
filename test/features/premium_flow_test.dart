@@ -85,6 +85,45 @@ void main() {
     expect(find.byKey(const Key('fakeAdBanner'), skipOffstage: false), findsNothing);
   });
 
+  testWidgets('offline free user: the app works with no ads and no errors', (tester) async {
+    ads.offline = true;
+    await seedFinances(db);
+    await start(tester, now: DateTime(2026, 12, 16, 9));
+    expect(find.byKey(const Key('fakeAdBanner'), skipOffstage: false), findsNothing);
+    expect(find.text('Ad', skipOffstage: false), findsNothing);
+    await tester.tap(find.text('Reports'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('fakeAdBanner'), skipOffstage: false), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Ad privacy choices appear in Settings only when required, and not for Premium', (
+    tester,
+  ) async {
+    ads.privacyOptions = true;
+    await seedFinances(db);
+    await start(tester, now: DateTime(2026, 12, 16, 9));
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    final tile = find.text('Ad privacy choices');
+    await scrollTo(tester, tile);
+    expect(tile, findsOneWidget);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(ads.privacyOptionsShown, 1);
+
+    store.owned = true;
+    go(tester, Routes.premium);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('restorePremium')));
+    await tester.pumpAndSettle();
+    expect(find.text('Premium restored'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Delete all data'), findsOneWidget); // The same part of the list as before.
+    expect(find.byKey(const Key('adPrivacyTile')), findsNothing);
+  });
+
   testWidgets('restore purchase on a new phone', (tester) async {
     await seedFinances(db);
     store.owned = null; // Play has not answered at start.

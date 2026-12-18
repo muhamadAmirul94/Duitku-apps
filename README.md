@@ -72,7 +72,7 @@ Built with Flutter by **Owns Creative Studio**.
 | Languages | Bahasa Melayu, English |
 | Data | Offline-first, encrypted SQLite (SQLCipher) on the device. No account, no server. |
 | Price | Free with ads; Premium is a one-time purchase (launch RM 29.90, then RM 49.90) |
-| Status | Phase 10 (Monetisation & Play Store release), version 1.0.0. See [ROADMAP.md](ROADMAP.md) |
+| Status | Version 1.0.1 (launch polish after Phase 10); Phase 11 in progress. See [ROADMAP.md](ROADMAP.md) |
 
 ## Features
 

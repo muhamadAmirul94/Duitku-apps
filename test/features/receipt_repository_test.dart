@@ -170,6 +170,22 @@ void main() {
       expect(files.names(), ['receipt_1_old.jpg']);
     });
 
+    test('the start-up check reads headers only, and treats short files as plain', () async {
+      files.root.createSync(recursive: true);
+      // Too short to be encrypted, even though it starts with the magic bytes.
+      File('${files.root.path}/receipt_2_tiny.jpg').writeAsBytesSync([0x4D, 0x42, 0x52, 0x43, 1]);
+      await files.write('receipt_3_new.jpg', kTinyPng);
+      final sealed = File('${files.root.path}/receipt_3_new.jpg').readAsBytesSync();
+      expect(
+        ReceiptCipher.isSealedHeader(sealed.sublist(0, ReceiptCipher.magicLength), sealed.length),
+        isTrue,
+      );
+      expect(ReceiptCipher.isSealedHeader([0x4D, 0x42, 0x52, 0x43], 5), isFalse);
+      expect(await files.encryptLegacy(), 1);
+      expect(File('${files.root.path}/receipt_3_new.jpg').readAsBytesSync(), sealed); // Untouched.
+      expect(await files.read('receipt_2_tiny.jpg'), [0x4D, 0x42, 0x52, 0x43, 1]);
+    });
+
     test('scan copies are plain, separate and removed', () async {
       final source = File('${dir.path}/photo.png')..writeAsBytesSync(kTinyPng);
       final name = await files.import(source.path);

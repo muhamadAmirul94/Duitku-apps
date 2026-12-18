@@ -39,10 +39,12 @@ const kCashWalletId = 1;
 class FakeReminderScheduler implements ReminderScheduler {
   List<ScheduledReminder> scheduled = const [];
   int permissionRequests = 0;
+  int replaceCalls = 0;
   bool allow = true;
 
   @override
   Future<void> replaceAll(List<ScheduledReminder> reminders, ReminderChannel channel) async {
+    replaceCalls++;
     scheduled = reminders;
   }
 
@@ -171,12 +173,29 @@ class FakePremiumStore implements PremiumStore {
 /// AdMob as a fake. With no [units] (the default) ads are off, as in a
 /// release build without AdMob IDs.
 class FakeAdsPlatform implements AdsPlatform {
-  FakeAdsPlatform({this.adUnits = const AdUnits(), this.consent = true, this.reward = RewardOutcome.earned});
+  FakeAdsPlatform({
+    this.adUnits = const AdUnits(),
+    this.consent = true,
+    this.reward = RewardOutcome.earned,
+    this.offline = false,
+    this.privacyOptions = false,
+    this.consentAfterPrivacyOptions,
+  });
 
   AdUnits adUnits;
   bool consent;
   RewardOutcome reward;
+
+  /// No connection: the consent check and the SDK fail.
+  bool offline;
+
+  /// The law requires an "Ad privacy choices" entry for this user.
+  bool privacyOptions;
+
+  /// The consent the user picks in the privacy options form (null: unchanged).
+  bool? consentAfterPrivacyOptions;
   int prepared = 0;
+  int privacyOptionsShown = 0;
   int rewardedShown = 0;
   int bannersLoaded = 0;
 
@@ -186,14 +205,18 @@ class FakeAdsPlatform implements AdsPlatform {
   @override
   Future<bool> prepare() async {
     prepared++;
+    if (offline) throw const SocketException('offline');
     return consent;
   }
 
   @override
-  Future<bool> privacyOptionsRequired() async => false;
+  Future<bool> privacyOptionsRequired() async => privacyOptions;
 
   @override
-  Future<void> showPrivacyOptions() async {}
+  Future<void> showPrivacyOptions() async {
+    privacyOptionsShown++;
+    consent = consentAfterPrivacyOptions ?? consent;
+  }
 
   @override
   Future<LoadedBanner?> loadBanner(String unitId, int width) async {
@@ -337,8 +360,13 @@ Future<void> pumpApp(
   BackupFilePicker? backupPicker,
   PremiumStore? premiumStore,
   AdsPlatform? ads,
+  double textScale = 1,
 }) async {
   await initializeDateFormatting();
+  if (textScale != 1) {
+    tester.platformDispatcher.textScaleFactorTestValue = textScale;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+  }
   // A typical Android phone: 1080 x 2340 px at 3x = 360 x 780 dp.
   tester.view.physicalSize = const Size(1080, 2340);
   tester.view.devicePixelRatio = 3;

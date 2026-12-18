@@ -135,6 +135,37 @@ void main() {
     expect(rows.single['note'], 'Nasi lemak');
   });
 
+  testWidgets('save & add another keeps the form open for the next expense', (tester) async {
+    await seedProfile();
+    await pumpApp(tester, db);
+    await passSplash(tester);
+
+    await tester.tap(find.text('Add expense'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('amountField')), '8.20');
+    await tester.tap(find.text('Food & drinks'));
+    await tester.tap(find.byKey(const Key('saveAndAddAnother')));
+    await tester.pumpAndSettle();
+
+    // Still on the form: the amount is empty and focused, the category is kept.
+    expect(find.text('New transaction'), findsOneWidget);
+    expect(find.text('Transaction saved'), findsOneWidget);
+    final amount = tester.widget<EditableText>(
+      find.descendant(of: find.byKey(const Key('amountField')), matching: find.byType(EditableText)),
+    );
+    expect(amount.controller.text, isEmpty);
+    expect(amount.focusNode.hasFocus, isTrue);
+
+    await tester.enterText(find.byKey(const Key('amountField')), '3.50');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('New transaction'), findsNothing);
+
+    final rows = await db.query('transactions', orderBy: 'id');
+    expect(rows.map((r) => r['amount_sen']), [820, 350]);
+    expect(rows.map((r) => r['category_id']).toSet(), hasLength(1));
+  });
+
   testWidgets('edits and deletes a transaction from the list', (tester) async {
     await seedProfile();
     final repo = TransactionRepository(db);
