@@ -219,7 +219,7 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
 - No cloud AI. Any cloud AI would need its own approved phase, explicit opt-in and
   privacy-document updates. Financial data never leaves the device.
 
-## Phase 14 — Financial forecast & health score (1.4.0, built — awaiting approval)
+## Phase 14 — Financial forecast & health score (1.4.0, ✅ approved)
 - ✅ Cash-flow forecast for 30 / 60 / 90 days from spendable wallets, bills, repeating income,
   scheduled debt payments (overdue ones today) and everyday spending and income averaged over the
   last 90 days (pure Dart, integer sen), with a warning when the balance may go below zero.
