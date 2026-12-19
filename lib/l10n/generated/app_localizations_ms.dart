@@ -3480,11 +3480,11 @@ class AppLocalizationsMs extends AppLocalizations {
       'Gaji pada hari tetap? Mulakan bulan bajet pada hari gaji. Bajet, bawa ke hadapan dan jumlah bulanan di Utama mengikutinya; sejarah dan laporan kekal dalam bulan kalendar.';
 
   @override
-  String get islamicOptions => 'Pilihan Islam';
+  String get islamicOptions => 'Kewangan Islam';
 
   @override
   String get islamicOptionsHelp =>
-      'Menawarkan matlamat simpanan Haji / Umrah. Dimatikan secara lalai; matlamat sedia ada sentiasa kekal.';
+      'Menambah kalkulator zakat, istilah kadar keuntungan untuk pembiayaan Islam dan matlamat Haji / Umrah. Dimatikan secara lalai. MyBudgetly tidak pernah bertanya tentang agama anda; ini hanya memaparkan alat tersebut.';
 
   @override
   String get accountKindRetirement => 'Persaraan';
@@ -4060,4 +4060,232 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get reopenAssetDone =>
       'Dijejak semula. Kemas kini nilainya apabila boleh.';
+
+  @override
+  String get catZakat => 'Zakat';
+
+  @override
+  String get zakatTitle => 'Zakat';
+
+  @override
+  String get zakatOpen => 'Kalkulator zakat';
+
+  @override
+  String get zakatOpenHelp =>
+      'Simpanan, emas dan perniagaan, dengan nisab anda sendiri';
+
+  @override
+  String get zakatIntro =>
+      'Anggaran untuk membantu anda merancang, daripada angka yang anda pilih. Peraturan berbeza mengikut mazhab dan negeri, jadi semak dengan pihak berkuasa zakat setempat anda. Semuanya kekal dalam telefon ini.';
+
+  @override
+  String get zakatWealth => 'Harta yang dikira';
+
+  @override
+  String get zakatNisab => 'Nisab';
+
+  @override
+  String get zakatSetNisab => 'Tetapkan nisab anda';
+
+  @override
+  String zakatNisabFromGold(int grams, String price) {
+    return '$grams g emas pada $price segram';
+  }
+
+  @override
+  String get zakatNisabTyped => 'Dimasukkan oleh anda';
+
+  @override
+  String get zakatDue => 'Zakat (2.5%)';
+
+  @override
+  String get zakatAboveNisab => 'Harta anda mencapai nisab.';
+
+  @override
+  String get zakatBelowNisab =>
+      'Di bawah nisab: tiada zakat perlu dibayar berdasarkan angka ini.';
+
+  @override
+  String get zakatNoNisab =>
+      'Tetapkan nisab untuk melihat sama ada zakat perlu dibayar.';
+
+  @override
+  String get zakatWhatCounts => 'Apa yang dikira';
+
+  @override
+  String get zakatWhatCountsHelp =>
+      'Hidupkan harta yang anda bayar zakat. Jumlah diambil daripada dompet, simpanan dan aset anda hari ini; ketik baris yang ditaip untuk mengubahnya.';
+
+  @override
+  String get zakatLineWallets => 'Tunai, bank dan e-dompet';
+
+  @override
+  String get zakatLineSavings => 'Akaun simpanan jangka panjang';
+
+  @override
+  String get zakatLineGold => 'Emas';
+
+  @override
+  String get zakatLineInvestments => 'Pelaburan';
+
+  @override
+  String get zakatLineOwed => 'Wang yang dipinjam daripada anda';
+
+  @override
+  String get zakatLineBusiness => 'Harta perniagaan';
+
+  @override
+  String get zakatLineBusinessHelp =>
+      'Tunai, stok dan hutang kepada perniagaan';
+
+  @override
+  String get zakatLineOther => 'Harta lain';
+
+  @override
+  String get zakatLineDeduct => 'Hutang yang perlu dibayar sekarang';
+
+  @override
+  String get zakatLineDeductHelp => 'Ditolak daripada harta anda';
+
+  @override
+  String zakatNisabSheetHelp(int grams) {
+    return 'Gunakan nisab yang diumumkan oleh pihak berkuasa zakat negeri anda, atau kira daripada harga emas hari ini ($grams g emas).';
+  }
+
+  @override
+  String get zakatNisabByAmount => 'Jumlah';
+
+  @override
+  String get zakatNisabByGold => 'Harga emas';
+
+  @override
+  String get zakatNisabAmount => 'Jumlah nisab';
+
+  @override
+  String get zakatGoldPrice => 'Harga emas segram';
+
+  @override
+  String zakatNisabResult(String amount) {
+    return 'Nisab: $amount';
+  }
+
+  @override
+  String get zakatClearNisab => 'Kosongkan';
+
+  @override
+  String get zakatDate => 'Tarikh zakat';
+
+  @override
+  String get zakatDateHelp =>
+      'Akhir haul anda: satu tahun qamari memiliki harta itu.';
+
+  @override
+  String get zakatSetDate => 'Tetapkan tarikh zakat anda';
+
+  @override
+  String zakatDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Dalam $days hari',
+      one: 'Esok',
+      zero: 'Hari ini',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zakatDatePassed(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days hari lalu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zakatRemind => 'Ingatkan saya';
+
+  @override
+  String get zakatRemindHelp =>
+      '7 hari sebelum dan pada hari itu. Pemberitahuan tidak pernah menunjukkan jumlah.';
+
+  @override
+  String get zakatRecordPayment => 'Rekod bayaran zakat';
+
+  @override
+  String get zakatPayAmount => 'Jumlah dibayar';
+
+  @override
+  String get zakatPayDate => 'Tarikh dibayar';
+
+  @override
+  String zakatMoveDate(String date) {
+    return 'Tetapkan tarikh zakat seterusnya kepada $date';
+  }
+
+  @override
+  String zakatNote(String year) {
+    return 'Zakat $year';
+  }
+
+  @override
+  String get zakatPaymentSaved => 'Bayaran zakat direkodkan';
+
+  @override
+  String get zakatPayments => 'Bayaran';
+
+  @override
+  String get zakatNoPayments =>
+      'Belum ada bayaran zakat direkodkan. Bayaran juga dipaparkan dalam sejarah anda di bawah Zakat.';
+
+  @override
+  String get zakatEstimateNote =>
+      'Anggaran sahaja, daripada angka yang anda masukkan. Bukan fatwa.';
+
+  @override
+  String zakatReminderBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Tarikh zakat anda dalam $days hari.',
+      one: 'Tarikh zakat anda esok.',
+      zero: 'Tarikh zakat anda hari ini.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debtIslamic => 'Pembiayaan Islam';
+
+  @override
+  String get debtIslamicHelp =>
+      'Memaparkan kadar keuntungan dan bukan faedah. Angka dikira dengan cara yang sama.';
+
+  @override
+  String get debtProfitRateLabel => 'Kadar keuntungan (% setahun)';
+
+  @override
+  String get debtFlatProfitRateLabel => 'Kadar keuntungan rata (% setahun)';
+
+  @override
+  String get debtProfitZeroHelp =>
+      'Biarkan kosong atau 0 jika tiada keuntungan dikenakan';
+
+  @override
+  String get profitLabel => 'Kadar keuntungan';
+
+  @override
+  String get profitFree => 'Tiada keuntungan dikenakan';
+
+  @override
+  String get profitStillToPay => 'Keuntungan yang akan dibayar';
+
+  @override
+  String get profitNotAddedNote =>
+      'Keuntungan tidak ditambah ke baki secara automatik. Kemas kini baki daripada penyata anda dari semasa ke semasa.';
+
+  @override
+  String get interestOrProfitToPay => 'Faedah dan keuntungan yang akan dibayar';
 }

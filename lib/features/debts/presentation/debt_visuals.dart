@@ -63,7 +63,7 @@ extension DebtVisuals on Debt {
       kind == DebtKind.other && typeLabel != null ? typeLabel! : kind.label(l10n);
 
   String interestLabel(AppLocalizations l10n) {
-    if (rateBp == 0 || plan == DebtPlan.flexible) return l10n.interestFree;
+    if (rateBp == 0 || plan == DebtPlan.flexible) return isIslamic ? l10n.profitFree : l10n.interestFree;
     return plan == DebtPlan.instalment
         ? l10n.interestFlat(formatRate(rateBp))
         : l10n.interestReducing(formatRate(rateBp));

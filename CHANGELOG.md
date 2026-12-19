@@ -6,6 +6,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-19 — Optional Islamic finance & zakat
+
+### Added
+- Islamic finance (Settings → Country & region), off by default. The app never asks about your
+  religion; turning it off hides everything again and keeps what you recorded.
+- Zakat on wealth (Home → Zakat, or Settings): your wallets, long-term savings, gold, investments
+  and money owed to you (each can be left out), business and other wealth you type in, less debts
+  due now that you deduct. The nisab is what you type in, or 85 g × a gold price you type in;
+  nothing is looked up online. Zakat is 2.5%, due only when your wealth reaches the nisab.
+- A zakat date (haul) with reminders 7 days before and on the day (never with amounts).
+- Record zakat as an expense in the new Zakat category from any wallet, and move the zakat date
+  one lunar year (354 days) on. Payments are listed on the Zakat screen and in History.
+- Islamic financing for borrowed debts: the form, debt screen and payoff planner say profit rate
+  and profit instead of interest. The figures are worked out the same way.
+- The "Islamic options" switch is now called "Islamic finance" and also covers Hajj / Umrah goals.
+
+### Changed
+- Database version 11: `debts.is_islamic` and a built-in Zakat category (hidden while Islamic
+  finance is off). Zakat payments are kept out of the forecast's everyday spending and out of
+  insights' spending patterns.
+
 ## [1.5.0] - 2026-12-18 — Net worth & asset management
 
 ### Added

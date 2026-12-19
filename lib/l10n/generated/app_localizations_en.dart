@@ -3551,11 +3551,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Paid on a fixed day? Start your budget month on payday. Budgets, carry-over and Home\'s monthly totals follow it; history and reports stay in calendar months.';
 
   @override
-  String get islamicOptions => 'Islamic options';
+  String get islamicOptions => 'Islamic finance';
 
   @override
   String get islamicOptionsHelp =>
-      'Offers Hajj / Umrah savings goals. Off by default; goals you already have always stay.';
+      'Adds a zakat calculator, profit-rate wording for Islamic financing and Hajj / Umrah goals. Off by default. MyBudgetly never asks about your religion; this only shows these tools.';
 
   @override
   String get accountKindRetirement => 'Retirement';
@@ -4131,4 +4131,230 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reopenAssetDone =>
       'Tracking again. Update its value when you can.';
+
+  @override
+  String get catZakat => 'Zakat';
+
+  @override
+  String get zakatTitle => 'Zakat';
+
+  @override
+  String get zakatOpen => 'Zakat calculator';
+
+  @override
+  String get zakatOpenHelp => 'Savings, gold and business, with your own nisab';
+
+  @override
+  String get zakatIntro =>
+      'An estimate to help you plan, from figures you choose. Rules differ between schools of thought and states, so check with your local zakat authority. Everything stays on this phone.';
+
+  @override
+  String get zakatWealth => 'Wealth counted';
+
+  @override
+  String get zakatNisab => 'Nisab';
+
+  @override
+  String get zakatSetNisab => 'Set your nisab';
+
+  @override
+  String zakatNisabFromGold(int grams, String price) {
+    return '$grams g of gold at $price a gram';
+  }
+
+  @override
+  String get zakatNisabTyped => 'Entered by you';
+
+  @override
+  String get zakatDue => 'Zakat (2.5%)';
+
+  @override
+  String get zakatAboveNisab => 'Your wealth reaches the nisab.';
+
+  @override
+  String get zakatBelowNisab =>
+      'Below the nisab: no zakat is due on these figures.';
+
+  @override
+  String get zakatNoNisab => 'Set the nisab to see whether zakat is due.';
+
+  @override
+  String get zakatWhatCounts => 'What counts';
+
+  @override
+  String get zakatWhatCountsHelp =>
+      'Turn on what you pay zakat on. Amounts come from your wallets, savings and assets today; tap a typed-in line to change it.';
+
+  @override
+  String get zakatLineWallets => 'Cash, bank and e-wallets';
+
+  @override
+  String get zakatLineSavings => 'Long-term savings accounts';
+
+  @override
+  String get zakatLineGold => 'Gold';
+
+  @override
+  String get zakatLineInvestments => 'Investments';
+
+  @override
+  String get zakatLineOwed => 'Money owed to you';
+
+  @override
+  String get zakatLineBusiness => 'Business wealth';
+
+  @override
+  String get zakatLineBusinessHelp =>
+      'Business cash, stock and money owed to the business';
+
+  @override
+  String get zakatLineOther => 'Other wealth';
+
+  @override
+  String get zakatLineDeduct => 'Debts due now';
+
+  @override
+  String get zakatLineDeductHelp => 'Taken off your wealth';
+
+  @override
+  String zakatNisabSheetHelp(int grams) {
+    return 'Use the nisab announced by your state zakat authority, or work it out from today\'s gold price ($grams g of gold).';
+  }
+
+  @override
+  String get zakatNisabByAmount => 'Amount';
+
+  @override
+  String get zakatNisabByGold => 'Gold price';
+
+  @override
+  String get zakatNisabAmount => 'Nisab amount';
+
+  @override
+  String get zakatGoldPrice => 'Gold price per gram';
+
+  @override
+  String zakatNisabResult(String amount) {
+    return 'Nisab: $amount';
+  }
+
+  @override
+  String get zakatClearNisab => 'Clear';
+
+  @override
+  String get zakatDate => 'Zakat date';
+
+  @override
+  String get zakatDateHelp =>
+      'The end of your haul: one lunar year of holding the wealth.';
+
+  @override
+  String get zakatSetDate => 'Set your zakat date';
+
+  @override
+  String zakatDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'In $days days',
+      one: 'Tomorrow',
+      zero: 'Today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zakatDatePassed(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zakatRemind => 'Remind me';
+
+  @override
+  String get zakatRemindHelp =>
+      '7 days before and on the day. Notifications never show amounts.';
+
+  @override
+  String get zakatRecordPayment => 'Record zakat payment';
+
+  @override
+  String get zakatPayAmount => 'Amount paid';
+
+  @override
+  String get zakatPayDate => 'Date paid';
+
+  @override
+  String zakatMoveDate(String date) {
+    return 'Set the next zakat date to $date';
+  }
+
+  @override
+  String zakatNote(String year) {
+    return 'Zakat $year';
+  }
+
+  @override
+  String get zakatPaymentSaved => 'Zakat payment recorded';
+
+  @override
+  String get zakatPayments => 'Payments';
+
+  @override
+  String get zakatNoPayments =>
+      'No zakat payments recorded yet. They also appear in your history under Zakat.';
+
+  @override
+  String get zakatEstimateNote =>
+      'Estimate only, from figures you entered. Not a religious ruling.';
+
+  @override
+  String zakatReminderBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Your zakat date is in $days days.',
+      one: 'Your zakat date is tomorrow.',
+      zero: 'Your zakat date is today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debtIslamic => 'Islamic financing';
+
+  @override
+  String get debtIslamicHelp =>
+      'Shows profit rate instead of interest. The figures are worked out the same way.';
+
+  @override
+  String get debtProfitRateLabel => 'Profit rate (% a year)';
+
+  @override
+  String get debtFlatProfitRateLabel => 'Flat profit rate (% a year)';
+
+  @override
+  String get debtProfitZeroHelp => 'Leave empty or 0 if no profit is charged';
+
+  @override
+  String get profitLabel => 'Profit rate';
+
+  @override
+  String get profitFree => 'No profit charged';
+
+  @override
+  String get profitStillToPay => 'Profit still to pay';
+
+  @override
+  String get profitNotAddedNote =>
+      'Profit is not added to the balance automatically. Update the balance from your statement now and then.';
+
+  @override
+  String get interestOrProfitToPay => 'Interest and profit to pay';
 }

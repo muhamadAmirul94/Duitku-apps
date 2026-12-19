@@ -16,6 +16,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../bills/domain/recurrence.dart';
 import '../../categories/application/category_providers.dart';
 import '../../dashboard/application/dashboard_providers.dart';
+import '../../settings/application/settings_controller.dart';
 import '../../transactions/domain/category.dart';
 import '../../transactions/presentation/category_visuals.dart';
 import '../../wallets/application/wallet_providers.dart';
@@ -51,6 +52,11 @@ enum PaymentFrequencyChoice {
     yearly => l10n.frequencyYearlyDebt,
   };
 }
+
+/// Whether the optional Islamic finance module is on (Settings).
+final _islamicModuleProvider = Provider.autoDispose<bool>(
+  (ref) => ref.watch(settingsControllerProvider.select((s) => s.value?.islamicOptions ?? false)),
+);
 
 /// Add a debt (or money lent), or edit one when [debtId] is set.
 class DebtFormScreen extends ConsumerWidget {
@@ -124,6 +130,7 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
       : PaymentFrequencyChoice.of(widget.existing!.frequency, widget.existing!.interval);
   late DateTime? _firstDue = widget.existing?.firstDue;
   late bool _extraAllowed = widget.existing?.extraAllowed ?? true;
+  late bool _islamic = widget.existing?.isIslamic ?? false;
   late Category? _category = widget.existing?.category;
   late Wallet? _wallet = widget.existing?.wallet;
   Wallet? _cardWallet;
@@ -259,6 +266,7 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
       interval: _monthlyOnly ? 1 : _frequency.interval,
       firstDue: _byDay ? null : (_firstDue ?? _defaultFirstDue),
       extraAllowed: _extraAllowed,
+      islamic: !_isLent && _islamic,
     );
     final record = _canRecord && (_record ?? _recordDefault)
         ? LoanRecord(walletId: wallet.id, occurredAt: DateTime.now())
@@ -519,6 +527,15 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
                 }, style: theme.textTheme.bodySmall?.copyWith(color: context.finance.subtleText)),
               ),
             ],
+            if (!_isLent && (_islamic || ref.watch(_islamicModuleProvider)))
+              SwitchListTile(
+                key: const Key('debtIslamicSwitch'),
+                contentPadding: const EdgeInsets.only(top: 12),
+                value: _islamic,
+                title: Text(l10n.debtIslamic),
+                subtitle: Text(l10n.debtIslamicHelp),
+                onChanged: (v) => setState(() => _islamic = v),
+              ),
             const SizedBox(height: 16),
             // Amounts: set when the debt is created.
             if (d == null && !_followCard)
@@ -529,7 +546,10 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
                     controller: _principal,
                     labelText: l10n.debtPrincipalLabel,
                   ),
-                  rateField(l10n.debtFlatRateLabel, helper: l10n.debtRateZeroHelp),
+                  rateField(
+                    _islamic ? l10n.debtFlatProfitRateLabel : l10n.debtFlatRateLabel,
+                    helper: _islamic ? l10n.debtProfitZeroHelp : l10n.debtRateZeroHelp,
+                  ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -574,7 +594,7 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
                     labelText: l10n.debtBalanceLabel,
                   ),
                   originalField(),
-                  rateField(l10n.debtRateLabel),
+                  rateField(_islamic ? l10n.debtProfitRateLabel : l10n.debtRateLabel),
                 ],
                 DebtPlan.flexible => [
                   amountField(
@@ -585,7 +605,8 @@ class _DebtFormState extends ConsumerState<_DebtForm> {
                   if (!_isLent) originalField(),
                 ],
               },
-            if (_followCard || (d != null && d.plan == DebtPlan.reducing)) rateField(l10n.debtRateLabel),
+            if (_followCard || (d != null && d.plan == DebtPlan.reducing))
+              rateField(_islamic ? l10n.debtProfitRateLabel : l10n.debtRateLabel),
             if (!_isLent && _plan != DebtPlan.instalment)
               amountField(
                 key: const Key('debtPaymentField'),

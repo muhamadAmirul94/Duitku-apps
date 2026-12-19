@@ -73,9 +73,14 @@ Built with Flutter by **Owns Creative Studio**.
 | Languages | Bahasa Melayu, English |
 | Data | Offline-first, encrypted SQLite (SQLCipher) on the device. No account, no server. |
 | Price | Free with ads; Premium is a one-time purchase (launch RM 29.90, then RM 49.90) |
-| Status | Version 1.5.0 (Phase 15, net worth & asset management) built, awaiting approval. See [ROADMAP.md](ROADMAP.md) |
+| Status | Version 1.6.0 (Phase 16, optional Islamic finance & zakat) built, awaiting approval. See [ROADMAP.md](ROADMAP.md) |
 
 ## Features
+
+**Phase 16: Optional Islamic finance & zakat** (off by default)
+- Zakat on wealth with a nisab you type in (or from a gold price), a zakat date with reminders and
+  payments recorded in a Zakat category
+- Islamic financing for debts: profit rate instead of interest
 
 **Phase 15: Net worth & asset management**
 - Property, vehicles, investments, gold and other assets, plus loans and other liabilities, with

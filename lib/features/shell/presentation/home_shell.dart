@@ -25,6 +25,7 @@ bool isNotificationRoute(String route) =>
     route == Routes.bills ||
     route == Routes.debts ||
     route == Routes.payoffPlanner ||
+    route == Routes.zakat ||
     RegExp(r'^/debt/\d+$').hasMatch(route);
 
 class _HomeShellState extends ConsumerState<HomeShell> {

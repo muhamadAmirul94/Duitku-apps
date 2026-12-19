@@ -267,7 +267,7 @@ class _DebtDetail extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.only(top: 16),
               child: Text(
-                l10n.interestNotAddedNote,
+                debt.isIslamic ? l10n.profitNotAddedNote : l10n.interestNotAddedNote,
                 style: theme.textTheme.bodySmall?.copyWith(color: context.finance.subtleText),
               ),
             ),
@@ -394,7 +394,7 @@ class _Facts extends StatelessWidget {
         (l10n.debtFrequencyLabel, frequencyLabel(l10n, debt.frequency, debt.interval)),
       if (status.remainingInstalments != null && status.outstandingSen > 0 && !debt.isLent)
         (l10n.remainingInstalments, '${status.remainingInstalments}'),
-      if (!debt.isLent) (l10n.interestLabel, debt.interestLabel(l10n)),
+      if (!debt.isLent) (debt.isIslamic ? l10n.profitLabel : l10n.interestLabel, debt.interestLabel(l10n)),
       if (debt.plan == DebtPlan.instalment && debt.termMonths != null && debt.principalSen != null) ...[
         (l10n.debtPrincipalLabel, Money.format(debt.principalSen!)),
         (l10n.factTerm, durationLabel(l10n, debt.termMonths!)),
@@ -402,7 +402,11 @@ class _Facts extends StatelessWidget {
       if (p != null && p.finished) ...[
         (l10n.paidOffBy, monthLabel(context, AppDates.addMonths(month, p.months - 1))),
         (l10n.timeLeft, durationLabel(l10n, p.months)),
-        if (debt.accruesInterest) (l10n.interestStillToPay, Money.format(p.totalInterestSen)),
+        if (debt.accruesInterest)
+          (
+            debt.isIslamic ? l10n.profitStillToPay : l10n.interestStillToPay,
+            Money.format(p.totalInterestSen),
+          ),
       ],
     ];
 

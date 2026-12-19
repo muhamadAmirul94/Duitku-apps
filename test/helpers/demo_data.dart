@@ -36,6 +36,12 @@ Future<void> seedDemo(Database db, {String lang = 'en', String theme = 'light'})
   await db.insert('settings', {'key': 'theme_mode', 'value': theme});
   // The demo is a Malaysian household.
   await db.insert('settings', {'key': 'country', 'value': 'MY'});
+  // Islamic finance on, so zakat and profit-rate wording are laid out too.
+  await db.insert('settings', {'key': 'islamic_options', 'value': 'true'});
+  await db.insert('settings', {
+    'key': 'zakat_v1',
+    'value': '{"nisab":2400000,"haul":20270110,"business":0,"other":0,"deduct":0}',
+  });
   await db.insert('profile', {
     'id': 1,
     'name': 'Nur Aisyah',
@@ -185,6 +191,7 @@ Future<void> seedDemo(Database db, {String lang = 'en', String theme = 'light'})
       termMonths: 84,
       paidInstalments: 26,
       dueDay: 7,
+      islamic: true,
     ),
   );
   await d.create(

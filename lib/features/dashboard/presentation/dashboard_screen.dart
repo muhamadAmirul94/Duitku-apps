@@ -22,6 +22,7 @@ import '../../settings/application/settings_controller.dart';
 import '../../transactions/domain/transaction_type.dart';
 import '../../transactions/presentation/widgets/transaction_tile.dart';
 import '../../wallets/presentation/widgets/wallets_strip.dart';
+import '../../zakat/presentation/zakat_card.dart';
 import '../application/dashboard_providers.dart';
 import 'widgets/balance_card.dart';
 import 'widgets/category_breakdown_card.dart';
@@ -121,6 +122,7 @@ class _DashboardBody extends ConsumerWidget {
         const _Entrance(index: 2, child: InsightsCard()),
         const _Entrance(index: 2, child: OutlookCard()),
         const _Entrance(index: 2, child: NetWorthCard()),
+        const _Entrance(index: 2, child: ZakatCard()),
         // These add their own spacing below, and nothing when they have nothing to show.
         const _Entrance(index: 2, child: DebtSummaryCard()),
         const _Entrance(index: 2, child: SavingsSummaryCard()),

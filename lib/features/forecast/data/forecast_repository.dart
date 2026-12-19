@@ -50,7 +50,7 @@ class ForecastRepository {
       JOIN wallets w ON w.id = t.wallet_id
       WHERE t.occurred_at >= ? AND t.occurred_at < ?
         AND t.bill_id IS NULL AND t.debt_id IS NULL
-        AND (c.system_key IS NULL OR c.system_key NOT IN ('debt_out', 'debt_in'))
+        AND (c.system_key IS NULL OR c.system_key NOT IN ('debt_out', 'debt_in', 'zakat'))
         AND w.kind != ?
       GROUP BY t.type''',
       [from.millisecondsSinceEpoch, today.millisecondsSinceEpoch, WalletKind.creditCard.dbValue],

@@ -47,9 +47,9 @@ void main() {
   test('seeds built-in income and expense categories', () async {
     final income = await db.query('categories', where: "type = 'income'");
     final expense = await db.query('categories', where: "type = 'expense'");
-    // v1 seeds 5 + 10; v5 adds one of each for debts.
+    // v1 seeds 5 + 10; v5 adds one of each for debts; v11 adds zakat.
     expect(income, hasLength(6));
-    expect(expense, hasLength(11));
+    expect(expense, hasLength(12));
   });
 
   test('money column is INTEGER and rejects zero or negative amounts', () async {
@@ -94,7 +94,7 @@ void main() {
     );
   });
 
-  test('DefaultCategories matches the v1 and v5 seeds', () async {
+  test('DefaultCategories matches the v1, v5 and v11 seeds', () async {
     final rows = await db.query('categories', orderBy: 'sort_order');
     expect(
       rows.map((r) => (r['type'], r['system_key'], r['icon'], r['color'])).toList(),
@@ -1078,5 +1078,59 @@ void main() {
       }),
       throwsA(isA<DatabaseException>()),
     );
+  });
+
+  test('upgrades from v10 to v11: zakat category and Islamic financing flag, nothing else changes', () async {
+    sqfliteFfiInit();
+    final dir = await Directory.systemTemp.createTemp('mybudgetly_migration_v11');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = '${dir.path}/upgrade.db';
+    final v10 = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate, version: 10);
+    final debtOut = (await v10.query('categories', where: "system_key = 'debt_out'")).single['id']! as int;
+    final custom = await v10.insert('categories', {
+      'type': 'expense',
+      'name': 'Zakat (mine)',
+      'icon': 'charity',
+      'color': 0xFF000000,
+      'sort_order': 40,
+    });
+    final debt = await v10.insert('debts', {
+      'direction': 'borrowed',
+      'kind': 'home',
+      'name': 'Home financing',
+      'plan': 'reducing',
+      'balance_sen': 30000000,
+      'original_sen': 40000000,
+      'balance_at': 0,
+      'rate_bp': 420,
+      'category_id': debtOut,
+      'wallet_id': kCashWalletId,
+      'created_at': 0,
+      'updated_at': 0,
+    });
+    await v10.close();
+
+    final db = await AppDatabase.openAt(path, factory: databaseFactoryFfiNoIsolate);
+    addTearDown(db.close);
+    expect(await db.getVersion(), Migrations.latestVersion);
+    final row = (await db.query('debts', where: 'id = ?', whereArgs: [debt])).single;
+    expect(row['is_islamic'], 0);
+    expect(row['rate_bp'], 420);
+    final zakat = (await db.query('categories', where: "system_key = 'zakat'")).single;
+    expect(zakat['type'], 'expense');
+    expect(zakat['icon'], 'charity');
+    expect(zakat['is_archived'], 0);
+    // Added after every existing category, including the user's own.
+    expect(zakat['sort_order'], 41);
+    expect(
+      (await db.query('categories', where: 'id = ?', whereArgs: [custom])).single['name'],
+      'Zakat (mine)',
+    );
+    await db.update('debts', {'is_islamic': 1}, where: 'id = ?', whereArgs: [debt]);
+    expect(
+      () => db.update('debts', {'is_islamic': 2}, where: 'id = ?', whereArgs: [debt]),
+      throwsA(isA<DatabaseException>()),
+    );
+    expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty);
   });
 }

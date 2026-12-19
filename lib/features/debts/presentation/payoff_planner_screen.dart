@@ -249,6 +249,7 @@ class _PlannerState extends ConsumerState<_Planner> {
               const SizedBox(height: 20),
               _ResultCard(
                 plan: plan,
+                anyIslamic: data.owing.any((s) => s.debt.isIslamic),
                 monthLabelText: plan.finished ? monthLabel(context, data.monthAt(plan.months - 1)) : null,
               ),
               if (plan.finished && baseline.finished && (savedMonths > 0 || (savedInterest ?? 0) > 0))
@@ -502,9 +503,12 @@ class _ProgressHeader extends StatelessWidget {
 }
 
 class _ResultCard extends StatelessWidget {
-  const _ResultCard({required this.plan, required this.monthLabelText});
+  const _ResultCard({required this.plan, required this.monthLabelText, this.anyIslamic = false});
 
   final PayoffResult plan;
+
+  /// Some debts are Islamic financing: the total covers interest and profit.
+  final bool anyIslamic;
   final String? monthLabelText;
 
   @override
@@ -541,7 +545,7 @@ class _ResultCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        l10n.interestToPay,
+                        anyIslamic ? l10n.interestOrProfitToPay : l10n.interestToPay,
                         style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.navy200),
                       ),
                     ),

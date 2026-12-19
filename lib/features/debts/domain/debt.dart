@@ -108,6 +108,7 @@ class Debt {
     this.extraAllowed = true,
     this.priority,
     this.isArchived = false,
+    this.isIslamic = false,
   });
 
   static const int maxNameLength = 40;
@@ -176,6 +177,9 @@ class Debt {
   /// Order for the manual payoff strategy (0 first); null goes last.
   final int? priority;
   final bool isArchived;
+
+  /// Islamic financing: shown with profit-rate wording instead of interest. The maths is the same.
+  final bool isIslamic;
 
   bool get isLent => direction == DebtDirection.lent;
 
@@ -305,6 +309,7 @@ class DebtDraft {
     this.interval = 1,
     this.firstDue,
     this.extraAllowed = true,
+    this.islamic = false,
   });
 
   final DebtDirection direction;
@@ -341,6 +346,9 @@ class DebtDraft {
   /// Required unless payments are due every month on [dueDay].
   final DateTime? firstDue;
   final bool extraAllowed;
+
+  /// Islamic financing (profit-rate wording); see [Debt.isIslamic].
+  final bool islamic;
 }
 
 /// When creating a debt, optionally record the money changing hands now.

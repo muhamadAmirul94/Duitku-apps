@@ -6056,13 +6056,13 @@ abstract class AppLocalizations {
   /// No description provided for @islamicOptions.
   ///
   /// In en, this message translates to:
-  /// **'Islamic options'**
+  /// **'Islamic finance'**
   String get islamicOptions;
 
   /// No description provided for @islamicOptionsHelp.
   ///
   /// In en, this message translates to:
-  /// **'Offers Hajj / Umrah savings goals. Off by default; goals you already have always stay.'**
+  /// **'Adds a zakat calculator, profit-rate wording for Islamic financing and Hajj / Umrah goals. Off by default. MyBudgetly never asks about your religion; this only shows these tools.'**
   String get islamicOptionsHelp;
 
   /// No description provided for @accountKindRetirement.
@@ -7005,6 +7005,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tracking again. Update its value when you can.'**
   String get reopenAssetDone;
+
+  /// Built-in expense category for zakat payments
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat'**
+  String get catZakat;
+
+  /// Zakat screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat'**
+  String get zakatTitle;
+
+  /// Settings tile opening the zakat screen
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat calculator'**
+  String get zakatOpen;
+
+  /// Settings tile subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Savings, gold and business, with your own nisab'**
+  String get zakatOpenHelp;
+
+  /// Zakat screen introduction
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate to help you plan, from figures you choose. Rules differ between schools of thought and states, so check with your local zakat authority. Everything stays on this phone.'**
+  String get zakatIntro;
+
+  /// Total zakatable wealth label
+  ///
+  /// In en, this message translates to:
+  /// **'Wealth counted'**
+  String get zakatWealth;
+
+  /// Nisab label
+  ///
+  /// In en, this message translates to:
+  /// **'Nisab'**
+  String get zakatNisab;
+
+  /// Button when no nisab
+  ///
+  /// In en, this message translates to:
+  /// **'Set your nisab'**
+  String get zakatSetNisab;
+
+  /// How the nisab was worked out
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g of gold at {price} a gram'**
+  String zakatNisabFromGold(int grams, String price);
+
+  /// Nisab typed in
+  ///
+  /// In en, this message translates to:
+  /// **'Entered by you'**
+  String get zakatNisabTyped;
+
+  /// Zakat amount label
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat (2.5%)'**
+  String get zakatDue;
+
+  /// Status
+  ///
+  /// In en, this message translates to:
+  /// **'Your wealth reaches the nisab.'**
+  String get zakatAboveNisab;
+
+  /// Status
+  ///
+  /// In en, this message translates to:
+  /// **'Below the nisab: no zakat is due on these figures.'**
+  String get zakatBelowNisab;
+
+  /// Status
+  ///
+  /// In en, this message translates to:
+  /// **'Set the nisab to see whether zakat is due.'**
+  String get zakatNoNisab;
+
+  /// Section title
+  ///
+  /// In en, this message translates to:
+  /// **'What counts'**
+  String get zakatWhatCounts;
+
+  /// Section help
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on what you pay zakat on. Amounts come from your wallets, savings and assets today; tap a typed-in line to change it.'**
+  String get zakatWhatCountsHelp;
+
+  /// Zakat line
+  ///
+  /// In en, this message translates to:
+  /// **'Cash, bank and e-wallets'**
+  String get zakatLineWallets;
+
+  /// Zakat line
+  ///
+  /// In en, this message translates to:
+  /// **'Long-term savings accounts'**
+  String get zakatLineSavings;
+
+  /// Zakat line
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get zakatLineGold;
+
+  /// Zakat line
+  ///
+  /// In en, this message translates to:
+  /// **'Investments'**
+  String get zakatLineInvestments;
+
+  /// Zakat line
+  ///
+  /// In en, this message translates to:
+  /// **'Money owed to you'**
+  String get zakatLineOwed;
+
+  /// Zakat line
+  ///
+  /// In en, this message translates to:
+  /// **'Business wealth'**
+  String get zakatLineBusiness;
+
+  /// Zakat line help
+  ///
+  /// In en, this message translates to:
+  /// **'Business cash, stock and money owed to the business'**
+  String get zakatLineBusinessHelp;
+
+  /// Zakat line
+  ///
+  /// In en, this message translates to:
+  /// **'Other wealth'**
+  String get zakatLineOther;
+
+  /// Zakat deduction line
+  ///
+  /// In en, this message translates to:
+  /// **'Debts due now'**
+  String get zakatLineDeduct;
+
+  /// Zakat deduction help
+  ///
+  /// In en, this message translates to:
+  /// **'Taken off your wealth'**
+  String get zakatLineDeductHelp;
+
+  /// Nisab sheet help
+  ///
+  /// In en, this message translates to:
+  /// **'Use the nisab announced by your state zakat authority, or work it out from today\'s gold price ({grams} g of gold).'**
+  String zakatNisabSheetHelp(int grams);
+
+  /// Nisab mode
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get zakatNisabByAmount;
+
+  /// Nisab mode
+  ///
+  /// In en, this message translates to:
+  /// **'Gold price'**
+  String get zakatNisabByGold;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Nisab amount'**
+  String get zakatNisabAmount;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Gold price per gram'**
+  String get zakatGoldPrice;
+
+  /// Live nisab preview
+  ///
+  /// In en, this message translates to:
+  /// **'Nisab: {amount}'**
+  String zakatNisabResult(String amount);
+
+  /// Clear nisab
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get zakatClearNisab;
+
+  /// Haul date label
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat date'**
+  String get zakatDate;
+
+  /// Haul help
+  ///
+  /// In en, this message translates to:
+  /// **'The end of your haul: one lunar year of holding the wealth.'**
+  String get zakatDateHelp;
+
+  /// No haul date
+  ///
+  /// In en, this message translates to:
+  /// **'Set your zakat date'**
+  String get zakatSetDate;
+
+  /// Days to haul
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Today} =1{Tomorrow} other{In {days} days}}'**
+  String zakatDaysLeft(int days);
+
+  /// Haul passed
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day ago} other{{days} days ago}}'**
+  String zakatDatePassed(int days);
+
+  /// Reminder switch
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get zakatRemind;
+
+  /// Reminder help
+  ///
+  /// In en, this message translates to:
+  /// **'7 days before and on the day. Notifications never show amounts.'**
+  String get zakatRemindHelp;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Record zakat payment'**
+  String get zakatRecordPayment;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Amount paid'**
+  String get zakatPayAmount;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Date paid'**
+  String get zakatPayDate;
+
+  /// Checkbox after paying
+  ///
+  /// In en, this message translates to:
+  /// **'Set the next zakat date to {date}'**
+  String zakatMoveDate(String date);
+
+  /// Transaction note for a zakat payment
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat {year}'**
+  String zakatNote(String year);
+
+  /// Snackbar
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat payment recorded'**
+  String get zakatPaymentSaved;
+
+  /// Section title
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get zakatPayments;
+
+  /// Empty payments
+  ///
+  /// In en, this message translates to:
+  /// **'No zakat payments recorded yet. They also appear in your history under Zakat.'**
+  String get zakatNoPayments;
+
+  /// Footnote
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate only, from figures you entered. Not a religious ruling.'**
+  String get zakatEstimateNote;
+
+  /// Notification body, no amounts
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Your zakat date is today.} =1{Your zakat date is tomorrow.} other{Your zakat date is in {days} days.}}'**
+  String zakatReminderBody(int days);
+
+  /// Debt form switch
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic financing'**
+  String get debtIslamic;
+
+  /// Debt form switch help
+  ///
+  /// In en, this message translates to:
+  /// **'Shows profit rate instead of interest. The figures are worked out the same way.'**
+  String get debtIslamicHelp;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Profit rate (% a year)'**
+  String get debtProfitRateLabel;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Flat profit rate (% a year)'**
+  String get debtFlatProfitRateLabel;
+
+  /// Field help
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty or 0 if no profit is charged'**
+  String get debtProfitZeroHelp;
+
+  /// Debt fact label
+  ///
+  /// In en, this message translates to:
+  /// **'Profit rate'**
+  String get profitLabel;
+
+  /// Debt fact
+  ///
+  /// In en, this message translates to:
+  /// **'No profit charged'**
+  String get profitFree;
+
+  /// Debt fact
+  ///
+  /// In en, this message translates to:
+  /// **'Profit still to pay'**
+  String get profitStillToPay;
+
+  /// Debt note
+  ///
+  /// In en, this message translates to:
+  /// **'Profit is not added to the balance automatically. Update the balance from your statement now and then.'**
+  String get profitNotAddedNote;
+
+  /// Planner total with Islamic financing
+  ///
+  /// In en, this message translates to:
+  /// **'Interest and profit to pay'**
+  String get interestOrProfitToPay;
 }
 
 class _AppLocalizationsDelegate

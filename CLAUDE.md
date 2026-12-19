@@ -116,7 +116,7 @@ screen decides between onboarding, profile setup and home.
   Malaysian-only wording (ASB / Tabung Haji / EPF / SSPN / PRS, PTPTN, Hari Raya, examples) is
   chosen with `Region.isMalaysia` / `Region.hariRaya` and has a `...Universal` ARB twin. Offer
   lists (`SavingsAccountKind.offered`, `GoalKind.offered`) always keep an existing record's kind.
-  Islamic options (`islamicOptions`, off by default) gate Hajj goals. No zakat or tax calculators.
+  Islamic finance (`islamicOptions`, off by default) gates Hajj goals, zakat and Islamic financing. No tax calculators.
   The app locale is `AppSettings.locale` (language plus country when intl has date data).
 - **Budget month:** `budgetStartDay` 1–28 (`BudgetCycle`, `core/utils/budget_cycle.dart`, read
   through `budgetCycleProvider`). A cycle is named after the month holding most of its days (start
@@ -279,6 +279,14 @@ screen decides between onboarding, profile setup and home.
   Today uses every current balance (equal to wallet totals elsewhere); month ends use movements,
   values and repayments recorded before them, and a debt counts from `created_at`. Values are
   never fetched.
+- **Zakat & Islamic finance (1.6.0, DB v11):** shown only while `islamicOptions` is on; the app
+  never asks about religion. `ZakatEngine` (`zakat/domain/zakat.dart`, pure Dart, integer sen):
+  nisab typed in or 85 g × typed gold price, 2.5% rounded up (`(w * 25 + 999) ~/ 1000`), due only
+  at the nisab; next date + 354 days. Settings are JSON under `zakat_v1`. Sources: positive
+  non-card wallets, savings accounts, active gold / investment assets, lent debts. A payment is an
+  expense in the built-in `zakat` category (hidden while the module is off; left out of forecast
+  spending and insights). Reminders (ids 99000101/2, 9:00) never show amounts. Nisab and gold
+  prices are never fetched. `debts.is_islamic` only changes wording (profit vs interest), never maths.
 - **Transfers** live in their own table and are never income, expenses or budget spending. Any new
   report or total must keep them out unless it is a per-wallet balance.
 

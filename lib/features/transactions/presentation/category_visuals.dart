@@ -93,6 +93,7 @@ extension CategoryVisuals on Category {
       'family' => l10n.catFamily,
       'other_expense' => l10n.catOtherExpense,
       'debt_out' || 'debt_in' => l10n.catDebts,
+      'zakat' => l10n.catZakat,
       _ => systemKey ?? '',
     };
   }

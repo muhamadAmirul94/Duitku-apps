@@ -228,7 +228,7 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   what was measured and how it is scored. Neutral wording; labelled not financial advice.
 - ✅ Home Outlook card, Forecast and Health score screens. Free for everyone.
 
-## Phase 15 — Net worth & asset management (1.5.0, built — awaiting approval)
+## Phase 15 — Net worth & asset management (1.5.0, approved)
 - ✅ Assets (property, vehicles, investments, gold, business, valuables, other) and liabilities
   (loans, other) with typed-in values and a value history; mark as sold or closed, track again.
   DB v10 (`assets`, `asset_values`). Nothing is looked up online.
@@ -237,11 +237,17 @@ data), navy/emerald design system in light and dark, BM/EN, launcher icon, tests
   Wallets stay separate from assets; credit-card debts are counted once, through their wallet.
 - ✅ Home Net worth card, Net worth screen, asset form and detail screens. Free for everyone.
 
-## Phase 16 — Optional Islamic finance & zakat (planned)
-- An **optional module**, off by default, turned on from Settings by anyone interested; the app
-  never asks for or stores a user's religion.
-- Zakat calculator (savings, gold, business) with a user-entered nisab and haul dates; reminders;
-  Islamic financing labels for debts (e.g. profit rate instead of interest).
+## Phase 16 — Optional Islamic finance & zakat (1.6.0, built, awaiting approval)
+- ✅ An **optional module** ("Islamic finance" in Settings → Country & region), off by default;
+  the app never asks for or stores a user's religion. Turning it off hides everything again.
+- ✅ Zakat on wealth (2.5%): wallets, long-term savings, gold, investments, money owed to you,
+  business wealth and other wealth you type in, less what you deduct, against a nisab you type in
+  (or 85 g × the gold price you type in). Nothing is looked up online. Due only at the nisab.
+- ✅ Zakat date (haul) with reminders 7 days before and on the day (no amounts); record a payment
+  as an expense in the built-in Zakat category and move the date one lunar year (354 days) on.
+  DB v11 (`debts.is_islamic`, Zakat category, hidden while the module is off).
+- ✅ Islamic financing for debts: profit rate and profit wording instead of interest (the maths is
+  unchanged). Home Zakat card, Zakat screen. Free for everyone.
 
 ## Phase 17 — Savings challenge & gamification (planned)
 - Opt-in challenges (52-week, no-spend days, round-ups), streaks and badges, all local.

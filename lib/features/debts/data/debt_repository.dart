@@ -630,6 +630,7 @@ class DebtRepository {
       // A schedule with a first date keeps its own day; the due day follows it for monthly ones.
       if (first != null && d.frequency == Frequency.monthly) 'due_day': first.day,
       'extra_allowed': d.extraAllowed ? 1 : 0,
+      'is_islamic': d.islamic && !lent ? 1 : 0,
     };
   }
 
@@ -735,6 +736,7 @@ class DebtRepository {
       extraAllowed: (r['extra_allowed'] as int? ?? 1) == 1,
       priority: r['priority'] as int?,
       isArchived: (r['is_archived'] as int? ?? 0) == 1,
+      isIslamic: (r['is_islamic'] as int? ?? 0) == 1,
     );
     final outstanding = r['outstanding'] as int? ?? 0;
     // A balance entered this month after the due day already reflects this

@@ -20,6 +20,7 @@ abstract final class Migrations {
     _v8,
     _v9,
     _v10,
+    _v11,
   ];
 
   /// Applies every migration after [from] up to and including [to].
@@ -546,5 +547,25 @@ abstract final class Migrations {
         UNIQUE (asset_id, recorded_on)
       )''');
     await txn.execute('CREATE INDEX idx_asset_values_asset ON asset_values (asset_id, recorded_on)');
+  }
+
+  /// Phase 16: the optional Islamic finance module.
+  ///
+  /// - `debts.is_islamic`: Islamic financing, shown with profit-rate wording. Labels only; the
+  ///   maths is the same.
+  /// - A built-in expense category `zakat` for zakat payments. The app hides it from category
+  ///   lists unless Islamic finance is turned on in Settings.
+  static Future<void> _v11(Transaction txn) async {
+    await txn.execute(
+      'ALTER TABLE debts ADD COLUMN is_islamic INTEGER NOT NULL DEFAULT 0 CHECK (is_islamic IN (0, 1))',
+    );
+    final rows = await txn.rawQuery('SELECT COALESCE(MAX(sort_order), -1) + 1 AS next FROM categories');
+    await txn.insert('categories', {
+      'type': 'expense',
+      'system_key': 'zakat',
+      'icon': 'charity',
+      'color': 0xFF0D9488,
+      'sort_order': rows.first['next']! as int,
+    });
   }
 }

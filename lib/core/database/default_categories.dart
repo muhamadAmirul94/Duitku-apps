@@ -1,9 +1,9 @@
 /// The built-in categories as seeded by schema v1, followed by those added
-/// by schema v5 (debts).
+/// by schema v5 (debts) and v11 (zakat).
 ///
 /// Used to restore system categories when the user deletes all data (names,
 /// colours, order and archive state may have been customised). Must stay
-/// identical to the seeds in `Migrations._v1` and `_v5`; a test enforces this.
+/// identical to the seeds in `Migrations._v1`, `_v5` and `_v11`; a test enforces this.
 abstract final class DefaultCategories {
   /// (type, system_key, icon, color) in sort order.
   static const List<(String, String, String, int)> all = [
@@ -24,5 +24,6 @@ abstract final class DefaultCategories {
     ('expense', 'other_expense', 'other', 0xFF64748B),
     ('expense', 'debt_out', 'debt_out', 0xFF78716C),
     ('income', 'debt_in', 'debt_in', 0xFF84CC16),
+    ('expense', 'zakat', 'charity', 0xFF0D9488),
   ];
 }

@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/routes.dart';
 import '../../../core/money/currency.dart';
 import '../../../core/money/number_style.dart';
 import '../../../core/region/country.dart';
@@ -202,6 +204,17 @@ class RegionSettingsCard extends ConsumerWidget {
                 : (v) =>
                       _run(context, () => ref.read(settingsControllerProvider.notifier).setIslamicOptions(v)),
           ),
+          if (s?.islamicOptions ?? false) ...[
+            const Divider(),
+            ListTile(
+              key: const Key('zakatTile'),
+              leading: const Icon(Icons.volunteer_activism_outlined),
+              title: Text(l10n.zakatOpen),
+              subtitle: Text(l10n.zakatOpenHelp),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push(Routes.zakat),
+            ),
+          ],
         ],
       ),
     );

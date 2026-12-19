@@ -168,9 +168,10 @@ BILLS AND DEBTS
 • Overdue and upcoming payments, progress, and reminders before and after due dates
 
 SAVE
-• Savings goals for an emergency fund, Hari Raya, a wedding, a house deposit or (with Islamic options) Hajj
+• Savings goals for an emergency fund, Hari Raya, a wedding, a house deposit or (with Islamic finance) Hajj
 • Track ASB, Tabung Haji, EPF/KWSP, SSPN and PRS balances
 • Net worth with property, vehicles, investments and gold you value yourself, and a 12-month chart
+• Optional Islamic finance: zakat on wealth with your own nisab, zakat date reminders, and profit-rate wording for Islamic financing
 
 SMART INSIGHTS
 • Unusual spending, repeating payments that could be bills, missed payments and budget ideas — worked out on your phone, never uploaded
@@ -212,9 +213,10 @@ BIL DAN HUTANG
 • Bayaran tertunggak dan akan datang, kemajuan, serta peringatan sebelum dan selepas tarikh akhir
 
 SIMPAN
-• Matlamat simpanan untuk dana kecemasan, Hari Raya, perkahwinan, deposit rumah atau (dengan pilihan Islam) haji
+• Matlamat simpanan untuk dana kecemasan, Hari Raya, perkahwinan, deposit rumah atau (dengan kewangan Islam) haji
 • Jejak baki ASB, Tabung Haji, KWSP, SSPN dan PRS
 • Nilai bersih dengan hartanah, kenderaan, pelaburan dan emas yang anda nilai sendiri, serta carta 12 bulan
+• Kewangan Islam pilihan: zakat harta dengan nisab anda sendiri, peringatan tarikh zakat, dan istilah kadar keuntungan untuk pembiayaan Islam
 
 CERAPAN PINTAR
 • Perbelanjaan luar biasa, bayaran berulang yang boleh dijadikan bil, bayaran terlepas dan cadangan bajet — dikira dalam telefon, tidak dimuat naik

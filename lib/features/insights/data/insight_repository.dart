@@ -42,7 +42,8 @@ class InsightRepository {
           at: DateTime.fromMillisecondsSinceEpoch(r['occurred_at'] as int),
           note: r['note'] as String?,
           fromBill: r['bill_id'] != null,
-          isDebt: r['debt_id'] != null || r['system_key'] == 'debt_out',
+          // Zakat is a yearly obligation, not everyday spending: kept out like debt repayments.
+          isDebt: r['debt_id'] != null || r['system_key'] == 'debt_out' || r['system_key'] == 'zakat',
         ),
     ];
   }

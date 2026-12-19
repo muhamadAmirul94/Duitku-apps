@@ -10,6 +10,8 @@ import '../../debts/domain/debt_reminders.dart';
 import '../../debts/domain/payoff.dart';
 import '../../premium/application/premium_controller.dart';
 import '../../settings/application/settings_controller.dart';
+import '../../zakat/application/zakat_providers.dart';
+import '../../zakat/domain/zakat.dart';
 import '../domain/bill.dart';
 import '../domain/reminder_plan.dart';
 import 'bill_providers.dart';
@@ -53,6 +55,13 @@ final reminderSyncProvider = FutureProvider<int>((ref) async {
   final notices = enabled
       ? DebtReminderPlanner.plan(debts: debts, settings: debtSettings, now: now, premium: premium)
       : const <DebtNotice>[];
+  // Zakat date reminders, only while the optional Islamic finance module is on.
+  final zakat = enabled && settings.islamicOptions
+      ? await ref.watch(zakatRepositoryProvider).settings()
+      : null;
+  final zakatPlan = zakat != null && zakat.remind && zakat.haul != null
+      ? ZakatReminderPlanner.plan(zakat.haul!, now)
+      : const <(int, DateTime, int)>[];
 
   final reminders = [
     for (final r in plan)
@@ -64,6 +73,14 @@ final reminderSyncProvider = FutureProvider<int>((ref) async {
         route: Routes.bills,
       ),
     for (final n in notices) _debtReminder(n, l10n, debtSettings.showNames),
+    for (final (id, at, days) in zakatPlan)
+      ScheduledReminder(
+        id: id,
+        at: at,
+        title: l10n.zakatTitle,
+        body: l10n.zakatReminderBody(days),
+        route: Routes.zakat,
+      ),
   ]..sort((a, b) => a.at.compareTo(b.at));
   final channel = ReminderChannel(
     name: l10n.billRemindersChannel,

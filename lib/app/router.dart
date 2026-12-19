@@ -45,6 +45,7 @@ import '../features/transactions/presentation/transactions_screen.dart';
 import '../features/wallets/presentation/transfer_form_screen.dart';
 import '../features/wallets/presentation/wallet_form_screen.dart';
 import '../features/wallets/presentation/wallets_screen.dart';
+import '../features/zakat/presentation/zakat_screen.dart';
 import 'routes.dart';
 
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -177,6 +178,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.forecast, parentNavigatorKey: _rootKey, builder: (_, _) => const ForecastScreen()),
       GoRoute(path: Routes.health, parentNavigatorKey: _rootKey, builder: (_, _) => const HealthScreen()),
       GoRoute(path: Routes.netWorth, parentNavigatorKey: _rootKey, builder: (_, _) => const NetWorthScreen()),
+      GoRoute(path: Routes.zakat, parentNavigatorKey: _rootKey, builder: (_, _) => const ZakatScreen()),
       GoRoute(
         path: '/asset/new',
         parentNavigatorKey: _rootKey,

@@ -2035,8 +2035,8 @@
     }
   },
   "budgetStartDayHelp": "Paid on a fixed day? Start your budget month on payday. Budgets, carry-over and Home's monthly totals follow it; history and reports stay in calendar months.",
-  "islamicOptions": "Islamic options",
-  "islamicOptionsHelp": "Offers Hajj / Umrah savings goals. Off by default; goals you already have always stay.",
+  "islamicOptions": "Islamic finance",
+  "islamicOptionsHelp": "Adds a zakat calculator, profit-rate wording for Islamic financing and Hajj / Umrah goals. Off by default. MyBudgetly never asks about your religion; this only shows these tools.",
   "accountKindRetirement": "Retirement",
   "accountKindInvestment": "Investment",
   "accountKindFixedDeposit": "Fixed deposit",
@@ -2468,5 +2468,288 @@
   "markClosedBody": "Its value becomes 0 from today and it moves to Sold or closed. Its history stays in past net worth.",
   "markClosedDone": "Marked as sold or closed",
   "reopenAsset": "Track again",
-  "reopenAssetDone": "Tracking again. Update its value when you can."
+  "reopenAssetDone": "Tracking again. Update its value when you can.",
+  "catZakat": "Zakat",
+  "@catZakat": {
+    "description": "Built-in expense category for zakat payments"
+  },
+  "zakatTitle": "Zakat",
+  "@zakatTitle": {
+    "description": "Zakat screen title"
+  },
+  "zakatOpen": "Zakat calculator",
+  "@zakatOpen": {
+    "description": "Settings tile opening the zakat screen"
+  },
+  "zakatOpenHelp": "Savings, gold and business, with your own nisab",
+  "@zakatOpenHelp": {
+    "description": "Settings tile subtitle"
+  },
+  "zakatIntro": "An estimate to help you plan, from figures you choose. Rules differ between schools of thought and states, so check with your local zakat authority. Everything stays on this phone.",
+  "@zakatIntro": {
+    "description": "Zakat screen introduction"
+  },
+  "zakatWealth": "Wealth counted",
+  "@zakatWealth": {
+    "description": "Total zakatable wealth label"
+  },
+  "zakatNisab": "Nisab",
+  "@zakatNisab": {
+    "description": "Nisab label"
+  },
+  "zakatSetNisab": "Set your nisab",
+  "@zakatSetNisab": {
+    "description": "Button when no nisab"
+  },
+  "zakatNisabFromGold": "{grams} g of gold at {price} a gram",
+  "@zakatNisabFromGold": {
+    "description": "How the nisab was worked out",
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatNisabTyped": "Entered by you",
+  "@zakatNisabTyped": {
+    "description": "Nisab typed in"
+  },
+  "zakatDue": "Zakat (2.5%)",
+  "@zakatDue": {
+    "description": "Zakat amount label"
+  },
+  "zakatAboveNisab": "Your wealth reaches the nisab.",
+  "@zakatAboveNisab": {
+    "description": "Status"
+  },
+  "zakatBelowNisab": "Below the nisab: no zakat is due on these figures.",
+  "@zakatBelowNisab": {
+    "description": "Status"
+  },
+  "zakatNoNisab": "Set the nisab to see whether zakat is due.",
+  "@zakatNoNisab": {
+    "description": "Status"
+  },
+  "zakatWhatCounts": "What counts",
+  "@zakatWhatCounts": {
+    "description": "Section title"
+  },
+  "zakatWhatCountsHelp": "Turn on what you pay zakat on. Amounts come from your wallets, savings and assets today; tap a typed-in line to change it.",
+  "@zakatWhatCountsHelp": {
+    "description": "Section help"
+  },
+  "zakatLineWallets": "Cash, bank and e-wallets",
+  "@zakatLineWallets": {
+    "description": "Zakat line"
+  },
+  "zakatLineSavings": "Long-term savings accounts",
+  "@zakatLineSavings": {
+    "description": "Zakat line"
+  },
+  "zakatLineGold": "Gold",
+  "@zakatLineGold": {
+    "description": "Zakat line"
+  },
+  "zakatLineInvestments": "Investments",
+  "@zakatLineInvestments": {
+    "description": "Zakat line"
+  },
+  "zakatLineOwed": "Money owed to you",
+  "@zakatLineOwed": {
+    "description": "Zakat line"
+  },
+  "zakatLineBusiness": "Business wealth",
+  "@zakatLineBusiness": {
+    "description": "Zakat line"
+  },
+  "zakatLineBusinessHelp": "Business cash, stock and money owed to the business",
+  "@zakatLineBusinessHelp": {
+    "description": "Zakat line help"
+  },
+  "zakatLineOther": "Other wealth",
+  "@zakatLineOther": {
+    "description": "Zakat line"
+  },
+  "zakatLineDeduct": "Debts due now",
+  "@zakatLineDeduct": {
+    "description": "Zakat deduction line"
+  },
+  "zakatLineDeductHelp": "Taken off your wealth",
+  "@zakatLineDeductHelp": {
+    "description": "Zakat deduction help"
+  },
+  "zakatNisabSheetHelp": "Use the nisab announced by your state zakat authority, or work it out from today's gold price ({grams} g of gold).",
+  "@zakatNisabSheetHelp": {
+    "description": "Nisab sheet help",
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "zakatNisabByAmount": "Amount",
+  "@zakatNisabByAmount": {
+    "description": "Nisab mode"
+  },
+  "zakatNisabByGold": "Gold price",
+  "@zakatNisabByGold": {
+    "description": "Nisab mode"
+  },
+  "zakatNisabAmount": "Nisab amount",
+  "@zakatNisabAmount": {
+    "description": "Field"
+  },
+  "zakatGoldPrice": "Gold price per gram",
+  "@zakatGoldPrice": {
+    "description": "Field"
+  },
+  "zakatNisabResult": "Nisab: {amount}",
+  "@zakatNisabResult": {
+    "description": "Live nisab preview",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatClearNisab": "Clear",
+  "@zakatClearNisab": {
+    "description": "Clear nisab"
+  },
+  "zakatDate": "Zakat date",
+  "@zakatDate": {
+    "description": "Haul date label"
+  },
+  "zakatDateHelp": "The end of your haul: one lunar year of holding the wealth.",
+  "@zakatDateHelp": {
+    "description": "Haul help"
+  },
+  "zakatSetDate": "Set your zakat date",
+  "@zakatSetDate": {
+    "description": "No haul date"
+  },
+  "zakatDaysLeft": "{days, plural, =0{Today} =1{Tomorrow} other{In {days} days}}",
+  "@zakatDaysLeft": {
+    "description": "Days to haul",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "zakatDatePassed": "{days, plural, =1{1 day ago} other{{days} days ago}}",
+  "@zakatDatePassed": {
+    "description": "Haul passed",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "zakatRemind": "Remind me",
+  "@zakatRemind": {
+    "description": "Reminder switch"
+  },
+  "zakatRemindHelp": "7 days before and on the day. Notifications never show amounts.",
+  "@zakatRemindHelp": {
+    "description": "Reminder help"
+  },
+  "zakatRecordPayment": "Record zakat payment",
+  "@zakatRecordPayment": {
+    "description": "Button"
+  },
+  "zakatPayAmount": "Amount paid",
+  "@zakatPayAmount": {
+    "description": "Field"
+  },
+  "zakatPayDate": "Date paid",
+  "@zakatPayDate": {
+    "description": "Field"
+  },
+  "zakatMoveDate": "Set the next zakat date to {date}",
+  "@zakatMoveDate": {
+    "description": "Checkbox after paying",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatNote": "Zakat {year}",
+  "@zakatNote": {
+    "description": "Transaction note for a zakat payment",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPaymentSaved": "Zakat payment recorded",
+  "@zakatPaymentSaved": {
+    "description": "Snackbar"
+  },
+  "zakatPayments": "Payments",
+  "@zakatPayments": {
+    "description": "Section title"
+  },
+  "zakatNoPayments": "No zakat payments recorded yet. They also appear in your history under Zakat.",
+  "@zakatNoPayments": {
+    "description": "Empty payments"
+  },
+  "zakatEstimateNote": "Estimate only, from figures you entered. Not a religious ruling.",
+  "@zakatEstimateNote": {
+    "description": "Footnote"
+  },
+  "zakatReminderBody": "{days, plural, =0{Your zakat date is today.} =1{Your zakat date is tomorrow.} other{Your zakat date is in {days} days.}}",
+  "@zakatReminderBody": {
+    "description": "Notification body, no amounts",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "debtIslamic": "Islamic financing",
+  "@debtIslamic": {
+    "description": "Debt form switch"
+  },
+  "debtIslamicHelp": "Shows profit rate instead of interest. The figures are worked out the same way.",
+  "@debtIslamicHelp": {
+    "description": "Debt form switch help"
+  },
+  "debtProfitRateLabel": "Profit rate (% a year)",
+  "@debtProfitRateLabel": {
+    "description": "Field"
+  },
+  "debtFlatProfitRateLabel": "Flat profit rate (% a year)",
+  "@debtFlatProfitRateLabel": {
+    "description": "Field"
+  },
+  "debtProfitZeroHelp": "Leave empty or 0 if no profit is charged",
+  "@debtProfitZeroHelp": {
+    "description": "Field help"
+  },
+  "profitLabel": "Profit rate",
+  "@profitLabel": {
+    "description": "Debt fact label"
+  },
+  "profitFree": "No profit charged",
+  "@profitFree": {
+    "description": "Debt fact"
+  },
+  "profitStillToPay": "Profit still to pay",
+  "@profitStillToPay": {
+    "description": "Debt fact"
+  },
+  "profitNotAddedNote": "Profit is not added to the balance automatically. Update the balance from your statement now and then.",
+  "@profitNotAddedNote": {
+    "description": "Debt note"
+  },
+  "interestOrProfitToPay": "Interest and profit to pay",
+  "@interestOrProfitToPay": {
+    "description": "Planner total with Islamic financing"
+  }
 }

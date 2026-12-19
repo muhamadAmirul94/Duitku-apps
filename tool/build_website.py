@@ -26,7 +26,7 @@ OUT = ROOT / "website"
 DEFAULT_BASE = "https://ownscreative.github.io"
 
 EMAIL = "ownscreativestudio@gmail.com"
-EFFECTIVE = {"en": "18 December 2026", "ms": "18 Disember 2026"}
+EFFECTIVE = {"en": "19 December 2026", "ms": "19 Disember 2026"}
 LAUNCH_PRICE = "RM29.90"
 REGULAR_PRICE = "RM49.90"
 YEAR = "2026"
@@ -691,6 +691,7 @@ def premium(lang, rel):
         ("Smart insights, worked out on your phone" if en else "Cerapan pintar, dikira dalam telefon anda", Y, Y),
         ("Cash-flow forecast and health score" if en else "Ramalan aliran tunai dan skor kesihatan", Y, Y),
         ("Net worth with assets you value yourself" if en else "Nilai bersih dengan aset yang anda nilai sendiri", Y, Y),
+        ("Optional Islamic finance and zakat" if en else "Kewangan Islam dan zakat (pilihan)", Y, Y),
         ("CSV export" if en else "Eksport CSV", Y, Y),
         ("Receipt photos" if en else "Foto resit", Y, Y),
         ("App lock, encryption and encrypted backup" if en else "Kunci aplikasi, penyulitan dan sandaran disulitkan",
@@ -909,7 +910,9 @@ assets and liabilities you value yourself (such as property, vehicles or gold; p
 your name, your settings (including the country and number format you choose) and receipt photos. Your country is
 used only on your phone, to choose local options and formats; it is never sent anywhere. Insights (unusual
 spending, repeating payments, budget ideas), the cash-flow forecast and the health score are worked out on your
-phone from your own records; no AI service or server is involved.</p>
+phone from your own records; no AI service or server is involved. If you turn on Islamic finance (it is off by
+default), the zakat nisab, gold price and zakat date are what you type in and stay on your phone; turning it on
+is a setting, not a question about your religion.</p>
 <ul>
 <li>It is kept in an <strong>encrypted database</strong> (SQLCipher, AES-256). Receipt photos are encrypted
 separately (AES-256-GCM). The keys are random and are protected by Android’s secure key storage (Keystore).</li>
@@ -1078,7 +1081,9 @@ atau KWSP), aset dan liabiliti yang anda nilai sendiri (seperti hartanah, kender
 dicari), nama anda, tetapan (termasuk negara dan format nombor yang anda pilih) dan foto resit. Negara anda
 digunakan hanya dalam telefon anda, untuk memilih pilihan dan format tempatan; ia tidak pernah dihantar ke
 mana-mana. Cerapan (perbelanjaan luar biasa, bayaran berulang, cadangan bajet), ramalan aliran tunai dan skor
-kesihatan dikira dalam telefon anda daripada rekod anda sendiri; tiada perkhidmatan AI atau pelayan terlibat.</p>
+kesihatan dikira dalam telefon anda daripada rekod anda sendiri; tiada perkhidmatan AI atau pelayan terlibat.
+Jika anda menghidupkan kewangan Islam (ia dimatikan secara lalai), nisab zakat, harga emas dan tarikh zakat ialah
+apa yang anda taip dan kekal dalam telefon anda; menghidupkannya ialah tetapan, bukan soalan tentang agama anda.</p>
 <ul>
 <li>Ia disimpan dalam <strong>pangkalan data yang disulitkan</strong> (SQLCipher, AES-256). Foto resit
 disulitkan secara berasingan (AES-256-GCM). Kunci adalah rawak dan dilindungi oleh storan kunci selamat Android

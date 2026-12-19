@@ -840,3 +840,41 @@ Owner's launch-polish request (first called Phase 11). No new major features, no
 - [ ] Mark the car as sold: it moves to Sold or closed and leaves today's net worth
 - [ ] Hide balances: amounts on the card and screens are hidden and the chart is hidden
 - [ ] Make a backup and restore it: assets and their values come back
+
+## Phase 16 — Optional Islamic finance & zakat (1.6.0)
+
+### Data (DB v11)
+- [x] `debts.is_islamic` (0/1, CHECK) and the built-in `zakat` expense category, migration test
+- [x] Zakat settings as JSON under `zakat_v1` in `settings` (lenient parsing)
+- [x] `ZakatRepository`: sources (non-card wallets, savings accounts, active gold and investment
+  assets, money lent), payments, pay (transaction + optional next date in one DB transaction)
+
+### Engine (pure Dart, integer sen, `zakat/domain/zakat.dart`)
+- [x] Nisab typed in, or 85 g × gold price per gram; 2.5% rounded up to the sen; due only at the nisab
+- [x] Included lines, typed-in business / other wealth, deductions (never below zero)
+- [x] Next zakat date + 354 days; reminders 7 days before and on the day at 9:00, no amounts
+
+### App
+- [x] Settings → Islamic finance switch (off by default) and Zakat tile
+- [x] Zakat screen: summary, nisab sheet, zakat date, reminders, included wealth, payments
+- [x] Record zakat: amount, wallet, date, optional move of the zakat date
+- [x] Home Zakat card (only while the module is on); hidden balances respected
+- [x] Zakat category hidden while the module is off; kept out of forecast spending and insights
+- [x] Islamic financing switch on borrowed debts: profit-rate labels on form, detail and planner
+- [x] Accessibility test covers the Zakat screen; demo data turns the module on
+
+### Release
+- [x] Version 1.6.0+17; docs, website and store text updated
+- [x] Analyzer clean; full test suite passes
+- [x] Release APK with test ads
+
+### Owner device checklist (1.6.0) — needs a physical phone
+- [ ] Update from 1.5.0 keeps all data (database v11); no Zakat card or category appears
+- [ ] Settings → Country & region → Islamic finance on: Zakat tile, Home Zakat card and the Zakat category appear
+- [ ] Set the nisab from a gold price: the nisab shows 85 × that price
+- [ ] With wealth above the nisab, zakat shows 2.5%; turn wallets off and it says below the nisab
+- [ ] Set a zakat date a few days ahead: a notification arrives at 9:00 on the day, without amounts
+- [ ] Record zakat from a wallet with "move the date": the wallet balance drops, the date moves on 354 days
+- [ ] Add a car loan with Islamic financing: the form, detail and payoff planner say "profit"
+- [ ] Turn Islamic finance off: the card, tile and Zakat category disappear; recorded payments stay in History
+- [ ] Make a backup and restore it: zakat settings, payments and Islamic financing come back

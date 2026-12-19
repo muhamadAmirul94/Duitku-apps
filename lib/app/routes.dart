@@ -31,6 +31,7 @@ abstract final class Routes {
   static const forecast = '/forecast';
   static const health = '/health';
   static const netWorth = '/net-worth';
+  static const zakat = '/zakat';
 
   /// The PIN screen; `flow` is a `PinFlow` name.
   static String pin(Enum flow) => '/security/pin?flow=${flow.name}';
